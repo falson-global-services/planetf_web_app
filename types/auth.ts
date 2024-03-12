@@ -25,5 +25,6 @@ export type UserProfile = {
     fund_monnify_apikey: string
     fund_monnify_contractcode: string
     fund_paystack_secret: string
+    fund_budpay_secret: string
   }
 };

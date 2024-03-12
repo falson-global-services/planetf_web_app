@@ -17,7 +17,7 @@ import { useModal } from "@/context/useModal";
 import Paystack from "@/images/Paystack_Logo.png";
 import Flutter from "@/images/flutter.svg";
 import Monify from "@/images/monify.svg";
-import budpay from "@/images/BudPay-Logo3.png"
+import budpay from "@/images/BudPay-Logo3.png";
 import Image from "next/image";
 import { useUser } from "@/hooks/auth/useUser";
 import { usePaystackPayment } from "react-paystack";
@@ -35,6 +35,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/Spinner";
+import { BudPayButton, closeBudPayPaymentModal } from "budpay-react-v2";
 
 type Props = {};
 
@@ -63,7 +64,7 @@ type Account = {
   account_name: string;
 };
 
-const page = (props: Props) => {
+const Fundwallet = (props: Props) => {
   const [accounts, setAccounts] = useState<Account[] | null>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [copiedText, setCopiedText] = useState<Array<string>>([]);
@@ -271,6 +272,38 @@ const page = (props: Props) => {
     setIsAmountValid(false);
   };
 
+  const budConfig = {
+    api_key: `${user?.payment?.fund_budpay_secret}`,
+    reference: new Date().getTime().toString(),
+    email: `${user?.user?.email}`,
+    amount: amount,
+    first_name: `${user?.user?.user_name}`,
+    last_name: `${user?.user?.user_name}`,
+    phone:`${user?.user.phoneno}`,
+    currency: "NGN",
+  };
+
+  const budPayConfig = {
+    ...budConfig,
+    text: "Pay with BudPay",
+    btnSize: "medium", // small, medium, large
+    callback_url: "localhost:3000",
+    callback: function (response: { reference: string; status: string }) {
+      closeBudPayPaymentModal(); // this will close the modal programmatically
+      // this happens after the payment is completed successfully if callback_url is not provided
+      alert(
+        "Payment complete! Reference: " +
+          response.reference +
+          ", Status: " +
+          response.status
+      );
+    },
+    onClose: function (response: any) {
+      console.log(response);
+      alert("Transaction was not completed, window closed.");
+    },
+  };
+
   if (isLoading) {
     return <ScreenLoader />;
   }
@@ -390,7 +423,6 @@ const page = (props: Props) => {
                 </label>
                 <span className="text-center">Paystack</span>
               </div>
-              
             </div>
             {selectedPayment && (
               <>
@@ -440,6 +472,19 @@ const page = (props: Props) => {
                       </div>
                     </div>
                     <DialogFooter>
+                      {selectedPayment === "budpay" && (
+                        // <Button
+                        //   type="button"
+                        //   onClick={handleFlutterwavePayment}
+                        //   className={`bg-[#164e63] text-white w-1/2 ${
+                        //     !isAmountValid && "cursor-not-allowed opacity-50"
+                        //   }`}
+                        //   disabled={!isAmountValid}
+                        // >
+                        //   {paymentLoading ? <Spinner /> : "Fund"}
+                        // </Button>
+                        <BudPayButton {...budPayConfig} />
+                      )}
                       {selectedPayment === "Flutterwave" && (
                         <Button
                           type="button"
@@ -486,4 +531,4 @@ const page = (props: Props) => {
   );
 };
 
-export default page;
+export default Fundwallet;
