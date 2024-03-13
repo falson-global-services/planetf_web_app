@@ -44,6 +44,25 @@ export const forgotPasswordSchemaOne = yup.object().shape({
   user_name: yup.string().required("Select a Provider"),
 });
 
+export const VerifyEmailSchema = yup.object().shape({
+  email: yup
+    .string()
+    .email("Please enter a valid email")
+    .required("Email is required"),
+});
+
+export const VerifyOtpSchema = yup.object().shape({
+  code: yup
+    .string()
+    .required("Otp is required")
+    .test("is-valid-otp", "Not a valid phone number", (code) => {
+      if (Number(code)) {
+        return true;
+      }
+      return false;
+    }),
+});
+
 export const reportSchema = yup.object().shape({
   date: yup.string(),
 });
@@ -302,6 +321,8 @@ export type ForgotPasswordFormOneValues = yup.InferType<
   typeof forgotPasswordSchemaOne
 >;
 
+export type VerifyEmailFormValues = yup.InferType<typeof VerifyEmailSchema>;
+
 export type BuyAirtimeFormValues = yup.InferType<typeof buyAirtimeSchema>;
 
 export type ConvertAirtimeFormValues = yup.InferType<
@@ -320,9 +341,12 @@ export type ValidateTvFormValues = yup.InferType<typeof validateTvSchema>;
 export type BuyElectricityFormValues = yup.InferType<
   typeof buyElectricitySchema
 >;
+export type VerifyOtpFormValues = yup.InferType<typeof VerifyOtpSchema>;
 
 export type AuthFormTypes =
   | SignUpFormValues
+  | VerifyOtpFormValues
+  | VerifyEmailFormValues
   | SigninFormValues
   | CGFormValues
   | CGFormTransferValues
@@ -339,6 +363,8 @@ export type AuthFormTypes =
 
 export type AuthFormFields =
   | keyof SignUpFormValues
+  | keyof VerifyEmailFormValues
+  | keyof VerifyOtpFormValues
   | keyof SigninFormValues
   | keyof CGFormValues
   | keyof CGFormTransferValues

@@ -61,7 +61,7 @@ const ForgotPassword = (props: Props) => {
         },
       });
     },
-    [requestPasswordReset]
+    [requestPasswordReset, router]
   );
 
   const {

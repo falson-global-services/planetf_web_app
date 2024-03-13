@@ -88,11 +88,11 @@ const Register = () => {
             title: "Success",
             text: response?.data?.message,
           });
-          router.push("/login");
+          router.push("/verify-email?cat=user-email");
         },
       });
     },
-    [signUpUser]
+    [router, signUpUser]
   );
 
   const {
