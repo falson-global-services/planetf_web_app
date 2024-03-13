@@ -2,6 +2,7 @@ export type UserProfile = {
   _id: string;
   news: string;
   user: {
+    email_valid: number;
     photo: string;
     user_name: string;
     status: string;

@@ -75,7 +75,7 @@ const billPayment = [
 const Dashboard = () => {
   const { data: user, isLoading } = useUser();
 
-  console.log(user, "user");
+  console.log(user?.user?.email_valid, "user");
 
   const formatCurrency = (value: any) => {
     const parsedValue = Number(value);
@@ -105,7 +105,22 @@ const Dashboard = () => {
         confirmButtonText: "OK",
       });
     }
-  }, [user]); //
+
+    if (user && user?.user?.email_valid == 0) {
+      Swal.fire({
+        title: "Email Verification Required",
+        text: "Please verify your email to access all features.",
+        icon: "warning",
+        confirmButtonText: "Verify Email",
+        showCancelButton: true,
+        cancelButtonText: "Later",
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.location.href = "/verify-email?cat=user-email";
+        }
+      });
+    }
+  }, [user]);
 
   if (isLoading) {
     return <ScreenLoader />;

@@ -75,7 +75,7 @@ const Login = (props: Props) => {
         },
       });
     },
-    [loginWithEmail]
+    [loginWithEmail, router]
   );
 
   const {
