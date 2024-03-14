@@ -126,14 +126,11 @@ const Card = (props: Props) => {
   return (
     <div className="my-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
       {userTemplate.map((item) => (
-        <div>
+        <div key={item.id}>
           <h1 className="text-center font-extrabold text-4xl text-[#2d5f72] mb-5 ">
             {item.title}
           </h1>
-          <section
-            key={item.id}
-            className="shadow-lg p-8 rounded-xl bg-[#2d5f72] text-white w-full h-[180px] hover:scale-105 transition duration-200 cursor-pointer"
-          >
+          <section className="shadow-lg p-8 rounded-xl bg-[#2d5f72] text-white w-full h-[180px] hover:scale-105 transition duration-200 cursor-pointer">
             <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between">
                 <h1 className="text-2xl   mx-auto font-medium">

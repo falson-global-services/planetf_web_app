@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
@@ -192,7 +193,7 @@ const SalesReport = (props: Props) => {
                 })}
               </h4>
               <p className="text-base font-semibold capitalize text-right">
-                Today's Transactions
+                Today&apos;s Transactions
               </p>
             </div>
           </div>

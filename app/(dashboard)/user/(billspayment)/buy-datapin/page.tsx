@@ -177,7 +177,7 @@ const BuyDataPin = (props: Props) => {
         closeModal();
       },
     });
-  }, [buyData, closeModal, getValues, toast, value]);
+  }, [buyData, closeModal, getValues, value]);
   
 
   const handleSelectedData = (selectedValue: string) => {

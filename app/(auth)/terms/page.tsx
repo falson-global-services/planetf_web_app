@@ -10,8 +10,8 @@ const Terms = (props: Props) => {
           PlanetF Privacy Policy (Section 1)
         </h1>
         <p>
-          PlanetF App is owned and operated by "PlanetF". PlanetF (which
-          relatively means "we", "our", "us") hold our users in high esteem.
+          PlanetF App is owned and operated by &quot;PlanetF&quot;. PlanetF (which
+          relatively means &quot;we&quot;, &quot;our&quot;, &quot;us&quot;) hold our users in high esteem.
           Hence, the importance of creating and utilizing the Privacy Policy. It
           is essential in ensuring that users understand the rules, regulations
           and guidelines entailed in the use of the App.
@@ -44,10 +44,10 @@ const Terms = (props: Props) => {
           AGREEMENT TO TERMS OF USE
         </h1>
         <p>
-          By accessing or using this App, you ("you" which relatively means the
+          By accessing or using this App, you (&quot;you&quot; which relatively means the
           customer or user, and organization) that enters into these terms and
-          conditions agree to be bound by the policies stated below ("Privacy
-          Policy"). This App expressly incorporates the App guidelines, rules,
+          conditions agree to be bound by the policies stated below (&quot;Privacy
+          Policy&quot;). This App expressly incorporates the App guidelines, rules,
           notifications, or disclaimers that may be displayed, posted and
           updated on the App or on notices sent to you. If you do not agree with
           this policy, please do not use this App and do not proceed with any

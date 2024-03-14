@@ -17,7 +17,7 @@ const TransactionHistory = (props: Props) => {
             <div>
               <h4 className="text-3xl font-bold text-right">₦ 0.00</h4>
               <p className="text-base font-semibold capitalize text-right">
-                Today's Transactions
+                Today&apos;s Transactions
               </p>
             </div>
           </div>

@@ -127,7 +127,7 @@ const CGTransfer = (props: Props) => {
         console.error("selectedBundle is null");
       }
     },
-    [selectedBundle]
+    [buyBundleWithTransfer, closeModal, router, selectedBundle]
   );
 
   const {

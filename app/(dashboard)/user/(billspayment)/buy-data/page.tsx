@@ -311,7 +311,7 @@ const BuyData = (props: Props) => {
         },
       });
     },
-    [buyData, closeModal, getValues, toast, value]
+    [buyData, isSwitchOn, selectedCategoryData, selectedPaymentMethod, value]
   );
 
   const handleSelectedData = (selectedValue: string) => {

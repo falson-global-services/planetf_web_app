@@ -250,7 +250,7 @@ const BuyAirtime = () => {
         },
       });
     },
-    [buyAirtime, getValues, value]
+    [buyAirtime, isSwitchOn, value]
   );
 
   const handleSelectedData = async (selectedValue: string) => {
@@ -292,7 +292,7 @@ const BuyAirtime = () => {
         setCashbackAmount(0);
       }
     }
-  }, [amount, selectedCategory, setValue, value]);
+  }, [amount, isSwitchOn, selectedCategory, setValue, value]);
 
   const inputStyles: Partial<Styles> = {
     control: (provided: any, state: any) => ({

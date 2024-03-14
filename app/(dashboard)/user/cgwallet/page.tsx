@@ -46,7 +46,7 @@ const CGWallet = (props: Props) => {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {cGData?.map((data) => (
-          <CustomCard className="">
+          <CustomCard key={data.id} className="">
             <Link
               href={{
                 pathname: "/user/cgBundles",

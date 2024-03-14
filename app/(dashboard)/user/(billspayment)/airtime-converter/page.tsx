@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/rules-of-hooks */
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import CustomButton from "@/components/Form/CustomButton";
@@ -629,7 +631,7 @@ const AirtimeConverter = (props: Props) => {
             </div>
 
             <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Receiver's Number: </p>
+              <p>Receiver`&apos;s Number: </p>
               <span className="text-[#164e63]">{formData?.revNumber}</span>
             </div>
 

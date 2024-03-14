@@ -179,7 +179,7 @@ const CGBundles = (props: Props) => {
         },
       });
     }
-  }, [buyBundle, selectedBundle, walletBalance]);
+  }, [buyBundle, closeModal, selectedBundle, uploadedFile]);
 
   const {
     formState: { errors },
