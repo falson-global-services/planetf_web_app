@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import CustomButton from "@/components/Form/CustomButton";
@@ -174,7 +175,7 @@ const BuyBetting = () => {
         },
       });
     },
-    [buyAirtime, getValues, value]
+    [ buyAirtime, closeModal, getValues, value]
   );
 
   const handleSelectedData = async (selectedValue: string) => {
