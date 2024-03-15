@@ -1,3 +1,4 @@
+"use client"
 import { OpenEyeIcon } from "@/icons/CloseEye";
 import { FormFields, FormTypes } from "@/models";
 import { HTMLInputTypeAttribute, InputHTMLAttributes, useState } from "react";

@@ -88,7 +88,7 @@ const Register = () => {
             title: "Success",
             text: response?.data?.message,
           });
-          router.push("/verify-email?cat=user-email");
+          router.push("/verifyemail?cat=user-email");
         },
       });
     },

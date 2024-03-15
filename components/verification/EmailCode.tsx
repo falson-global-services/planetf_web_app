@@ -1,11 +1,9 @@
-import React from 'react'
+"use client";
+import React from "react";
 
-type Props = {}
+type Props = {};
 
-const EmailCode = (props: Props) => {
-  return (
-    <div>EmailCode</div>
-  )
-}
+export const EmailCode = (props: Props) => {
+  return <div>EmailCode</div>;
+};
 
-export default EmailCode

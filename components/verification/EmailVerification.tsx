@@ -1,21 +1,22 @@
+"use client"
+
 import Image from "next/image";
 import React, { useCallback } from "react";
 import authImg from "@/images/planet.jpeg";
 import logo from "@/images/planetf-.png";
 import { useForm } from "react-hook-form";
-import { ForgotPasswordFormOneValues, VerifyEmailFormValues, VerifyEmailSchema } from "@/models/auth";
+import {  VerifyEmailFormValues, VerifyEmailSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import { useRouter } from "next/navigation";
-import { useRequestPasswordReset } from "@/hooks/auth/useRequestPasswordReset";
 import { Spinner } from "../Spinner";
 import Link from "next/link";
 import { useVerifyEmail } from "@/hooks/auth/useVerifyEmail";
 
 type Props = {};
 
-const EmailVerification = (props: Props) => {
+export const EmailVerification = (props: Props) => {
   const router = useRouter();
   const form = useForm<VerifyEmailFormValues>({
     defaultValues: {
@@ -47,7 +48,7 @@ const EmailVerification = (props: Props) => {
             title: "Success",
             text: response?.message,
           });
-          router.push("/verify-email?cat=code");
+          router.push("/verifyemail?cat=code");
         },
       });
     },
@@ -132,4 +133,3 @@ const EmailVerification = (props: Props) => {
   );
 };
 
-export default EmailVerification;

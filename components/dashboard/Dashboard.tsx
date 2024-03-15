@@ -116,7 +116,7 @@ const Dashboard = () => {
         cancelButtonText: "Later",
       }).then((result) => {
         if (result.isConfirmed) {
-          window.location.href = "/verify-email?cat=user-email";
+          window.location.href = "/verifyemail?cat=user-email";
         }
       });
     }
