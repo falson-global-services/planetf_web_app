@@ -48,7 +48,7 @@ export const EmailVerification = (props: Props) => {
             title: "Success",
             text: response?.message,
           });
-          router.push("/verifyemail?cat=code");
+          router.push("/code-verify");
         },
       });
     },

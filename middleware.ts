@@ -12,7 +12,8 @@ export const middleware = async (request: NextRequest) => {
       pathname !== "/register" &&
       pathname !== "/forgotpassword" &&
       pathname !== "/terms" &&
-      pathname !== "/verifyemail"
+      pathname !== "/email-verify"&&
+      pathname !== "/code-verify"
     ) {
       // If not logged in and not on the allowed pages, redirect to the login page
       return NextResponse.redirect(new URL("/login", request.url));
