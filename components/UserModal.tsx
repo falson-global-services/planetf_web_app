@@ -28,7 +28,7 @@ const UserModal = ({ user }: Props) => {
   };
 
   return (
-    <div className=" bg-[#164e63] rounded-md border-transparent shadow-[opx 3px 10px #00000017] w-56 text-white">
+    <div className=" bg-[#164e63] rounded-md border-transparent shadow-[opx 3px 10px #00000017] w-56 text-white z-[999]">
       <div className="flex flex-col">
         <div className="flex flex-col py-2 px-4 ">
           <h1 className="font-medium">{user?.user?.user_name}</h1>

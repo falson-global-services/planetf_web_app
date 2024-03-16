@@ -177,6 +177,12 @@ const Navbar = (props: Props) => {
           showMobileMenu={showMobileMenu}
         />
       )}
+      {showModal && (
+        <div
+          onClick={() => setShowModal(false)}
+          className="fixed inset-0 w-full min-h-screen z-50 bg-black/50"
+        />
+      )}
     </header>
   );
 };
