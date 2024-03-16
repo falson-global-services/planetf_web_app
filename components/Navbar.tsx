@@ -11,6 +11,8 @@ import MobileNav from "./MobileNav";
 import { usePathname } from "next/navigation";
 import { useUser } from "@/hooks/auth/useUser";
 import logo from "@/images/planetf-.png";
+import Backdrop from "./Backdrop";
+import Notification from "./notifications/Notification";
 
 type Props = {};
 
@@ -19,6 +21,7 @@ const Navbar = (props: Props) => {
   const lastPathname = pathname.split("/")[2];
 
   const [showModal, setShowModal] = useState(false);
+  const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -44,11 +47,16 @@ const Navbar = (props: Props) => {
   }, []);
 
   const handleModalClick = () => {
-    setShowModal(!showModal);
+    setShowModal((prev) => !prev);
   };
 
   const toggleMobileMenu = () => {
     setShowMobileMenu(!showMobileMenu);
+  };
+
+  const handleClose = () => {
+    setShowModal(false);
+    setIsNotificationOpen(false);
   };
 
   return (
@@ -89,10 +97,13 @@ const Navbar = (props: Props) => {
               />
               <AiOutlineSearch size={24} className="text-slate-400/100" />
             </div> */}
-            <div className="relative">
+            <button
+              onClick={() => setIsNotificationOpen(!isNotificationOpen)}
+              className="relative"
+            >
               <AiOutlineBell size={24} className="text-slate-400/100" />
               <div className="bg-red-500 absolute top-0 right-1 w-2 h-2 rounded-full" />
-            </div>
+            </button>
 
             <div
               className="w-8 h-8 rounded-full flex justify-center items-center relative cursor-pointer"
@@ -177,12 +188,8 @@ const Navbar = (props: Props) => {
           showMobileMenu={showMobileMenu}
         />
       )}
-      {showModal && (
-        <div
-          onClick={() => setShowModal(false)}
-          className="fixed inset-0 w-full min-h-screen z-50 bg-black/50"
-        />
-      )}
+      {isNotificationOpen && <Notification close={setIsNotificationOpen} />}
+      {(showModal || isNotificationOpen) && <Backdrop close={handleClose} />}
     </header>
   );
 };
