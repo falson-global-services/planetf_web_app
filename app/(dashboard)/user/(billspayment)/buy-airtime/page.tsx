@@ -29,6 +29,7 @@ import { Switch } from "@/components/ui/switch";
 import Swal from "sweetalert2";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
+import { useRouter } from "next/navigation";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -118,6 +119,8 @@ const BuyAirtime = () => {
     DropdownIndicator: null,
   };
 
+  const router = useRouter();
+
   const handleKeyDown: KeyboardEventHandler = (event) => {
     if (!inputValue) return;
     const target = event.target as HTMLInputElement;
@@ -168,6 +171,7 @@ const BuyAirtime = () => {
   const { mutate: buyAirtime, isPending } = useBuyAirtime();
 
   const { data: user } = useUser();
+  console.log(user);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -279,12 +283,13 @@ const BuyAirtime = () => {
 
         if (isSwitchOn && value.length > 0) {
           // If multiple numbers are selected, multiply cashback by the number of selected phone numbers
-          cashback = (selectedCategory.discount / 100) * amountValue * value.length;
+          cashback =
+            (selectedCategory.discount / 100) * amountValue * value.length;
         } else {
           // Otherwise, calculate cashback as usual
           cashback = (selectedCategory.discount / 100) * amountValue;
         }
-  
+
         // const cashback = (selectedCategory.discount / 100) * amountValue;
 
         setCashbackAmount(parseFloat(cashback.toFixed(2)));
@@ -355,14 +360,11 @@ const BuyAirtime = () => {
         allowOutsideClick: false,
       }).then((result) => {
         if (result.isConfirmed) {
-          window.open("https://planet-f-kyc.vercel.app/", "_blank");
+          router.push("/kyc");
         }
       });
     }
   };
-
-  
-  
 
   return (
     <div className=" min-h-screen rounded-md  w-full ">
@@ -426,7 +428,11 @@ const BuyAirtime = () => {
             <ReadOnlyTextInput
               label="Cashback"
               placeholder=""
-              value={cashbackAmount !== undefined ? `₦${formatAmount(cashbackAmount)}` : ""}
+              value={
+                cashbackAmount !== undefined
+                  ? `₦${formatAmount(cashbackAmount)}`
+                  : ""
+              }
               className="bg-gray-100 rounded-sm border border-zinc-600"
             />
           </div>
@@ -612,9 +618,13 @@ const BuyAirtime = () => {
             <div className="flex items-center justify-between pb-2 border-b-2">
               <p>Amount: </p>
               {isSwitchOn ? (
-                <span className="text-[#164e63]">₦{formatAmount(totalAmount)}</span>
+                <span className="text-[#164e63]">
+                  ₦{formatAmount(totalAmount)}
+                </span>
               ) : (
-                <span className="text-[#164e63]">₦{formatAmount(formData?.amount || 0)}</span>
+                <span className="text-[#164e63]">
+                  ₦{formatAmount(formData?.amount || 0)}
+                </span>
               )}
             </div>
 

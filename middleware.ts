@@ -13,6 +13,7 @@ export const middleware = async (request: NextRequest) => {
       pathname !== "/forgotpassword" &&
       pathname !== "/terms" &&
       pathname !== "/email-verify"&&
+      pathname !== "/kyc"&&
       pathname !== "/code-verify"
     ) {
       // If not logged in and not on the allowed pages, redirect to the login page
