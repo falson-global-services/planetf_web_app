@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { CloseIcon } from "@/icons/CloseIcon";
 
 type Props = {
   close: (value: boolean) => void;
@@ -14,22 +15,7 @@ const Notification = ({ close }: Props) => {
             Notifications
           </h3>
           <button onClick={() => close(false)}>
-            <svg
-              className="cursor-pointer"
-              xmlns="http://www.w3.org/2000/svg"
-              width="46"
-              height="46"
-              viewBox="0 0 46 46"
-              fill="none"
-            >
-              <path
-                d="M15.0845 15.0854L30.1694 30.1704M30.1694 15.0854L15.0845 30.1704"
-                stroke="#333333"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+            <CloseIcon />
           </button>
         </header>
         <hr className="border border-secondary mb-4" />
