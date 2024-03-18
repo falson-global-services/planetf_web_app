@@ -150,12 +150,12 @@ const navbarLinks = [
     url: "/user/refer",
     arrowIcon: <IoIosArrowDown />,
     sublinks: [
-      {
-        id: 1,
-        title: "Promo Code",
-        url: "/user/promo-code",
-        subIcon: <FaBarcode size={24} className="" />,
-      },
+      // {
+      //   id: 1,
+      //   title: "Promo Code",
+      //   url: "/user/promo-code",
+      //   subIcon: <FaBarcode size={24} className="" />,
+      // },
       {
         id: 3,
         title: "KYC",
