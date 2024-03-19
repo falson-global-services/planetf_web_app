@@ -45,13 +45,12 @@ export const forgotPasswordSchemaOne = yup.object().shape({
 });
 
 export const VerifyEmailSchema = yup.object().shape({
-  email: yup
-    .string()
-    .email("Please enter a valid email")
-    .required("Email is required"),
+  email: yup.string(),
 });
 
 export const VerifyOtpSchema = yup.object().shape({
+  email: yup.string(),
+
   code: yup
     .string()
     .required("Otp is required")

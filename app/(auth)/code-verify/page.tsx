@@ -1,7 +1,12 @@
 "use client";
 import { Spinner } from "@/components/Spinner";
 import { useVerifyEmail } from "@/hooks/auth/useVerifyEmail";
-import { VerifyEmailFormValues, VerifyEmailSchema } from "@/models/auth";
+import {
+  VerifyEmailFormValues,
+  VerifyEmailSchema,
+  VerifyOtpFormValues,
+  VerifyOtpSchema,
+} from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,24 +17,33 @@ import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import logo from "@/images/planetf-.png";
 import authImg from "@/images/planet.jpeg";
+import { useCodeVerification } from "@/hooks/auth/useCodeVerification";
+import { useUser } from "@/hooks/auth/useUser";
 
 type Props = {};
 
 const CodeVerify = (props: Props) => {
   const router = useRouter();
-  const form = useForm<VerifyEmailFormValues>({
+  const form = useForm<VerifyOtpFormValues>({
     defaultValues: {
       email: "",
+      code: "",
     },
     mode: "all",
-    resolver: yupResolver(VerifyEmailSchema),
+    resolver: yupResolver(VerifyOtpSchema),
   });
 
-  const { mutate: verifyEmail, isPending } = useVerifyEmail();
+  const { mutate: verifyCode, isPending } = useCodeVerification();
 
-  const handleEmailVerification = useCallback(
-    (values: VerifyEmailFormValues) => {
-      verifyEmail(values, {
+  const { data: user } = useUser();
+
+  const handleCodeVerification = useCallback(
+    (values: VerifyOtpFormValues) => {
+      const payload = {
+        ...values,
+        email: user?.user?.email,
+      };
+      verifyCode(payload, {
         onError: (error: any) => {
           console.log(error.message);
           toast.error(error?.message);
@@ -51,7 +65,7 @@ const CodeVerify = (props: Props) => {
         },
       });
     },
-    [verifyEmail, router]
+    [user?.user?.email, verifyCode, router]
   );
 
   const {
@@ -95,20 +109,20 @@ const CodeVerify = (props: Props) => {
 
           <form
             className="mt-8 flex flex-col gap-4 "
-            onSubmit={handleSubmit(handleEmailVerification)}
+            onSubmit={handleSubmit(handleCodeVerification)}
           >
             <input
               type="number"
               placeholder="Code"
-              {...register("email")}
+              {...register("code")}
               className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
             />
-            {errors?.email && (
+            {errors?.code && (
               <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
                 <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
                   !
                 </div>
-                <p>{errors?.email?.message}</p>
+                <p>{errors?.code?.message}</p>
               </div>
             )}
             <div className="flex items-center gap-3 mb-4 my-2">

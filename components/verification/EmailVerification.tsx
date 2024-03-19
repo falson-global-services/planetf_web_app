@@ -1,11 +1,11 @@
-"use client"
+"use client";
 
 import Image from "next/image";
 import React, { useCallback } from "react";
 import authImg from "@/images/planet.jpeg";
 import logo from "@/images/planetf-.png";
 import { useForm } from "react-hook-form";
-import {  VerifyEmailFormValues, VerifyEmailSchema } from "@/models/auth";
+import { VerifyEmailFormValues, VerifyEmailSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import { Spinner } from "../Spinner";
 import Link from "next/link";
 import { useVerifyEmail } from "@/hooks/auth/useVerifyEmail";
+import { useUser } from "@/hooks/auth/useUser";
 
 type Props = {};
 
@@ -27,10 +28,16 @@ export const EmailVerification = (props: Props) => {
   });
 
   const { mutate: verifyEmail, isPending } = useVerifyEmail();
+  const { data: user } = useUser();
+  console.log(user, "useeee");
 
   const handleEmailVerification = useCallback(
     (values: VerifyEmailFormValues) => {
-      verifyEmail(values, {
+      const payload = {
+        ...values,
+        email: user?.user?.email,
+      };
+      verifyEmail(payload, {
         onError: (error: any) => {
           console.log(error.message);
           toast.error(error?.message);
@@ -52,7 +59,7 @@ export const EmailVerification = (props: Props) => {
         },
       });
     },
-    [verifyEmail, router]
+    [user?.user?.email, verifyEmail, router]
   );
 
   const {
@@ -99,8 +106,9 @@ export const EmailVerification = (props: Props) => {
           >
             <input
               type="text"
-              placeholder="Email"
+              placeholder=""
               {...register("email")}
+              value={user?.user?.email || ""}
               className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
             />
             {errors?.email && (
@@ -132,4 +140,3 @@ export const EmailVerification = (props: Props) => {
     </div>
   );
 };
-
