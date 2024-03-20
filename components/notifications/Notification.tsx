@@ -5,6 +5,7 @@ import { useNotififcations } from "@/hooks/queries/useNotifications";
 import { ScreenLoader } from "../ScreenLoader";
 import Image from "next/image";
 import nodata from "@/images/empty.png";
+import { useUser } from "@/hooks/auth/useUser";
 
 type Props = {
   close: (value: boolean) => void;
@@ -12,6 +13,9 @@ type Props = {
 
 const Notification = ({ close }: Props) => {
   const { data: notification, isPending } = useNotififcations();
+  const { data: user } = useUser();
+  console.log(user);
+  const banner = user?.others?.banner;
 
   return (
     <div className="fixed top-[5%] left-0 w-full h-full flex items-center justify-center z-[999]">
@@ -27,6 +31,15 @@ const Notification = ({ close }: Props) => {
         <hr className="border border-secondary mb-4" />
         <div className="my-5 px-10 space-y-4 min-h-[200px] h-[60vh] overflow-scroll overflow-x-hidden scrollbar-hide">
           {isPending && <ScreenLoader />}
+          <div className="w-1/2 mx-auto">
+            <Image
+              src={`https://softconnet.com.ng/banners/${banner}`}
+              alt=""
+              width={300}
+              height={300}
+              className="object-cover "
+            />
+          </div>
           <div>
             {notification?.length && notification?.length > 0 ? (
               <div>data deyy</div>
