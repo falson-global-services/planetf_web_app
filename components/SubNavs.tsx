@@ -425,7 +425,7 @@ const SubNavs = (props: Props) => {
           className="w-full h-screen flex items-center justify-center "
           // parentSelector={() => document.querySelector(".root")!}
         >
-          <div className="bg-white px-7 py-6 rounded-2xl flex flex-col gap-10 w-[30%] text-[#000] z-50">
+          <div className="bg-white px-7 py-6 rounded-2xl flex flex-col gap-10 md:w-[50%]lg:w-[30%] text-[#000] z-50">
             <div className=" flex justify-between items-center border-b pb-6 ">
               <h1 className=" text-xl text-center font-semibold">
                 Your Statement of account
