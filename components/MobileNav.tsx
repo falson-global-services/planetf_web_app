@@ -143,6 +143,7 @@ const navbarLinks = [
     url: "/user/upgrade",
     arrowIcon: <IoIosArrowDown />,
   },
+  
   {
     id: 6,
     icon: <FiSidebar size={24} />,
