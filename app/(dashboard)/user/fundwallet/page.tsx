@@ -344,11 +344,6 @@ const Fundwallet = (props: Props) => {
             Fund with card
           </span>
         </CustomCard>
-        {/* <CustomCard className="">
-          <span className="text-xl font-medium  ">
-            Transfer Wallet to Wallet move commission move referal bonus
-          </span>
-        </CustomCard> */}
       </div>
 
       <Transactions />
