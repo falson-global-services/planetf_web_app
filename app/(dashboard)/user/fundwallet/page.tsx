@@ -36,6 +36,7 @@ import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/Spinner";
 import { BudPayButton, closeBudPayPaymentModal } from "budpay-react-v2";
+import { ReadOnlyTextInput } from "@/components/Form/TextInput";
 
 type Props = {};
 
@@ -279,7 +280,7 @@ const Fundwallet = (props: Props) => {
     amount: amount,
     first_name: `${user?.user?.user_name}`,
     last_name: `${user?.user?.user_name}`,
-    phone:`${user?.user.phoneno}`,
+    phone: `${user?.user.phoneno}`,
     currency: "NGN",
   };
 
@@ -469,6 +470,14 @@ const Fundwallet = (props: Props) => {
                             Kindly enter your desired amount
                           </span>
                         )}
+                      </div>
+                      <div className="flex flex-col  gap-4">
+                        <ReadOnlyTextInput
+                          label="Charges"
+                          value={`₦${Number(
+                            user?.payment?.funding_charges
+                          ).toFixed(2)}`}
+                        />
                       </div>
                     </div>
                     <DialogFooter>
