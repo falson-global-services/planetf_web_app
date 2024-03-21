@@ -164,7 +164,6 @@ const CGBundles = (props: Props) => {
               title: "Error",
               text: error.message,
             });
-            
           }
         },
         onSuccess: (response: any) => {
@@ -290,7 +289,9 @@ const CGBundles = (props: Props) => {
                 >
                   <div className="w-full mt-2">
                     <ReadOnlyTextInput
-                      label={`Pay with Wallet (₦${formatAmount(walletBalance || 0)})`}
+                      label={`Pay with Wallet (₦${formatAmount(
+                        walletBalance || 0
+                      )})`}
                       placeholder="Wallet balance"
                       value={`₦${formatAmount(selectedBundle?.price || 0)}`}
                       className="bg-gray-100 rounded-sm border border-zinc-600"

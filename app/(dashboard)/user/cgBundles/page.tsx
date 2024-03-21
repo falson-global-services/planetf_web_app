@@ -52,9 +52,6 @@ const CgBundles = (props: Props) => {
   const [selectedBundle, setSelectedBundle] = useState<CGWallet | null>(null);
   const [transferText, setTransferText] = useState<string>("");
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
-  const [copiedText, setCopiedText] = useState<Array<string>>([]);
-  const [accountNumber, setAccountNumber] = useState<string>("");
-
   const [activeTab, setActiveTab] = useState<Tab>("wallet");
 
   const handleTabChange = (tab: Tab) => {
