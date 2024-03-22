@@ -50,7 +50,6 @@
     "react-phone-number-input": "^3.3.9",
     "react-select": "^5.8.0",
     "react-toastify": "^10.0.4",
-    "sharp": "^0.33.2",
     "sweetalert2": "^11.6.13",
     "swiper": "^11.0.7",
     "tailwind-merge": "^2.2.1",

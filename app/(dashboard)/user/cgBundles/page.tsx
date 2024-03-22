@@ -1,6 +1,5 @@
 import { CgBundle } from "@/components/CgBundle";
 import React, { Suspense } from "react";
-
 type Props = {};
 
 const SearchBarFallback = () => {
