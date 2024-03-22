@@ -227,7 +227,7 @@ const navbarLinks = [
       {
         id: 3,
         title: "KYC",
-        url: "/user/kyc",
+        url: "/kyc",
         subIcon: <MdVerified size={24} className="-ml-3 xl:ml-0" />,
       },
     ],

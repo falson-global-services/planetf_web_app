@@ -1,33 +1,25 @@
 "use client";
 
+import { ReadOnlyTextInput } from "@/components/Form/TextInput";
 import { ScreenLoader } from "@/components/ScreenLoader";
-import { useModal } from "@/context/useModal";
-import { AppModal } from "@/modal/Modal";
-import { getCGBundles } from "@/query/getCGBundles";
-import { CGWallet, CGbundles } from "@/types/cg";
-import React, { useCallback, useEffect, useState } from "react";
-import { toast } from "react-toastify";
-import Modal from "react-modal";
-import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
-import { useForm } from "react-hook-form";
-import {
-  CGFormTransferValues,
-  CGFormValues,
-  buyCGBundleSchema,
-  transferCGBundleSchema,
-} from "@/models/auth";
-import { yupResolver } from "@hookform/resolvers/yup";
 import { Spinner } from "@/components/Spinner";
-import { useBuyBundles } from "@/mutation/useBuyBundles";
-import { useSearchParams } from "next/navigation";
+import { useModal } from "@/context/useModal";
 import { useUser } from "@/context/user-context";
-import { useTransferBundles } from "@/mutation/useTransferBundles";
-import Image from "next/image";
-import { CopyToClipboard } from "react-copy-to-clipboard";
-import Swal from "sweetalert2";
+import { CGFormTransferValues, transferCGBundleSchema } from "@/models/auth";
+import { useBuyBundles } from "@/mutation/useBuyBundles";
+import { getCGBundles } from "@/query/getCGBundles";
+import { CGWallet } from "@/types/cg";
 import { formatAmount } from "@/utils/formatNumber";
+import { yupResolver } from "@hookform/resolvers/yup";
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import React, { useCallback, useEffect, useState } from "react";
+import CopyToClipboard from "react-copy-to-clipboard";
+import { useForm } from "react-hook-form";
+import Modal from "react-modal";
+import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 
-// Styles for modal
 const customStyles: Modal.Styles = {
   overlay: {
     position: "fixed",
@@ -50,7 +42,7 @@ const customStyles: Modal.Styles = {
 type Props = {};
 type Tab = "wallet" | "transfer";
 
-const CGBundles = (props: Props) => {
+export const CgBundle = (props: Props) => {
   const searchParams = useSearchParams();
   const network = searchParams.get("network") ?? undefined;
   const type = searchParams.get("type") ?? undefined;
@@ -61,9 +53,6 @@ const CGBundles = (props: Props) => {
   const [selectedBundle, setSelectedBundle] = useState<CGWallet | null>(null);
   const [transferText, setTransferText] = useState<string>("");
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
-  const [copiedText, setCopiedText] = useState<Array<string>>([]);
-  const [accountNumber, setAccountNumber] = useState<string>("");
-
   const [activeTab, setActiveTab] = useState<Tab>("wallet");
 
   const handleTabChange = (tab: Tab) => {
@@ -194,8 +183,6 @@ const CGBundles = (props: Props) => {
   if (isLoading) {
     return <ScreenLoader />;
   }
-
-  console.log(transferText, "trs");
 
   return (
     <div className="overflow-x-auto">
@@ -381,4 +368,4 @@ const CGBundles = (props: Props) => {
   );
 };
 
-export default CGBundles;
+
