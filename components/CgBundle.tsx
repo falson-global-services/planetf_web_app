@@ -235,17 +235,20 @@ export const CgBundle = (props: Props) => {
           shouldCloseOnOverlayClick={true}
           shouldCloseOnEsc={true}
           contentLabel="Start Project Modal"
-          overlayClassName={`left-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500`}
+          overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
           className="w-full h-full flex items-center justify-center"
         >
-          <button
-            type="button"
-            onClick={closeModal}
-            className="absolute top-[200px] right-[400px] text-sm text-white px-4 h-12 bg-[#164e63] rounded-lg"
-          >
-            Close
-          </button>
-          <div className="w-11/12 md:w-1/2 h-[50vh]  flex justify-center items-center bg-white/70 shadow-md rounded-lg">
+          <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[35%]">
+            <div className="flex justify-end">
+              {/* <h1 className="text-2xl font-bold">Airtime Top-Up</h1> */}
+              <button
+                type="button"
+                onClick={closeModal}
+                className=" text-lg text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full"
+              >
+                X
+              </button>
+            </div>
             <div className="flex flex-col gap-8">
               <div className="flex mt-4">
                 <button
@@ -367,5 +370,3 @@ export const CgBundle = (props: Props) => {
     </div>
   );
 };
-
-
