@@ -414,10 +414,9 @@ const MobileNav = ({ setShowMobileMenu, showMobileMenu }: Props) => {
           ariaHideApp={false}
           shouldCloseOnOverlayClick={true}
           shouldCloseOnEsc={true}
-          contentLabel="Start Project Modal"
+          contentLabel=" Modal"
           overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
           className="w-full h-screen flex items-center justify-center "
-          // parentSelector={() => document.querySelector(".root")!}
         >
           <div className="bg-white px-7 py-6 rounded-2xl flex flex-col gap-10 w-full text-[#000] z-50">
             <div className=" flex justify-between items-center border-b pb-6 ">
