@@ -12,3 +12,17 @@ export const Spinner = () => {
     </>
   );
 };
+
+export const Loader = () => {
+  const styles = "w-6 h-6 rounded-full bg-emerald-700";
+  return (
+    <div>
+      <div
+        className={styles}
+        style={{
+          animation: "spin 1s linear infinite",
+        }}
+      ></div>
+    </div>
+  );
+};

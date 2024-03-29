@@ -19,14 +19,16 @@ interface UserProps {
   };
 }
 
-const MovingBanner = () => {
-  const { data: user, isLoading } = useUser();
+type Prop = {
+  user: any
+}
+
+const MovingBanner = ({user}: Prop) => {
+  
 
   const banner = user?.others?.banner;
 
-  if (isLoading) {
-    return <ScreenLoader />;
-  }
+  
 
   return (
     <section className="my-20">

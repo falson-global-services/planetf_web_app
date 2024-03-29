@@ -3,9 +3,7 @@
 import React, { useEffect, useState } from "react";
 import CustomCard from "../CustomCard";
 import { IoWalletOutline } from "react-icons/io5";
-import { ScreenLoader } from "../ScreenLoader";
 import Link from "next/link";
-import { useUser } from "@/hooks/auth/useUser";
 import Swal from "sweetalert2";
 import { FaArrowRightArrowLeft } from "react-icons/fa6";
 import {
@@ -15,6 +13,10 @@ import {
   FaWallet,
 } from "react-icons/fa";
 import { IoPhonePortraitOutline, IoTvSharp } from "react-icons/io5";
+
+type Prop = {
+  user: any
+}
 
 const billPayment = [
   {
@@ -72,8 +74,8 @@ const billPayment = [
   },
 ];
 
-const Dashboard = () => {
-  const { data: user, isLoading } = useUser();
+const Dashboard = ({user}: Prop) => {
+  
 
   console.log(user?.user?.email_valid, "user");
 
@@ -122,10 +124,7 @@ const Dashboard = () => {
     }
   }, [user]);
 
-  if (isLoading) {
-    return <ScreenLoader />;
-  }
-
+  
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
