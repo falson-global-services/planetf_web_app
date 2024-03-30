@@ -17,6 +17,7 @@ import { useVerifyBvn } from "@/hooks/auth/useVerifyBvn";
 import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
 import { useUser } from "@/hooks/auth/useUser";
 import { useRouter } from "next/navigation";
+import { ScreenLoader } from "@/components/ScreenLoader";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -52,11 +53,14 @@ const KYC = (props: Props) => {
 
   const { openModal, closeModal, isOpen } = useModal();
   const [verificationData, setVerificationData] = useState<any | null>(null);
+  const [verificationMethod, setVerificationMethod] = useState<"BVN" | "NIN">(
+    "BVN"
+  );
 
   const { mutate: bvn, isPending } = useVerifyBvn();
-  const router = useRouter()
+  const router = useRouter();
 
-  const { data: user } = useUser();
+  const { data: user, isPending: userPending } = useUser();
   console.log(user);
 
   const handleVerifyBvn = useCallback(
@@ -75,7 +79,7 @@ const KYC = (props: Props) => {
           toast.success(response?.data?.message);
           setVerificationData(response?.data);
           openModal();
-          router.push('/user')
+          router.push("/user");
         },
       });
     },
@@ -138,58 +142,90 @@ const KYC = (props: Props) => {
           </div>
         </div>
 
-        <div className="mx-auto my-auto w-[90%] sm:w-[60%] sm:px-8 lg:flex-1 lg:ml-20 lg:w-auto  lg:p-0  ">
-          <div className="lg:max-w-md  py-10 ">
-            <h1 className=" text-center text-zinc-900 text-base font-bold ">
-              Update your virtual accounts
-              <br />
-              as required by the CBN
-            </h1>
+        {userPending ? (
+          <ScreenLoader />
+        ) : (
+          <div className="mx-auto my-auto w-[90%] sm:w-[60%] sm:px-8 lg:flex-1 lg:ml-20 lg:w-auto  lg:p-0  ">
+            <div className="lg:max-w-md  py-10 ">
+              <h1 className=" text-center text-zinc-900 text-base font-bold ">
+                Update your virtual accounts
+                <br />
+                as required by the CBN
+              </h1>
 
-            <form
-              className="mt-10 flex flex-col gap-4 "
-              onSubmit={handleSubmit(handleVerifyBvn)}
-            >
-              <div className="w-full ">
-                <ReadOnlyTextInput
-                  label="Emaill address:"
-                  placeholder=""
-                  value={`${user?.user?.email}`}
-                />
-              </div>
+              <form
+                className="mt-10 flex flex-col gap-4 "
+                onSubmit={handleSubmit(handleVerifyBvn)}
+              >
+                <div className="w-full ">
+                  <ReadOnlyTextInput
+                    label="Emaill address:"
+                    placeholder=""
+                    value={`${user?.user?.email}`}
+                  />
+                </div>
 
-              <div className="w-full">
-                <TextInput
-                  label="Bvn:"
-                  placeholder=""
-                  register={register}
-                  fieldName={"bvn"}
-                  error={errors.bvn}
-                />
-              </div>
+                <div className="flex justify-between gap-4 mt-4">
+                  <button
+                    className={`${
+                      verificationMethod === "BVN"
+                        ? "bg-green-500 text-white"
+                        : "bg-gray-200 text-gray-800"
+                    } py-2 px-4 rounded`}
+                    onClick={() => setVerificationMethod("BVN")}
+                  >
+                    BVN
+                  </button>
+                  <button
+                    className={`${
+                      verificationMethod === "NIN"
+                        ? "bg-green-500 text-white"
+                        : "bg-gray-200 text-gray-800"
+                    } py-2 px-4 rounded`}
+                    onClick={() => setVerificationMethod("NIN")}
+                  >
+                    NIN
+                  </button>
+                </div>
 
-              <div className="w-full">
-                <TextInput
-                  label="Nin:"
-                  placeholder=""
-                  register={register}
-                  fieldName={"nin"}
-                  error={errors.nin}
-                />
-              </div>
+                {verificationMethod === "BVN" && (
+                  <div className="w-full">
+                    <TextInput
+                      label="Bvn (₦10)"
+                      placeholder=""
+                      register={register}
+                      fieldName={"bvn"}
+                      error={errors.bvn}
+                    />
+                  </div>
+                )}
 
-              <div className="flex items-center gap-3 mb-4 my-16">
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-green-500 rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  text-white w-full px-4 py-3"
-                >
-                  {isPending ? <Spinner /> : "Validate"}
-                </button>
-              </div>
-            </form>
+                {verificationMethod === "NIN" && (
+                  <div className="w-full">
+                    <TextInput
+                      label="NIN (₦65)"
+                      placeholder=""
+                      register={register}
+                      fieldName={"nin"}
+                      error={errors.nin}
+                    />
+                  </div>
+                )}
+
+                <div className="flex items-center gap-3 mb-4 my-16">
+                  <button
+                    type="submit"
+                    disabled={isPending}
+                    className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-green-500 rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  text-white w-full px-4 py-3"
+                  >
+                    {isPending ? <Spinner /> : "Validate"}
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
-        </div>
+        )}
+
         {isOpen && (
           <Modal
             isOpen={isOpen}
