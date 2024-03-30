@@ -224,20 +224,26 @@ const navbarLinks = [
       //   url: "/user/promo-code",
       //   subIcon: <FaBarcode size={24} className="-ml-3 xl:ml-0" />,
       // },
-      {
-        id: 3,
-        title: "KYC",
-        url: "/kyc",
-        subIcon: <MdVerified size={24} className="-ml-3 xl:ml-0" />,
-      },
+      // {
+      //   id: 3,
+      //   title: "KYC",
+      //   url: "/kyc",
+      //   subIcon: <MdVerified size={24} className="-ml-3 xl:ml-0" />,
+      // },
     ],
+  },
+  {
+    id: 12,
+    title: "KYC",
+    url: "/kyc",
+    icon: <MdVerified size={24} className="-ml-3 xl:ml-0" />,
   },
   {
     id: 7,
     icon: <FiHardDrive size={24} className="-ml-3 xl:ml-0" />,
     title: "Settings",
     url: "/user/settings",
-    arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
+    // arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
   },
 ];
 

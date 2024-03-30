@@ -199,20 +199,26 @@ const navbarLinks = [
       //   url: "/user/promo-code",
       //   subIcon: <FaBarcode size={24} className="" />,
       // },
-      {
-        id: 3,
-        title: "KYC",
-        url: "/kyc",
-        subIcon: <MdVerified size={24} className="" />,
-      },
+      // {
+      //   id: 3,
+      //   title: "KYC",
+      //   url: "/kyc",
+      //   subIcon: <MdVerified size={24} className="" />,
+      // },
     ],
+  },
+  {
+    id: 12,
+    title: "KYC",
+    url: "/kyc",
+    subIcon: <MdVerified size={24} className="" />,
   },
   {
     id: 7,
     icon: <FiHardDrive size={24} />,
     title: "Settings",
     url: "/user/settings",
-    arrowIcon: <IoIosArrowDown />,
+    // arrowIcon: <IoIosArrowDown />,
   },
 ];
 
