@@ -166,26 +166,26 @@ const KYC = (props: Props) => {
                 </div>
 
                 <div className="flex justify-between gap-4 mt-4">
-                  <button
+                  <div
                     className={`${
                       verificationMethod === "BVN"
                         ? "bg-green-500 text-white"
                         : "bg-gray-200 text-gray-800"
-                    } py-2 px-4 rounded`}
+                    } py-2 px-4 rounded cursor-pointer`}
                     onClick={() => setVerificationMethod("BVN")}
                   >
                     BVN
-                  </button>
-                  <button
+                  </div>
+                  <div
                     className={`${
                       verificationMethod === "NIN"
                         ? "bg-green-500 text-white"
                         : "bg-gray-200 text-gray-800"
-                    } py-2 px-4 rounded`}
+                    } py-2 px-4 rounded cursor-pointer`}
                     onClick={() => setVerificationMethod("NIN")}
                   >
                     NIN
-                  </button>
+                  </div>
                 </div>
 
                 {verificationMethod === "BVN" && (
