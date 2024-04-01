@@ -76,7 +76,7 @@ const billPayment = [
 ];
 
 const Dashboard = ({ user }: Prop) => {
-  console.log(user?.user?.email_valid, "user");
+  console.log(user, "user");
 
   const formatCurrency = (value: any) => {
     const parsedValue = Number(value);
@@ -98,15 +98,6 @@ const Dashboard = ({ user }: Prop) => {
   const general_market = formatCurrency(user?.balances?.general_market);
 
   useEffect(() => {
-    if (user?.news && user.news.trim() !== "") {
-      Swal.fire({
-        title: "General News!",
-        text: user.news,
-        icon: "info",
-        confirmButtonText: "OK",
-      });
-    }
-
     if (user && user?.user?.email_valid == 0) {
       Swal.fire({
         title: "Email Verification Required",
@@ -125,7 +116,7 @@ const Dashboard = ({ user }: Prop) => {
 
   return (
     <>
-      <Marquee>{user?.news}</Marquee>
+      <Marquee play pauseOnHover className="cursor-pointer text-2xl">{user?.news}</Marquee>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <CustomCard className="">
           <div className="flex items-center justify-between">
