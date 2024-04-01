@@ -13,10 +13,11 @@ import {
   FaWallet,
 } from "react-icons/fa";
 import { IoPhonePortraitOutline, IoTvSharp } from "react-icons/io5";
+import Marquee from "react-fast-marquee";
 
 type Prop = {
-  user: any
-}
+  user: any;
+};
 
 const billPayment = [
   {
@@ -74,9 +75,7 @@ const billPayment = [
   },
 ];
 
-const Dashboard = ({user}: Prop) => {
-  
-
+const Dashboard = ({ user }: Prop) => {
   console.log(user?.user?.email_valid, "user");
 
   const formatCurrency = (value: any) => {
@@ -124,9 +123,9 @@ const Dashboard = ({user}: Prop) => {
     }
   }, [user]);
 
-  
   return (
     <>
+      <Marquee>{user?.news}</Marquee>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <CustomCard className="">
           <div className="flex items-center justify-between">
