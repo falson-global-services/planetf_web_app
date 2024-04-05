@@ -26,7 +26,7 @@ const Settings = (props: Props) => {
             {user?.user?.user_name}
           </p>
           <p className="text-lg font-medium text-[#1e293b] uppercase">
-            Account type: user
+            Account type: <span className="text-xs">{user?.user?.status}</span>
           </p>
           <p className="text-lg font-medium text-[#1e293b]">Referral(s): 0</p>
         </div>
