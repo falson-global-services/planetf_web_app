@@ -250,26 +250,26 @@ const navbarLinks = [
     sublinks: [
       {
         id: 1,
-        title: "Enable transaction pin",
+        title: "Enable Transaction Pin",
         url: "/user/settings/enable-transaction-pin",
         subIcon: <FaBarcode size={24} className="-ml-3 xl:ml-0" />,
       },
       {
         id: 2,
-        title: "change password",
+        title: "Change Password",
         url: "/user/settings/change-password",
         subIcon: <MdPassword size={24} className="-ml-3 xl:ml-0" />,
       },
       {
         id: 3,
-        title: "Reset transaction pin",
+        title: "Reset Transaction Pin",
         url: "/user/settings/reset-transaction-pin",
         subIcon: <MdLockReset size={24} className="-ml-3 xl:ml-0" />,
       },
       {
         id: 4,
-        title: "2FA security",
-        url: "/user/settings/2FA security",
+        title: "2FA Security",
+        url: "/user/settings/security",
         subIcon: <MdSecurity size={24} className="-ml-3 xl:ml-0" />,
       },
     ],
