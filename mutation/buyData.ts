@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
 import {
   BuyAirtimeFormValues,

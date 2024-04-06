@@ -28,6 +28,26 @@ export const signInSchema = yup.object().shape({
   password: yup.string().required("Password is required"),
 });
 
+export const changePinSchema = yup.object().shape({
+  o_pin: yup
+  .string()
+  // .matches(
+  //   /^0[0-9]{10}$/,
+  //   "Pin number must be a number"
+  // )
+  .required("Current Pin is required"),
+  n_pin: yup
+  .string()
+  // .matches(
+  //   /^0[0-9]{10}$/,
+  //   "Pin number must be a number"
+  // )
+  .required("New Pin is required"),
+  confirmPin: yup
+    .string()
+    .oneOf([yup.ref("n_pin"), undefined], "Pin must match"),
+});
+
 export const buyCGBundleSchema = yup.object().shape({
   bundle_id: yup.string(),
   paywith: yup.string(),
@@ -336,6 +356,8 @@ export type CGFormTransferValues = yup.InferType<typeof transferCGBundleSchema>;
 
 export type SigninFormValues = yup.InferType<typeof signInSchema>;
 
+export type ChangePinFormValues = yup.InferType<typeof changePinSchema>;
+
 export type ReportFormValues = yup.InferType<typeof reportSchema>;
 
 export type ForgotPasswordFormOneValues = yup.InferType<
@@ -371,6 +393,7 @@ export type AuthFormTypes =
   | VerifyOtpFormValues
   | VerifyEmailFormValues
   | SigninFormValues
+  | ChangePinFormValues
   | CGFormValues
   | CGFormTransferValues
   | ForgotPasswordFormOneValues
@@ -390,6 +413,7 @@ export type AuthFormFields =
   | keyof VerifyEmailFormValues
   | keyof VerifyOtpFormValues
   | keyof SigninFormValues
+  | keyof ChangePinFormValues
   | keyof CGFormValues
   | keyof CGFormTransferValues
   | keyof ForgotPasswordFormOneValues

@@ -262,16 +262,16 @@ const navbarLinks = [
       },
       {
         id: 3,
-        title: "Reset Transaction Pin",
-        url: "/user/settings/reset-transaction-pin",
+        title: "Change Transaction Pin",
+        url: "/user/settings/change-transaction-pin",
         subIcon: <MdLockReset size={24} className="-ml-3 xl:ml-0" />,
       },
-      {
-        id: 4,
-        title: "2FA Security",
-        url: "/user/settings/security",
-        subIcon: <MdSecurity size={24} className="-ml-3 xl:ml-0" />,
-      },
+      // {
+      //   id: 4,
+      //   title: "2FA Security",
+      //   url: "/user/settings/security",
+      //   subIcon: <MdSecurity size={24} className="-ml-3 xl:ml-0" />,
+      // },
     ],
   },
 ];
