@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import { IoIosArrowDown } from "react-icons/io";
+import { IoIosArrowDown, IoMdSettings } from "react-icons/io";
 import { BiHomeAlt, BiSolidUserAccount } from "react-icons/bi";
 import { BsInbox } from "react-icons/bs";
 import {
@@ -26,8 +26,11 @@ import {
 } from "react-icons/fa";
 import { IoPhonePortraitOutline, IoTvSharp } from "react-icons/io5";
 import {
+  MdLockReset,
   MdOutlineElectricalServices,
+  MdPassword,
   MdReport,
+  MdSecurity,
   MdVerified,
 } from "react-icons/md";
 import { GiWallet } from "react-icons/gi";
@@ -240,10 +243,36 @@ const navbarLinks = [
   },
   {
     id: 7,
-    icon: <FiHardDrive size={24} className="-ml-3 xl:ml-0" />,
+    icon: <IoMdSettings size={24} className="-ml-3 xl:ml-0" />,
     title: "Settings",
     url: "/user/settings",
-    // arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
+    arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
+    sublinks: [
+      {
+        id: 1,
+        title: "Enable transaction pin",
+        url: "/user/settings/enable-transaction-pin",
+        subIcon: <FaBarcode size={24} className="-ml-3 xl:ml-0" />,
+      },
+      {
+        id: 2,
+        title: "change password",
+        url: "/user/settings/change-password",
+        subIcon: <MdPassword size={24} className="-ml-3 xl:ml-0" />,
+      },
+      {
+        id: 3,
+        title: "Reset transaction pin",
+        url: "/user/settings/reset-transaction-pin",
+        subIcon: <MdLockReset size={24} className="-ml-3 xl:ml-0" />,
+      },
+      {
+        id: 4,
+        title: "2FA security",
+        url: "/user/settings/2FA security",
+        subIcon: <MdSecurity size={24} className="-ml-3 xl:ml-0" />,
+      },
+    ],
   },
 ];
 
