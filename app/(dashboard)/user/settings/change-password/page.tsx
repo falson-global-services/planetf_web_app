@@ -171,7 +171,7 @@ const ChangePassword = (props: Props) => {
           disabled={isPending}
           className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#164e63] hover:opacity-80  text-white w-full px-4 py-3"
         >
-          {isPending ? <Spinner /> : "Save"}
+          {isPending ? <Spinner /> : "Change"}
         </button>
       </form>
     </div>
