@@ -2,6 +2,7 @@
 
 import { CustomTitle } from "@/components/Form/CustomTitle";
 import { Spinner } from "@/components/Spinner";
+import { useChangePassword } from "@/hooks/auth/useChangePassword";
 import { useChangePin } from "@/hooks/auth/useChangePin";
 import { OpenEyeIcon } from "@/icons/CloseEye";
 import { ChangePasswordFormValues, changePasswordSchema, changePinSchema, signUpSchema } from "@/models/auth";
@@ -41,7 +42,7 @@ const ChangePassword = (props: Props) => {
     register,
   } = form;
 
-  const { mutate: changePassword, isPending } = useChangePin();
+  const { mutate: changePassword, isPending } = useChangePassword();
 
   const handleChangePassword = useCallback(
     (values: ChangePasswordFormValues) => {
@@ -89,7 +90,7 @@ const ChangePassword = (props: Props) => {
             <input
               type={!showText ? "password" : "text"}
               placeholder="Current Password"
-              {...register("password")}
+              {...register("o_password")}
               className="w-full text-sm border border-slate-200 px-4 py-3 rounded-md"
             />
             <div className="absolute top-0 right-0 h-full w-14 flex items-center justify-center bg-transparent">
@@ -99,12 +100,12 @@ const ChangePassword = (props: Props) => {
             </div>
           </div>
 
-          {errors?.password && (
+          {errors?.o_password && (
             <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
               <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
                 !
               </div>
-              <p>{errors?.password?.message}</p>
+              <p>{errors?.o_password?.message}</p>
             </div>
           )}
         </div>
@@ -116,7 +117,7 @@ const ChangePassword = (props: Props) => {
             <input
               type={!showText ? "password" : "text"}
               placeholder="New Password"
-              {...register("password")}
+              {...register("n_password")}
               className="w-full text-sm border border-slate-200 px-4 py-3 rounded-md"
             />
             <div className="absolute top-0 right-0 h-full w-14 flex items-center justify-center bg-transparent">
@@ -126,12 +127,12 @@ const ChangePassword = (props: Props) => {
             </div>
           </div>
 
-          {errors?.password && (
+          {errors?.n_password && (
             <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
               <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
                 !
               </div>
-              <p>{errors?.password?.message}</p>
+              <p>{errors?.n_password?.message}</p>
             </div>
           )}
         </div>
@@ -143,7 +144,7 @@ const ChangePassword = (props: Props) => {
             <input
               type={!showText ? "password" : "text"}
               placeholder="Confirm Password"
-              {...register("password")}
+              {...register("confirmPassword")}
               className="w-full text-sm border border-slate-200 px-4 py-3 rounded-md"
             />
             <div className="absolute top-0 right-0 h-full w-14 flex items-center justify-center bg-transparent">
@@ -153,12 +154,12 @@ const ChangePassword = (props: Props) => {
             </div>
           </div>
 
-          {errors?.password && (
+          {errors?.confirmPassword && (
             <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
               <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
                 !
               </div>
-              <p>{errors?.password?.message}</p>
+              <p>{errors?.confirmPassword?.message}</p>
             </div>
           )}
         </div>
