@@ -28,21 +28,35 @@ export const signInSchema = yup.object().shape({
   password: yup.string().required("Password is required"),
 });
 
+export const changePasswordSchema = yup.object().shape({
+  o_password: yup
+    .string()
+    .required("Old Password is required")
+    .min(8, "Password must be at least 8 characters"),
+  n_password: yup
+    .string()
+    .required("New Password is required")
+    .min(8, "Password must be at least 8 characters"),
+  confirmPassword: yup
+    .string()
+    .oneOf([yup.ref("n_password"), undefined], "Password must match"),
+});
+
 export const changePinSchema = yup.object().shape({
   o_pin: yup
-  .string()
-  // .matches(
-  //   /^0[0-9]{10}$/,
-  //   "Pin number must be a number"
-  // )
-  .required("Current Pin is required"),
+    .string()
+    // .matches(
+    //   /^0[0-9]{10}$/,
+    //   "Pin number must be a number"
+    // )
+    .required("Current Pin is required"),
   n_pin: yup
-  .string()
-  // .matches(
-  //   /^0[0-9]{10}$/,
-  //   "Pin number must be a number"
-  // )
-  .required("New Pin is required"),
+    .string()
+    // .matches(
+    //   /^0[0-9]{10}$/,
+    //   "Pin number must be a number"
+    // )
+    .required("New Pin is required"),
   confirmPin: yup
     .string()
     .oneOf([yup.ref("n_pin"), undefined], "Pin must match"),
@@ -84,24 +98,22 @@ export const VerifyOtpSchema = yup.object().shape({
 
 export const verifyBVNSchema = yup.object().shape({
   email: yup.string(),
-  bvn: yup
-    .string(),
-    // .required("BVN is required")
-    // .test("is-valid-phone", "Not a valid phone number", (bvn) => {
-    //   if (Number(bvn) && bvn.length >= 10 && bvn.length <= 11) {
-    //     return true;
-    //   }
-    //   return false;
-    // }),
-  nin: yup
-    .string()
-    // .required("NIN is required")
-    // .test("is-valid-phone", "Not a valid phone number", (nin) => {
-    //   if (Number(nin) && nin.length >= 10 && nin.length <= 11) {
-    //     return true;
-    //   }
-    //   return false;
-    // }),
+  bvn: yup.string(),
+  // .required("BVN is required")
+  // .test("is-valid-phone", "Not a valid phone number", (bvn) => {
+  //   if (Number(bvn) && bvn.length >= 10 && bvn.length <= 11) {
+  //     return true;
+  //   }
+  //   return false;
+  // }),
+  nin: yup.string(),
+  // .required("NIN is required")
+  // .test("is-valid-phone", "Not a valid phone number", (nin) => {
+  //   if (Number(nin) && nin.length >= 10 && nin.length <= 11) {
+  //     return true;
+  //   }
+  //   return false;
+  // }),
 });
 
 export const reportSchema = yup.object().shape({
@@ -358,6 +370,8 @@ export type SigninFormValues = yup.InferType<typeof signInSchema>;
 
 export type ChangePinFormValues = yup.InferType<typeof changePinSchema>;
 
+export type ChangePasswordFormValues = yup.InferType<typeof changePasswordSchema>;
+
 export type ReportFormValues = yup.InferType<typeof reportSchema>;
 
 export type ForgotPasswordFormOneValues = yup.InferType<
@@ -394,6 +408,7 @@ export type AuthFormTypes =
   | VerifyEmailFormValues
   | SigninFormValues
   | ChangePinFormValues
+  | ChangePasswordFormValues
   | CGFormValues
   | CGFormTransferValues
   | ForgotPasswordFormOneValues
@@ -414,6 +429,7 @@ export type AuthFormFields =
   | keyof VerifyOtpFormValues
   | keyof SigninFormValues
   | keyof ChangePinFormValues
+  | keyof ChangePasswordFormValues
   | keyof CGFormValues
   | keyof CGFormTransferValues
   | keyof ForgotPasswordFormOneValues

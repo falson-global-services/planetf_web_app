@@ -2,9 +2,9 @@
 
 import { CustomTitle } from "@/components/Form/CustomTitle";
 import { Spinner } from "@/components/Spinner";
-import { useSignup } from "@/hooks/auth/useSignUp";
+import { useChangePin } from "@/hooks/auth/useChangePin";
 import { OpenEyeIcon } from "@/icons/CloseEye";
-import { SignUpFormValues, signUpSchema } from "@/models/auth";
+import { ChangePasswordFormValues, changePasswordSchema, changePinSchema, signUpSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import React, { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -25,18 +25,14 @@ const ChangePassword = (props: Props) => {
     setShowConfirmText((showConfirmText) => !showConfirmText);
   };
 
-  const form = useForm<SignUpFormValues>({
+  const form = useForm<ChangePasswordFormValues>({
     defaultValues: {
-      user_name: "",
-      phoneno: "",
-      email: "",
-      password: "",
+      o_password: "",
+      n_password: "",
       confirmPassword: "",
-      referral: "",
-      fullName: "",
     },
     mode: "all",
-    resolver: yupResolver(signUpSchema),
+    resolver: yupResolver(changePasswordSchema),
   });
 
   const {
@@ -45,11 +41,11 @@ const ChangePassword = (props: Props) => {
     register,
   } = form;
 
-  const { mutate: signUpUser, isPending } = useSignup();
+  const { mutate: changePassword, isPending } = useChangePin();
 
-  const handleSignUp = useCallback(
-    (values: SignUpFormValues) => {
-      signUpUser(values, {
+  const handleChangePassword = useCallback(
+    (values: ChangePasswordFormValues) => {
+      changePassword(values, {
         onError: (error: unknown) => {
           if (error instanceof Error) {
             console.log(error?.message);
@@ -72,7 +68,7 @@ const ChangePassword = (props: Props) => {
         },
       });
     },
-    [signUpUser]
+    [changePassword]
   );
 
   return (
@@ -82,7 +78,7 @@ const ChangePassword = (props: Props) => {
         desc="Fill out the form below correctly to change your security outside the app. minimum of 6 characters for your new password"
       />
       <form
-        onSubmit={handleSubmit(handleSignUp)}
+        onSubmit={handleSubmit(handleChangePassword)}
         className="flex flex-col gap-4 w-full md:w-[40%] "
       >
         <div className="flex flex-col">
