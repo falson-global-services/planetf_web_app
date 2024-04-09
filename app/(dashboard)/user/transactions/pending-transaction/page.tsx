@@ -1,15 +1,15 @@
-import Transactions from "@/components/Transactions/Transactions";
+import PendingTransactions from "@/components/Transactions/PendingTransactions";
 import React from "react";
 
 type Props = {};
 
-const PendingTransactions = (props: Props) => {
+const PendTransactions = (props: Props) => {
   return (
     <div>
       {" "}
-      <Transactions />
+      <PendingTransactions />
     </div>
   );
 };
 
-export default PendingTransactions;
+export default PendTransactions;

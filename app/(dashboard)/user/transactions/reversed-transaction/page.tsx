@@ -1,12 +1,16 @@
-import Transactions from '@/components/Transactions/Transactions'
-import React from 'react'
+import ReverseTransaction from "@/components/Transactions/SReverseTransactions";
+import Transactions from "@/components/Transactions/Transactions";
+import React from "react";
 
-type Props = {}
+type Props = {};
 
 const ReversedTransactions = (props: Props) => {
   return (
-    <div>  <Transactions /></div>
-  )
-}
+    <div>
+      {" "}
+      <ReverseTransaction />
+    </div>
+  );
+};
 
-export default ReversedTransactions
+export default ReversedTransactions;
