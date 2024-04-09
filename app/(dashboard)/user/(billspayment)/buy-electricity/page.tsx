@@ -31,6 +31,7 @@ import Modal from "react-modal";
 import Swal from "sweetalert2";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
+import { ElectricityTransaction } from "@/components/Transactions/ElectricityTransactions";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -365,7 +366,11 @@ const BuyElectricity = (props: Props) => {
             <ReadOnlyTextInput
               label="Cashback"
               placeholder=""
-              value={cashbackAmount !== undefined ? `₦${formatAmount(cashbackAmount)}` : ""}
+              value={
+                cashbackAmount !== undefined
+                  ? `₦${formatAmount(cashbackAmount)}`
+                  : ""
+              }
               className="bg-gray-100 rounded-sm border border-zinc-600"
             />
           </div>
@@ -463,6 +468,11 @@ const BuyElectricity = (props: Props) => {
           </div>
         </form>
       </div>
+
+      <div className="mt-16">
+        <ElectricityTransaction />
+      </div>
+
       {isOpen && (
         <Modal
           isOpen={isOpen}
@@ -500,7 +510,9 @@ const BuyElectricity = (props: Props) => {
             </div>
             <div className="flex items-center justify-between pb-2 border-b-2">
               <p>Amount: </p>
-              <span className="text-[#164e63]">₦{formatAmount(formData?.amount || 0)}</span>
+              <span className="text-[#164e63]">
+                ₦{formatAmount(formData?.amount || 0)}
+              </span>
             </div>
 
             <div className="flex items-center justify-between pb-2 border-b-2">
