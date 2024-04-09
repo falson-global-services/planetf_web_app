@@ -46,7 +46,6 @@ import { Spinner } from "./Spinner";
 import Swal from "sweetalert2";
 import { SlGraph } from "react-icons/sl";
 
-
 const createPostModalStyles: Modal.Styles = {
   overlay: {
     position: "fixed",
@@ -221,7 +220,7 @@ const navbarLinks = [
         subIcon: <SlGraph size={24} className="-ml-3 xl:ml-0" />,
       },
       {
-        id: 3,
+        id: 4,
         title: "Reversed Transactions",
         url: "/user/transactions/reversed-transaction",
         subIcon: <SlGraph size={24} className="-ml-3 xl:ml-0" />,

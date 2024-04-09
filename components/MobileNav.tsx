@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { IoMdClose } from "react-icons/io";
 import { IoIosArrowDown } from "react-icons/io";
 import { BiHomeAlt, BiSolidUserAccount } from "react-icons/bi";
-import { BsInbox } from "react-icons/bs";
+import { BsGraphUpArrow, BsInbox } from "react-icons/bs";
 import {
   FiActivity,
   FiBox,
@@ -41,6 +41,7 @@ import Swal from "sweetalert2";
 import { toast } from "react-toastify";
 import { useToken } from "@/hooks/auth/useToken";
 import { Spinner } from "./Spinner";
+import { SlGraph } from "react-icons/sl";
 
 const createPostModalStyles: Modal.Styles = {
   overlay: {
@@ -64,7 +65,7 @@ const createPostModalStyles: Modal.Styles = {
 const navbarLinks = [
   {
     id: 10,
-    icon: <BiHomeAlt size={24} className="-ml-3 xl:ml-0" />,
+    icon: <BiHomeAlt size={24} className="" />,
     title: "Dashboard",
     url: "/user",
     // arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
@@ -104,7 +105,7 @@ const navbarLinks = [
   },
   {
     id: 2,
-    icon: <FaMoneyBillTransfer size={24} className="-ml-3 xl:ml-0" />,
+    icon: <FaMoneyBillTransfer size={24} className="" />,
     title: "Bills Payment",
     url: "/user/payment",
     arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
@@ -173,13 +174,39 @@ const navbarLinks = [
       },
     ],
   },
-  // {
-  //   id: 4,
-  //   icon: <FiLayout size={24} />,
-  //   title: "Promocode",
-  //   url: "/user/promocode",
-  //   arrowIcon: <IoIosArrowDown />,
-  // },
+  {
+    id: 4,
+    icon: <BsGraphUpArrow size={24} className="" />,
+    title: "Transactions",
+    url: "/user/transactions",
+    arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
+    sublinks: [
+      {
+        id: 1,
+        title: "All Transactions",
+        url: "/user/transactions",
+        subIcon: <SlGraph size={24} className="" />,
+      },
+      {
+        id: 2,
+        title: "Pending Transactions",
+        url: "/user/transactions/pending-transaction",
+        subIcon: <SlGraph size={24} className="" />,
+      },
+      {
+        id: 3,
+        title: "Success Transactions",
+        url: "/user/transactions/success-transaction",
+        subIcon: <SlGraph size={24} className="" />,
+      },
+      {
+        id: 4,
+        title: "Reversed Transactions",
+        url: "/user/transactions/reversed-transaction",
+        subIcon: <SlGraph size={24} className="" />,
+      },
+    ],
+  },
   {
     id: 5,
     icon: <BsInbox size={24} />,
@@ -244,7 +271,7 @@ const navbarLinks = [
       //   id: 4,
       //   title: "2FA Security",
       //   url: "/user/settings/security",
-      //   subIcon: <MdSecurity size={24} className="-ml-3 xl:ml-0" />,
+      //   subIcon: <MdSecurity size={24} className="" />,
       // },
     ],
   },
