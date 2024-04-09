@@ -27,6 +27,7 @@ import Swal from "sweetalert2";
 import { useUser } from "@/hooks/auth/useUser";
 import { getEducation } from "@/query/getEducation";
 import { formatAmount } from "@/utils/formatNumber";
+import { EducationTransaction } from "@/components/Transactions/EducationTransactions";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -239,7 +240,9 @@ const ResultChecker = (props: Props) => {
               label="Price"
               placeholder=""
               value={
-                selectedCategoryData ? `₦ ${formatAmount(selectedCategoryData.price)}` : ""
+                selectedCategoryData
+                  ? `₦ ${formatAmount(selectedCategoryData.price)}`
+                  : ""
               }
               className="bg-gray-100 rounded-sm border border-zinc-600"
             />
@@ -305,6 +308,11 @@ const ResultChecker = (props: Props) => {
           </div>
         </form>
       </div>
+
+      <div className="mt-16">
+        <EducationTransaction />
+      </div>
+
       {isOpen && (
         <Modal
           isOpen={isOpen}
@@ -342,7 +350,7 @@ const ResultChecker = (props: Props) => {
             <div className="flex items-center justify-between pb-2 border-b-2">
               <p>Amount: </p>
               <span className="text-[#164e63]">
-                ₦{formatAmount(formData?.amount || "1000") }
+                ₦{formatAmount(formData?.amount || "1000")}
               </span>
             </div>
             <div className="flex items-center justify-between pb-2 border-b-2">
