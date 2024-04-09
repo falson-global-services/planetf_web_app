@@ -34,6 +34,7 @@ import { useUser } from "@/hooks/auth/useUser";
 import { getCGs } from "@/query/getCGs";
 import { CGwallets } from "@/types/cg";
 import { formatAmount } from "@/utils/formatNumber";
+import { DataTransaction } from "@/components/Transactions/DataTransactions";
 
 type Props = {};
 
@@ -769,6 +770,11 @@ const BuyData = (props: Props) => {
           </CustomButton>
         </form>
       </div>
+
+      <div className="mt-16">
+        <DataTransaction />
+      </div>
+
       {isOpen && (
         <Modal
           isOpen={isOpen}

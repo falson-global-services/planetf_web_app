@@ -34,6 +34,7 @@ import Modal from "react-modal";
 import Swal from "sweetalert2";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
+import { TvTransaction } from "@/components/Transactions/TvTransactions";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -118,18 +119,17 @@ const BuyTV = (props: Props) => {
   const [cashbackAmount, setCashbackAmount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
 
-
   const [formData, setFormData] = useState<BuyTvFormValues | null>(null);
 
   const { mutate: buyTv, isPending } = useBuyTv();
 
   const openModal = () => {
-    setIsOpen(true)
-  }
+    setIsOpen(true);
+  };
 
   const closeModal = () => {
-    setIsOpen(false)
-  }
+    setIsOpen(false);
+  };
 
   const { data: user } = useUser();
 
@@ -216,7 +216,6 @@ const BuyTV = (props: Props) => {
                 text: error.message,
               });
               setIsValidating(false);
-              
             }
           },
           onSuccess: (response: any) => {
@@ -369,7 +368,9 @@ const BuyTV = (props: Props) => {
               label="Amount"
               placeholder=""
               value={
-                selectedCategoryData ? `₦ ${formatAmount(selectedCategoryData.price)}` : ""
+                selectedCategoryData
+                  ? `₦ ${formatAmount(selectedCategoryData.price)}`
+                  : ""
               }
               className="bg-gray-100 rounded-sm border border-zinc-600"
             />
@@ -379,7 +380,11 @@ const BuyTV = (props: Props) => {
             <ReadOnlyTextInput
               label="Cashback"
               placeholder=""
-              value={cashbackAmount !== undefined ? `₦${formatAmount(cashbackAmount)}` : ""}
+              value={
+                cashbackAmount !== undefined
+                  ? `₦${formatAmount(cashbackAmount)}`
+                  : ""
+              }
               className="bg-gray-100 rounded-sm border border-zinc-600"
             />
           </div>
@@ -440,6 +445,11 @@ const BuyTV = (props: Props) => {
           </div>
         </form>
       </div>
+
+      <div className="mt-16">
+        <TvTransaction />
+      </div>
+
       {isOpen && (
         <Modal
           isOpen={isOpen}
@@ -500,7 +510,9 @@ const BuyTV = (props: Props) => {
             </div>
             <div className="flex items-center justify-between pb-2 border-b-2">
               <p>Amount: </p>
-              <span className="text-[#164e63]">₦{formatAmount(formData?.price || 0)}</span>
+              <span className="text-[#164e63]">
+                ₦{formatAmount(formData?.price || 0)}
+              </span>
             </div>
 
             <div className="flex items-center justify-between pb-2 border-b-2">

@@ -31,6 +31,7 @@ import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { useRouter } from "next/navigation";
 import { DataTable } from "@/components/tables/CustomTable";
+import { AirtimeTransaction } from "@/components/Transactions/AirtimeTransactions";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -365,7 +366,7 @@ const BuyAirtime = () => {
     }
   };
 
-  const siddata =  [
+  const siddata = [
     {
       id: "728ed52f",
       amount: 100,
@@ -373,8 +374,7 @@ const BuyAirtime = () => {
       email: "m@example.com",
     },
     // ...
-  ]
-
+  ];
 
   return (
     <div className=" min-h-screen rounded-md  w-full ">
@@ -567,7 +567,10 @@ const BuyAirtime = () => {
           </CustomButton>
         </form>
       </div>
-      {/* <DataTable columns={columns} data={siddata} /> */}
+      <div className="mt-16">
+        <AirtimeTransaction />
+      </div>
+
       {isOpen && (
         <Modal
           isOpen={isOpen}
