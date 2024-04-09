@@ -30,6 +30,7 @@ import Swal from "sweetalert2";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { useRouter } from "next/navigation";
+import { DataTable } from "@/components/tables/CustomTable";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -364,6 +365,17 @@ const BuyAirtime = () => {
     }
   };
 
+  const siddata =  [
+    {
+      id: "728ed52f",
+      amount: 100,
+      status: "pending",
+      email: "m@example.com",
+    },
+    // ...
+  ]
+
+
   return (
     <div className=" min-h-screen rounded-md  w-full ">
       <div className="w-full lg:w-11/12 mx-auto">
@@ -555,6 +567,7 @@ const BuyAirtime = () => {
           </CustomButton>
         </form>
       </div>
+      {/* <DataTable columns={columns} data={siddata} /> */}
       {isOpen && (
         <Modal
           isOpen={isOpen}

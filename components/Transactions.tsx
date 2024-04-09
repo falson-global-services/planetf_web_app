@@ -7,6 +7,8 @@ import { ScreenLoader } from "./ScreenLoader";
 import { getTransaction } from "@/query/getTransactions";
 import { toast } from "react-toastify";
 import { CSVLink } from "react-csv";
+import { DataTable } from "./tables/CustomTable";
+import { allTrnasactionscolumns } from "./tables/TableColumns";
 
 type Props = {};
 
@@ -59,7 +61,8 @@ const Transactions = (props: Props) => {
           </div>
         </div>
         {/* Tables */}
-        <Tables transactionData={transactionData} />
+        {/* <Tables transactionData={transactionData} /> */}
+        <DataTable columns={allTrnasactionscolumns} data={transactionData} />
       </div>
     </section>
   );
