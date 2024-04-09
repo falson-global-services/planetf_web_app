@@ -1,5 +1,5 @@
 import MovingBanner from '@/components/MovingBanner'
-import Transactions from '@/components/Transactions'
+import Transactions from '@/components/Transactions/Transactions'
 import React from 'react'
 import { FiRefreshCcw } from 'react-icons/fi'
 

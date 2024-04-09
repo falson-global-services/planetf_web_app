@@ -1,5 +1,5 @@
 import CustomCard from "@/components/CustomCard";
-import Transactions from "@/components/Transactions";
+import Transactions from "@/components/Transactions/Transactions";
 import React from "react";
 import { IoWalletOutline } from "react-icons/io5";
 
@@ -8,7 +8,7 @@ type Props = {};
 const TransactionHistory = (props: Props) => {
   return (
     <div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+      {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <CustomCard className="">
           <div className="flex items-center justify-between">
             <div>
@@ -62,7 +62,7 @@ const TransactionHistory = (props: Props) => {
             </div>
           </div>
         </CustomCard>
-      </div>
+      </div> */}
       <Transactions />
     </div>
   );

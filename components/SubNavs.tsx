@@ -4,7 +4,7 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { IoIosArrowDown, IoMdSettings } from "react-icons/io";
 import { BiHomeAlt, BiSolidUserAccount } from "react-icons/bi";
-import { BsInbox } from "react-icons/bs";
+import { BsGraphUpArrow, BsInbox } from "react-icons/bs";
 import {
   FiActivity,
   FiBox,
@@ -44,6 +44,8 @@ import { useUser } from "@/hooks/auth/useUser";
 import { useToken } from "@/hooks/auth/useToken";
 import { Spinner } from "./Spinner";
 import Swal from "sweetalert2";
+import { SlGraph } from "react-icons/sl";
+
 
 const createPostModalStyles: Modal.Styles = {
   overlay: {
@@ -193,13 +195,39 @@ const navbarLinks = [
       },
     ],
   },
-  // {
-  //   id: 4,
-  //   icon: <FiLayout size={24} className="-ml-3 xl:ml-0" />,
-  //   title: "Promocode",
-  //   url: "/user/promocode",
-  //   arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
-  // },
+  {
+    id: 4,
+    icon: <BsGraphUpArrow size={24} className="-ml-3 xl:ml-0" />,
+    title: "Transactions",
+    url: "/user/transactions",
+    arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
+    sublinks: [
+      {
+        id: 1,
+        title: "All Transactions",
+        url: "/user/transactions",
+        subIcon: <SlGraph size={24} className="-ml-3 xl:ml-0" />,
+      },
+      {
+        id: 2,
+        title: "Pending Transactions",
+        url: "/user/transactions/pending-transaction",
+        subIcon: <SlGraph size={24} className="-ml-3 xl:ml-0" />,
+      },
+      {
+        id: 3,
+        title: "Success Transactions",
+        url: "/user/transactions/success-transaction",
+        subIcon: <SlGraph size={24} className="-ml-3 xl:ml-0" />,
+      },
+      {
+        id: 3,
+        title: "Reversed Transactions",
+        url: "/user/transactions/reversed-transaction",
+        subIcon: <SlGraph size={24} className="-ml-3 xl:ml-0" />,
+      },
+    ],
+  },
   {
     id: 5,
     icon: <BsInbox size={24} className="-ml-3 xl:ml-0" />,

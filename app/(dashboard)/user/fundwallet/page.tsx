@@ -2,7 +2,7 @@
 
 import CustomCard from "@/components/CustomCard";
 import { ScreenLoader } from "@/components/ScreenLoader";
-import Transactions from "@/components/Transactions";
+import Transactions from "@/components/Transactions/Transactions";
 import { getVirtualacount } from "@/query/getVirtualaccounts";
 import React, { useEffect, useState } from "react";
 import { FiRefreshCcw } from "react-icons/fi";

@@ -2,7 +2,7 @@
 
 import MovingBanner from "@/components/MovingBanner";
 import { ScreenLoader } from "@/components/ScreenLoader";
-import Transactions from "@/components/Transactions";
+import Transactions from "@/components/Transactions/Transactions";
 import { useModal } from "@/context/useModal";
 import { CGFormTransferValues, transferCGBundleSchema } from "@/models/auth";
 import { useTransferBundles } from "@/mutation/useTransferBundles";

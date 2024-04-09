@@ -1,14 +1,14 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { FiFileText } from "react-icons/fi";
-import Tables from "./Tables";
+import Tables from "../Tables";
 import { useTransaction } from "@/hooks/queries/useTransaction";
-import { ScreenLoader } from "./ScreenLoader";
+import { ScreenLoader } from "../ScreenLoader";
 import { getTransaction } from "@/query/getTransactions";
 import { toast } from "react-toastify";
 import { CSVLink } from "react-csv";
-import { DataTable } from "./tables/CustomTable";
-import { allTrnasactionscolumns } from "./tables/TableColumns";
+import { DataTable } from "../tables/CustomTable";
+import { allTrnasactionscolumns } from "../tables/TableColumns";
 
 type Props = {};
 
