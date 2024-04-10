@@ -126,7 +126,7 @@ const Navbar = (props: Props) => {
               ref={modalRef}
               className="hidden md:block absolute right-0 top-12"
             >
-              <UserModal user={user} />
+              <UserModal user={user} setShowModal={setShowModal} />
             </div>
           )}
         </nav>
@@ -177,7 +177,7 @@ const Navbar = (props: Props) => {
           </div>
           {showModal && (
             <div className=" md:hidden absolute right-6 top-14">
-              <UserModal user={user} />
+              <UserModal setShowModal={setShowModal} user={user} />
             </div>
           )}
         </nav>

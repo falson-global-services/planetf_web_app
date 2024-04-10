@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Link from "next/link";
 import React from "react";
@@ -10,17 +10,18 @@ import { toast } from "react-toastify";
 import Cookies from "js-cookie";
 import { UserProfile } from "@/types/auth";
 
-
 type Props = {
-  user: UserProfile | undefined
+  user: UserProfile | undefined;
+  setShowModal: (value: boolean) => void;
 };
 
-const UserModal = ({ user }: Props) => {
+const UserModal = ({ user, setShowModal }: Props) => {
   const router = useRouter();
 
   const handleLogout = () => {
     toast.success("You have successfully Loggedout");
     Cookies.remove("token");
+    setShowModal(false);
 
     setTimeout(() => {
       router.push("/login");
@@ -37,7 +38,8 @@ const UserModal = ({ user }: Props) => {
         <hr className="my-2 bg-white/5" />
         <ul className="flex flex-col gap-1 p-2">
           <Link
-            href="#"
+            href="/user/profile"
+            onClick={() => setShowModal(false)}
             className="flex items-center transition duration-300 ease-in-out rounded-md hover:bg-white/5 gap-2 p-2"
           >
             <IoMdPerson size={24} className="text-white/70" />
@@ -58,7 +60,8 @@ const UserModal = ({ user }: Props) => {
             <span className="font-medium">Reset Password</span>
           </Link> */}
           <Link
-            href="#"
+            href="/user/help"
+            onClick={() => setShowModal(false)}
             className="flex items-center transition duration-300 ease-in-out rounded-md hover:bg-white/5 gap-2 p-2"
           >
             <IoMdHelpCircleOutline size={24} className="text-white/70" />
