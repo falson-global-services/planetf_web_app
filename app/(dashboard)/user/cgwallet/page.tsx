@@ -3,6 +3,7 @@
 import CustomCard from "@/components/CustomCard";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import Transactions from "@/components/Transactions/Transactions";
+import { UsageHistory } from "@/components/Transactions/UsageHistory";
 import { getCGs } from "@/query/getCGs";
 import { CGwallets } from "@/types/cg";
 import Link from "next/link";
@@ -45,7 +46,7 @@ const CGWallet = (props: Props) => {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {cGData?.map((data) => (
-          <CustomCard key={data.id} className="">
+          <CustomCard key={data?.id} className="">
             <Link
               href={{
                 pathname: "/user/cgBundles",
@@ -76,7 +77,7 @@ const CGWallet = (props: Props) => {
           </CustomCard>
         ))}
       </div>
-      <Transactions />
+      <UsageHistory />
     </main>
   );
 };
