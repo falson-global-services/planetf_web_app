@@ -9,9 +9,11 @@ type Props = {};
 const Profile = (props: Props) => {
   const { data: user, isLoading } = useUser();
 
-//   if (isLoading) {
-//     return <ScreenLoader />;
-//   }
+  console.log(user, "user");
+
+  if (isLoading) {
+    return <ScreenLoader />;
+  }
 
   return (
     <div className="flex flex-col gap-4 w-full pb-16">
@@ -28,24 +30,51 @@ const Profile = (props: Props) => {
         </div>
       </div>
       <div className="flex flex-col md:flex-row items-center w-full gap-5">
-        <ReadOnlyTextInput label="First Name" />
-        <ReadOnlyTextInput label="Last Name" />
+        <ReadOnlyTextInput
+          label="First Name"
+          value={`${user?.user?.user_name}`}
+        />
+        <ReadOnlyTextInput
+          label="Last Name"
+          value={`${user?.user?.user_name}`}
+        />
       </div>
       <div className="flex flex-col md:flex-row items-center w-full gap-5">
-        <ReadOnlyTextInput label="Username" />
-        <ReadOnlyTextInput label="Phone Number" />
+        <ReadOnlyTextInput
+          label="Username"
+          value={`${user?.user?.user_name}`}
+        />
+        <ReadOnlyTextInput
+          label="Phone Number"
+          value={`${user?.user?.phoneno}`}
+        />
       </div>
       <div className="flex flex-col md:flex-row items-center w-full gap-5">
-        <ReadOnlyTextInput label="Email" />
-        <ReadOnlyTextInput label="Address" />
+        <ReadOnlyTextInput label="Email" value={`${user?.user?.email}`} />
+        <ReadOnlyTextInput
+          label="Address"
+          value={user?.user?.address ? `${user?.user?.address}` : ""}
+        />
       </div>
       <div className="flex flex-col md:flex-row items-center w-full gap-5">
-        <ReadOnlyTextInput label="Gender" />
-        <ReadOnlyTextInput label="DOB" />
+        <ReadOnlyTextInput
+          label="Gender"
+          value={user?.user?.gender ? `${user?.user?.gender}` : ""}
+        />
+        <ReadOnlyTextInput
+          label="DOB"
+          value={user?.user?.dob ? `${user?.user?.dob}` : ""}
+        />
       </div>
       <div className="flex flex-col md:flex-row items-center w-full gap-5">
-        <ReadOnlyTextInput label="BVN" />
-        <ReadOnlyTextInput label="NIN" />
+        <ReadOnlyTextInput
+          label="BVN"
+          value={user?.user?.bvn ? `${user?.user?.bvn}` : ""}
+        />
+        <ReadOnlyTextInput
+          label="NIN"
+          value={user?.user?.nin ? `${user?.user?.nin}` : ""}
+        />
       </div>
     </div>
   );

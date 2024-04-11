@@ -8,8 +8,12 @@ export type UserProfile = {
     status: string;
     referral_plan: string;
     bvn: boolean;
+    nin: boolean;
     email:string
     phoneno: string
+    address: string
+    dob: string
+    gender: string
   };
   balances: {
     wallet: string;
