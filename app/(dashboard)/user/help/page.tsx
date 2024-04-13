@@ -1,10 +1,36 @@
+"use client"
+
 import CustomCard from "@/components/CustomCard";
-import React from "react";
+import { BASE_URL } from "@/utils/baseUrl";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
 import { MdOutlineArrowRight } from "react-icons/md";
 
 type Props = {};
 
+export interface Support {
+  whatsapp: string;
+}
+
 const Help = (props: Props) => {
+
+  const [support, setSupport] = useState<Support>();
+
+  useEffect(() => {
+    const fetchSuport = async () => {
+      const response = await axios.get(`${BASE_URL}/support`);
+
+      if (response?.data?.success === 1) {
+        setSupport(response?.data?.data);
+      } else {
+        throw new Error(response?.data?.message);
+      }
+    };
+    fetchSuport();
+  }, []);
+
+  console.log(support, "datta");
+
   return (
     <div className="w-full grid grid-cols-1 2xl:grid-cols-2 gap-7">
       <CustomCard className="w-full">
@@ -15,7 +41,17 @@ const Help = (props: Props) => {
       </CustomCard>
       <CustomCard className="w-full">
         <div className="flex items-center justify-between">
-          <h4 className="text-3xl font-bold text-right">Chat us on WhatsApp</h4>
+          <a
+            href={`https://wa.me/${support?.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {" "}
+            {/* Anchor tag for WhatsApp */}
+            <h4 className="text-3xl font-bold text-right">
+              Chat us on WhatsApp
+            </h4>
+          </a>
           <MdOutlineArrowRight size={30} />
         </div>
       </CustomCard>

@@ -18,7 +18,7 @@ import axios from "axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import Swal from "sweetalert2";
 
-interface Support {
+export interface Support {
   email: string;
 }
 
@@ -28,6 +28,7 @@ const Register = () => {
   const [showConfirmText, setShowConfirmText] = useState(false);
 
   const [support, setSupport] = useState<Support>({ email: "" });
+
 
   useEffect(() => {
     const fetchSuport = async () => {
