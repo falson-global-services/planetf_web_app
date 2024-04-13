@@ -3,6 +3,7 @@
 import CustomCard from "@/components/CustomCard";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios from "axios";
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { MdOutlineArrowRight } from "react-icons/md";
 
@@ -90,10 +91,10 @@ const Help = (props: Props) => {
         </div>
       </CustomCard>
       <CustomCard className="w-full">
-        <div className="flex items-center justify-between">
+        <Link href={`/user/help/faq`} className="flex items-center justify-between">
           <h4 className="text-3xl font-bold text-right">FAQ</h4>
           <MdOutlineArrowRight size={30} />
-        </div>
+        </Link>
       </CustomCard>
       <CustomCard className="w-full">
         <div className="flex items-center justify-between">

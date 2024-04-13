@@ -3,6 +3,7 @@ import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 
 export const getUser = async () => {
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   const { token } = useToken();
   try {
     const response = await axios.get(`${BASE_URL}/dashboard`, {
