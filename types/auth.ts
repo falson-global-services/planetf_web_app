@@ -9,11 +9,11 @@ export type UserProfile = {
     referral_plan: string;
     bvn: boolean;
     nin: boolean;
-    email:string
-    phoneno: string
-    address: string
-    dob: string
-    gender: string
+    email: string;
+    phoneno: string;
+    address: string;
+    dob: string;
+    gender: string;
   };
   balances: {
     wallet: string;
@@ -25,12 +25,23 @@ export type UserProfile = {
   others: {
     banner: string;
   };
-  payment:{
+  payment: {
     fund_rave_key: string;
-    fund_monnify_apikey: string
-    fund_monnify_contractcode: string
-    fund_paystack_secret: string
-    fund_budpay_secret: string
-    funding_charges: string
-  }
+    fund_monnify_apikey: string;
+    fund_monnify_contractcode: string;
+    fund_paystack_secret: string;
+    fund_budpay_secret: string;
+    funding_charges: string;
+  };
 };
+
+export interface FaqData {
+  id: number;
+  title: string;
+  content: string;
+  status: number;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export type FaqDataArray = FaqData[];
