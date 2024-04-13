@@ -10,6 +10,7 @@ type Props = {};
 
 export interface Support {
   whatsapp: string;
+  email: string;
 }
 
 const Help = (props: Props) => {
@@ -32,7 +33,7 @@ const Help = (props: Props) => {
   console.log(support, "datta");
 
   return (
-    <div className="w-full grid grid-cols-1 2xl:grid-cols-2 gap-7">
+    <div className="w-full grid grid-cols-1 xl:grid-cols-2 gap-7">
       <CustomCard className="w-full">
         <div className="flex items-center justify-between">
           <h4 className="text-3xl font-bold text-right">Call us</h4>
@@ -57,7 +58,17 @@ const Help = (props: Props) => {
       </CustomCard>
       <CustomCard className="w-full">
         <div className="flex items-center justify-between">
-          <h4 className="text-3xl font-bold text-right">Send a mail</h4>
+        <a
+            href={`mailto:${support?.email}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {" "}
+            {/* Anchor tag for WhatsApp */}
+            <h4 className="text-3xl font-bold text-right">
+              Send a mail
+            </h4>
+          </a>
           <MdOutlineArrowRight size={30} />
         </div>
       </CustomCard>
