@@ -11,6 +11,7 @@ type Props = {};
 export interface Support {
   whatsapp: string;
   email: string;
+  call: string;
 }
 
 const Help = (props: Props) => {
@@ -30,11 +31,19 @@ const Help = (props: Props) => {
     fetchSuport();
   }, []);
 
+  const handleCallClick = () => {
+    if (support?.call) {
+      window.location.href = `tel:${support?.call}`;
+    } else {
+      console.error("Phone number not available");
+    }
+  };
+
   console.log(support, "datta");
 
   return (
     <div className="w-full grid grid-cols-1 xl:grid-cols-2 gap-7">
-      <CustomCard className="w-full">
+      <CustomCard className="w-full" onClick={handleCallClick}>
         <div className="flex items-center justify-between">
           <h4 className="text-3xl font-bold text-right">Call us</h4>
           <MdOutlineArrowRight size={30} />
