@@ -17,12 +17,9 @@ export const verifyBvn = async ({ email, bvn, nin }: BvnFormValues) => {
       {
         email,
         bvn,
-        nin
+        nin,
       }
     );
-
-    console.log(response, "res");
-    
 
     if (response?.data?.success === 1) {
       return { success: true, data: response?.data };
