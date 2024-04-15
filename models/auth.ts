@@ -120,6 +120,21 @@ export const reportSchema = yup.object().shape({
   date: yup.string(),
 });
 
+export const upgradeToResellerSchema = yup.object().shape({
+  full_name: yup.string().required("Full Name is Required"),
+  company_name: yup.string().required("Kindly Enter Your Business Name"),
+  dob: yup.string(),
+  bvn: yup
+    .string()
+    .required("BVN is required")
+    .test("is-valid-phone", "Not a valid phone number", (bvn) => {
+      if (Number(bvn) && bvn.length >= 10 && bvn.length <= 11) {
+        return true;
+      }
+      return false;
+    }),
+});
+
 export const buyAirtimeSchema = yup.object().shape({
   provider: yup.string(),
   discount: yup.string(),
@@ -370,7 +385,11 @@ export type SigninFormValues = yup.InferType<typeof signInSchema>;
 
 export type ChangePinFormValues = yup.InferType<typeof changePinSchema>;
 
-export type ChangePasswordFormValues = yup.InferType<typeof changePasswordSchema>;
+export type UpgradeToResellerFormValues = yup.InferType<typeof upgradeToResellerSchema>;
+
+export type ChangePasswordFormValues = yup.InferType<
+  typeof changePasswordSchema
+>;
 
 export type ReportFormValues = yup.InferType<typeof reportSchema>;
 
@@ -407,6 +426,7 @@ export type AuthFormTypes =
   | VerifyOtpFormValues
   | VerifyEmailFormValues
   | SigninFormValues
+  | UpgradeToResellerFormValues
   | ChangePinFormValues
   | ChangePasswordFormValues
   | CGFormValues
@@ -425,6 +445,7 @@ export type AuthFormTypes =
 
 export type AuthFormFields =
   | keyof SignUpFormValues
+  | keyof UpgradeToResellerFormValues
   | keyof VerifyEmailFormValues
   | keyof VerifyOtpFormValues
   | keyof SigninFormValues
