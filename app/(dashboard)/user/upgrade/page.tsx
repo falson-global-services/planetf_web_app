@@ -1,6 +1,8 @@
 "use client";
 
+import CustomButton from "@/components/Form/CustomButton";
 import { TextInput } from "@/components/Form/TextInput";
+import { Spinner } from "@/components/Spinner";
 import { useUpgradeToReseller } from "@/hooks/billsPayments/useUpgradeToReseller";
 import {
   UpgradeToResellerFormValues,
@@ -83,7 +85,10 @@ const Upgrade = (props: Props) => {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(handleUpgrade)} className=" flex flex-col gap-4 md:w-1/2 ">
+        <form
+          onSubmit={handleSubmit(handleUpgrade)}
+          className=" flex flex-col gap-4 md:w-1/2 "
+        >
           <div className="w-full relative">
             <TextInput
               label="Full Name"
@@ -124,6 +129,13 @@ const Upgrade = (props: Props) => {
               className="bg-gray-100 rounded-sm border border-zinc-600 "
             />
           </div>
+          <CustomButton
+            type="submit"
+            className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80 my-5"
+          >
+            {isPending ? <Spinner /> : "Submit"}
+          </CustomButton>
+          <p className="text-red-500 "> Note! A PAYMENT of #2000 will be debited from your wallet</p>
         </form>
       </div>
     </main>
