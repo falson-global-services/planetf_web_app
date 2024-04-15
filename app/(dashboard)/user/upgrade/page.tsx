@@ -3,6 +3,7 @@
 import CustomButton from "@/components/Form/CustomButton";
 import { TextInput } from "@/components/Form/TextInput";
 import { Spinner } from "@/components/Spinner";
+import { useUser } from "@/hooks/auth/useUser";
 import { useUpgradeToReseller } from "@/hooks/billsPayments/useUpgradeToReseller";
 import {
   UpgradeToResellerFormValues,
@@ -27,6 +28,8 @@ const Upgrade = (props: Props) => {
     mode: "all",
     resolver: yupResolver(upgradeToResellerSchema),
   });
+
+  const {refetch} = useUser()
 
   const { mutate: upgrade, isPending } = useUpgradeToReseller();
 
@@ -56,10 +59,11 @@ const Upgrade = (props: Props) => {
             title: "Success",
             text: response?.data?.message,
           });
+          refetch()
         },
       });
     },
-    [upgrade]
+    [refetch, upgrade]
   );
 
   const {
@@ -119,15 +123,24 @@ const Upgrade = (props: Props) => {
               className="bg-gray-100 rounded-sm border border-zinc-600 "
             />
           </div>
-          <div className="w-full relative">
-            <TextInput
-              label="DOB"
-              placeholder="Enter your Full"
-              register={register}
-              fieldName={"dob"}
-              error={errors.dob}
-              className="bg-gray-100 rounded-sm border border-zinc-600 "
+          <div className="w-full  ">
+            <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+              DOB
+            </label>
+            
+            <input
+              type="date"
+              {...register("dob")}
+              className="w-full bg-gray-100 h-14 py-2 pl-6 pr-16 rounded-sm border border-zinc-600 "
             />
+            {errors.dob && (
+              <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+                <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+                  !
+                </div>
+                <p>{errors.dob.message}</p>
+              </div>
+            )}
           </div>
           <CustomButton
             type="submit"
@@ -135,7 +148,10 @@ const Upgrade = (props: Props) => {
           >
             {isPending ? <Spinner /> : "Submit"}
           </CustomButton>
-          <p className="text-red-500 "> Note! A PAYMENT of #2000 will be debited from your wallet</p>
+          <p className="text-red-500 ">
+            {" "}
+            Note! A PAYMENT of #2000 will be debited from your wallet
+          </p>
         </form>
       </div>
     </main>
