@@ -63,7 +63,7 @@ export function DataTable<TData, TValue>({
           />
         </div>
         <div className="flex items-center gap-3 w-full">
-          <Label>Filter by:</Label>
+          <Label className=" whitespace-nowrap">Filter by:</Label>
           <Input
             placeholder="Search..."
             type="date"
