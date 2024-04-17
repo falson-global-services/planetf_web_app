@@ -21,6 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
+import { Label } from "../ui/label";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -47,15 +48,34 @@ export function DataTable<TData, TValue>({
 
   return (
     <div className="my-16">
-      <div className="flex items-center py-4">
-        <Input
-          placeholder="Search..."
-          value={(table.getColumn("created_at")?.getFilterValue() as string) ?? ""}
-          onChange={(event) =>
-            table.getColumn("created_at")?.setFilterValue(event.target.value)
-          }
-          className="max-w-sm"
-        />
+      <div className="flex flex-col gap-4 lg:flex-row items-center py-4 justify-between">
+        <div className="flex items-center gap-3 w-full">
+          <Label>Search:</Label>
+          <Input
+            placeholder=""
+            value={
+              (table.getColumn("name")?.getFilterValue() as string) ?? ""
+            }
+            onChange={(event) =>
+              table.getColumn("name")?.setFilterValue(event.target.value)
+            }
+            className="max-w-sm"
+          />
+        </div>
+        <div className="flex items-center gap-3 w-full">
+          <Label>Filter by:</Label>
+          <Input
+            placeholder="Search..."
+            type="date"
+            value={
+              (table.getColumn("created_at")?.getFilterValue() as string) ?? ""
+            }
+            onChange={(event) =>
+              table.getColumn("created_at")?.setFilterValue(event.target.value)
+            }
+            className="max-w-sm"
+          />
+        </div>
       </div>
 
       <div className="rounded-md border ">
