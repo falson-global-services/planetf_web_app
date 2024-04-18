@@ -115,6 +115,16 @@ const Upgrade = (props: Props) => {
           </div>
           <div className="w-full relative">
             <TextInput
+              label="Website (optional)"
+              placeholder="www.planetf.com"
+              register={register}
+              fieldName={"company_name"}
+              error={errors.company_name}
+              className="bg-gray-100 rounded-sm border border-zinc-600 "
+            />
+          </div>
+          <div className="w-full relative">
+            <TextInput
               label="BVN"
               placeholder="Enter your Full Name"
               register={register}
