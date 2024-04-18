@@ -124,6 +124,7 @@ export const upgradeToResellerSchema = yup.object().shape({
   full_name: yup.string().required("Full Name is Required"),
   company_name: yup.string().required("Kindly Enter Your Business Name"),
   dob: yup.string(),
+  website: yup.string(),
   bvn: yup
     .string()
     .required("BVN is required")

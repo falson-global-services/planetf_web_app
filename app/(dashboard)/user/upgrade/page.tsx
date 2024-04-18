@@ -24,6 +24,7 @@ const Upgrade = (props: Props) => {
       company_name: "",
       dob: "",
       bvn: "",
+      website: ""
     },
     mode: "all",
     resolver: yupResolver(upgradeToResellerSchema),
@@ -118,8 +119,8 @@ const Upgrade = (props: Props) => {
               label="Website (optional)"
               placeholder="www.planetf.com"
               register={register}
-              fieldName={"company_name"}
-              error={errors.company_name}
+              fieldName={"website"}
+              error={errors.website}
               className="bg-gray-100 rounded-sm border border-zinc-600 "
             />
           </div>
