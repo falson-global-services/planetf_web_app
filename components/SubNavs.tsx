@@ -423,7 +423,7 @@ const SubNavs = (props: Props) => {
             ) : (
               <Link href={`${link.url}`}>
                 <div
-                  className={`hover:bg-slate-100 transition duration-200 p-4 rounded-xl w-[20%] xl:w-full group ${
+                  className={`hover:bg-slate-100 transition duration-300 ease-in-out p-4 rounded-xl w-[20%] xl:w-full group ${
                     activeLink === link.title ? "bg-slate-100 " : ""
                   } `}
                   onClick={() => handleLinkClick(link.title)}
@@ -443,7 +443,7 @@ const SubNavs = (props: Props) => {
 
             {/* Render sublinks if they exist */}
             {link.sublinks && activeLink === link.title && (
-              <ul className=" mt-2 p-3 bg-slate-100 border border-gray-200 rounded shadow flex flex-col gap-4   ">
+              <ul className=" mt-2 p-3 bg-slate-100 border border-gray-200 duration-300 ease-in-out rounded shadow flex flex-col gap-4   ">
                 {link.sublinks.map((sublink) => (
                   <li key={sublink.id}>
                     <Link

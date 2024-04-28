@@ -6,21 +6,33 @@ import axios from "axios";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { MdOutlineArrowRight } from "react-icons/md";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 type Props = {};
 
 export interface Support {
-  whatsapp: string;
-  email: string;
-  call: string;
+  value: string;
+  name: string;
+  id: string;
 }
 
 const Help = (props: Props) => {
-  const [support, setSupport] = useState<Support>();
+  const [support, setSupport] = useState<Support[]>();
 
   useEffect(() => {
     const fetchSuport = async () => {
-      const response = await axios.get(`${BASE_URL}/support`);
+      const response = await axios.get(
+        `https://softconnet.com.ng/api/v3/support`
+      );
+
+      console.log(response, "resrrs");
 
       if (response?.data?.success === 1) {
         setSupport(response?.data?.data);
@@ -31,60 +43,38 @@ const Help = (props: Props) => {
     fetchSuport();
   }, []);
 
-  const handleCallClick = () => {
-    if (support?.call) {
-      window.location.href = `tel:${support?.call}`;
-    } else {
-      console.error("Phone number not available");
-    }
-  };
+  console.log(support, "sudyd");
 
   return (
     <div className="w-full grid grid-cols-1 xl:grid-cols-2 gap-7">
-      <CustomCard className="w-full" onClick={handleCallClick}>
-        <div className="flex items-center justify-between">
-          <h4 className="text-3xl font-bold text-right">Call us</h4>
-          <MdOutlineArrowRight size={30} />
-        </div>
-      </CustomCard>
-      <CustomCard className="w-full">
-        <div className="flex items-center justify-between">
-          <a
-            href={`https://wa.me/${support?.whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
+      {support?.map((sup: Support) => (
+        <a
+          key={sup?.id}
+          href={`${
+            sup?.name === "support_whatsapp"
+              ? `https://wa.me/${sup?.value}`
+              : sup?.name === "support_email"
+              ? `mailto:${sup?.value}`
+              : sup?.name === "support_call"
+              ? `tel:${sup?.value}`
+              : `${sup?.value}`
+          } `}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <CustomCard
+            key={sup?.id}
+            className="w-full flex items-center justify-between"
           >
-            {" "}
-            {/* Anchor tag for WhatsApp */}
-            <h4 className="text-3xl font-bold text-right">
-              Chat us on WhatsApp
+            <h4 className="text-3xl font-bold text-right capitalize">
+              {sup?.name}
             </h4>
-          </a>
-          <MdOutlineArrowRight size={30} />
-        </div>
-      </CustomCard>
-      <CustomCard className="w-full">
-        <div className="flex items-center justify-between">
-          <a
-            href={`mailto:${support?.email}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {" "}
-            {/* Anchor tag for WhatsApp */}
-            <h4 className="text-3xl font-bold text-right">Send a mail</h4>
-          </a>
-          <MdOutlineArrowRight size={30} />
-        </div>
-      </CustomCard>
-      <CustomCard className="w-full">
-        <div className="flex items-center justify-between">
-          <h4 className="text-3xl font-bold text-right">
-            follow us our social media
-          </h4>
-          <MdOutlineArrowRight size={30} />
-        </div>
-      </CustomCard>
+
+            <MdOutlineArrowRight size={30} />
+          </CustomCard>
+        </a>
+      ))}
+
       <CustomCard className="w-full">
         <Link
           href={`/user/help/faq`}
@@ -94,12 +84,12 @@ const Help = (props: Props) => {
           <MdOutlineArrowRight size={30} />
         </Link>
       </CustomCard>
-      <CustomCard className="w-full">
+      {/* <CustomCard className="w-full">
         <div className="flex items-center justify-between">
           <h4 className="text-3xl font-bold text-right">Rate Us</h4>
           <MdOutlineArrowRight size={30} />
         </div>
-      </CustomCard>
+      </CustomCard> */}
     </div>
   );
 };
