@@ -3,15 +3,23 @@ import { useToken } from "@/hooks/auth/useToken";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 
-export const getTransaction = async () => {
+export const getTransaction = async (dateFrom: string, dateTo: string) => {
   const { token } = useToken();
 
   try {
-    const response = await axios.get(`${BASE_URL}/transactions`, {
+    const config = {
       headers: {
         Authorization: `Bearer ${token}`,
       },
-    });
+      params: {} as { date_from?: string; date_to?: string },
+    };
+
+    if (dateFrom && dateTo) {
+      config.params.date_from = dateFrom;
+      config.params.date_to = dateTo;
+    }
+
+    const response = await axios.get(`${BASE_URL}/transactions`, config);
 
     if (response?.data?.success === 1) {
       return response?.data;

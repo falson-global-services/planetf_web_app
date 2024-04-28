@@ -22,15 +22,25 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { Label } from "../ui/label";
+import { DateRange } from "react-day-picker";
+import { DatePickerWithRange } from "../DatePickerWithRange";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
+  setDateRange: (dateRange: [string, string]) => void;
+  startDate: any;
+  endDate: any;
 }
 
 export function DataTable<TData, TValue>({
   columns,
   data,
+  setDateRange,
+  startDate,
+  endDate,
 }: DataTableProps<TData, TValue>) {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
 
@@ -53,9 +63,7 @@ export function DataTable<TData, TValue>({
           <Label>Search:</Label>
           <Input
             placeholder=""
-            value={
-              (table.getColumn("name")?.getFilterValue() as string) ?? ""
-            }
+            value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
             onChange={(event) =>
               table.getColumn("name")?.setFilterValue(event.target.value)
             }
@@ -64,7 +72,19 @@ export function DataTable<TData, TValue>({
         </div>
         <div className="flex items-center gap-3 w-full">
           <Label className=" whitespace-nowrap">Filter by:</Label>
-          <Input
+          <div className="w-full">
+            <DatePicker
+              selectsRange={true}
+              startDate={startDate}
+              endDate={endDate}
+              onChange={(update: any) => {
+                setDateRange(update);
+              }}
+              isClearable={true}
+              className="flex h-10 w-full rounded-md border px-3 py-2 text-sm"
+            />
+          </div>
+          {/* <Input
             placeholder="Search..."
             type="date"
             value={
@@ -74,7 +94,10 @@ export function DataTable<TData, TValue>({
               table.getColumn("created_at")?.setFilterValue(event.target.value)
             }
             className="max-w-sm"
-          />
+          /> */}
+          {/* <DatePickerWithRange
+            onSelectDateRange={onSelectDateRange}
+          /> */}
         </div>
       </div>
 

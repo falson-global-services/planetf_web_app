@@ -13,12 +13,21 @@ type Props = {};
 export const AirtimeTransaction = (props: Props) => {
   const [transactionData, setTransactionData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [dateRange, setDateRange] = useState(["", ""]);
+  const [startDate, endDate] = dateRange;
 
   useEffect(() => {
     const fetchTransactionData = async () => {
       setIsLoading(true);
       try {
-        const data = await getAirtimeTransaction();
+        const dateFrom = startDate
+          ? new Date(startDate).toISOString().split("T")[0]
+          : "";
+        const dateTo = endDate
+          ? new Date(endDate).toISOString().split("T")[0]
+          : "";
+
+        const data = await getAirtimeTransaction(`${dateFrom}`, `${dateTo}`);
 
         setTransactionData(data?.data);
         setIsLoading(false);
@@ -28,7 +37,7 @@ export const AirtimeTransaction = (props: Props) => {
       }
     };
     fetchTransactionData();
-  }, []);
+  }, [endDate, startDate]);
 
   if (isLoading) {
     return <ScreenLoader />;
@@ -62,7 +71,13 @@ export const AirtimeTransaction = (props: Props) => {
             </div>
           </div>
         </div>
-        <DataTable columns={allTrnasactionscolumns} data={transactionData} />
+        <DataTable
+          columns={allTrnasactionscolumns}
+          data={transactionData}
+          setDateRange={setDateRange}
+          startDate={startDate}
+          endDate={endDate}
+        />
       </div>
     </section>
   );
