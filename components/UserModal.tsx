@@ -29,7 +29,7 @@ const UserModal = ({ user, setShowModal }: Props) => {
   };
 
   return (
-    <div className=" bg-[#164e63] rounded-md border-transparent shadow-[opx 3px 10px #00000017] w-56 text-white z-[999]">
+    <div className=" rounded-md border-transparent shadow-[opx 3px 10px #00000017]  text-white">
       <div className="flex flex-col">
         <div className="flex flex-col py-2 px-4 ">
           <h1 className="font-medium">{user?.user?.user_name}</h1>
@@ -45,20 +45,7 @@ const UserModal = ({ user, setShowModal }: Props) => {
             <IoMdPerson size={24} className="text-white/70" />
             <span className="font-medium">Profile</span>
           </Link>
-          {/* <Link
-            href="#"
-            className="flex items-center transition duration-300 ease-in-out rounded-md hover:bg-white/5 gap-2 p-2"
-          >
-            <FaEdit size={24} className="text-white/70" />
-            <span className="font-medium">Add Account</span>
-          </Link> */}
-          {/* <Link
-            href="/forgotpassword"
-            className="flex items-center transition duration-300 ease-in-out rounded-md hover:bg-white/5 gap-2 p-2"
-          >
-            <FaLock size={24} className="text-white/70" />
-            <span className="font-medium">Reset Password</span>
-          </Link> */}
+          
           <Link
             href="/user/help"
             onClick={() => setShowModal(false)}

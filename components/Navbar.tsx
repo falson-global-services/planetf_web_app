@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import Image from "next/image";
@@ -13,6 +14,14 @@ import { useUser } from "@/hooks/auth/useUser";
 import logo from "@/images/planetf-.png";
 import Backdrop from "./Backdrop";
 import Notification from "./notifications/Notification";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 type Props = {};
 
@@ -24,6 +33,7 @@ const Navbar = (props: Props) => {
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
+  const popoverContentRef = useRef<HTMLDivElement>(null);
 
   const { data: user } = useUser();
   console.log(user);
@@ -105,20 +115,27 @@ const Navbar = (props: Props) => {
               <div className="bg-red-500 absolute top-0 right-1 w-2 h-2 rounded-full" />
             </button>
 
-            <div
-              className="w-8 h-8 rounded-full flex justify-center items-center relative cursor-pointer"
-              onClick={handleModalClick}
-            >
-              <Image
-                src={
-                  user?.user?.photo ||
-                  "https://e7.pngegg.com/pngimages/84/165/png-clipart-united-states-avatar-organization-information-user-avatar-service-computer-wallpaper-thumbnail.png"
-                }
-                alt=""
-                className="rounded-full"
-                fill={true}
-              />
-            </div>
+            <Popover>
+              <PopoverTrigger asChild>
+                <div className="w-8 h-8 rounded-full flex justify-center items-center relative cursor-pointer">
+                  <Image
+                    src={
+                      user?.user?.photo ||
+                      "https://e7.pngegg.com/pngimages/84/165/png-clipart-united-states-avatar-organization-information-user-avatar-service-computer-wallpaper-thumbnail.png"
+                    }
+                    alt=""
+                    className="rounded-full"
+                    fill={true}
+                  />
+                </div>
+              </PopoverTrigger>
+              <PopoverContent
+                onCloseAutoFocus={() => setShowModal(false)}
+                className="bg-[#164e63] border-none w-56 absolute -right-9 "
+              >
+                <UserModal user={user} setShowModal={setShowModal} />
+              </PopoverContent>
+            </Popover>
           </div>
 
           {showModal && (
@@ -160,7 +177,28 @@ const Navbar = (props: Props) => {
               <AiOutlineBell size={24} className="text-slate-400/100" />
               <div className="bg-red-500 absolute top-0 right-1 w-2 h-2 rounded-full" />
             </div>
-            <div
+            <Popover>
+              <PopoverTrigger asChild>
+                <div className="w-8 h-8 rounded-full flex justify-center items-center relative cursor-pointer">
+                  <Image
+                    src={
+                      user?.user?.photo ||
+                      "https://e7.pngegg.com/pngimages/84/165/png-clipart-united-states-avatar-organization-information-user-avatar-service-computer-wallpaper-thumbnail.png"
+                    }
+                    alt=""
+                    className="rounded-full"
+                    fill={true}
+                  />
+                </div>
+              </PopoverTrigger>
+              <PopoverContent
+                ref={popoverContentRef}
+                className="bg-[#164e63] border-none w-56 absolute -right-9 "
+              >
+                <UserModal user={user} setShowModal={setShowModal} />
+              </PopoverContent>
+            </Popover>
+            {/* <div
               className="w-8 h-8 rounded-full flex justify-center items-center relative cursor-pointer"
               onClick={handleModalClick}
             >
@@ -173,13 +211,13 @@ const Navbar = (props: Props) => {
                 className="rounded-full"
                 fill={true}
               />
-            </div>
+            </div> */}
           </div>
-          {showModal && (
+          {/* {showModal && (
             <div className=" md:hidden absolute right-6 top-14">
               <UserModal setShowModal={setShowModal} user={user} />
             </div>
-          )}
+          )} */}
         </nav>
       </section>
       {showMobileMenu && (

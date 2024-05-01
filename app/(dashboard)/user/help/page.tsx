@@ -14,6 +14,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { ScreenLoader } from "@/components/ScreenLoader";
 
 type Props = {};
 
@@ -25,25 +26,29 @@ export interface Support {
 
 const Help = (props: Props) => {
   const [support, setSupport] = useState<Support[]>();
+  const [loading, setIsLoading] = useState(false);
 
   useEffect(() => {
     const fetchSuport = async () => {
+      setIsLoading(true);
       const response = await axios.get(
         `https://softconnet.com.ng/api/v3/support`
       );
 
-      console.log(response, "resrrs");
-
       if (response?.data?.success === 1) {
         setSupport(response?.data?.data);
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         throw new Error(response?.data?.message);
       }
     };
     fetchSuport();
   }, []);
 
-  console.log(support, "sudyd");
+  if (loading) {
+    return <ScreenLoader />;
+  }
 
   return (
     <div className="w-full grid grid-cols-1 xl:grid-cols-2 gap-7">
