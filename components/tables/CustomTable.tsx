@@ -58,7 +58,7 @@ export function DataTable<TData, TValue>({
 
   return (
     <div className="my-16">
-      <div className="flex flex-col gap-4 lg:flex-row items-center py-4 justify-between">
+      <div className="flex flex-col gap-4 lg:flex-row items-center py-4 lg:justify-between w-full">
         <div className="flex items-center gap-3 w-full">
           <Label>Search:</Label>
           <Input

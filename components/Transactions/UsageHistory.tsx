@@ -5,7 +5,7 @@ import { ScreenLoader } from "../ScreenLoader";
 import { toast } from "react-toastify";
 import { CSVLink } from "react-csv";
 import { DataTable } from "../tables/CustomTable";
-import { allTrnasactionscolumns } from "../tables/TableColumns";
+import { allTrnasactionscolumns, cGWalletTrnasactionscolumns } from "../tables/TableColumns";
 import { getAirtimeTransaction } from "@/query/getAirtimeTransactions";
 import { getCgUsageHistory } from "@/query/getCgUsageHistory";
 
@@ -49,7 +49,7 @@ export const UsageHistory = (props: Props) => {
       <div>
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-0 sm:items-center justify-between">
           <h1 className="bg-[#164e63] w-fit text-white px-5 text-lg font-medium rounded-sm">
-            CG Usage History
+            CG Wallet History
           </h1>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 bg-white shadow-sm transition duration-200 py-2 px-3 rounded-md cursor-pointer text-[#475569]">
@@ -73,7 +73,7 @@ export const UsageHistory = (props: Props) => {
           </div>
         </div>
         <DataTable
-          columns={allTrnasactionscolumns}
+          columns={cGWalletTrnasactionscolumns}
           data={transactionData}
           setDateRange={setDateRange}
           startDate={startDate}

@@ -19,7 +19,7 @@ export const getCgUsageHistory = async (dateFrom: string, dateTo: string) => {
       config.params.date_to = dateTo;
     }
 
-    const response = await axios.get(`${BASE_URL}/cg-usage-history`, config);
+    const response = await axios.get(`${BASE_URL}/cg-transfer-history`, config);
 
     if (response?.data?.success === 1) {
       return response?.data;
