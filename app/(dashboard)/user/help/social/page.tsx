@@ -9,7 +9,9 @@ import axios from "axios";
 import { XIcon } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { FaFacebook } from "react-icons/fa";
+import { FaTiktok, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
 import { MdOutlineArrowRight, MdOutlineEmail } from "react-icons/md";
+import { FcCallback } from "react-icons/fc";
 
 type Props = {};
 
@@ -49,7 +51,7 @@ const SocialHandles = (props: Props) => {
   return (
     <div className="flex flex-col gap-10 pb-16">
       <BackButton />
-      <div className=" rounded-[10px] px-5 py-8 w-full grid grid-cols-1 xl:grid-cols-2 gap-8">
+      <div className=" rounded-[10px]  w-full grid grid-cols-1 xl:grid-cols-2 gap-x-8">
         {support?.map((sup: Support) => (
           <a
             key={sup?.id}
@@ -71,19 +73,19 @@ const SocialHandles = (props: Props) => {
             >
               <div className="flex items-center gap-5">
                 {sup?.name === "support_fb" ? (
-                  <FacebookIcon />
+                  <FaFacebook size={32} color="#1877F2"/>
                 ) : sup?.name === "support_email" ? (
-                  <MdOutlineEmail size={40} color="#1877F2" />
+                  <MdOutlineEmail size={32} color="#1877F2" />
                 ) : sup?.name === "support_whatsapp" ? (
-                  <WhatsappIcon />
+                  <FaWhatsapp size={32} color="#1FAF38" />
                 ) : sup?.name === "support_twitter" ? (
-                  <XIcon />
+                  <FaXTwitter size={32} />
                 ) : sup?.name === "support_tiktok" ? (
-                  <TiktokIcon />
+                  <FaTiktok size={32}/>
                 ) : sup?.name === "support_whatsapp_channel" ? (
-                  <WhatsappIcon />
+                  <FaWhatsapp size={32} color="#1FAF38" />
                 ) : sup?.name === "support_call" ? (
-                  <CallIcon />
+                  <FcCallback size={32}/>
                 ) : (
                   <TiktokIcon />
                 )}
@@ -96,7 +98,7 @@ const SocialHandles = (props: Props) => {
                     : sup?.name === "support_whatsapp"
                     ? "WhatsApp"
                     : sup?.name === "support_twitter"
-                    ? "X"
+                    ? "Twitter"
                     : sup?.name === "support_email"
                     ? "Email"
                     : sup?.name === "support_whatsapp_channel"
