@@ -11,6 +11,7 @@ import React, { useEffect, useState } from "react";
 import { FiRefreshCcw } from "react-icons/fi";
 import { MdDataUsage } from "react-icons/md";
 import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 
 type Props = {};
 
@@ -31,6 +32,21 @@ const CGWallet = (props: Props) => {
         setIsLoading(false);
       }
     };
+    Swal.fire({
+      title: "CG Wallet?",
+      html: `
+        <div>
+          <p>The CG wallet is a wallet where resellers can buy stock in bulk at lower price.It's a way for resellers to get products in bulk and offer them at cheaper rates to people who buy from them.</p>
+        </div>
+      `,
+      imageUrl: "/Animation.gif",
+      imageWidth: 200,
+      imageHeight: 200,
+      confirmButtonText: "Continue",
+      customClass: {
+        confirmButton: "!swal-confirm-button",
+      },
+    });
     fetchCGData();
   }, []);
 
@@ -42,7 +58,6 @@ const CGWallet = (props: Props) => {
     <main>
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-medium text-[#1e293b]">CG Wallet</h2>
-        
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {cGData?.map((data) => (
@@ -58,7 +73,7 @@ const CGWallet = (props: Props) => {
             >
               <div className="flex items-center justify-between" key={data?.id}>
                 <div>
-                  <MdDataUsage  size={30} />
+                  <MdDataUsage size={30} />
                 </div>
                 <div className="flex flex-col">
                   <h4 className="text-3xl font-bold text-right">
