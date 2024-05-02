@@ -121,7 +121,7 @@ const Dashboard = ({ user }: Prop) => {
       </Marquee>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <CustomCard className="">
-          <div className="flex items-center justify-between">
+          <Link href="/user/fundwallet" className="flex items-center justify-between">
             <div>
               <IoWalletOutline size={30} />
             </div>
@@ -133,7 +133,7 @@ const Dashboard = ({ user }: Prop) => {
                 wallet balance
               </p>
             </div>
-          </div>
+          </Link>
         </CustomCard>
         <CustomCard className="">
           <div className="flex items-center justify-between">
@@ -151,7 +151,7 @@ const Dashboard = ({ user }: Prop) => {
           </div>
         </CustomCard>
         <CustomCard className="">
-          <div className="flex items-center justify-between">
+          <Link href="/user/commission/commission-record" className="flex items-center justify-between">
             <div>
               <IoWalletOutline size={30} />
             </div>
@@ -163,12 +163,12 @@ const Dashboard = ({ user }: Prop) => {
                 commission balance
               </p>
             </div>
-          </div>
+          </Link>
         </CustomCard>
 
         <CustomCard className="">
           <Link
-            href="/user/transactions"
+            href="/user/salesreport"
             className="flex items-center justify-between"
           >
             <IoWalletOutline size={30} />
