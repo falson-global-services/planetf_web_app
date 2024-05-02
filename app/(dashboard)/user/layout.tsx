@@ -3,6 +3,8 @@ import { Roboto } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import SubNavs from "@/components/SubNavs";
 import Sidebar from "@/components/Sidebar";
+import { MessagingIcon } from "@/icons/MessagingIcon";
+import { CustomerCare } from "@/components/CustomerCare";
 
 const roboto = Roboto({ subsets: ["latin"], weight: "700" });
 
@@ -23,8 +25,11 @@ export default function RootLayout({
 
         <div className="flex">
           <Sidebar />
-          <div className="pt-10 sm:pt-36 bg-slate-100 w-full md:w-11/12 xl:w-[80%] px-6">
+          <div className=" pt-10 sm:pt-36 bg-slate-100 w-full md:w-11/12 xl:w-[80%] px-6">
             {children}
+            <div className="fixed bottom-8 right-7 ">
+              <CustomerCare />
+            </div>
           </div>
         </div>
       </body>
