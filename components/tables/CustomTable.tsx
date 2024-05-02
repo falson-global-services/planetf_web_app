@@ -63,9 +63,9 @@ export function DataTable<TData, TValue>({
           <Label>Search:</Label>
           <Input
             placeholder=""
-            value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
+            value={(table.getColumn("description")?.getFilterValue() as string) ?? ""}
             onChange={(event) =>
-              table.getColumn("name")?.setFilterValue(event.target.value)
+              table.getColumn("description")?.setFilterValue(event.target.value)
             }
             className="max-w-sm"
           />
