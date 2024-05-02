@@ -95,63 +95,57 @@ const navbarLinks = [
         url: "/user/cgwallet",
         subIcon: <FaArrowRightArrowLeft size={24} />,
       },
-      {
-        id: 4,
-        title: "Sales Report",
-        url: "/user/salesreport",
-        subIcon: <MdReport size={24} />,
-      },
     ],
   },
   {
     id: 2,
     icon: <FaMoneyBillTransfer size={24} className="" />,
-    title: "Bills Payment",
-    url: "/user/payment",
-    arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
-    sublinks: [
-      {
-        id: 1,
-        title: "Buy Airtime",
-        url: "/user/buy-airtime",
-        subIcon: <FaPhoneAlt size={24} className="text-[#c49829]" />,
-      },
-      // { id: 2, title: "Buy Airtime Pin", url: "/user/buy-airtimepin" },
-      {
-        id: 3,
-        title: "Buy Data",
-        url: "/user/buy-data",
-        subIcon: (
-          <IoPhonePortraitOutline size={24} className="text-[#2b2e32]" />
-        ),
-      },
-      // { id: 4, title: "Buy Data Pin", url: "/user/buy-datapin" },
-      {
-        id: 5,
-        title: "Buy TV",
-        url: "/user/buy-tv",
-        subIcon: <IoTvSharp size={24} className="text-[#222c38]" />,
-      },
-      {
-        id: 6,
-        title: "Buy Electricity",
-        url: "/user/buy-electricity",
-        subIcon: <FaRegLightbulb size={24} className="text-[-[#a75551]" />,
-      },
-      // { id: 8, title: "Betting Topup", url: "/user/betting" },
-      {
-        id: 9,
-        title: "Education",
-        url: "/user/result-checker",
-        subIcon: <FaGraduationCap size={24} className="text-[#223487]" />,
-      },
-      {
-        id: 10,
-        title: "Airtime To Cash",
-        url: "/user/airtime-converter",
-        subIcon: <FaArrowRightArrowLeft size={24} />,
-      },
-    ],
+    title: "Products",
+    url: "/user/products",
+    // arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
+    // sublinks: [
+    //   {
+    //     id: 1,
+    //     title: "Buy Airtime",
+    //     url: "/user/buy-airtime",
+    //     subIcon: <FaPhoneAlt size={24} className="text-[#c49829]" />,
+    //   },
+    //   // { id: 2, title: "Buy Airtime Pin", url: "/user/buy-airtimepin" },
+    //   {
+    //     id: 3,
+    //     title: "Buy Data",
+    //     url: "/user/buy-data",
+    //     subIcon: (
+    //       <IoPhonePortraitOutline size={24} className="text-[#2b2e32]" />
+    //     ),
+    //   },
+    //   // { id: 4, title: "Buy Data Pin", url: "/user/buy-datapin" },
+    //   {
+    //     id: 5,
+    //     title: "Buy TV",
+    //     url: "/user/buy-tv",
+    //     subIcon: <IoTvSharp size={24} className="text-[#222c38]" />,
+    //   },
+    //   {
+    //     id: 6,
+    //     title: "Buy Electricity",
+    //     url: "/user/buy-electricity",
+    //     subIcon: <FaRegLightbulb size={24} className="text-[-[#a75551]" />,
+    //   },
+    //   // { id: 8, title: "Betting Topup", url: "/user/betting" },
+    //   {
+    //     id: 9,
+    //     title: "Education",
+    //     url: "/user/result-checker",
+    //     subIcon: <FaGraduationCap size={24} className="text-[#223487]" />,
+    //   },
+    //   {
+    //     id: 10,
+    //     title: "Airtime To Cash",
+    //     url: "/user/airtime-converter",
+    //     subIcon: <FaArrowRightArrowLeft size={24} />,
+    //   },
+    // ],
   },
   {
     id: 3,
@@ -204,6 +198,18 @@ const navbarLinks = [
         title: "Reversed Transactions",
         url: "/user/transactions/reversed-transaction",
         subIcon: <SlGraph size={24} className="" />,
+      },
+      {
+        id: 5,
+        title: "Sales Report",
+        url: "/user/salesreport",
+        subIcon: <MdReport size={24} />,
+      },
+      {
+        id: 6,
+        title: "Statement of Account",
+        url: "/user/account-statement",
+        subIcon: <BiSolidUserAccount size={24}  />,
       },
     ],
   },

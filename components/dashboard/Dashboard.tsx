@@ -19,7 +19,7 @@ type Prop = {
   user: any;
 };
 
-const billPayment = [
+export const billPayment = [
   {
     id: 1,
     title: "Buy Airtime",
@@ -116,7 +116,9 @@ const Dashboard = ({ user }: Prop) => {
 
   return (
     <>
-      <Marquee play pauseOnHover className="cursor-pointer text-2xl">{user?.news}</Marquee>
+      <Marquee play pauseOnHover className="cursor-pointer text-2xl">
+        {user?.news}
+      </Marquee>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <CustomCard className="">
           <div className="flex items-center justify-between">
@@ -181,7 +183,7 @@ const Dashboard = ({ user }: Prop) => {
         </CustomCard>
       </div>
 
-      <div className="grid  sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 ">
+      <div className="grid  sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 ">
         {billPayment?.map((bill) => (
           <CustomCard key={bill?.id} className="bg-white">
             <Link href={bill?.url} className="flex items-center flex-col gap-5">
