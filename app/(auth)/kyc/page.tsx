@@ -121,14 +121,6 @@ const KYC = (props: Props) => {
 
   return (
     <>
-      {/* <div className="px-8 py-5 lg:hidden">
-        <Image
-          src="https://softconnet.com.ng/img/PlanetfLogo.png"
-          alt=""
-          width={80}
-          height={80}
-        />
-      </div> */}
       <div className="flex flex-col lg:flex-row justify-center items-center bg-indigo-50">
         <div className="relative overflow-x-hidden  flex-1 ">
           <div className="relative flex  flex-col justify-between items-center ">
@@ -236,7 +228,10 @@ const KYC = (props: Props) => {
                   >
                     {isPending ? <Spinner /> : "Validate"}
                   </button>
-                  <button onClick={() => router.back()} className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-[#299fbb] text-white rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  w-full px-4 py-3">
+                  <button
+                    onClick={() => router.back()}
+                    className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-[#299fbb] text-white rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  w-full px-4 py-3"
+                  >
                     Back
                   </button>
                 </div>
@@ -278,7 +273,7 @@ const KYC = (props: Props) => {
                 onClick={() => {
                   closeModal();
                   setVerificationData(null);
-                  router.push('/user')
+                  router.push("/user");
                 }}
                 className="h-8 w-full flex items-center justify-center py-2 bg-green-500 rounded-[3px] shadow border border-green-500 text-white text-xs font-medium  "
               >
