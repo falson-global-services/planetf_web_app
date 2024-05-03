@@ -10,7 +10,7 @@ import {
   upgradeToResellerSchema,
 } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
-import React, { useCallback } from "react";
+import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
@@ -24,13 +24,13 @@ const Upgrade = (props: Props) => {
       company_name: "",
       dob: "",
       bvn: "",
-      website: ""
+      website: "",
     },
     mode: "all",
     resolver: yupResolver(upgradeToResellerSchema),
   });
 
-  const {refetch} = useUser()
+  const { refetch } = useUser();
 
   const { mutate: upgrade, isPending } = useUpgradeToReseller();
 
@@ -60,7 +60,7 @@ const Upgrade = (props: Props) => {
             title: "Success",
             text: response?.data?.message,
           });
-          refetch()
+          refetch();
         },
       });
     },
@@ -77,6 +77,24 @@ const Upgrade = (props: Props) => {
     register,
     watch,
   } = form;
+
+  useEffect(() => {
+    Swal.fire({
+      title: "Upgrade?",
+      html: `
+        <div>
+          <p>Upgrade to reseller to enjoy a lot of packages</p>
+        </div>
+      `,
+      imageUrl: "/Animation.gif",
+      imageWidth: 200,
+      imageHeight: 200,
+      confirmButtonText: "Continue",
+      customClass: {
+        confirmButton: "!swal-confirm-button",
+      },
+    });
+  }, []);
 
   return (
     <main className=" min-h-screen rounded-md  w-full ">
@@ -138,7 +156,7 @@ const Upgrade = (props: Props) => {
             <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
               DOB
             </label>
-            
+
             <input
               type="date"
               {...register("dob")}
