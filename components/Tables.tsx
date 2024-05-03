@@ -115,7 +115,6 @@ const Tables: FC<{ transactionData: Transactions[] }> = ({
   };
 
   const handlePdfExport = () => {
-    // Create a component for rendering PDF content
     const PdfDocument = () => (
       <Document>
         <Page size="A4" style={styles.page}>
