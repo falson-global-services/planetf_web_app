@@ -2,20 +2,21 @@
 import React from "react";
 import { ColumnDef } from "@tanstack/react-table";
 import { format } from "date-fns";
-import { MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { jsPDF } from "jspdf";
+import html2canvas from "html2canvas";
+import { toast } from "react-toastify";
 
 type Props = {};
 
 export type Transactions = {
+  name: string;
   id: string;
   amount: number;
   status: string;
@@ -26,6 +27,33 @@ export type Transactions = {
   aft: string;
   created_at: string;
 };
+
+function downloadAsPDF(action: Transactions) {
+  toast.success("downloaded");
+  // var doc = new jsPDF();
+  // doc.text(String(20), 20, `ID: ${String(action.id)}`);
+  // doc.text(String(20), 30, `Name: ${action.name}`);
+  // doc.text(String(20), 40, `Description: ${action.description}`);
+  // doc.text(String(20), 50, `Amount: ₦${Number(action.amount).toFixed(2)}`);
+  // doc.text(
+  //   20,
+  //   60,
+  //   `Date: ${format(new Date(action.created_at), "MMM dd, yyyy HH:mm:ss")}`
+  // );
+  // doc.save("transaction_details.pdf");
+}
+
+function downloadAsImage(action: Transactions) {
+  toast.success("downloaded");
+  // html2canvas(document.querySelector(".transaction-details")).then((canvas) => {
+
+  //   var imgData = canvas.toDataURL("image/png");
+  //   var a = document.createElement("a");
+  //   a.href = imgData;
+  //   a.download = "transaction_details.png";
+  //   a.click();
+  // });
+}
 
 export const allTrnasactionscolumns: ColumnDef<Transactions>[] = [
   {
@@ -113,25 +141,69 @@ export const allTrnasactionscolumns: ColumnDef<Transactions>[] = [
     id: "actions",
     cell: ({ row }) => {
       const action = row.original;
+      console.log(action, "act");
       return (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Open menu</span>
-              <MoreHorizontal className="h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {/* <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(action.id)}
-            >
-              Copy payment ID
-            </DropdownMenuItem> */}
-            <DropdownMenuItem className="text-[#163e63] text-base font-semibold cursor-pointer">
-              View
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="outline">View</Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[600px]">
+            <div className="grid gap-4 py-4">
+              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
+                <h2 className=" block text-base font-medium text-[#163e63]">
+                  ID:{" "}
+                </h2>
+                <span className="text-sm">{action?.id}</span>
+              </div>
+              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
+                <h2 className=" block text-base font-medium text-[#163e63]">
+                  Name:{" "}
+                </h2>
+                <span className="text-sm">{action?.name}</span>
+              </div>
+              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
+                <h2 className=" block text-base font-medium text-[#163e63]">
+                  Description:{" "}
+                </h2>
+                <span className="text-sm">{action?.description}</span>
+              </div>
+              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
+                <h2 className=" block text-base font-medium text-[#163e63]">
+                  Amount:{" "}
+                </h2>
+                <span className="text-sm">
+                  ₦{Number(action?.amount).toFixed(2)}
+                </span>
+              </div>
+              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
+                <h2 className="block text-base font-medium text-[#163e63]">
+                  Date:{" "}
+                </h2>
+                <span className="text-sm">
+                  {format(
+                    new Date(action?.created_at),
+                    "MMM dd, yyyy HH:mm:ss"
+                  )}{" "}
+                </span>
+              </div>
+            </div>
+
+            <DialogFooter className="flex items-center gap-5">
+              <Button
+                className="bg-[#163e63]"
+                onClick={() => downloadAsPDF(action)}
+              >
+                Download as (PDF)
+              </Button>
+              <Button
+                className="hover:bg-[#163e63]"
+                onClick={() => downloadAsImage(action)}
+              >
+                Download as (Image)
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       );
     },
   },
@@ -208,25 +280,62 @@ export const cGWalletTrnasactionscolumns: ColumnDef<Transactions>[] = [
     id: "actions",
     cell: ({ row }) => {
       const action = row.original;
+      console.log(action, "act");
+
       return (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Open menu</span>
-              <MoreHorizontal className="h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {/* <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(action.id)}
-            >
-              Copy payment ID
-            </DropdownMenuItem> */}
-            <DropdownMenuItem className="text-[#163e63] text-base font-semibold cursor-pointer">
-              View
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="outline">View</Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[600px]">
+            <div className="grid gap-4 py-4">
+              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
+                <h2 className=" block text-base font-medium text-[#163e63]">
+                  ID:{" "}
+                </h2>
+                <span className="text-sm">{action?.id}</span>
+              </div>
+              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
+                <h2 className=" block text-base font-medium text-[#163e63]">
+                  Name:{" "}
+                </h2>
+                <span className="text-sm">{action?.name}</span>
+              </div>
+              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
+                <h2 className=" block text-base font-medium text-[#163e63]">
+                  Description:{" "}
+                </h2>
+                <span className="text-sm">{action?.description}</span>
+              </div>
+              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
+                <h2 className=" block text-base font-medium text-[#163e63]">
+                  Amount:{" "}
+                </h2>
+                <span className="text-sm">
+                  ₦{Number(action?.amount).toFixed(2)}
+                </span>
+              </div>
+              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
+                <h2 className="block text-base font-medium text-[#163e63]">
+                  Date:{" "}
+                </h2>
+                <span className="text-sm">
+                  {format(
+                    new Date(action?.created_at),
+                    "MMM dd, yyyy HH:mm:ss"
+                  )}{" "}
+                </span>
+              </div>
+            </div>
+
+            <DialogFooter className="flex items-center gap-5">
+              <Button className="bg-[#163e63]">Download as (PDF)</Button>
+              <Button className="hover:bg-[#163e63]">
+                Download as (Image)
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       );
     },
   },
