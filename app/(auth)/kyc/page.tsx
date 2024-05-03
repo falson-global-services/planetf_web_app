@@ -18,6 +18,7 @@ import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
 import { useUser } from "@/hooks/auth/useUser";
 import { useRouter } from "next/navigation";
 import { ScreenLoader } from "@/components/ScreenLoader";
+import { DropDown } from "@/components/Form/Dropdown";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -40,6 +41,22 @@ const customStyles: Modal.Styles = {
 
 type Props = {};
 
+interface KYCProps {
+  id: number;
+  name: string;
+}
+
+const mode = [
+  {
+    id: 1,
+    name: "BVN",
+  },
+  {
+    id: 2,
+    name: "NIN",
+  },
+];
+
 const KYC = (props: Props) => {
   const form = useForm<BvnFormValues>({
     defaultValues: {
@@ -53,8 +70,8 @@ const KYC = (props: Props) => {
 
   const { openModal, closeModal, isOpen } = useModal();
   const [verificationData, setVerificationData] = useState<any | null>(null);
-  const [verificationMethod, setVerificationMethod] = useState<"BVN" | "NIN">(
-    "BVN"
+  const [verificationMethod, setVerificationMethod] = useState<KYCProps | null>(
+    null
   );
 
   const { mutate: bvn, isPending } = useVerifyBvn();
@@ -89,7 +106,19 @@ const KYC = (props: Props) => {
     formState: { errors },
     handleSubmit,
     register,
+    setValue,
   } = form;
+
+  const handleSelectedData = (selectedValue: string) => {
+    const selectedCategory = mode?.find(
+      (category) => category?.name === selectedValue
+    );
+
+    if (selectedCategory) {
+      setValue("bvn", selectedCategory?.name);
+      setVerificationMethod(selectedCategory);
+    }
+  };
 
   return (
     <>
@@ -154,7 +183,7 @@ const KYC = (props: Props) => {
               </h1>
 
               <form
-                className="mt-10 flex flex-col gap-4 "
+                className="mt-10 flex flex-col gap-6 "
                 onSubmit={handleSubmit(handleVerifyBvn)}
               >
                 <div className="w-full ">
@@ -164,31 +193,19 @@ const KYC = (props: Props) => {
                     value={`${user?.user?.email}`}
                   />
                 </div>
+                <DropDown
+                  options={
+                    mode?.map((category) => ({
+                      key: category?.name,
+                      label: `${category?.name}`,
+                    })) || []
+                  }
+                  placeholder={"----Choose---"}
+                  onSelect={handleSelectedData}
+                  buttonstyle="w-full border !bg-white !rounded-lg  !h-14 text-sm"
+                />
 
-                <div className="flex justify-between gap-4 mt-4">
-                  <div
-                    className={`${
-                      verificationMethod === "BVN"
-                        ? "bg-green-500 text-white"
-                        : "bg-gray-200 text-gray-800"
-                    } py-2 px-4 rounded cursor-pointer`}
-                    onClick={() => setVerificationMethod("BVN")}
-                  >
-                    BVN
-                  </div>
-                  <div
-                    className={`${
-                      verificationMethod === "NIN"
-                        ? "bg-green-500 text-white"
-                        : "bg-gray-200 text-gray-800"
-                    } py-2 px-4 rounded cursor-pointer`}
-                    onClick={() => setVerificationMethod("NIN")}
-                  >
-                    NIN
-                  </div>
-                </div>
-
-                {verificationMethod === "BVN" && (
+                {verificationMethod?.name == "BVN" && (
                   <div className="w-full">
                     <TextInput
                       label="Bvn (₦10)"
@@ -200,7 +217,7 @@ const KYC = (props: Props) => {
                   </div>
                 )}
 
-                {verificationMethod === "NIN" && (
+                {verificationMethod?.name === "NIN" && (
                   <div className="w-full">
                     <TextInput
                       label="NIN (₦65)"
@@ -212,7 +229,7 @@ const KYC = (props: Props) => {
                   </div>
                 )}
 
-                <div className="flex items-center gap-3 mb-4 my-16">
+                <div className="flex items-center gap-3 mb-4">
                   <button
                     type="submit"
                     disabled={isPending}
