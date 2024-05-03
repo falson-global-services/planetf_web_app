@@ -98,14 +98,15 @@ export const VerifyOtpSchema = yup.object().shape({
 
 export const verifyBVNSchema = yup.object().shape({
   email: yup.string(),
-  bvn: yup.string(),
-  // .required("BVN is required")
-  // .test("is-valid-phone", "Not a valid phone number", (bvn) => {
-  //   if (Number(bvn) && bvn.length >= 10 && bvn.length <= 11) {
-  //     return true;
-  //   }
-  //   return false;
-  // }),
+  bvn: yup
+    .string()
+    .required("Number is required")
+    .test("is-valid-phone", "Not a valid number", (bvn) => {
+      if (Number(bvn) && bvn.length >= 10 && bvn.length <= 11) {
+        return true;
+      }
+      return false;
+    }),
   nin: yup.string(),
   // .required("NIN is required")
   // .test("is-valid-phone", "Not a valid phone number", (nin) => {
@@ -386,7 +387,9 @@ export type SigninFormValues = yup.InferType<typeof signInSchema>;
 
 export type ChangePinFormValues = yup.InferType<typeof changePinSchema>;
 
-export type UpgradeToResellerFormValues = yup.InferType<typeof upgradeToResellerSchema>;
+export type UpgradeToResellerFormValues = yup.InferType<
+  typeof upgradeToResellerSchema
+>;
 
 export type ChangePasswordFormValues = yup.InferType<
   typeof changePasswordSchema

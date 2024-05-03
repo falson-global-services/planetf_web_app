@@ -62,7 +62,6 @@ const KYC = (props: Props) => {
     defaultValues: {
       email: "",
       bvn: "",
-      nin: "",
     },
     mode: "all",
     resolver: yupResolver(verifyBVNSchema),
@@ -209,7 +208,7 @@ const KYC = (props: Props) => {
                   <div className="w-full">
                     <TextInput
                       label="Bvn (₦10)"
-                      placeholder=""
+                      placeholder="12345678910"
                       register={register}
                       fieldName={"bvn"}
                       error={errors.bvn}
@@ -221,10 +220,10 @@ const KYC = (props: Props) => {
                   <div className="w-full">
                     <TextInput
                       label="NIN (₦65)"
-                      placeholder=""
+                      placeholder="12345678910"
                       register={register}
-                      fieldName={"nin"}
-                      error={errors.nin}
+                      fieldName={"bvn"}
+                      error={errors.bvn}
                     />
                   </div>
                 )}

@@ -10,14 +10,14 @@ interface ApiResponseType {
   data: any;
 }
 
-export const verifyBvn = async ({ email, bvn, nin }: BvnFormValues) => {
+export const verifyBvn = async ({ email, bvn }: BvnFormValues) => {
   try {
     const response: AxiosResponse<ApiResponseType> = await axios.post(
       `https://softconnet.com.ng/api/kycUpdate`,
       {
         email,
         bvn,
-        nin,
+        // nin,
       }
     );
 

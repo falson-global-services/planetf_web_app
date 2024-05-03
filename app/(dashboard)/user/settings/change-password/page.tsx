@@ -7,6 +7,7 @@ import { useChangePin } from "@/hooks/auth/useChangePin";
 import { OpenEyeIcon } from "@/icons/CloseEye";
 import { ChangePasswordFormValues, changePasswordSchema, changePinSchema, signUpSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useRouter } from "next/navigation";
 import React, { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -15,6 +16,7 @@ import Swal from "sweetalert2";
 type Props = {};
 
 const ChangePassword = (props: Props) => {
+  const router = useRouter()
   const [showText, setShowText] = useState(false);
   const [showConfirmText, setShowConfirmText] = useState(false);
 
@@ -66,10 +68,11 @@ const ChangePassword = (props: Props) => {
             title: "Success",
             text: response?.data?.message,
           });
+          router.push('/login')
         },
       });
     },
-    [changePassword]
+    [changePassword, router]
   );
 
   return (
@@ -80,7 +83,7 @@ const ChangePassword = (props: Props) => {
       />
       <form
         onSubmit={handleSubmit(handleChangePassword)}
-        className="flex flex-col gap-4 w-full md:w-[40%] "
+        className="flex flex-col gap-4 w-full md:w-[40%] pb-10 "
       >
         <div className="flex flex-col">
           <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
