@@ -236,6 +236,9 @@ const KYC = (props: Props) => {
                   >
                     {isPending ? <Spinner /> : "Validate"}
                   </button>
+                  <button onClick={() => router.back()} className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-[#299fbb] text-white rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  w-full px-4 py-3">
+                    Back
+                  </button>
                 </div>
               </form>
             </div>
@@ -275,6 +278,7 @@ const KYC = (props: Props) => {
                 onClick={() => {
                   closeModal();
                   setVerificationData(null);
+                  router.push('/user')
                 }}
                 className="h-8 w-full flex items-center justify-center py-2 bg-green-500 rounded-[3px] shadow border border-green-500 text-white text-xs font-medium  "
               >
