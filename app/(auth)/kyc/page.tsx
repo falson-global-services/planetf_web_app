@@ -95,11 +95,10 @@ const KYC = (props: Props) => {
           toast.success(response?.data?.message);
           setVerificationData(response?.data);
           openModal();
-          router.push("/user");
         },
       });
     },
-    [bvn, openModal, router, user?.user?.email]
+    [bvn, openModal, user?.user?.email]
   );
   const {
     formState: { errors },
@@ -121,7 +120,7 @@ const KYC = (props: Props) => {
 
   return (
     <>
-      <div className="flex flex-col lg:flex-row justify-center items-center bg-indigo-50">
+      <div className="flex flex-col lg:flex-row justify-center items-center ">
         <div className="relative overflow-x-hidden  flex-1 ">
           <div className="relative flex  flex-col justify-between items-center ">
             <div className="">
@@ -168,32 +167,35 @@ const KYC = (props: Props) => {
           <div className="mx-auto my-auto w-[90%] sm:w-[60%] sm:px-8 lg:flex-1 lg:ml-20 lg:w-auto  lg:p-0  ">
             <div className="lg:max-w-md  py-10 ">
               <h1 className=" text-center text-zinc-900 text-base font-bold ">
-                Update your virtual accounts
-                <br />
-                as required by the CBN
+                Your data is secured and is for personal information
+                authentication and account safety.
               </h1>
 
               <form
                 className="mt-10 flex flex-col gap-6 "
                 onSubmit={handleSubmit(handleVerifyBvn)}
               >
-                <div className="w-full ">
+                {/* <div className="w-full ">
                   <ReadOnlyTextInput
                     label="Emaill address:"
                     placeholder=""
                     value={`${user?.user?.email}`}
                   />
-                </div>
+                </div> */}
+                <label className="block text-base capitalize font-semibold leading-6 text-gray-900 mb-2">
+                  Identification method
+                </label>
                 <DropDown
+                  label="ID Type"
                   options={
                     mode?.map((category) => ({
                       key: category?.name,
                       label: `${category?.name}`,
                     })) || []
                   }
-                  placeholder={"----Choose---"}
+                  placeholder={"Select an ID type"}
                   onSelect={handleSelectedData}
-                  buttonstyle="w-full border !bg-white !rounded-lg  !h-14 text-sm"
+                  buttonstyle="w-full border   !h-14 text-sm"
                 />
 
                 {verificationMethod?.name == "BVN" && (
@@ -273,7 +275,7 @@ const KYC = (props: Props) => {
                 onClick={() => {
                   closeModal();
                   setVerificationData(null);
-                  router.push("/user");
+                  router.push("/identity-verify");
                 }}
                 className="h-8 w-full flex items-center justify-center py-2 bg-green-500 rounded-[3px] shadow border border-green-500 text-white text-xs font-medium  "
               >
