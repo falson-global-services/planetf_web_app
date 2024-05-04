@@ -130,7 +130,6 @@ const Tables: FC<{ transactionData: Transactions[] }> = ({
                   "MMM dd, yyyy HH:mm:ss"
                 )}
             </Text>
-            {/* Add other fields as needed */}
           </View>
         </Page>
       </Document>
