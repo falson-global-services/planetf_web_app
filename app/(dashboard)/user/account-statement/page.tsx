@@ -115,7 +115,7 @@ const AccountStatement = (props: Props) => {
             className="border rounded p-2 w-full"
           />
         </div>
-        <CustomButton className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80 mt-10">
+        <CustomButton type="submit" className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80 mt-10">
           {isLoading ? <Spinner /> : "Submit"}
         </CustomButton>
       </form>
