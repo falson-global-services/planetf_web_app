@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import kycImage from "@/images/Group 2.png";
 import rec1 from "@/images/Rectangle 6.png";
 import rec2 from "@/images//Rectangle 7.png";
@@ -9,6 +9,7 @@ import { ScreenLoader } from "@/components/ScreenLoader";
 import { DropDown } from "@/components/Form/Dropdown";
 import { Spinner } from "@/components/Spinner";
 import { useRouter } from "next/navigation";
+import axios from "axios";
 
 type Props = {};
 
@@ -33,6 +34,8 @@ const VerifyIdentity = (props: Props) => {
       (category) => category?.name === selectedValue
     );
   };
+
+ 
 
   return (
     <>

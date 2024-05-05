@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { OpenEyeIcon } from "@/icons/CloseEye";
 import { FormFields, FormTypes } from "@/models";
 import { HTMLInputTypeAttribute, InputHTMLAttributes, useState } from "react";
@@ -65,21 +65,27 @@ export const ReadOnlyTextInput = ({
   placeholder,
   value,
   className,
+  color,
 }: {
   label: string;
   placeholder?: string;
   value?: string;
   className?: string;
+  color?: boolean;
 }) => {
   return (
     <div className="w-full">
-      <label className="block text-base font-medium leading-6 text-gray-900 mb-2">
+      <label
+        className={`block text-base font-medium leading-6 ${
+          color ? "text-[#164e63]" : "text-gray-900"
+        } mb-2`}
+      >
         {label}
       </label>
       <input
         readOnly={true}
-        value={value ?? ''}
-        placeholder={placeholder ?? ''}
+        value={value ?? ""}
+        placeholder={placeholder ?? ""}
         className={`w-full h-14 rounded-lg py-2 px-6  placeholder:text-gray-400 outline-none text-sm sm:leading-6 border cursor-not-allowed ${className}`}
       />
     </div>
