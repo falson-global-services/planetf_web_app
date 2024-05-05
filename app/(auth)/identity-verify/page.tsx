@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import kycImage from "@/images/Group 2.png";
 import rec1 from "@/images/Rectangle 6.png";
 import rec2 from "@/images//Rectangle 7.png";
@@ -10,32 +10,46 @@ import { DropDown } from "@/components/Form/Dropdown";
 import { Spinner } from "@/components/Spinner";
 import { useRouter } from "next/navigation";
 import axios from "axios";
+import { Country, State, City } from "country-state-city";
+import { ICountry, IState, ICity } from "country-state-city";
+import { TextInput } from "@/components/Form/TextInput";
 
 type Props = {};
 
-const mode = [
-  {
-    id: 1,
-    name: "BVN",
-  },
-  {
-    id: 2,
-    name: "NIN",
-  },
-];
+interface StateOption {
+  label: string;
+  value: string;
+}
+
+interface CityOption {
+  label: string;
+  value: string;
+}
 
 const VerifyIdentity = (props: Props) => {
   const router = useRouter();
   const { data: user, isPending: userPending } = useUser();
-  const isPending = false;
+  const [selectedState, setSelectedState] = useState<string>("");
+  const [selectedCity, setSelectedCity] = useState<string>("");
+  const [states, setStates] = useState<StateOption[]>([]);
+  const [cities, setCities] = useState<CityOption[]>([]);
 
-  const handleSelectedData = (selectedValue: string) => {
-    const selectedCategory = mode?.find(
-      (category) => category?.name === selectedValue
-    );
+  const nigeria = State.getStatesOfCountry("NG");
+
+  const allCities = City.getCitiesOfState("NG", selectedState);
+
+  const handleStateChange = (selectedState: string) => {
+    setSelectedState(selectedState);
   };
 
- 
+  const handleCityChange = (selectedCity: string) => {
+    setSelectedCity(selectedCity);
+  };
+
+  const handleSubmitAddress = (e: { preventDefault: () => void; }) => {
+    e.preventDefault()
+    router.push('/user')
+  }
 
   return (
     <>
@@ -90,27 +104,52 @@ const VerifyIdentity = (props: Props) => {
                 authentication and account safety.
               </h1>
 
-              <form className="mt-10 flex flex-col gap-6 ">
+              <form onSubmit={handleSubmitAddress} className="mt-10 flex flex-col gap-6 ">
                 <DropDown
                   label="State"
                   options={
-                    mode?.map((category) => ({
-                      key: category?.name,
+                    nigeria?.map((category) => ({
+                      key: category?.isoCode,
                       label: `${category?.name}`,
                     })) || []
                   }
-                  placeholder={"Select an ID type"}
-                  onSelect={handleSelectedData}
-                  buttonstyle="w-full border   !h-14 text-sm"
+                  placeholder="Select a State"
+                  onSelect={handleStateChange}
                 />
+                {selectedState && (
+                  <DropDown
+                    label="City"
+                    options={
+                      allCities?.map((category) => ({
+                        key: category?.name,
+                        label: `${category?.name}`,
+                      })) || []
+                    }
+                    placeholder="Select a City"
+                    onSelect={handleCityChange}
+                  />
+                )}
+
+                {selectedCity && (
+                  <div className="w-full">
+                    <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+                      Address
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Enter your Address"
+                      className="w-full text-sm border-gray-300 h-14 rounded-lg py-2 pl-6 pr-16 placeholder:text-gray-400 outline-none sm:leading-6 border"
+                    />
+                  </div>
+                )}
 
                 <div className="flex items-center gap-3 mb-4">
                   <button
                     type="submit"
-                    disabled={isPending}
+                    // disabled={isPending}
                     className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-green-500 rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  text-white w-full px-4 py-3"
                   >
-                    {isPending ? <Spinner /> : "Validate"}
+                    {"Submit"}
                   </button>
                   <button
                     onClick={() => router.back()}
