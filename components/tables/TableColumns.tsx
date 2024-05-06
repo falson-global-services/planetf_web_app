@@ -12,6 +12,7 @@ import {
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas";
 import { toast } from "react-toastify";
+import { Receipt } from "../Transactions/Receipt";
 
 type Props = {};
 
@@ -147,62 +148,7 @@ export const allTrnasactionscolumns: ColumnDef<Transactions>[] = [
           <DialogTrigger asChild>
             <Button variant="outline">View</Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[600px]">
-            <div className="grid gap-4 py-4">
-              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-                <h2 className=" block text-base font-medium text-[#163e63]">
-                  ID:{" "}
-                </h2>
-                <span className="text-sm">{action?.id}</span>
-              </div>
-              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-                <h2 className=" block text-base font-medium text-[#163e63]">
-                  Name:{" "}
-                </h2>
-                <span className="text-sm">{action?.name}</span>
-              </div>
-              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-                <h2 className=" block text-base font-medium text-[#163e63]">
-                  Description:{" "}
-                </h2>
-                <span className="text-sm">{action?.description}</span>
-              </div>
-              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-                <h2 className=" block text-base font-medium text-[#163e63]">
-                  Amount:{" "}
-                </h2>
-                <span className="text-sm">
-                  ₦{Number(action?.amount).toFixed(2)}
-                </span>
-              </div>
-              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-                <h2 className="block text-base font-medium text-[#163e63]">
-                  Date:{" "}
-                </h2>
-                <span className="text-sm">
-                  {format(
-                    new Date(action?.created_at),
-                    "MMM dd, yyyy HH:mm:ss"
-                  )}{" "}
-                </span>
-              </div>
-            </div>
-
-            <DialogFooter className="flex items-center gap-5">
-              <Button
-                className="bg-[#163e63]"
-                onClick={() => downloadAsPDF(action)}
-              >
-                Download as (PDF)
-              </Button>
-              <Button
-                className="hover:bg-[#163e63]"
-                onClick={() => downloadAsImage(action)}
-              >
-                Download as (Image)
-              </Button>
-            </DialogFooter>
-          </DialogContent>
+          <Receipt action={action} />
         </Dialog>
       );
     },
@@ -287,54 +233,7 @@ export const cGWalletTrnasactionscolumns: ColumnDef<Transactions>[] = [
           <DialogTrigger asChild>
             <Button variant="outline">View</Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[600px]">
-            <div className="grid gap-4 py-4">
-              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-                <h2 className=" block text-base font-medium text-[#163e63]">
-                  ID:{" "}
-                </h2>
-                <span className="text-sm">{action?.id}</span>
-              </div>
-              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-                <h2 className=" block text-base font-medium text-[#163e63]">
-                  Name:{" "}
-                </h2>
-                <span className="text-sm">{action?.name}</span>
-              </div>
-              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-                <h2 className=" block text-base font-medium text-[#163e63]">
-                  Description:{" "}
-                </h2>
-                <span className="text-sm">{action?.description}</span>
-              </div>
-              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-                <h2 className=" block text-base font-medium text-[#163e63]">
-                  Amount:{" "}
-                </h2>
-                <span className="text-sm">
-                  ₦{Number(action?.amount).toFixed(2)}
-                </span>
-              </div>
-              <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-                <h2 className="block text-base font-medium text-[#163e63]">
-                  Date:{" "}
-                </h2>
-                <span className="text-sm">
-                  {format(
-                    new Date(action?.created_at),
-                    "MMM dd, yyyy HH:mm:ss"
-                  )}{" "}
-                </span>
-              </div>
-            </div>
-
-            <DialogFooter className="flex items-center gap-5">
-              <Button className="bg-[#163e63]">Download as (PDF)</Button>
-              <Button className="hover:bg-[#163e63]">
-                Download as (Image)
-              </Button>
-            </DialogFooter>
-          </DialogContent>
+          <Receipt action={action} />
         </Dialog>
       );
     },
