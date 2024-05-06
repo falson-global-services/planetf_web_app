@@ -26,6 +26,7 @@ import { DateRange } from "react-day-picker";
 import { DatePickerWithRange } from "../DatePickerWithRange";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import { DebouncedInput } from "../ui/DebouncedInput";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -72,7 +73,7 @@ export function DataTable<TData, TValue>({
         </div>
         <div className="flex items-center gap-3 w-full">
           <Label className=" whitespace-nowrap">Filter by:</Label>
-          <div className="w-full">
+          {/* <div className="w-full">
             <DatePicker
               selectsRange={true}
               startDate={startDate}
@@ -83,7 +84,7 @@ export function DataTable<TData, TValue>({
               isClearable={true}
               className="flex h-10 w-full rounded-md border px-3 py-2 text-sm"
             />
-          </div>
+          </div> */}
           {/* <Input
             placeholder="Search..."
             type="date"
