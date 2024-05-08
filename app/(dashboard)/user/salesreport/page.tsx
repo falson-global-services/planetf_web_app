@@ -83,7 +83,7 @@ const SalesReport = (props: Props) => {
     switch (selectedTab) {
       case "daily":
         return (
-          <div className="w-full lg:w-[40%] shadow-lg py-8 px-5 rounded-xl my-5 bg-[#2d5f72] text-white  cursor-pointer flex items-center justify-between">
+          <div className="w-full lg:w-[40%] shadow-lg py-8 px-5 rounded-xl my-5 bg-[#2d5f72] text-white  cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between">
             <label htmlFor="dailyDate" className="text-white">
               Select Date:
             </label>
@@ -92,7 +92,7 @@ const SalesReport = (props: Props) => {
               selected={selectedDate}
               onChange={(date) => handleDateChange(date as Date)}
               dateFormat="yyyy-MM-dd"
-              className="px-5 py-2 text-white bg-[#2d5f72] cursor-pointer outline-none border"
+              className="px-5 py-2 text-white bg-[#2d5f72] cursor-pointer outline-none border w-full"
             />
           </div>
         );
