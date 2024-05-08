@@ -43,7 +43,7 @@ const Report = ({ report, loading }: Props) => {
 
         if (key.endsWith("_amount")) {
           rowsWithAmount.push(
-            <tr key={key} className="w-1/2">
+            <tr key={key} className="">
               <td className="p-2 border border-gray-300">{displayKey}</td>
               <td className="p-2 border border-gray-300">{displayValue}</td>
             </tr>
@@ -77,7 +77,7 @@ const Report = ({ report, loading }: Props) => {
         </div>
       </div>
 
-      <div className="w-full mt-10 flex items-center gap-10">
+      <div className="w-full mt-10 flex flex-col sm:flex-row items-center gap-10">
         <table className="w-full table-auto">
           <thead>
             <tr className="bg-gray-300">
