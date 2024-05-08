@@ -22,37 +22,51 @@ const Report = ({ report, loading }: Props) => {
   }
 
   const renderTableRows = () => {
-    const rows = [];
-  
-    const modifiedKeys = {
-      data_amount: "Data",
+    const rowsWithoutAmount = [];
+    const rowsWithAmount = [];
+
+    const modifiedKeys: { [key: string]: string } = {
+      data_amount: "Data ",
       airtime_amount: "Airtime",
       tv_amount: "TV",
       electricity_amount: "Electricity",
     };
-  
+
     for (const [key, value] of Object.entries(report)) {
       if (key !== "date") {
-        // const displayKey = key.endsWith("_amount") ? modifiedKeys[key] : key;
-        const displayValue = key.endsWith("_amount") ? `₦${value.toFixed(2)}` : value;
-        rows.push(
-          <tr key={key}>
-            <td className="p-2 border border-gray-300">{key}</td>
-            <td className="p-2 border border-gray-300">{displayValue}</td>
-          </tr>
-        );
+        const displayKey = key.endsWith("_amount")
+          ? modifiedKeys[key as keyof typeof modifiedKeys] + " Amount"
+          : key;
+        const displayValue = key.endsWith("_amount")
+          ? `₦${value.toFixed(2)}`
+          : value;
+
+        if (key.endsWith("_amount")) {
+          rowsWithAmount.push(
+            <tr key={key} className="w-1/2">
+              <td className="p-2 border border-gray-300">{displayKey}</td>
+              <td className="p-2 border border-gray-300">{displayValue}</td>
+            </tr>
+          );
+        } else {
+          rowsWithoutAmount.push(
+            <tr key={key}>
+              <td className="p-2 border border-gray-300 capitalize">{displayKey}</td>
+              <td className="p-2 border border-gray-300">{displayValue}</td>
+            </tr>
+          );
+        }
       }
     }
-  
-    return rows;
+
+    return [rowsWithoutAmount, rowsWithAmount];
   };
-  
-  
-  
+
+  const [rowsWithoutAmount, rowsWithAmount] = renderTableRows();
 
   return (
     <div className="p-4">
-      <CustomCard className="bg-[#2d5f72] text-white">
+      <div className="bg-[#2d5f72] text-white shadow-lg py-8 px-5">
         <div className="flex items-center justify-between">
           <div>
             <FaRegCalendarAlt size={30} />
@@ -61,17 +75,29 @@ const Report = ({ report, loading }: Props) => {
             <h4 className="text-3xl font-bold text-right">{report?.date}</h4>
           </div>
         </div>
-      </CustomCard>
+      </div>
 
-      <table className="w-full mt-4 table-auto">
-        <thead>
-          <tr className="bg-gray-300">
-            <th className="text-left p-2 border border-gray-500">Bills</th>
-            <th className="text-left p-2 border border-gray-500">Value</th>
-          </tr>
-        </thead>
-        <tbody>{renderTableRows()}</tbody>
-      </table>
+      <div className="w-full mt-10 flex items-center gap-10">
+        <table className="w-full table-auto">
+          <thead>
+            <tr className="bg-gray-300">
+              <th className="text-left p-2 border border-gray-500">Bills</th>
+              <th className="text-left p-2 border border-gray-500">Value</th>
+            </tr>
+          </thead>
+          <tbody>{rowsWithoutAmount}</tbody>
+        </table>
+
+        <table className="w-full table-auto ">
+          <thead className="">
+            <tr className="bg-gray-300">
+              <th className="text-left p-2 border border-gray-500">Bills</th>
+              <th className="text-left p-2 border border-gray-500">Amount</th>
+            </tr>
+          </thead>
+          <tbody>{rowsWithAmount}</tbody>
+        </table>
+      </div>
     </div>
   );
 };
