@@ -1,16 +1,45 @@
-import React from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import { DialogContent, DialogFooter } from "../ui/dialog";
 import { Button } from "../ui/button";
 import { format } from "date-fns";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
+import { Switch } from "../ui/switch";
+import { formatAmount } from "@/utils/formatNumber";
+import axios from "axios";
+import { BASE_URL } from "@/utils/baseUrl";
+import { Support } from "@/app/(auth)/register/page";
+import { Spinner } from "../Spinner";
+import { toast } from "react-toastify";
 
 type Props = {
   action: any;
 };
 
 export const Receipt = ({ action }: Props) => {
+  const [isSwitchOn, setIsSwitchOn] = useState(true);
+  const [isProductSwitchOn, setIsProductSwitchOn] = useState(true);
+  const [isPdfLoading, setIsPdfLoading] = useState(false);
+  const [isImageLoading, setIsImageLoading] = useState(false);
+  const [support, setSupport] = useState<Support>({ email: "" });
+
+
+  useEffect(() => {
+    const fetchSuport = async () => {
+      const response = await axios.get(`${BASE_URL}/support`);
+
+      if (response?.data?.success === 1) {
+        setSupport(response?.data?.data);
+      } else {
+        throw new Error(response?.data?.message);
+      }
+    };
+    fetchSuport();
+  }, []);
+
   const downloadAsPDF = async () => {
+    setIsPdfLoading(true)
     const doc = new jsPDF();
     const element = document.getElementById("receipt");
     if (element) {
@@ -29,12 +58,16 @@ export const Receipt = ({ action }: Props) => {
         return imgHeight;
       });
       doc.save("receipt.pdf");
+      toast.success("downloaded successfully")
+      setIsPdfLoading(false)
     } else {
-      console.error("Element with id 'receipt' not found.");
+      toast.error("Element with id 'receipt' not found.");
+      setIsPdfLoading(false)
     }
   };
 
   const downloadAsImage = () => {
+    setIsImageLoading(true)
     const element = document.getElementById("receipt");
     if (element) {
       html2canvas(element).then((canvas) => {
@@ -43,71 +76,147 @@ export const Receipt = ({ action }: Props) => {
         link.href = imgData;
         link.download = "receipt.png";
         link.click();
+        toast.success("downloaded successfully")
       });
+      setIsImageLoading(false)
     } else {
-      console.error("Element with id 'receipt' not found.");
+      toast.error("Element with id 'receipt' not found.");
+      setIsImageLoading(false)
     }
   };
 
+  const toggleSwitch = () => {
+    setIsSwitchOn((prev) => !prev);
+  };
+
+  const toggleProductSwitch = () => {
+    setIsProductSwitchOn((prev) => !prev);
+  };
+
   return (
-    <DialogContent className="sm:max-w-[600px]">
-      <div id="receipt" className="grid gap-4 py-4">
-        <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-          <h2 className=" block text-base font-medium text-[#163e63]">
-            Reference:{" "}
-          </h2>
-          <span className="text-sm">{action?.id}</span>
+    <DialogContent className=" sm:max-w-[600px] overflow-y-scroll h-[90vh] scrol my-auto bg-[#f7f7f7] ">
+      <div id="receipt" className="grid gap-4 py-4 rounded-[10px] ">
+        <div className="bg-[#163e63] flex items-center justify-center py-5 text-white">
+          <h1 className="font-medium text-base">Receipt</h1>
         </div>
-        <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-          <h2 className=" block text-base font-medium text-[#163e63]">
-            Status:{" "}
-          </h2>
-          <span
-            className={`text-sm capitalize ${
-              action?.status === "delivered"
-                ? "text-green-600"
-                : action.status === "reversed"
-                ? "text-red-500"
-                : action.status === "successful"
-                ? "text-green-400"
-                : "text-orange-500"
-            }`}
-          >
-            {action?.status}
-          </span>
+        <div className="bg-[#fdfdfd] rounded-[10px] w-full flex items-center justify-center py-4">
+          {action.status === "successful" && (
+            <span className="text-green-400 text-xs">
+              Your Transaction was successful
+            </span>
+          )}
+          {action.status === "delivered" && (
+            <span className="text-green-600 text-xs">
+              Your Transaction has been Delivered
+            </span>
+          )}
+          {action.status === "reversed" && (
+            <span className="text-red-500 text-xs">
+              Your Transaction has been Reversed
+            </span>
+          )}
+          {action.status === "pending" && (
+            <span className="text-orange-500 text-xs">
+              Your Transaction is Still pending
+            </span>
+          )}
         </div>
-        <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-          <h2 className=" block text-base font-medium text-[#163e63]">
-            Name:{" "}
-          </h2>
-          <span className="text-sm">{action?.name}</span>
+
+        <div className="bg-[#fdfdfd] rounded-[10px] px-4">
+          <div className="w-full flex items-center justify-between leading-6 py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">Reference: </h2>
+            <span className="text-xs font-medium text-[#222]">
+              {action?.id}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">Status: </h2>
+            <span
+              className={`text-xs font-medium capitalize ${
+                action?.status === "delivered"
+                  ? "text-green-600"
+                  : action.status === "reversed"
+                  ? "text-red-500"
+                  : action.status === "successful"
+                  ? "text-green-400"
+                  : "text-orange-500"
+              }`}
+            >
+              {action?.status}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">
+              Product Description:
+            </h2>
+            <span className="text-xs font-medium text-[#222]">
+              {action?.description}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className="block text-sm  text-[#7F7F7F]">Order date:</h2>
+            <span className="text-xs font-medium text-[#222]">
+              {format(new Date(action?.created_at), "MMM dd, yyyy HH:mm:ss")}{" "}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">Paid with:</h2>
+            <span className="text-xs font-medium text-[#222]">Wallet</span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">Product Amount</h2>
+            <span className="text-xs font-medium text-[#222]">
+              {" "}
+              {!isProductSwitchOn
+                ? `₦${formatAmount(action?.amount)}`
+                : "****"}{" "}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">Amount paid</h2>
+            <span className="text-xs font-medium text-[#F13535]">
+              {!isSwitchOn ? `₦${formatAmount(action?.amount)}` : "****"}{" "}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">Cashback:</h2>
+            <span className="text-xs font-medium text-[#222]">
+              ₦{action?.cashback ? formatAmount(action?.cashback) : "00.00"}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">Vat:</h2>
+            <span className="text-xs font-medium text-[#222]">
+              ₦{action?.vat ? formatAmount(action?.vat) : "00.00"}
+            </span>
+          </div>
         </div>
-        <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-          <h2 className=" block text-base font-medium text-[#163e63]">
-            Description:{" "}
-          </h2>
-          <span className="text-sm">{action?.description}</span>
+      </div>
+      <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-2">
+          <p className="text-xs text-[#7F7F7F]">Hide amount Paid</p>
+          <Switch onClick={toggleSwitch} checked={isSwitchOn} />
         </div>
-        <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-          <h2 className=" block text-base font-medium text-[#163e63]">
-            Amount:{" "}
-          </h2>
-          <span className="text-sm">₦{Number(action?.amount).toFixed(2)}</span>
-        </div>
-        <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-          <h2 className="block text-base font-medium text-[#163e63]">Date: </h2>
-          <span className="text-sm">
-            {format(new Date(action?.created_at), "MMM dd, yyyy HH:mm:ss")}{" "}
-          </span>
+        <div className="flex flex-col gap-2">
+          <p className="text-xs text-[#7F7F7F]">Hide Product amount</p>
+          <Switch
+            className=" "
+            onClick={toggleProductSwitch}
+            checked={isProductSwitchOn}
+          />
         </div>
       </div>
 
-      <DialogFooter className="flex items-center gap-5">
+      <DialogFooter className="grid sm:grid-cols-3">
         <Button onClick={downloadAsPDF} className="bg-[#163e63]">
-          Download as PDF
+          {isPdfLoading ? <Spinner /> : "Download as PDF"} 
         </Button>
         <Button onClick={downloadAsImage} className="hover:bg-[#163e63]">
-          Download as Image
+          {isImageLoading ? <Spinner /> : "Download as Image"}
+        </Button>
+
+        <Button className="!bg-transparent text-[#222] border">
+          <a href={`mailto:${support?.email}`}>Report</a>
         </Button>
       </DialogFooter>
     </DialogContent>

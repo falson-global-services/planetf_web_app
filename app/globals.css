@@ -73,6 +73,19 @@
   body {
     @apply bg-background text-foreground;
   }
+  
+  .scrol::-webkit-scrollbar {
+    width: 1px;
+    height: 2px;
+  }
+  
+  .scrol::-webkit-scrollbar-thumb {
+    background: darkgrey;
+  }
+  
+  .scrol::-webkit-scrollbar-thumb:hover {
+    background: #942838;
+  }
 }
 
 .swal-confirm-button{
