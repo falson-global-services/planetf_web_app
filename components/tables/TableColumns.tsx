@@ -199,13 +199,13 @@ export const cGWalletTrnasactionscolumns: ColumnDef<Transactions>[] = [
       const status: string = row.getValue("status");
       return (
         <div
-          className={`bg-white shadow px-4 py-2 rounded-md ${
+          className={`bg-white shadow px-4 py-2 capitalize font-semibold rounded-md ${
             status == "pending"
               ? "text-orange-500"
               : status == "reversed"
               ? "text-red-500"
               : status == "delivered"
-              ? " text-green-600 capitalize font-semibold"
+              ? " text-green-600  "
               : "text-green-400"
           }`}
         >

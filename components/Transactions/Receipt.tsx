@@ -53,8 +53,28 @@ export const Receipt = ({ action }: Props) => {
     <DialogContent className="sm:max-w-[600px]">
       <div id="receipt" className="grid gap-4 py-4">
         <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
-          <h2 className=" block text-base font-medium text-[#163e63]">ID: </h2>
+          <h2 className=" block text-base font-medium text-[#163e63]">
+            Reference:{" "}
+          </h2>
           <span className="text-sm">{action?.id}</span>
+        </div>
+        <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
+          <h2 className=" block text-base font-medium text-[#163e63]">
+            Status:{" "}
+          </h2>
+          <span
+            className={`text-sm capitalize ${
+              action?.status === "delivered"
+                ? "text-green-600"
+                : action.status === "reversed"
+                ? "text-red-500"
+                : action.status === "successful"
+                ? "text-green-400"
+                : "text-orange-500"
+            }`}
+          >
+            {action?.status}
+          </span>
         </div>
         <div className="w-full flex items-center justify-between leading-6 border-b border-b-gray-500  py-3 px-2">
           <h2 className=" block text-base font-medium text-[#163e63]">
