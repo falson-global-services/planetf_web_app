@@ -10,7 +10,6 @@ import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import clsx from "clsx";
 import { OpenEyeIcon } from "@/icons/CloseEye";
 import logo from "@/images/planetf-.png";
 import authImg from "@/images/planet.jpeg";
@@ -28,7 +27,6 @@ const Register = () => {
   const [showConfirmText, setShowConfirmText] = useState(false);
 
   const [support, setSupport] = useState<Support>({ email: "" });
-
 
   useEffect(() => {
     const fetchSuport = async () => {
@@ -59,7 +57,7 @@ const Register = () => {
       password: "",
       confirmPassword: "",
       referral: "",
-      fullName: ""
+      fullName: "",
     },
     mode: "all",
     resolver: yupResolver(signUpSchema),
