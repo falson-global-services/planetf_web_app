@@ -226,21 +226,16 @@ const navbarLinks = [
     icon: <FiSidebar size={24} />,
     title: "Refer and Earn",
     url: "/user/refer",
-    arrowIcon: <IoIosArrowDown />,
-    sublinks: [
-      // {
-      //   id: 1,
-      //   title: "Promo Code",
-      //   url: "/user/promo-code",
-      //   subIcon: <FaBarcode size={24} className="" />,
-      // },
-      // {
-      //   id: 3,
-      //   title: "KYC",
-      //   url: "/kyc",
-      //   subIcon: <MdVerified size={24} className="" />,
-      // },
-    ],
+    // arrowIcon: <IoIosArrowDown />,
+    // sublinks: [
+    //   {
+    //     id: 1,
+    //     title: "Promo Code",
+    //     url: "/user/promo-code",
+    //     subIcon: <FaBarcode size={24} className="" />,
+    //   },
+      
+    // ],
   },
   {
     id: 12,

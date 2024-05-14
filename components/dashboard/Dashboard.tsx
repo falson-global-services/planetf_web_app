@@ -136,7 +136,7 @@ const Dashboard = ({ user }: Prop) => {
           </Link>
         </CustomCard>
         <CustomCard className="">
-          <div className="flex items-center justify-between">
+          <Link href="/user/refer" className="flex items-center justify-between">
             <div>
               <IoWalletOutline size={30} />
             </div>
@@ -148,7 +148,7 @@ const Dashboard = ({ user }: Prop) => {
                 bonus balance
               </p>
             </div>
-          </div>
+          </Link>
         </CustomCard>
         <CustomCard className="">
           <Link href="/user/commission/commission-record" className="flex items-center justify-between">
