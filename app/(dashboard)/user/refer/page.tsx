@@ -14,7 +14,7 @@ type Props = {};
 const Refer = (props: Props) => {
   const { data: user } = useUser();
 
-  console.log(user, "s");
+  console.log(user?.user?.user_name, "s");
 
   const formatCurrency = (value: any) => {
     const parsedValue = Number(value);
@@ -52,11 +52,11 @@ const Refer = (props: Props) => {
         </p>
       </div>
       <div className="">
-        <ReadOnlyTextInput label="Link" value="https://" />
+        <ReadOnlyTextInput label="Link" value="https://planetf.vercel.app" />
       </div>
 
       <div className="">
-        <ReadOnlyTextInput label="Referral Code" value="https://" />
+        <ReadOnlyTextInput label="Referral Code" value={`${user?.user?.user_name}`} />
       </div>
     </main>
   );
