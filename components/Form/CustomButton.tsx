@@ -21,7 +21,7 @@ const CustomButton = ({
       type={type}
       className={clsx(
         {
-          "flex items-center h-12 w-full text-white bg-theme-green rounded-lg duration-300 border justify-center":
+          "flex items-center h-12 w-full text-white bg-[#2d5f72] rounded-lg duration-300 border justify-center":
             true,
           "opacity-70 cursor-not-allowed": isPending || disabled,
         },
