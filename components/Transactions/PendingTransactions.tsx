@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { FiFileText } from "react-icons/fi";
-import Tables from "../Tables";
+import Tables from "../AllTables";
 import { ScreenLoader } from "../ScreenLoader";
 import { toast } from "react-toastify";
 import { CSVLink } from "react-csv";

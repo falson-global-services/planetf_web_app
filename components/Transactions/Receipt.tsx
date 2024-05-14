@@ -24,7 +24,6 @@ export const Receipt = ({ action }: Props) => {
   const [isImageLoading, setIsImageLoading] = useState(false);
   const [support, setSupport] = useState<Support>({ email: "" });
 
-
   useEffect(() => {
     const fetchSuport = async () => {
       const response = await axios.get(`${BASE_URL}/support`);
@@ -39,7 +38,7 @@ export const Receipt = ({ action }: Props) => {
   }, []);
 
   const downloadAsPDF = async () => {
-    setIsPdfLoading(true)
+    setIsPdfLoading(true);
     const doc = new jsPDF();
     const element = document.getElementById("receipt");
     if (element) {
@@ -58,16 +57,16 @@ export const Receipt = ({ action }: Props) => {
         return imgHeight;
       });
       doc.save("receipt.pdf");
-      toast.success("downloaded successfully")
-      setIsPdfLoading(false)
+      toast.success("downloaded successfully");
+      setIsPdfLoading(false);
     } else {
       toast.error("Element with id 'receipt' not found.");
-      setIsPdfLoading(false)
+      setIsPdfLoading(false);
     }
   };
 
   const downloadAsImage = () => {
-    setIsImageLoading(true)
+    setIsImageLoading(true);
     const element = document.getElementById("receipt");
     if (element) {
       html2canvas(element).then((canvas) => {
@@ -76,12 +75,12 @@ export const Receipt = ({ action }: Props) => {
         link.href = imgData;
         link.download = "receipt.png";
         link.click();
-        toast.success("downloaded successfully")
+        toast.success("downloaded successfully");
       });
-      setIsImageLoading(false)
+      setIsImageLoading(false);
     } else {
       toast.error("Element with id 'receipt' not found.");
-      setIsImageLoading(false)
+      setIsImageLoading(false);
     }
   };
 
@@ -124,15 +123,15 @@ export const Receipt = ({ action }: Props) => {
 
         <div className="bg-[#fdfdfd] rounded-[10px] px-4">
           <div className="w-full flex items-center justify-between leading-6 py-3 px-2">
-            <h2 className=" block text-sm  text-[#7F7F7F]">Reference: </h2>
-            <span className="text-xs font-medium text-[#222]">
-              {action?.id}
+            <h2 className=" text-sm  text-[#7F7F7F]">Reference: </h2>
+            <span className="max-w-[400px] text-right text-xs font-medium text-[#222]">
+              {action?.ref}
             </span>
           </div>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className=" block text-sm  text-[#7F7F7F]">Status: </h2>
             <span
-              className={`text-xs font-medium capitalize ${
+              className={`text-xs max-w-[400px] text-right font-medium capitalize ${
                 action?.status === "delivered"
                   ? "text-green-600"
                   : action.status === "reversed"
@@ -146,47 +145,52 @@ export const Receipt = ({ action }: Props) => {
             </span>
           </div>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
-            <h2 className=" block text-sm  text-[#7F7F7F]">
+            <h2 className="  text-sm  text-[#7F7F7F]">
               Product Description:
             </h2>
-            <span className="text-xs font-medium text-[#222]">
+            <span className="max-w-[400px] text-right text-xs font-medium text-[#222]">
               {action?.description}
             </span>
           </div>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className="block text-sm  text-[#7F7F7F]">Order date:</h2>
-            <span className="text-xs font-medium text-[#222]">
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
               {format(new Date(action?.created_at), "MMM dd, yyyy HH:mm:ss")}{" "}
             </span>
           </div>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className=" block text-sm  text-[#7F7F7F]">Paid with:</h2>
-            <span className="text-xs font-medium text-[#222]">Wallet</span>
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">Wallet</span>
           </div>
-          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
-            <h2 className=" block text-sm  text-[#7F7F7F]">Product Amount</h2>
-            <span className="text-xs font-medium text-[#222]">
-              {" "}
-              {!isProductSwitchOn
-                ? `₦${formatAmount(action?.amount)}`
-                : "****"}{" "}
-            </span>
-          </div>
-          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
-            <h2 className=" block text-sm  text-[#7F7F7F]">Amount paid</h2>
-            <span className="text-xs font-medium text-[#F13535]">
-              {!isSwitchOn ? `₦${formatAmount(action?.amount)}` : "****"}{" "}
-            </span>
-          </div>
+          {!isProductSwitchOn && (
+            <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+              <h2 className=" block text-sm  text-[#7F7F7F]">Product Amount</h2>
+              <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+                {" "}
+                {!isProductSwitchOn
+                  ? `₦${formatAmount(action?.amount)}`
+                  : "****"}{" "}
+              </span>
+            </div>
+          )}
+          {!isSwitchOn && (
+            <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+              <h2 className=" block text-sm  text-[#7F7F7F]">Amount paid</h2>
+              <span className="text-xs max-w-[400px] text-right font-medium text-[#F13535]">
+                {!isSwitchOn ? `₦${formatAmount(action?.amount)}` : "****"}{" "}
+              </span>
+            </div>
+          )}
+
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className=" block text-sm  text-[#7F7F7F]">Cashback:</h2>
-            <span className="text-xs font-medium text-[#222]">
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
               ₦{action?.cashback ? formatAmount(action?.cashback) : "00.00"}
             </span>
           </div>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className=" block text-sm  text-[#7F7F7F]">Vat:</h2>
-            <span className="text-xs font-medium text-[#222]">
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
               ₦{action?.vat ? formatAmount(action?.vat) : "00.00"}
             </span>
           </div>
@@ -209,7 +213,7 @@ export const Receipt = ({ action }: Props) => {
 
       <DialogFooter className="grid sm:grid-cols-3">
         <Button onClick={downloadAsPDF} className="bg-[#163e63]">
-          {isPdfLoading ? <Spinner /> : "Download as PDF"} 
+          {isPdfLoading ? <Spinner /> : "Download as PDF"}
         </Button>
         <Button onClick={downloadAsImage} className="hover:bg-[#163e63]">
           {isImageLoading ? <Spinner /> : "Download as Image"}
