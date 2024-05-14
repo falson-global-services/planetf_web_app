@@ -241,33 +241,22 @@ const navbarLinks = [
     url: "/user/upgrade",
     // arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
   },
-  // {
-  //   id: 9,
-  //   icon: <BsInbox size={24} className="-ml-3 xl:ml-0" />,
-  //   title: "Statement of Account",
-  //   // url: "/user/upgrade",
-  //   // arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
-  // },
+ 
   {
     id: 6,
     icon: <FiSidebar size={24} className="-ml-3 xl:ml-0" />,
     title: "Refer and Earn",
     url: "/user/refer",
-    arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
-    sublinks: [
-      // {
-      //   id: 1,
-      //   title: "Promo Code",
-      //   url: "/user/promo-code",
-      //   subIcon: <FaBarcode size={24} className="-ml-3 xl:ml-0" />,
-      // },
-      // {
-      //   id: 3,
-      //   title: "KYC",
-      //   url: "/kyc",
-      //   subIcon: <MdVerified size={24} className="-ml-3 xl:ml-0" />,
-      // },
-    ],
+    // arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
+    // sublinks: [
+    //   {
+    //     id: 1,
+    //     title: "Promo Code",
+    //     url: "/user/promo-code",
+    //     subIcon: <FaBarcode size={24} className="-ml-3 xl:ml-0" />,
+    //   },
+     
+    // ],
   },
   {
     id: 12,
@@ -300,12 +289,12 @@ const navbarLinks = [
         url: "/user/settings/change-transaction-pin",
         subIcon: <MdLockReset size={24} className="-ml-3 xl:ml-0" />,
       },
-      // {
-      //   id: 4,
-      //   title: "2FA Security",
-      //   url: "/user/settings/security",
-      //   subIcon: <MdSecurity size={24} className="-ml-3 xl:ml-0" />,
-      // },
+      {
+        id: 4,
+        title: "2FA Security",
+        url: "/user/settings/security",
+        subIcon: <MdSecurity size={24} className="-ml-3 xl:ml-0" />,
+      },
     ],
   },
 ];
