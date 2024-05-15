@@ -1,13 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { FiFileText } from "react-icons/fi";
-import Tables from "../AllTables";
 import { ScreenLoader } from "../ScreenLoader";
 import { toast } from "react-toastify";
 import { CSVLink } from "react-csv";
-import { DataTable } from "../tables/CustomTable";
-import { allTrnasactionscolumns } from "../tables/TableColumns";
 import { getPendingTransaction } from "@/query/getPendingTransactions";
+import { AllTables } from "../tables/AllTables";
 
 type Props = {};
 
@@ -48,7 +46,7 @@ const PendingTransactions = (props: Props) => {
     <section className=" py-5 px-5 my-10">
       <div>
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-0 sm:items-center justify-between">
-          <h1 className="bg-[#164e63] w-fit text-white px-5 text-lg font-medium rounded-sm">
+          <h1 className="bg-[#164e63] w-fit text-white px-5 py-2 text-lg font-medium rounded-sm">
             PendingTransactions
           </h1>
           <div className="flex items-center gap-3">
@@ -72,12 +70,11 @@ const PendingTransactions = (props: Props) => {
             </div>
           </div>
         </div>
-        <DataTable
-          columns={allTrnasactionscolumns}
-          data={transactionData}
+        <AllTables
           setDateRange={setDateRange}
           startDate={startDate}
           endDate={endDate}
+          data={transactionData}
         />
       </div>
     </section>

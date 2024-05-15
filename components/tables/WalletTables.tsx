@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Label } from "./ui/label";
-import { Input } from "./ui/input";
+import { Label } from "../ui/label";
+import { Input } from "../ui/input";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { Pagination } from "./Form/Pagination";
-import { Dialog, DialogTrigger } from "./ui/dialog";
-import { Button } from "./ui/button";
-import { Receipt } from "./Transactions/Receipt";
+import { Pagination } from "../Form/Pagination";
+import { Dialog, DialogTrigger } from "../ui/dialog";
+import { Button } from "../ui/button";
+import { Receipt } from "../Transactions/Receipt";
 import { Transactions } from "@/types/transaction";
 import { formatAmount } from "@/utils/formatNumber";
 import { format } from "date-fns";
@@ -18,7 +18,7 @@ type Props = {
   data: any;
 };
 
-export const AllTables = ({
+export const WalletTables = ({
   setDateRange,
   startDate,
   endDate,
@@ -146,17 +146,17 @@ export const AllTables = ({
                     </td>
                     <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
                       <p className="text-[#163e63]">
-                        ₦{formatAmount(userItem?.amount)}
+                        {userItem?.amount}GB
                       </p>
                     </td>
                     <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
                       <p className="text-[#163e63]">
-                        ₦{formatAmount(userItem?.i_wallet)}
+                         {userItem?.i_wallet}GB
                       </p>
                     </td>
                     <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
                       <p className="text-[#163e63]">
-                        ₦{formatAmount(userItem?.f_wallet)}
+                      {userItem?.f_wallet}GB
                       </p>
                     </td>
                     <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
@@ -203,7 +203,7 @@ export const AllTables = ({
           />
         </div>
       ) : (
-        <p>No data</p>
+        <p  className=" text-[#163e63] h-[50vh] text-xl font-semibold flex flex-col justify-center text-center capitalize">No data available</p>
       )}
     </div>
   );

@@ -4,10 +4,8 @@ import { FiFileText } from "react-icons/fi";
 import { ScreenLoader } from "../ScreenLoader";
 import { toast } from "react-toastify";
 import { CSVLink } from "react-csv";
-import { DataTable } from "../tables/CustomTable";
-import { allTrnasactionscolumns, cGWalletTrnasactionscolumns } from "../tables/TableColumns";
-import { getAirtimeTransaction } from "@/query/getAirtimeTransactions";
 import { getCgUsageHistory } from "@/query/getCgUsageHistory";
+import { WalletTables } from "../tables/WalletTables";
 
 type Props = {};
 
@@ -72,12 +70,11 @@ export const UsageHistory = (props: Props) => {
             </div>
           </div>
         </div>
-        <DataTable
-          columns={cGWalletTrnasactionscolumns}
-          data={transactionData}
+        <WalletTables
           setDateRange={setDateRange}
           startDate={startDate}
           endDate={endDate}
+          data={transactionData}
         />
       </div>
     </section>

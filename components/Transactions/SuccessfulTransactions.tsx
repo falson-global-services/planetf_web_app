@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { FiFileText } from "react-icons/fi";
-import  { AllTables } from "../AllTables";
+import  { AllTables } from "../tables/AllTables";
 import { ScreenLoader } from "../ScreenLoader";
 import { getTransaction } from "@/query/getTransactions";
 import { toast } from "react-toastify";
@@ -52,7 +52,7 @@ const SuccessfulTransactions = (props: Props) => {
     <section className=" py-5 px-5 my-10">
       <div>
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-0 sm:items-center justify-between">
-          <h1 className="bg-[#164e63] w-fit text-white px-5 py-4 text-lg font-medium rounded-sm">
+          <h1 className="bg-[#164e63] w-fit text-white px-5 py-2 text-lg font-medium rounded-sm">
             SuccessfulTransactions
           </h1>
           <div className="flex items-center gap-3">

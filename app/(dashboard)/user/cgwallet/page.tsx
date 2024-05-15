@@ -2,7 +2,6 @@
 
 import CustomCard from "@/components/CustomCard";
 import { ScreenLoader } from "@/components/ScreenLoader";
-import Transactions from "@/components/Transactions/Transactions";
 import { UsageHistory } from "@/components/Transactions/UsageHistory";
 import { getCGs } from "@/query/getCGs";
 import { CGwallets } from "@/types/cg";

@@ -1,13 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { FiFileText } from "react-icons/fi";
-import Tables from "../AllTables";
 import { ScreenLoader } from "../ScreenLoader";
 import { toast } from "react-toastify";
 import { CSVLink } from "react-csv";
-import { DataTable } from "../tables/CustomTable";
-import { allTrnasactionscolumns } from "../tables/TableColumns";
 import { getReversedTransaction } from "@/query/getReversedTransactions";
+import { AllTables } from "../tables/AllTables";
 
 type Props = {};
 
@@ -72,12 +70,11 @@ const ReverseTransaction = (props: Props) => {
             </div>
           </div>
         </div>
-        <DataTable
-          columns={allTrnasactionscolumns}
-          data={transactionData}
+        <AllTables
           setDateRange={setDateRange}
           startDate={startDate}
           endDate={endDate}
+          data={transactionData}
         />
       </div>
     </section>
