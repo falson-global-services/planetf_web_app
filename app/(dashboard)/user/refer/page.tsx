@@ -110,7 +110,7 @@ const Refer = (props: Props) => {
               );
             })} */}
           </section>
-          <Link href="/refer/history" className="flex items-center gap-2">
+          <Link href="/user/refer/history" className="flex items-center gap-2">
             <p>View History</p>
             <ArrowRight />
           </Link>
