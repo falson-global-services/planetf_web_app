@@ -10,6 +10,7 @@ import { Receipt } from "../Transactions/Receipt";
 import { Transactions } from "@/types/transaction";
 import { formatAmount } from "@/utils/formatNumber";
 import { format } from "date-fns";
+import { WalletReceipt } from "../Transactions/WalletReceipt";
 
 type Props = {
   setDateRange: (dateRange: [string, string]) => void;
@@ -188,7 +189,7 @@ export const WalletTables = ({
                         <DialogTrigger asChild>
                           <Button variant="outline">View</Button>
                         </DialogTrigger>
-                        <Receipt action={userItem} />
+                        <WalletReceipt action={userItem} />
                       </Dialog>
                     </td>
                   </tr>

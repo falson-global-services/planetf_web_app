@@ -1,0 +1,211 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import { DialogContent, DialogFooter } from "../ui/dialog";
+import { Button } from "../ui/button";
+import { format } from "date-fns";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
+import { Switch } from "../ui/switch";
+import { formatAmount } from "@/utils/formatNumber";
+import axios from "axios";
+import { BASE_URL } from "@/utils/baseUrl";
+import { Support } from "@/app/(auth)/register/page";
+import { Spinner } from "../Spinner";
+import { toast } from "react-toastify";
+
+type Props = {
+  action: any;
+};
+
+export const WalletReceipt = ({ action }: Props) => {
+  const [isPdfLoading, setIsPdfLoading] = useState(false);
+  const [isImageLoading, setIsImageLoading] = useState(false);
+  const [support, setSupport] = useState<Support>({ email: "" });
+
+  useEffect(() => {
+    const fetchSuport = async () => {
+      const response = await axios.get(`${BASE_URL}/support`);
+
+      if (response?.data?.success === 1) {
+        setSupport(response?.data?.data);
+      } else {
+        throw new Error(response?.data?.message);
+      }
+    };
+    fetchSuport();
+  }, []);
+
+  const downloadAsPDF = async () => {
+    setIsPdfLoading(true);
+    const doc = new jsPDF();
+    const element = document.getElementById("receipt");
+    if (element) {
+      const imgData = await html2canvas(element).then((canvas) => {
+        const imgWidth = 210;
+        const pageHeight = 295;
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+        doc.addImage(
+          canvas.toDataURL("image/png"),
+          "PNG",
+          0,
+          0,
+          imgWidth,
+          imgHeight
+        );
+        return imgHeight;
+      });
+      doc.save("receipt.pdf");
+      toast.success("downloaded successfully");
+      setIsPdfLoading(false);
+    } else {
+      toast.error("Element with id 'receipt' not found.");
+      setIsPdfLoading(false);
+    }
+  };
+
+  const downloadAsImage = () => {
+    setIsImageLoading(true);
+    const element = document.getElementById("receipt");
+    if (element) {
+      html2canvas(element).then((canvas) => {
+        const imgData = canvas.toDataURL("image/png");
+        const link = document.createElement("a");
+        link.href = imgData;
+        link.download = "receipt.png";
+        link.click();
+        toast.success("downloaded successfully");
+      });
+      setIsImageLoading(false);
+    } else {
+      toast.error("Element with id 'receipt' not found.");
+      setIsImageLoading(false);
+    }
+  };
+
+  console.log(action, "act");
+  
+
+  return (
+    <DialogContent className=" sm:max-w-[600px] overflow-y-scroll h-[90vh] scrol my-auto bg-[#f7f7f7] ">
+      <div id="receipt" className="grid gap-4 py-4 rounded-[10px] ">
+        <div className="bg-[#163e63] flex items-center justify-center py-5 text-white">
+          <h1 className="font-medium text-base">Receipt</h1>
+        </div>
+        <div className="bg-[#fdfdfd] rounded-[10px] w-full flex items-center justify-center py-4">
+          {action.status === "successful" && (
+            <span className="text-green-400 text-xs">
+              Your Transaction was successful
+            </span>
+          )}
+          {action.status === "delivered" && (
+            <span className="text-green-600 text-xs">
+              Your Transaction has been Delivered
+            </span>
+          )}
+          {action.status === "reversed" && (
+            <span className="text-red-500 text-xs">
+              Your Transaction has been Reversed
+            </span>
+          )}
+          {action.status === "pending" && (
+            <span className="text-orange-500 text-xs">
+              Your Transaction is Still pending
+            </span>
+          )}
+        </div>
+
+        <div className="bg-[#fdfdfd] rounded-[10px] px-4">
+          <div className="w-full flex items-center justify-between leading-6 py-3 px-2">
+            <h2 className=" text-sm  text-[#7F7F7F]">Reference: </h2>
+            <span className="max-w-[400px] text-right text-xs font-medium text-[#222]">
+              {action?.ref}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">Status: </h2>
+            <span
+              className={`text-xs max-w-[400px] text-right font-medium capitalize ${
+                action?.status === "delivered"
+                  ? "text-green-600"
+                  : action.status === "reversed"
+                  ? "text-red-500"
+                  : action.status === "successful"
+                  ? "text-green-400"
+                  : "text-orange-500"
+              }`}
+            >
+              {action?.status}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className="  text-sm  text-[#7F7F7F]">Description:</h2>
+            <span className="max-w-[400px] text-right text-xs font-medium text-[#222]">
+              {action?.description}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className="block text-sm  text-[#7F7F7F]">Order date:</h2>
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+              {format(new Date(action?.created_at), "MMM dd, yyyy HH:mm:ss")}{" "}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">account Nō:</h2>
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+             {action?.user_name}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">Fund with:</h2>
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+              Wallet
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">
+              Amount Transferred
+            </h2>
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+              {action?.amount}GB
+            </span>
+          </div>
+
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">
+            Amount Credited
+            </h2>
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+              {action?.amount}GB
+            </span>
+          </div>
+
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">Service Charge:</h2>
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+              ₦{action?.cashback ? formatAmount(action?.cashback) : "00.00"}
+            </span>
+          </div>
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">Vat:</h2>
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+              ₦{action?.vat ? formatAmount(action?.vat) : "00.00"}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <DialogFooter className="grid sm:grid-cols-3">
+        <Button onClick={downloadAsPDF} className="bg-[#163e63]">
+          {isPdfLoading ? <Spinner /> : "Download as PDF"}
+        </Button>
+        <Button onClick={downloadAsImage} className="hover:bg-[#163e63]">
+          {isImageLoading ? <Spinner /> : "Download as Image"}
+        </Button>
+
+        <Button className="!bg-transparent text-[#222] border">
+          <a href={`mailto:${support?.email}`}>Report</a>
+        </Button>
+      </DialogFooter>
+    </DialogContent>
+  );
+};
