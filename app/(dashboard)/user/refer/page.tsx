@@ -17,13 +17,19 @@ import avatar from "@/images/avatar.png";
 import { CopyIcon, NairaIcon, UploadIcon, UserIcon } from "@/icons/ReferIcons";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import Swal from "sweetalert2";
+import "swiper/css";
+import "swiper/css/bundle";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
 
 type Props = {};
 
 const Refer = (props: Props) => {
   const { data: user, isPending } = useUser();
 
-  console.log(user?.user?.user_name, "s");
+  const banner = user?.others?.banner;
+
+  console.log(user?.others?.banner, "s");
 
   const formatCurrency = (value: any) => {
     const parsedValue = Number(value);
@@ -131,7 +137,9 @@ const Refer = (props: Props) => {
         hover
         className="flex flex-col gap-5 bg-[#FDFDFD] !text-[#000000CC] "
       >
-        <h2 className="text-center text-base sm:text-2xl font-semibold">How to Earn</h2>
+        <h2 className="text-center text-base sm:text-2xl font-semibold">
+          How to Earn
+        </h2>
 
         <div className="grid grid-cols-5 items-center">
           <div className="flex flex-col gap-2 sm:items-center">
@@ -141,17 +149,60 @@ const Refer = (props: Props) => {
           <div className="border-2 border-dashed border-[#000] w-8 sm:max-w-[80px] h-1" />
           <div className="flex flex-col gap-2 sm:items-center">
             <UserIcon />
-            <p className="text-xs sm:text-sm sm:font-medium">Friend accept invite</p>
+            <p className="text-xs sm:text-sm sm:font-medium">
+              Friend accept invite
+            </p>
           </div>
           <div className="border-2 border-dashed border-[#000]  w-8 sm:max-w-[80px] h-1" />
           <div className="flex flex-col gap-2 pb-8 sm:items-center">
             <NairaIcon />
-            <p className="text-xs sm:text-sm sm:font-medium">Friend fund wallet</p>
+            <p className="text-xs sm:text-sm sm:font-medium">
+              Friend fund wallet
+            </p>
           </div>
         </div>
       </CustomCard>
-
-      <Image src={refer} alt="" className="w-full  object-cover" />
+      <div className="w-11/12 mx-auto flex justify-center">
+        <Swiper
+          spaceBetween={30}
+          slidesPerView={1}
+          centeredSlides={true}
+          autoplay={{
+            delay: 3500,
+            disableOnInteraction: false,
+          }}
+          modules={[Autoplay]}
+          className=" rounded-lg"
+        >
+          <SwiperSlide className="w-full h-28">
+            <Image
+              src={`https://softconnet.com.ng/banners/${banner}` || refer}
+              alt=""
+              width={600}
+              height={112}
+              className="w-full h-full object-cover"
+            />
+          </SwiperSlide>
+          <SwiperSlide className="w-full h-28">
+            <Image
+              src={`https://softconnet.com.ng/banners/${banner}` || refer}
+              alt=""
+              width={600}
+              height={112}
+              className="w-full h-full  object-cover"
+            />
+          </SwiperSlide>
+          <SwiperSlide className="w-full h-28">
+            <Image
+              src={`https://softconnet.com.ng/banners/${banner}` || refer}
+              alt=""
+              width={600}
+              height={112}
+              className="w-full h-full object-cover"
+            />
+          </SwiperSlide>
+        </Swiper>
+      </div>
 
       <div className="grid grid-cols-2 gap-5 my-10 cursor-pointer">
         <CopyToClipboard

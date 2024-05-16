@@ -45,7 +45,7 @@ const MovingBanner = ({user}: Prop) => {
           />
         </div> */}
       </div>
-      <div className="flex justify-center mt-10 w-1/2 mx-auto ">
+      <div className="flex justify-center mt-10 w-11/12 mx-auto ">
         <Swiper
           spaceBetween={30}
           slidesPerView={1}
@@ -62,8 +62,8 @@ const MovingBanner = ({user}: Prop) => {
               src={`https://softconnet.com.ng/banners/${banner}`}
               alt=""
               width={600}
-              height={500}
-              className="object-cover "
+              height={400}
+              className="object-cover w-full  "
             />
           </SwiperSlide>
 
@@ -72,8 +72,8 @@ const MovingBanner = ({user}: Prop) => {
               src={`https://softconnet.com.ng/banners/${banner}`}
               alt=""
               width={600}
-              height={500}
-              className="object-cover "
+              height={400}
+              className="object-cover w-full"
             />
           </SwiperSlide>
 
@@ -82,8 +82,8 @@ const MovingBanner = ({user}: Prop) => {
               src={`https://softconnet.com.ng/banners/${banner}`}
               alt=""
               width={600}
-              height={500}
-              className="object-cover "
+              height={400}
+              className="object-cover w-full"
             />
           </SwiperSlide>
         </Swiper>
