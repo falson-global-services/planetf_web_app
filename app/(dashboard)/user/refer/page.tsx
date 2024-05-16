@@ -54,14 +54,6 @@ const Refer = (props: Props) => {
     <main className="flex flex-col gap-8 min-h-screen pb-12 -mt-7">
       <div className="grid grid-cols-2 gap-5">
         <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
-          {/* <div className="flex flex-col gap-2 md:gap-0 md:flex md:items-center md:justify-between">
-            <p className="md:text-3xl font-semibold capitalize md:text-right">
-              Earn Money
-            </p>
-            <h4 className="md:text-2xl font-bold md:text-right">
-              ₦ {formatCurrency(bonus)}
-            </h4>
-          </div> */}
           <div className=" flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center justify-between">
             <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
               Earn Money
