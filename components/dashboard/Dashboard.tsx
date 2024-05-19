@@ -76,7 +76,7 @@ export const billPayment = [
 ];
 
 const Dashboard = ({ user }: Prop) => {
-  console.log(user, "user");
+
 
   const formatCurrency = (value: any) => {
     const parsedValue = Number(value);
@@ -96,6 +96,8 @@ const Dashboard = ({ user }: Prop) => {
   const agent_commision = formatCurrency(user?.balances?.agent_commision);
   const points = formatCurrency(user?.balances?.points);
   const general_market = formatCurrency(user?.balances?.general_market);
+
+  console.log(bonus, "user");
 
   useEffect(() => {
     if (user && user?.user?.email_valid == 0) {
@@ -127,7 +129,7 @@ const Dashboard = ({ user }: Prop) => {
             </div>
             <div>
               <h4 className="text-3xl font-bold text-right">
-                ₦ {formatCurrency(wallet)}
+                ₦ {wallet}
               </h4>
               <p className="text-base font-semibold capitalize text-right">
                 wallet balance
@@ -142,7 +144,7 @@ const Dashboard = ({ user }: Prop) => {
             </div>
             <div>
               <h4 className="text-3xl font-bold text-right">
-                ₦ {formatCurrency(bonus)}
+                ₦ {bonus}
               </h4>
               <p className="text-base font-semibold capitalize text-right">
                 bonus balance
@@ -157,7 +159,7 @@ const Dashboard = ({ user }: Prop) => {
             </div>
             <div>
               <h4 className="text-3xl font-bold text-right">
-                ₦ {formatCurrency(agent_commision)}
+                ₦ {agent_commision}
               </h4>
               <p className="text-base font-semibold capitalize text-right">
                 commission balance
