@@ -353,7 +353,9 @@ const BuyTV = (props: Props) => {
                 options={
                   data?.map((category) => ({
                     key: category?.coded,
-                    label: `${category?.name}`,
+                    label: `${category?.name} - ₦${formatAmount(
+                      category?.price
+                    )}`,
                   })) || []
                 }
                 placeholder={"Select package"}
@@ -362,7 +364,6 @@ const BuyTV = (props: Props) => {
               />
             )
           )}
-
           <div className="w-full">
             <ReadOnlyTextInput
               label="Amount"

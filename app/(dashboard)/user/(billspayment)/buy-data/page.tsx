@@ -320,6 +320,8 @@ const BuyData = (props: Props) => {
       (category) => category?.coded === selectedValue
     );
 
+    console.log(selectedCategory, "se;e");
+
     if (selectedCategory) {
       setValue("coded", selectedCategory?.coded);
       setValue("name", selectedCategory?.name);
@@ -580,7 +582,9 @@ const BuyData = (props: Props) => {
                     })
                     .map((category) => ({
                       key: category?.coded,
-                      label: `${category?.network} - ${category?.name} `,
+                      label: `${category?.network} - ${
+                        category?.name
+                      } - ₦${formatAmount(category?.price)} `,
                     })) || []
                 }
                 placeholder={"----Choose---"}
@@ -842,19 +846,17 @@ const BuyData = (props: Props) => {
               {isSwitchOn ? (
                 <span className="text-[#164e63]">
                   ₦
-                  {(
+                  {
                     (selectedCategoryData
-                      ? parseFloat(formatAmount(selectedCategoryData.price))
+                      ? parseFloat(formatAmount(selectedCategoryData?.price))
                       : 0) * value.length
-                  ).toFixed(2)}
+                  }
                 </span>
               ) : (
                 <span className="text-[#164e63]">
                   ₦
                   {selectedCategoryData
-                    ? parseFloat(
-                        formatAmount(selectedCategoryData.price)
-                      ).toFixed(2)
+                    ? formatAmount(selectedCategoryData.price || 0)
                     : 0}
                 </span>
               )}
