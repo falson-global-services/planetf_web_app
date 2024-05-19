@@ -11,23 +11,27 @@ export const Pagination: React.FC<PaginationProps> = ({
   currentPage,
   onPageChange,
 }) => {
+  // Calculate the range of pages being displayed
   const startEntry = (currentPage - 1) * 5 + 1;
   const endEntry = Math.min(currentPage * 5, totalPages * 5);
 
-  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+  // Determine if there are pages before and after the current page
+  const hasPrevPages = currentPage > 1;
+  const hasNextPages = currentPage < totalPages;
 
   return (
-    <div className=" flex flex-col gap-5 lg:gap-0 lg:flex-row justify-between items-center my-6">
+    <div className="w-full flex flex-col gap-5 md:flex-row  md:justify-between items-center my-6">
       <div>
         Showing {startEntry} to {endEntry} of {totalPages * 5} entries
       </div>
-
-      <div className="flex">
+      <div className="flex items-center gap-3">
         <button
-          onClick={() => onPageChange(Math.max(currentPage - 1, 1))}
-          disabled={currentPage === 1}
+          onClick={() =>
+            onPageChange(hasPrevPages ? Math.max(currentPage - 1, 1) : 1)
+          }
+          disabled={!hasPrevPages}
           className={`px-4 py-2 mx-2 rounded-md ${
-            currentPage === 1
+            !hasPrevPages
               ? "bg-gray-400 cursor-not-allowed"
               : "bg-blue-500 text-white"
           }`}
@@ -35,22 +39,17 @@ export const Pagination: React.FC<PaginationProps> = ({
           Previous
         </button>
 
-        {pages.map((page) => (
-          <button
-            key={page}
-            onClick={() => onPageChange(page)}
-            className={`px-4 py-2 mx-2 rounded-md ${
-              currentPage === page ? "bg-blue-500 text-white" : "bg-gray-200"
-            }`}
-          >
-            {page}
-          </button>
-        ))}
+        <span>{currentPage}</span>
+
         <button
-          onClick={() => onPageChange(Math.min(currentPage + 1, totalPages))}
-          disabled={currentPage === totalPages}
+          onClick={() =>
+            onPageChange(
+              hasNextPages ? Math.min(currentPage + 1, totalPages) : totalPages
+            )
+          }
+          disabled={!hasNextPages}
           className={`px-4 py-2 mx-2 rounded-md ${
-            currentPage === totalPages
+            !hasNextPages
               ? "bg-gray-400 cursor-not-allowed"
               : "bg-blue-500 text-white"
           }`}
