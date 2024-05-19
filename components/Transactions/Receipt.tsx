@@ -12,12 +12,15 @@ import { BASE_URL } from "@/utils/baseUrl";
 import { Support } from "@/app/(auth)/register/page";
 import { Spinner } from "../Spinner";
 import { toast } from "react-toastify";
+import { CopyToClipboard } from "react-copy-to-clipboard";
+import Swal from "sweetalert2";
 
 type Props = {
   action: any;
+  noCashback?: boolean;
 };
 
-export const Receipt = ({ action }: Props) => {
+export const Receipt = ({ action, noCashback }: Props) => {
   const [isSwitchOn, setIsSwitchOn] = useState(true);
   const [isProductSwitchOn, setIsProductSwitchOn] = useState(true);
   const [isPdfLoading, setIsPdfLoading] = useState(false);
@@ -121,13 +124,25 @@ export const Receipt = ({ action }: Props) => {
           )}
         </div>
 
-        <div className="bg-[#fdfdfd] rounded-[10px] px-4">
-          <div className="w-full flex items-center justify-between leading-6 py-3 px-2">
-            <h2 className=" text-sm  text-[#7F7F7F]">Reference: </h2>
-            <span className="max-w-[400px] text-right text-xs font-medium text-[#222]">
-              {action?.ref}
-            </span>
-          </div>
+        <div className="bg-[rgb(253,253,253)] rounded-[10px] px-4">
+          <CopyToClipboard
+            text={`${action?.ref}`}
+            onCopy={() =>
+              Swal.fire({
+                icon: "success",
+                title: "Copied!",
+                showConfirmButton: false,
+                timer: 1500,
+              })
+            }
+          >
+            <div className="w-full flex items-center justify-between leading-6 py-3 px-2">
+              <h2 className=" text-sm  text-[#7F7F7F]">Reference: </h2>
+              <span className="max-w-[400px] text-right text-xs font-medium text-[#222] cursor-pointer">
+                {action?.ref} (Copy)
+              </span>
+            </div>
+          </CopyToClipboard>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className=" block text-sm  text-[#7F7F7F]">Status: </h2>
             <span
@@ -145,13 +160,31 @@ export const Receipt = ({ action }: Props) => {
             </span>
           </div>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
-            <h2 className="  text-sm  text-[#7F7F7F]">
-              Product Description:
-            </h2>
+            <h2 className="  text-sm  text-[#7F7F7F]">Description:</h2>
             <span className="max-w-[400px] text-right text-xs font-medium text-[#222]">
               {action?.description}
             </span>
           </div>
+          {action?.token && (
+            <CopyToClipboard
+              text={`${action?.token}`}
+              onCopy={() =>
+                Swal.fire({
+                  icon: "success",
+                  title: "Copied!",
+                  showConfirmButton: false,
+                  timer: 1500,
+                })
+              }
+            >
+              <div className="w-full flex items-center justify-between leading-6 py-3 px-2">
+                <h2 className=" text-sm  text-[#7F7F7F]">Token: </h2>
+                <span className="max-w-[400px] text-right text-xs font-medium text-[#222] cursor-pointer">
+                  {action?.token} (Copy)
+                </span>
+              </div>
+            </CopyToClipboard>
+          )}
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className="block text-sm  text-[#7F7F7F]">Order date:</h2>
             <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
@@ -160,7 +193,9 @@ export const Receipt = ({ action }: Props) => {
           </div>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className=" block text-sm  text-[#7F7F7F]">Paid with:</h2>
-            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">Wallet</span>
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+              Wallet
+            </span>
           </div>
           {!isProductSwitchOn && (
             <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
@@ -181,13 +216,15 @@ export const Receipt = ({ action }: Props) => {
               </span>
             </div>
           )}
+          {!noCashback && (
+            <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+              <h2 className=" block text-sm  text-[#7F7F7F]">Cashback:</h2>
+              <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+                ₦{action?.cashback ? formatAmount(action?.cashback) : "00.00"}
+              </span>
+            </div>
+          )}
 
-          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
-            <h2 className=" block text-sm  text-[#7F7F7F]">Cashback:</h2>
-            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
-              ₦{action?.cashback ? formatAmount(action?.cashback) : "00.00"}
-            </span>
-          </div>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className=" block text-sm  text-[#7F7F7F]">Vat:</h2>
             <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">

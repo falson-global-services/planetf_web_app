@@ -16,6 +16,7 @@ type Props = {
   startDate: any;
   endDate: any;
   data: any;
+  noCashback?: boolean
 };
 
 export const AllTables = ({
@@ -23,6 +24,7 @@ export const AllTables = ({
   startDate,
   endDate,
   data,
+  noCashback
 }: Props) => {
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -188,7 +190,7 @@ export const AllTables = ({
                         <DialogTrigger asChild>
                           <Button variant="outline">View</Button>
                         </DialogTrigger>
-                        <Receipt action={userItem} />
+                        <Receipt action={userItem} noCashback={noCashback} />
                       </Dialog>
                     </td>
                   </tr>

@@ -4,10 +4,8 @@ import { FiFileText } from "react-icons/fi";
 import { ScreenLoader } from "../ScreenLoader";
 import { toast } from "react-toastify";
 import { CSVLink } from "react-csv";
-import { DataTable } from "../tables/CustomTable";
-import { allTrnasactionscolumns } from "../tables/TableColumns";
-import { getAirtimeTransaction } from "@/query/getAirtimeTransactions";
 import { getElectricityTransaction } from "@/query/getElectricityTransactions";
+import { AllTables } from "../tables/AllTables";
 
 type Props = {};
 
@@ -75,12 +73,12 @@ export const ElectricityTransaction = (props: Props) => {
             </div>
           </div>
         </div>
-        <DataTable
-          columns={allTrnasactionscolumns}
-          data={transactionData}
+        <AllTables
           setDateRange={setDateRange}
           startDate={startDate}
           endDate={endDate}
+          data={transactionData}
+          noCashback
         />
       </div>
     </section>
