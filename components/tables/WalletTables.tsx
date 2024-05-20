@@ -11,6 +11,8 @@ import { Transactions } from "@/types/transaction";
 import { formatAmount } from "@/utils/formatNumber";
 import { format } from "date-fns";
 import { WalletReceipt } from "../Transactions/WalletReceipt";
+import Image from "next/image";
+import nodata from "@/images/empty.png";
 
 type Props = {
   setDateRange: (dateRange: [string, string]) => void;
@@ -146,19 +148,13 @@ export const WalletTables = ({
                       </h5>
                     </td>
                     <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
-                      <p className="text-[#163e63]">
-                        {userItem?.amount}GB
-                      </p>
+                      <p className="text-[#163e63]">{userItem?.amount}GB</p>
                     </td>
                     <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
-                      <p className="text-[#163e63]">
-                         {userItem?.i_wallet}GB
-                      </p>
+                      <p className="text-[#163e63]">{userItem?.i_wallet}GB</p>
                     </td>
                     <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
-                      <p className="text-[#163e63]">
-                      {userItem?.f_wallet}GB
-                      </p>
+                      <p className="text-[#163e63]">{userItem?.f_wallet}GB</p>
                     </td>
                     <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
                       <div
@@ -204,7 +200,20 @@ export const WalletTables = ({
           />
         </div>
       ) : (
-        <p  className=" text-[#163e63] h-[50vh] text-xl font-semibold flex flex-col justify-center text-center capitalize">No data available</p>
+        <tr>
+          <td
+            className="px-6 py-4 text-[#163e63] text-xl font-semibold text-center "
+            colSpan={8}
+          >
+            <div className="flex flex-col gap-5">
+              <Image src={nodata} alt="" />
+              <div className="flex flex-col gap-3">
+                <p className="font-bold text-2xl uppercase">Nothing</p>
+                <span className="text-sm">Commission list is empty</span>
+              </div>
+            </div>
+          </td>
+        </tr>
       )}
     </div>
   );
