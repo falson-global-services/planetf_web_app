@@ -216,7 +216,7 @@ export const AllTables = ({
             <Image src={nodata} alt="" />
             <div className="flex flex-col gap-3">
               <p className="font-bold text-2xl uppercase">Nothing</p>
-              <span className="text-sm">Commission list is empty</span>
+              <span className="text-sm">Transaction History list is empty</span>
             </div>
           </div>
         </td>

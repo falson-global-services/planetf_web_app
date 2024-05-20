@@ -59,7 +59,7 @@ const MovingBanner = ({user}: Prop) => {
         >
           <SwiperSlide className="flex mx-auto justify-center">
             <Image
-              src={`https://softconnet.com.ng/banners/${banner}`}
+              src={`https://softconnet.com.ng/sliders/s59XmPP800h89q4WKiWuaKULQqCbAiDeP6Ue5EYN.png`}
               alt=""
               width={600}
               height={400}
