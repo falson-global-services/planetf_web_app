@@ -25,6 +25,9 @@ interface Commissions {
 export const CommissionList: FC<{}> = () => {
   const { data: commissionData, isPending } = useCommissionList();
 
+  console.log(commissionData, "commi");
+  
+
   if (isPending || !commissionData) {
     return <ScreenLoader />;
   }
@@ -42,7 +45,8 @@ export const CommissionList: FC<{}> = () => {
                 <th className="text-left p-2 border border-gray-500">
                   Provider
                 </th>
-                <th className="text-left p-2 border border-gray-500">Value</th>
+                <th className="text-left p-2 border border-gray-500">User</th>
+                <th className="text-left p-2 border border-gray-500">Reseller</th>
               </tr>
             </thead>
             <tbody>
@@ -58,6 +62,11 @@ export const CommissionList: FC<{}> = () => {
                         : category === "cabletv"
                         ? commission?.type
                         : commission?.name}
+                    </td>
+                    <td className="text-left p-2 border border-gray-500">
+                      {category === "airtime2cash" || category === "airtime"
+                        ? commission?.discount + "%"
+                        : commission?.discount}
                     </td>
                     <td className="text-left p-2 border border-gray-500">
                       {category === "airtime2cash" || category === "airtime"
