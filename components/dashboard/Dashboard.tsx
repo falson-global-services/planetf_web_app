@@ -101,7 +101,7 @@ const Dashboard = ({ user }: Prop) => {
 
   useEffect(() => {
     Swal.fire({
-      title: "Announcement",
+      title: `Hi, ${user?.user?.user_name}`,
       html: `
         <img src="https://softconnet.com.ng/banners/${banner}" alt="Banner Image" width="500" height="200" style="display:block; margin:auto;">
       `,
