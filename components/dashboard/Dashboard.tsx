@@ -103,6 +103,7 @@ const Dashboard = ({ user }: Prop) => {
     Swal.fire({
       title: "Announcement",
       html: `
+      
         <ul style="list-style-type:none; margin:10; ">
           ${user?.news
            .split("\r\n")
@@ -111,6 +112,9 @@ const Dashboard = ({ user }: Prop) => {
         </ul>
         <img src="https://softconnet.com.ng/banners/${banner}" alt="Banner Image" width="400" height="200" style="display:block; margin:auto;">
       `,
+      imageUrl: "/planetf-.png",
+      imageWidth: 100,
+      imageHeight: 100,
       confirmButtonColor: '#164e63', 
       confirmButtonText: "OK",
       preConfirm: () => {
