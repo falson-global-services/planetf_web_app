@@ -21,8 +21,8 @@ type Props = {
 };
 
 export const Receipt = ({ action, noCashback }: Props) => {
-  const [isSwitchOn, setIsSwitchOn] = useState(true);
-  const [isProductSwitchOn, setIsProductSwitchOn] = useState(true);
+  const [isSwitchOn, setIsSwitchOn] = useState(false);
+  const [isProductSwitchOn, setIsProductSwitchOn] = useState(false);
   const [isPdfLoading, setIsPdfLoading] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(false);
   const [support, setSupport] = useState<Support>({ email: "" });

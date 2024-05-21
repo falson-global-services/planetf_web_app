@@ -76,8 +76,6 @@ export const billPayment = [
 ];
 
 const Dashboard = ({ user }: Prop) => {
-
-
   const formatCurrency = (value: any) => {
     const parsedValue = Number(value);
     if (isNaN(parsedValue)) return "0.00";
@@ -97,24 +95,46 @@ const Dashboard = ({ user }: Prop) => {
   const points = formatCurrency(user?.balances?.points);
   const general_market = formatCurrency(user?.balances?.general_market);
 
-  console.log(bonus, "user");
+  console.log(user, "user");
+
+  const banner = user?.others?.banner;
 
   useEffect(() => {
-    if (user && user?.user?.email_valid == 0) {
-      Swal.fire({
-        title: "Email Verification Required",
-        text: "Please verify your email to access all features.",
-        icon: "warning",
-        confirmButtonText: "Verify Email",
-        showCancelButton: true,
-        cancelButtonText: "Later",
-      }).then((result) => {
-        if (result.isConfirmed) {
-          window.location.href = "/email-verify";
-        }
-      });
-    }
-  }, [user]);
+    Swal.fire({
+      title: "Announcement",
+      html: `
+        <ul style="list-style-type:none; margin:10; ">
+          ${user?.news
+           .split("\r\n")
+           .map((item:any) => `<li style="text-align:left; margin:3 0;">${item}</li>`)
+           .join("")}
+        </ul>
+        <img src="https://softconnet.com.ng/banners/${banner}" alt="Banner Image" width="400" height="200" style="display:block; margin:auto;">
+      `,
+      confirmButtonColor: '#164e63', 
+      confirmButtonText: "OK",
+      preConfirm: () => {
+        // Custom action before confirmation
+      },
+      allowOutsideClick: true,
+    });
+  
+
+    // if (user && user?.user?.email_valid == 0) {
+    //   Swal.fire({
+    //     title: "Email Verification Required",
+    //     text: "Please verify your email to access all features.",
+    //     icon: "warning",
+    //     confirmButtonText: "Verify Email",
+    //     showCancelButton: true,
+    //     cancelButtonText: "Later",
+    //   }).then((result) => {
+    //     if (result.isConfirmed) {
+    //       window.location.href = "/email-verify";
+    //     }
+    //   });
+    // }
+  }, [banner, user]);
 
   return (
     <>
@@ -123,14 +143,15 @@ const Dashboard = ({ user }: Prop) => {
       </Marquee>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <CustomCard className="">
-          <Link href="/user/fundwallet" className="flex items-center justify-between">
+          <Link
+            href="/user/fundwallet"
+            className="flex items-center justify-between"
+          >
             <div>
               <IoWalletOutline size={30} />
             </div>
             <div>
-              <h4 className="text-3xl font-bold text-right">
-                ₦ {wallet}
-              </h4>
+              <h4 className="text-3xl font-bold text-right">₦ {wallet}</h4>
               <p className="text-base font-semibold capitalize text-right">
                 wallet balance
               </p>
@@ -138,14 +159,15 @@ const Dashboard = ({ user }: Prop) => {
           </Link>
         </CustomCard>
         <CustomCard className="">
-          <Link href="/user/refer" className="flex items-center justify-between">
+          <Link
+            href="/user/refer"
+            className="flex items-center justify-between"
+          >
             <div>
               <IoWalletOutline size={30} />
             </div>
             <div>
-              <h4 className="text-3xl font-bold text-right">
-                ₦ {bonus}
-              </h4>
+              <h4 className="text-3xl font-bold text-right">₦ {bonus}</h4>
               <p className="text-base font-semibold capitalize text-right">
                 bonus balance
               </p>
@@ -153,7 +175,10 @@ const Dashboard = ({ user }: Prop) => {
           </Link>
         </CustomCard>
         <CustomCard className="">
-          <Link href="/user/commission/commission-record" className="flex items-center justify-between">
+          <Link
+            href="/user/commission/commission-record"
+            className="flex items-center justify-between"
+          >
             <div>
               <IoWalletOutline size={30} />
             </div>
