@@ -23,16 +23,15 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import { useSliders } from "@/hooks/queries/useSliders";
 import { SliderData } from "@/types/auth";
+import { useReferals } from "@/hooks/queries/useReferals";
 
 type Props = {};
 
 const Refer = (props: Props) => {
   const { data: user, isPending } = useUser();
   const { data: slider } = useSliders();
-
-  const banner = user?.others?.banner;
-
-  console.log(user?.others?.banner, "s");
+  const { data: referals } = useReferals();
+  console.log(referals, "refr");
 
   const formatCurrency = (value: any) => {
     const parsedValue = Number(value);
@@ -71,7 +70,9 @@ const Refer = (props: Props) => {
             <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
               Invitees
             </p>
-            <h4 className="text-base sm:text-2xl font-bold sm:text-right">0</h4>
+            <h4 className="text-base sm:text-2xl font-bold sm:text-right">
+              {referals?.length}
+            </h4>
           </div>
         </CustomCard>
       </div>
@@ -82,34 +83,14 @@ const Refer = (props: Props) => {
       >
         <div className="flex items-center justify-between">
           <section className="flex -space-x-4">
-            <Avatar className="w-[32px] h-[32px]">
-              <AvatarImage src={user?.user?.photo} />
-              <AvatarFallback>
-                <Image src={avatar} alt="avatar" />
-              </AvatarFallback>
-            </Avatar>
-            <Avatar className="w-[32px] h-[32px]">
-              <AvatarImage src={user?.user?.photo} />
-              <AvatarFallback>
-                <Image src={avatar} alt="avatar" />
-              </AvatarFallback>
-            </Avatar>
-            <Avatar className="w-[32px] h-[32px]">
-              <AvatarImage src={user?.user?.photo} />
-              <AvatarFallback>
-                <Image src={avatar} alt="avatar" />
-              </AvatarFallback>
-            </Avatar>
-            {/* {...Array(5)?.map((_, index) => {
-              return (
-                <Avatar className="w-[32px] h-[32px]" key={index}>
-                  <AvatarImage src={user?.user?.photo} />
-                  <AvatarFallback>
-                    <Image src={avatar} alt="avatar" />
-                  </AvatarFallback>
-                </Avatar>
-              );
-            })} */}
+            {referals?.map((refer: any) => (
+              <Avatar key={refer?.id} className="w-[32px] h-[32px]">
+                <AvatarImage src={refer?.photo} />
+                <AvatarFallback>
+                  <Image src={avatar} alt="avatar" />
+                </AvatarFallback>
+              </Avatar>
+            ))}
           </section>
           <Link href="/user/refer/history" className="flex items-center gap-2">
             <p>View History</p>
@@ -119,7 +100,9 @@ const Refer = (props: Props) => {
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <p className="text-sm">Total Referred</p>
-            <p className="text-sm mr-5">0 Friend</p>
+            <p className="text-sm mr-5">
+              {referals?.length} Friend
+            </p>
           </div>
           <div className="bg-[#F9D206] border rounded-[10px] h-1.5 w-full " />
           <p className="text-center text-xs font-medium">
