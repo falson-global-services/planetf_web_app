@@ -44,4 +44,13 @@ export interface FaqData {
   updated_at: Date;
 }
 
+export interface SliderData {
+  id: number;
+  name: string;
+  image: string;
+  action: string;
+  created_at: Date;
+  updated_at: Date;
+}
+
 export type FaqDataArray = FaqData[];

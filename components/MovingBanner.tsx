@@ -10,6 +10,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import Image from "next/image";
 import { useUser } from "@/hooks/auth/useUser";
+import { useSliders } from "@/hooks/queries/useSliders";
+import { SliderData } from "@/types/auth";
 
 interface UserProps {
   user: {
@@ -20,15 +22,15 @@ interface UserProps {
 }
 
 type Prop = {
-  user: any
-}
+  user: any;
+};
 
-const MovingBanner = ({user}: Prop) => {
-  
-
+const MovingBanner = ({ user }: Prop) => {
   const banner = user?.others?.banner;
 
-  
+  const { data: slider, isPending } = useSliders();
+
+  console.log(slider, "slider");
 
   return (
     <section className="my-20">
@@ -55,37 +57,24 @@ const MovingBanner = ({user}: Prop) => {
             disableOnInteraction: false,
           }}
           modules={[Autoplay]}
-          className=" rounded-lg"
+          className=" rounded-[10px]"
         >
-          <SwiperSlide className="flex mx-auto justify-center">
-            <Image
-              src={`https://softconnet.com.ng/sliders/s59XmPP800h89q4WKiWuaKULQqCbAiDeP6Ue5EYN.png`}
-              alt=""
-              width={600}
-              height={400}
-              className="object-cover w-full  "
-            />
-          </SwiperSlide>
-
-          <SwiperSlide className="">
-            <Image
-              src={`https://softconnet.com.ng/banners/${banner}`}
-              alt=""
-              width={600}
-              height={400}
-              className="object-cover w-full"
-            />
-          </SwiperSlide>
-
-          <SwiperSlide className="">
-            <Image
-              src={`https://softconnet.com.ng/banners/${banner}`}
-              alt=""
-              width={600}
-              height={400}
-              className="object-cover w-full"
-            />
-          </SwiperSlide>
+          {slider?.map((slide: SliderData) => (
+            <SwiperSlide
+              key={slide?.id}
+              className="flex mx-auto justify-center"
+            >
+              <a href={`${slide?.action}`}>
+                <Image
+                  src={`https://softconnet.com.ng/sliders/${slide?.image}`}
+                  alt=""
+                  width={600}
+                  height={400}
+                  className="object-cover w-full  "
+                />
+              </a>
+            </SwiperSlide>
+          ))}
         </Swiper>
       </div>
     </section>
