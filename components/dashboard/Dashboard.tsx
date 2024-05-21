@@ -103,26 +103,29 @@ const Dashboard = ({ user }: Prop) => {
     Swal.fire({
       title: "Announcement",
       html: `
-      
-        <ul style="list-style-type:none; margin:10; ">
-          ${user?.news
-           .split("\r\n")
-           .map((item:any) => `<li style="text-align:left; margin:3 0;">${item}</li>`)
-           .join("")}
-        </ul>
-        <img src="https://softconnet.com.ng/banners/${banner}" alt="Banner Image" width="400" height="200" style="display:block; margin:auto;">
+        <img src="https://softconnet.com.ng/banners/${banner}" alt="Banner Image" width="500" height="200" style="display:block; margin:auto;">
       `,
-      imageUrl: "/planetf-.png",
-      imageWidth: 100,
-      imageHeight: 100,
-      confirmButtonColor: '#164e63', 
-      confirmButtonText: "OK",
+      confirmButtonColor: "#164e63",
+      confirmButtonText: "More",
+      showCancelButton: true, 
+      cancelButtonText: "OK", 
       preConfirm: () => {
-        // Custom action before confirmation
+        
+        window.location.href = '/user'; 
       },
       allowOutsideClick: true,
     });
   
+
+    // <ul style="list-style-type:none; margin:10; ">
+    //       ${user?.news
+    //         .split("\r\n")
+    //         .map(
+    //           (item: any) =>
+    //             `<li style="text-align:left; margin:3 0;">${item}</li>`
+    //         )
+    //         .join("")}
+    //     </ul>
 
     // if (user && user?.user?.email_valid == 0) {
     //   Swal.fire({
@@ -142,9 +145,12 @@ const Dashboard = ({ user }: Prop) => {
 
   return (
     <>
-      <Marquee play pauseOnHover className="cursor-pointer text-2xl">
-        {user?.news}
-      </Marquee>
+      <div className="bg-red-500 py-5 px-3 flex items-center gap-5 text-white rounded-[10px]">
+        <h1 className="text-2xl font-bold whitespace-nowrap "> 🌟NEW</h1>
+        <Marquee play pauseOnHover className="cursor-pointer text-2xl ">
+          {user?.news}
+        </Marquee>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <CustomCard className="">
           <Link
