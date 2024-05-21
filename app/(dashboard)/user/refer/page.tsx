@@ -21,11 +21,14 @@ import "swiper/css";
 import "swiper/css/bundle";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
+import { useSliders } from "@/hooks/queries/useSliders";
+import { SliderData } from "@/types/auth";
 
 type Props = {};
 
 const Refer = (props: Props) => {
   const { data: user, isPending } = useUser();
+  const { data: slider } = useSliders();
 
   const banner = user?.others?.banner;
 
@@ -166,33 +169,24 @@ const Refer = (props: Props) => {
           modules={[Autoplay]}
           className=" rounded-lg"
         >
-          <SwiperSlide className="w-full h-28">
-            <Image
-              src={`https://softconnet.com.ng/banners/${banner}` || refer}
-              alt=""
-              width={600}
-              height={112}
-              className="w-full h-full object-cover"
-            />
-          </SwiperSlide>
-          <SwiperSlide className="w-full h-28">
-            <Image
-              src={`https://softconnet.com.ng/banners/${banner}` || refer}
-              alt=""
-              width={600}
-              height={112}
-              className="w-full h-full  object-cover"
-            />
-          </SwiperSlide>
-          <SwiperSlide className="w-full h-28">
-            <Image
-              src={`https://softconnet.com.ng/banners/${banner}` || refer}
-              alt=""
-              width={600}
-              height={112}
-              className="w-full h-full object-cover"
-            />
-          </SwiperSlide>
+          {slider?.map((slide: SliderData) => (
+            <SwiperSlide
+              key={slide?.id}
+              className="flex mx-auto justify-center"
+            >
+              <a href={`${slide?.action}`}>
+                <Image
+                  src={
+                    `https://softconnet.com.ng/sliders/${slide?.image}` || refer
+                  }
+                  alt=""
+                  width={600}
+                  height={400}
+                  className="object-cover w-full  "
+                />
+              </a>
+            </SwiperSlide>
+          ))}
         </Swiper>
       </div>
 
