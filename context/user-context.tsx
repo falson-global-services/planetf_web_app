@@ -31,7 +31,7 @@ export const UserProvider = ({ children }: UserDataProps) => {
       try {
         const token = await Cookies.get("token");
 
-        const response: AxiosResponse = await axios.get(
+        const response: AxiosResponse = await axiosInstance.get(
           `${BASE_URL}/dashboard`,
           {
             headers: {

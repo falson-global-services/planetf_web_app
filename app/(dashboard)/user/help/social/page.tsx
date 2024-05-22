@@ -28,7 +28,7 @@ const SocialHandles = (props: Props) => {
   useEffect(() => {
     const fetchSuport = async () => {
       setIsLoading(true);
-      const response = await axios.get(
+      const response = await axiosInstance.get(
         `https://softconnet.com.ng/api/v3/support`
       );
 

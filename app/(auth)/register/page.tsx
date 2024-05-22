@@ -30,7 +30,7 @@ const Register = () => {
 
   useEffect(() => {
     const fetchSuport = async () => {
-      const response = await axios.get(`${BASE_URL}/support`);
+      const response = await axiosInstance.get(`${BASE_URL}/support`);
 
       if (response?.data?.success === 1) {
         setSupport(response?.data?.data);

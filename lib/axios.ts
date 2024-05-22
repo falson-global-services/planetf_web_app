@@ -1,28 +1,22 @@
-// apiClient.js
-import { BASE_URL } from "@/utils/baseUrl";
-import axios from "axios";
-import Cookies from "js-cookie";
+import axios from 'axios';
+import { toast } from 'react-toastify';
+import Cookies from 'js-cookie';
+import { BASE_URL } from '@/utils/baseUrl';
 
-axios.defaults.baseURL = `${BASE_URL}`;
+export const axiosInstance = axios.create({
+  baseURL: `${BASE_URL}`,
+});
 
-axios.interceptors.response.use(
-  (response) => response,
-  async (error) => {
-    const originalRequest = error.config;
-
-    if (!originalRequest._retry && error.response?.status === 401) {
-      originalRequest._retry = true;
-
-      // Handle 401 status code
-      Cookies.remove("token");
-      window.location.replace("/login");
-
-      // Prevent further execution of the request
-      return Promise.reject(error);
+axiosInstance.interceptors.response.use(
+  response => response,
+  error => {
+    if (error.response && error.response.status === 401) {
+      toast.error('Session expired. Redirecting to login...');
+      Cookies.remove('token');
+      setTimeout(() => {
+        window.location.href = '/login'; 
+      }, 3000); 
     }
-
     return Promise.reject(error);
   }
 );
-
-export default axios;

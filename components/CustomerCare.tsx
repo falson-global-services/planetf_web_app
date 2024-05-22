@@ -27,7 +27,7 @@ export const CustomerCare = (props: Props) => {
   useEffect(() => {
     const fetchSuport = async () => {
       setIsLoading(true);
-      const response = await axios.get(`${BASE_URL}/support`);
+      const response = await axiosInstance.get(`${BASE_URL}/support`);
 
       if (response?.data?.success === 1) {
         setSupport(response?.data?.data);
@@ -43,7 +43,7 @@ export const CustomerCare = (props: Props) => {
   console.log(support, "sup");
 
   return (
-    <div className="">
+    <div className="flex flex-col items-center gap-3">
       <Popover>
         <PopoverTrigger asChild>
           <Button className="bg-[#164E63] rounded-full w-16 h-16 hover:bg-[#164E63]/70">
@@ -72,6 +72,7 @@ export const CustomerCare = (props: Props) => {
           </div>
         </PopoverContent>
       </Popover>
+      <p>Hi! Ask us anything</p>
     </div>
   );
 };

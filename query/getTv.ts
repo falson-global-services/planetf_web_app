@@ -1,4 +1,5 @@
 import { useToken } from "@/hooks/auth/useToken";
+import { axiosInstance } from "@/lib/axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 
@@ -8,7 +9,7 @@ export const getTv = async (category: string) => {
   const { token } = useToken();
 
   try {
-    const response = await axios.get(`${BASE_URL}/tv/${category}`, {
+    const response = await axiosInstance.get(`${BASE_URL}/tv/${category}`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
