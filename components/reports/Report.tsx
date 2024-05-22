@@ -4,6 +4,7 @@ import CustomCard from "../CustomCard";
 import { IoWalletOutline } from "react-icons/io5";
 import { ReportData } from "@/types/transaction";
 import { FaRegCalendarAlt } from "react-icons/fa";
+import { formatAmount } from "@/utils/formatNumber";
 
 type Props = {
   loading: boolean;
@@ -38,7 +39,7 @@ const Report = ({ report, loading }: Props) => {
           ? modifiedKeys[key as keyof typeof modifiedKeys] + " Amount"
           : key;
         const displayValue = key.endsWith("_amount")
-          ? `₦${value.toFixed(2)}`
+          ? `₦${formatAmount(value)}`
           : value;
 
         if (key.endsWith("_amount")) {
