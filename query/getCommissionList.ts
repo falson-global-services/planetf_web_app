@@ -10,7 +10,7 @@ export const getCommissionList = async () => {
   const { token } = useToken();
 
   try {
-    const response = await axiosInstance.get(`${BASE_URL}/availableCommissions`, {
+    const response = await axiosInstance.get(`/availableCommissions`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

@@ -10,7 +10,7 @@ export const getAirtime = async () => {
   const { token } = useToken();
 
   try {
-    const response = await axiosInstance.get(`${BASE_URL}/airtime`, {
+    const response = await axiosInstance.get(`/airtime`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

@@ -24,7 +24,7 @@ export const getReversedTransaction = async (
     }
 
     const response = await axiosInstance.get(
-      `${BASE_URL}/transactions-reversed`,
+      `$/transactions-reversed`,
       config
     );
 

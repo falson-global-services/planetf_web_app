@@ -12,9 +12,12 @@ const Products = (props: Props) => {
   const { data: user } = useUser();
   return (
     <div>
-      <Marquee play pauseOnHover className="cursor-pointer text-2xl">
-        {user?.news}
-      </Marquee>
+      <div className="bg-red-500 py-5 px-3 flex items-center gap-5 text-white rounded-[10px]">
+        <h1 className="text-2xl font-bold whitespace-nowrap "> 🌟NEW</h1>
+        <Marquee play pauseOnHover className="cursor-pointer text-2xl ">
+          {user?.news}
+        </Marquee>
+      </div>
       <div className="grid  sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 ">
         {billPayment?.map((bill) => (
           <CustomCard key={bill?.id} className="bg-white">

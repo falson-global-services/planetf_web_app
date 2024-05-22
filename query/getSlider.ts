@@ -7,7 +7,7 @@ export const getSlider = async () => {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { token } = useToken();
   try {
-    const response = await axiosInstance.get(`${BASE_URL}/sliders`, {
+    const response = await axiosInstance.get(`/sliders`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

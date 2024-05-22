@@ -8,7 +8,7 @@ export const getAirtimeConverter = async () => {
   const { token } = useToken();
 
   try {
-    const response = await axiosInstance.get(`${BASE_URL}/airtime-converter`, {
+    const response = await axiosInstance.get(`/airtime-converter`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

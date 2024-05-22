@@ -24,7 +24,7 @@ export const getElectricityTransaction = async (
     }
 
     const response = await axiosInstance.get(
-      `${BASE_URL}/transactions-electricity`,
+      `/transactions-electricity`,
       config
     );
 

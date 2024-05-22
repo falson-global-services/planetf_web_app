@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
 import { axiosInstance } from "@/lib/axios";
 import { BASE_URL } from "@/utils/baseUrl";
@@ -9,7 +10,7 @@ export const getTv = async (category: string) => {
   const { token } = useToken();
 
   try {
-    const response = await axiosInstance.get(`${BASE_URL}/tv/${category}`, {
+    const response = await axiosInstance.get(`/tv/${category}`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

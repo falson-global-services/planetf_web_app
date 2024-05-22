@@ -10,7 +10,7 @@ export const getElectricity = async () => {
   const { token } = useToken();
 
   try {
-    const response = await axiosInstance.get(`${BASE_URL}/electricity`, {
+    const response = await axiosInstance.get(`/electricity`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

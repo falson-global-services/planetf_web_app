@@ -24,7 +24,7 @@ export const getPendingTransaction = async (
     }
 
     const response = await axiosInstance.get(
-      `${BASE_URL}/transactions-pending`,
+      `transactions-pending`,
       config
     );
 

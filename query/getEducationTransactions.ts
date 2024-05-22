@@ -24,7 +24,7 @@ export const getEducationTransaction = async (
     }
 
     const response = await axiosInstance.get(
-      `${BASE_URL}/transactions-education`,
+      `/transactions-education`,
       config
     );
 

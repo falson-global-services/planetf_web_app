@@ -13,7 +13,7 @@ export const getCGBundles = async (options?: GetCGBundlesOptions) => {
   const { token } = useToken();
 
   try {
-    const response = await axiosInstance.get(`${BASE_URL}/cg-bundles`, {
+    const response = await axiosInstance.get(`/cg-bundles`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

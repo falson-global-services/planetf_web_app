@@ -10,7 +10,7 @@ export const getData = async (category: string) => {
   const { token } = useToken();
 
   try {
-    const response = await axiosInstance.get(`${BASE_URL}/data/${category}`, {
+    const response = await axiosInstance.get(`/data/${category}`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

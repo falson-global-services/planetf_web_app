@@ -10,7 +10,7 @@ export const getEducation = async () => {
   const { token } = useToken();
 
   try {
-    const response = await axiosInstance.get(`${BASE_URL}/education`, {
+    const response = await axiosInstance.get(`/education`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

@@ -24,7 +24,7 @@ export const getSuccessTransaction = async (
     }
 
     const response = await axiosInstance.get(
-      `${BASE_URL}/transactions-success`,
+      `/transactions-success`,
       config
     );
 

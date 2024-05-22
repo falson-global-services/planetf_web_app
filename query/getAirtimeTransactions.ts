@@ -24,7 +24,7 @@ export const getAirtimeTransaction = async (
     }
 
     const response = await axiosInstance.get(
-      `${BASE_URL}/transactions-airtime`,
+      `/transactions-airtime`,
       config
     );
 
