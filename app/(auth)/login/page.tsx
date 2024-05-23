@@ -16,7 +16,7 @@ import authImg from "@/images/planet.jpeg";
 import axios from "axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import Swal from "sweetalert2";
-import { axiosInstance } from "@/lib/axios";
+import axiosInstance from "@/lib/axios";
 
 type Props = {};
 
@@ -31,7 +31,7 @@ const Login = (props: Props) => {
 
   useEffect(() => {
     const fetchSuport = async () => {
-      const response = await axiosInstance.get(`/support`);
+      const response = await axios.get(`${BASE_URL}/support`);
 
       if (response?.data?.success === 1) {
         setSupport(response?.data?.data);

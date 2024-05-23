@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import { axiosInstance } from "@/lib/axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 
@@ -23,8 +22,8 @@ export const getAirtimeTransaction = async (
       config.params.date_to = dateTo;
     }
 
-    const response = await axiosInstance.get(
-      `/transactions-airtime`,
+    const response = await axios.get(
+      `/${BASE_URL}transactions-airtime`,
       config
     );
 

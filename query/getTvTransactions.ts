@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import { axiosInstance } from "@/lib/axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 
@@ -20,7 +19,7 @@ export const getTvTransaction = async (dateFrom: string, dateTo: string) => {
       config.params.date_to = dateTo;
     }
 
-    const response = await axiosInstance.get(`/transactions-tv`, config);
+    const response = await axios.get(`${BASE_URL}/transactions-tv`, config);
 
     if (response?.data?.success === 1) {
       return response?.data;

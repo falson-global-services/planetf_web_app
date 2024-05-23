@@ -32,7 +32,6 @@ import Swal from "sweetalert2";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { ElectricityTransaction } from "@/components/Transactions/ElectricityTransactions";
-import { axiosInstance } from "@/lib/axios";
 import { useRouter } from "next/navigation";
 
 const customStyles: Modal.Styles = {
@@ -156,7 +155,7 @@ const BuyElectricity = (props: Props) => {
         type: "PREPAID",
       };
 
-      const validationResponse = await axiosInstance.post(
+      const validationResponse = await axios.post(
         `/validate`,
         validationValues,
         {

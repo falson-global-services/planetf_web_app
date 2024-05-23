@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import { axiosInstance } from "@/lib/axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 
@@ -10,7 +9,7 @@ export const getBanklist = async () => {
   const { token } = useToken();
 
   try {
-    const response = await axiosInstance.get(`banklist`, {
+    const response = await axios.get(`${BASE_URL}banklist`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

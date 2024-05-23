@@ -5,7 +5,6 @@ import { ScreenLoader } from "@/components/ScreenLoader";
 import { Spinner } from "@/components/Spinner";
 import { useToken } from "@/hooks/auth/useToken";
 import { useUser } from "@/hooks/auth/useUser";
-import { axiosInstance } from "@/lib/axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 import React, { useEffect, useState } from "react";
@@ -40,7 +39,7 @@ const AccountStatement = (props: Props) => {
     e.preventDefault();
     setIsLoading(true);
     try {
-      const response = await axiosInstance.post(
+      const response = await axios.post(
         `${BASE_URL}/account-statement`,
         {
           from: fromDate,

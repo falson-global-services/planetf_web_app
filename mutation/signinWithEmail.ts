@@ -1,4 +1,5 @@
-import { axiosInstance } from "@/lib/axios";
+
+import axiosInstance from "@/lib/axios";
 import { SigninFormValues } from "@/models/auth";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import Cookies from "js-cookie";
@@ -17,8 +18,8 @@ export const signinWithEmail = async ({
   password,
 }: SigninFormValues) => {
   try {
-    const response: AxiosResponse<ApiResponseType> = await axiosInstance.post(
-      `/login`,
+    const response: AxiosResponse<ApiResponseType> = await await axios.post(
+      `${BASE_URL}/login`,
       {
         user_name,
         password,

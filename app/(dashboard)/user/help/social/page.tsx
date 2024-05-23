@@ -5,14 +5,13 @@ import { ScreenLoader } from "@/components/ScreenLoader";
 import { BackButton } from "@/components/ui/BackButton";
 import { CallIcon } from "@/icons/MessagingIcon";
 import { FacebookIcon, TiktokIcon, WhatsappIcon } from "@/icons/SocialIcons";
-import axios from "axios";
 import { XIcon } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { FaFacebook } from "react-icons/fa";
 import { FaTiktok, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
 import { MdOutlineArrowRight, MdOutlineEmail } from "react-icons/md";
 import { FcCallback } from "react-icons/fc";
-import { axiosInstance } from "@/lib/axios";
+import  axios  from "axios";
 
 type Props = {};
 
@@ -29,7 +28,7 @@ const SocialHandles = (props: Props) => {
   useEffect(() => {
     const fetchSuport = async () => {
       setIsLoading(true);
-      const response = await axiosInstance.get(
+      const response = await axios.get(
         `https://softconnet.com.ng/api/v3/support`
       );
 

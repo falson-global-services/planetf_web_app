@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import { axiosInstance } from "@/lib/axios";
 import { BuyAirtimeFormValues, SignUpFormValues } from "@/models/auth";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
@@ -20,8 +19,8 @@ export const buyAirtime = async ({
 }: BuyAirtimeFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> = await axiosInstance.post(
-      `/airtime`,
+    const response: AxiosResponse<ApiResponseType> = await await axios.post(
+      `${BASE_URL}/airtime`,
       {
         provider,
         country: "NG",

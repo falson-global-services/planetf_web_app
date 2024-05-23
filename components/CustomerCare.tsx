@@ -11,7 +11,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { axiosInstance } from "@/lib/axios";
 
 type Props = {};
 
@@ -28,7 +27,7 @@ export const CustomerCare = (props: Props) => {
   useEffect(() => {
     const fetchSuport = async () => {
       setIsLoading(true);
-      const response = await axiosInstance.get(`/support`);
+      const response = await axios.get(`${BASE_URL}/support`);
 
       if (response?.data?.success === 1) {
         setSupport(response?.data?.data);

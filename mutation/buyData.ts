@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import { axiosInstance } from "@/lib/axios";
 import {
   BuyAirtimeFormValues,
   BuyDataFormValues,
@@ -19,8 +18,8 @@ interface ApiResponseType {
 export const buyData = async ({ coded, promo, number, payment }: BuyDataFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> = await axiosInstance.post(
-      `/data`,
+    const response: AxiosResponse<ApiResponseType> = await await axios.post(
+      `${BASE_URL}/data`,
       {
         coded,
         country: "NG",

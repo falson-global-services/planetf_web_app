@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import { axiosInstance } from "@/lib/axios";
 import {
   BuyAirtimeFormValues,
   BuyDataFormValues,
@@ -24,8 +23,8 @@ export const buyTv = async ({
 }: BuyTvFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> = await axiosInstance.post(
-      `/tv`,
+    const response: AxiosResponse<ApiResponseType> = await await axios.post(
+      `${BASE_URL}/tv`,
       {
         coded,
         payment: "wallet",

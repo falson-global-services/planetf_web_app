@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import axios from 'axios'; 
 import { BASE_URL } from '@/utils/baseUrl';
 import { CustomTitle } from '@/components/Form/CustomTitle';
-import { axiosInstance } from '@/lib/axios';
 
 type Props = {};
 
@@ -15,7 +14,7 @@ const Security = (props: Props) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const response = await axiosInstance.post(`/login-2fa`, {
+      const response = await axios.post(`${BASE_URL}/login-2fa`, {
         user_name: userName,
         code: code,
       });

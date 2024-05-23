@@ -22,7 +22,6 @@ import { ScreenLoader } from "@/components/ScreenLoader";
 import { getData } from "@/query/getdata";
 import { useBuyTv } from "@/hooks/billsPayments/useBuyTv";
 import { getTv } from "@/query/getTv";
-import axios from "axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import { useToken } from "@/hooks/auth/useToken";
 import gotvImage from "@/images/gotv.png";
@@ -35,7 +34,7 @@ import Swal from "sweetalert2";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { TvTransaction } from "@/components/Transactions/TvTransactions";
-import { axiosInstance } from "@/lib/axios";
+import  axios  from "axios";
 import { useRouter } from "next/navigation";
 
 const customStyles: Modal.Styles = {
@@ -162,8 +161,8 @@ const BuyTV = (props: Props) => {
         service: "tv",
       };
 
-      const validationResponse = await axiosInstance.post(
-        `/validate`,
+      const validationResponse = await axios.post(
+        `${BASE_URL}/validate`,
         validationValues,
         {
           headers: {

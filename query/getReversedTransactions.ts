@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import { axiosInstance } from "@/lib/axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 
@@ -23,8 +22,8 @@ export const getReversedTransaction = async (
       config.params.date_to = dateTo;
     }
 
-    const response = await axiosInstance.get(
-      `$/transactions-reversed`,
+    const response = await axios.get(
+      `${BASE_URL}/transactions-reversed`,
       config
     );
 

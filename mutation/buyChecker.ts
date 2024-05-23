@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import { axiosInstance } from "@/lib/axios";
 import {
   BuyCheckerFormValues,
   
@@ -23,8 +22,8 @@ export const buyChecker = async ({
 }: BuyCheckerFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> = await axiosInstance.post(
-      `/resultchecker`,
+    const response: AxiosResponse<ApiResponseType> = await await axios.post(
+      `${BASE_URL}/resultchecker`,
       {
         coded,
         quantity,

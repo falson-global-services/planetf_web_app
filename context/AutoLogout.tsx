@@ -1,8 +1,6 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-// components/ClientWrapper.tsx
 'use client';
 
-import { ReactNode, useEffect, useRef } from 'react';
+import { ReactNode, useEffect, useRef, useCallback } from 'react';
 import { toast } from 'react-toastify';
 import Cookies from 'js-cookie';
 import { useRouter } from 'next/navigation';
@@ -11,18 +9,18 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     toast.error('Session expired due to inactivity.');
     Cookies.remove('token');
     router.push('/login');
-  };
+  }, [router]);
 
-  const resetTimer = () => {
+  const resetTimer = useCallback(() => {
     if (timerRef.current) {
       clearTimeout(timerRef.current);
     }
     timerRef.current = setTimeout(logout, 120000); // 2 minutes
-  };
+  }, [logout]);
 
   useEffect(() => {
     const events = ['mousemove', 'mousedown', 'keypress', 'scroll', 'touchstart'];
@@ -45,9 +43,7 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
         window.removeEventListener(event, resetEvents);
       });
     };
-  }, [resetTimer, router]);
+  }, [resetTimer]);
 
   return <>{children}</>;
 };
-
-

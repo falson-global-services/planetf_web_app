@@ -1,5 +1,4 @@
 import { useToken } from "@/hooks/auth/useToken";
-import { axiosInstance } from "@/lib/axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 
@@ -7,7 +6,7 @@ export const getFaq = async () => {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { token } = useToken();
   try {
-    const response = await axiosInstance.get(`/getfaqs`, {
+    const response = await axios.get(`${BASE_URL}/getfaqs`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

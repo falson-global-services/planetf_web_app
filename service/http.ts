@@ -16,7 +16,7 @@ class BaseApis {
 
   httpLoginUser = async (data: LoginUser) => {
     try {
-      const response = await AxiosInstance.post(
+      const response = await axios.post(
         `https://user-reward-api.onrender.com/api/v1/auth/login`,
         data
       );
@@ -30,7 +30,7 @@ class BaseApis {
 
   httpSignupUser = async (data: SignupUser) => {
     try {
-      const response = await AxiosInstance.post(routes.SIGNUP, data);
+      const response = await axios.post(routes.SIGNUP, data);
       const token = response.data.token;
       return { response, token }; // Return the response and token
     } catch (error: any) {

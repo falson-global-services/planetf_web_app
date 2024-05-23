@@ -14,7 +14,6 @@ import { Spinner } from "../Spinner";
 import { toast } from "react-toastify";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import Swal from "sweetalert2";
-import { axiosInstance } from "@/lib/axios";
 
 type Props = {
   action: any;
@@ -30,7 +29,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
 
   useEffect(() => {
     const fetchSuport = async () => {
-      const response = await axiosInstance.get(`/support`);
+      const response = await axios.get(`${BASE_URL}/support`);
 
       if (response?.data?.success === 1) {
         setSupport(response?.data?.data);

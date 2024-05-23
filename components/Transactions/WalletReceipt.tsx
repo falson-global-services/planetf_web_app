@@ -7,12 +7,11 @@ import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import { Switch } from "../ui/switch";
 import { formatAmount } from "@/utils/formatNumber";
-import axios from "axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import { Support } from "@/app/(auth)/register/page";
 import { Spinner } from "../Spinner";
 import { toast } from "react-toastify";
-import { axiosInstance } from "@/lib/axios";
+import  axios  from "axios";
 
 type Props = {
   action: any;
@@ -25,7 +24,7 @@ export const WalletReceipt = ({ action }: Props) => {
 
   useEffect(() => {
     const fetchSuport = async () => {
-      const response = await axiosInstance.get(`/support`);
+      const response = await axios.get(`${BASE_URL}/support`);
 
       if (response?.data?.success === 1) {
         setSupport(response?.data?.data);

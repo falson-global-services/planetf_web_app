@@ -42,7 +42,6 @@ import { toast } from "react-toastify";
 import { useToken } from "@/hooks/auth/useToken";
 import { Spinner } from "./Spinner";
 import { SlGraph } from "react-icons/sl";
-import { axiosInstance } from "@/lib/axios";
 
 const createPostModalStyles: Modal.Styles = {
   overlay: {
@@ -326,7 +325,7 @@ const MobileNav = ({ setShowMobileMenu, showMobileMenu }: Props) => {
   const handleSubmit = async () => {
     setIsLoading(true);
     try {
-      const response = await axiosInstance.post(
+      const response = await axios.post(
         `account-statement`,
         {
           from: fromDate,

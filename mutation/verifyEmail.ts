@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import { axiosInstance } from "@/lib/axios";
 import {
   ForgotPasswordFormOneValues,
   VerifyEmailFormValues,
@@ -11,8 +10,8 @@ import axios, { AxiosError } from "axios";
 export const verifyEmail = async ({ email }: VerifyEmailFormValues) => {
   const { token } = useToken();
   try {
-    const response = await axiosInstance.post(
-      `/email-verification`,
+    const response = await await axios.post(
+      `${BASE_URL}/email-verification`,
       {
         email,
       },
