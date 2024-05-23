@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import Cookies from "js-cookie";
+import { axiosInstance } from "@/lib/axios";
 
 interface UserDataProps {
   children: ReactNode;
@@ -32,7 +33,7 @@ export const UserProvider = ({ children }: UserDataProps) => {
         const token = await Cookies.get("token");
 
         const response: AxiosResponse = await axiosInstance.get(
-          `${BASE_URL}/dashboard`,
+          `/dashboard`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

@@ -1,3 +1,4 @@
+import { axiosInstance } from "@/lib/axios";
 import { BvnFormValues } from "@/models/auth";
 import axios, { AxiosError, AxiosResponse } from "axios";
 
@@ -12,7 +13,7 @@ interface ApiResponseType {
 
 export const verifyBvn = async ({ email, bvn }: BvnFormValues) => {
   try {
-    const response: AxiosResponse<ApiResponseType> = await axios.post(
+    const response: AxiosResponse<ApiResponseType> = await axiosInstance.post(
       `https://softconnet.com.ng/api/kycUpdate`,
       {
         email,

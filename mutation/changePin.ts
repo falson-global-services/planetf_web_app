@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
+import { axiosInstance } from "@/lib/axios";
 import { ChangePinFormValues } from "@/models/auth";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
@@ -20,8 +21,8 @@ export const changePin = async ({
 }: ChangePinFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> = await axios.post(
-      `${BASE_URL}/changepin`,
+    const response: AxiosResponse<ApiResponseType> = await axiosInstance.post(
+      `/changepin`,
       {
         o_pin,
         n_pin

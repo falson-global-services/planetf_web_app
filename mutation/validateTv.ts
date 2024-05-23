@@ -1,4 +1,6 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
+import { axiosInstance } from "@/lib/axios";
 import {
   ValidateTvFormValues,
 } from "@/models/auth";
@@ -18,8 +20,8 @@ export const validateTv = async ({
 }: ValidateTvFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> = await axios.post(
-      `${BASE_URL}/validate`,
+    const response: AxiosResponse<ApiResponseType> = await axiosInstance.post(
+      `/validate`,
       {
         service: "tv",
         provider,

@@ -12,6 +12,7 @@ import { FaFacebook } from "react-icons/fa";
 import { FaTiktok, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
 import { MdOutlineArrowRight, MdOutlineEmail } from "react-icons/md";
 import { FcCallback } from "react-icons/fc";
+import { axiosInstance } from "@/lib/axios";
 
 type Props = {};
 

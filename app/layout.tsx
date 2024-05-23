@@ -8,6 +8,7 @@ import "react-toastify/dist/ReactToastify.css";
 import QueryProviders from "@/context/query-provider";
 import { UserProvider } from "@/context/user-context";
 import { ModalProvider } from "@/context/useModal";
+import { AutoLogout } from "@/context/AutoLogout";
 
 const font = Poppins({ subsets: ["latin"], weight: "400" });
 
@@ -35,7 +36,9 @@ export default function RootLayout({
           <ModalProvider>
             <QueryProviders>
               <body className={font.className}>
-                <div>{children}</div>
+                <AutoLogout>
+                  <div>{children}</div>
+                </AutoLogout>
                 <ToastContainer
                   position="top-center"
                   autoClose={5000}

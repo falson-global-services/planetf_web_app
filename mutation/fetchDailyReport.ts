@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
+import { axiosInstance } from "@/lib/axios";
 import { ReportFormValues } from "@/models/auth";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
@@ -21,7 +22,7 @@ export const fetchDailyReprt = async ({ date }: ReportFormValues) => {
       throw new Error('Invalid date format'); 
     }
 
-    const response: AxiosResponse<ApiResponseType> = await axios.post(
+    const response: AxiosResponse<ApiResponseType> = await axiosInstance.post(
       `${BASE_URL}/report_daily`,
       formData,
 

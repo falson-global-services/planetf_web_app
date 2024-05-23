@@ -11,6 +11,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { axiosInstance } from "@/lib/axios";
 
 type Props = {};
 
@@ -27,7 +28,7 @@ export const CustomerCare = (props: Props) => {
   useEffect(() => {
     const fetchSuport = async () => {
       setIsLoading(true);
-      const response = await axiosInstance.get(`${BASE_URL}/support`);
+      const response = await axiosInstance.get(`/support`);
 
       if (response?.data?.success === 1) {
         setSupport(response?.data?.data);
@@ -72,7 +73,7 @@ export const CustomerCare = (props: Props) => {
           </div>
         </PopoverContent>
       </Popover>
-      <p>Hi! Ask us anything</p>
+      <p>Hi👋! Ask us anything</p>
     </div>
   );
 };

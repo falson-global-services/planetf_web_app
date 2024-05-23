@@ -16,6 +16,7 @@ import authImg from "@/images/planet.jpeg";
 import axios from "axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import Swal from "sweetalert2";
+import { axiosInstance } from "@/lib/axios";
 
 export interface Support {
   email: string;
@@ -30,7 +31,7 @@ const Register = () => {
 
   useEffect(() => {
     const fetchSuport = async () => {
-      const response = await axiosInstance.get(`${BASE_URL}/support`);
+      const response = await axiosInstance.get(`/support`);
 
       if (response?.data?.success === 1) {
         setSupport(response?.data?.data);

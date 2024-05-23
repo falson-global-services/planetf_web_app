@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
+import { axiosInstance } from "@/lib/axios";
 import {  UpgradeToResellerFormValues } from "@/models/auth";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
@@ -19,8 +20,8 @@ export const upgradeToReseller = async ({
 }: UpgradeToResellerFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> = await axios.post(
-      `${BASE_URL}/requestReseller`,
+    const response: AxiosResponse<ApiResponseType> = await axiosInstance.post(
+      `/requestReseller`,
       {
         full_name,
         company_name,

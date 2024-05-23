@@ -45,6 +45,7 @@ import { useToken } from "@/hooks/auth/useToken";
 import { Spinner } from "./Spinner";
 import Swal from "sweetalert2";
 import { SlGraph } from "react-icons/sl";
+import { axiosInstance } from "@/lib/axios";
 
 const createPostModalStyles: Modal.Styles = {
   overlay: {
@@ -346,8 +347,8 @@ const SubNavs = (props: Props) => {
   const handleSubmit = async () => {
     setIsLoading(true);
     try {
-      const response = await axios.post(
-        `${BASE_URL}/account-statement`,
+      const response = await axiosInstance.post(
+        `/account-statement`,
         {
           from: fromDate,
           to: toDate,

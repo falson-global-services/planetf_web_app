@@ -36,6 +36,7 @@ import { BASE_URL } from "@/utils/baseUrl";
 import { useAirtimeConverter } from "@/hooks/queries/useAirtimeConverter";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
+import { axiosInstance } from "@/lib/axios";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -248,8 +249,8 @@ const AirtimeConverter = (props: Props) => {
     const { token } = useToken();
     setLoadingBankVerify(true);
     try {
-      const response = await axios.post(
-        `${BASE_URL}/verifyBank`,
+      const response = await axiosInstance.post(
+        `/verifyBank`,
         {
           accountnumber: accountNumber,
           code: bankCode,

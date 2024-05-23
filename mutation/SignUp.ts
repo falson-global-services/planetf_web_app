@@ -1,3 +1,4 @@
+import { axiosInstance } from "@/lib/axios";
 import { SignUpFormValues } from "@/models/auth";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
@@ -19,8 +20,8 @@ export const signUp = async ({
   referral,
 }: SignUpFormValues) => {
   try {
-    const response: AxiosResponse<ApiResponseType> = await axios.post(
-      `${BASE_URL}/signup`,
+    const response: AxiosResponse<ApiResponseType> = await axiosInstance.post(
+      `/signup`,
       {
         user_name,
         email,

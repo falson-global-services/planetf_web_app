@@ -12,6 +12,7 @@ import { BASE_URL } from "@/utils/baseUrl";
 import { Support } from "@/app/(auth)/register/page";
 import { Spinner } from "../Spinner";
 import { toast } from "react-toastify";
+import { axiosInstance } from "@/lib/axios";
 
 type Props = {
   action: any;
@@ -24,7 +25,7 @@ export const WalletReceipt = ({ action }: Props) => {
 
   useEffect(() => {
     const fetchSuport = async () => {
-      const response = await axiosInstance.get(`${BASE_URL}/support`);
+      const response = await axiosInstance.get(`/support`);
 
       if (response?.data?.success === 1) {
         setSupport(response?.data?.data);

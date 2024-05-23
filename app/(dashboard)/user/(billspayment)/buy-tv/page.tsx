@@ -35,6 +35,7 @@ import Swal from "sweetalert2";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { TvTransaction } from "@/components/Transactions/TvTransactions";
+import { axiosInstance } from "@/lib/axios";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -158,8 +159,8 @@ const BuyTV = (props: Props) => {
         service: "tv",
       };
 
-      const validationResponse = await axios.post(
-        `${BASE_URL}/validate`,
+      const validationResponse = await axiosInstance.post(
+        `/validate`,
         validationValues,
         {
           headers: {

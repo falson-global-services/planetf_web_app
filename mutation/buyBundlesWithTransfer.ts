@@ -1,14 +1,16 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import axios, { AxiosError } from "axios";
 import { useToken } from "@/hooks/auth/useToken";
 import { BASE_URL } from "@/utils/baseUrl";
 import { CGFormTransferValues, CGFormValues } from "@/models/auth";
+import { axiosInstance } from "@/lib/axios";
 
 export const buyBundlesWithTransfer = async ({ cgwallet_id, user_name, amount }: CGFormTransferValues) => {
   const { token } = useToken();
 
   try {
-    const response = await axios.post(
-      `${BASE_URL}/cg-bundles-transfer`,
+    const response = await axiosInstance.post(
+      `/cg-bundles-transfer`,
       {
         cgwallet_id,
         amount,
