@@ -108,7 +108,7 @@ const EnableTransactionPin = (props: Props) => {
         <CustomButton
           type="submit"
           className={clsx({
-            "bg-[#164e63] w-32 mt-10 border border-[#164e63] text-white hover:opacity-80":
+            "bg-[#164e63] !w-32 mt-10 border border-[#164e63] text-white hover:opacity-80":
               true,
             "opacity-70 cursor-not-allowed": isPending,
           })}
