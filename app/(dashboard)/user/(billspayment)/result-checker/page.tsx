@@ -28,6 +28,7 @@ import { useUser } from "@/hooks/auth/useUser";
 import { getEducation } from "@/query/getEducation";
 import { formatAmount } from "@/utils/formatNumber";
 import { EducationTransaction } from "@/components/Transactions/EducationTransactions";
+import { useRouter } from "next/navigation";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -85,6 +86,8 @@ const ResultChecker = (props: Props) => {
   const [totalAmount, setTotalAmount] = useState();
   const [data, setData] = useState<BuyDataProps[]>([]);
 
+  const router = useRouter()
+
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
@@ -139,6 +142,7 @@ const ResultChecker = (props: Props) => {
             title: "Success",
             text: response?.data?.message,
           });
+          router.push('/user')
         },
       });
     },

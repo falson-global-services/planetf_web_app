@@ -37,6 +37,7 @@ import { useAirtimeConverter } from "@/hooks/queries/useAirtimeConverter";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { axiosInstance } from "@/lib/axios";
+import { useRouter } from "next/navigation";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -131,6 +132,8 @@ const AirtimeConverter = (props: Props) => {
   const [isAmountTyped, setIsAmountTyped] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
+  const router = useRouter();
+
   const { mutate: convertAirtime, isPending } = useConvertAirtime();
 
   const openModal = () => {
@@ -172,6 +175,7 @@ const AirtimeConverter = (props: Props) => {
             confirmButtonText: "Okay",
           }).then(() => {
             closeModal();
+            router.push("/user");
           });
         },
       });
@@ -511,7 +515,11 @@ const AirtimeConverter = (props: Props) => {
             <ReadOnlyTextInput
               label="Return Amount"
               placeholder=""
-              value={returnAmount !== undefined ? `₦${formatAmount(returnAmount)}` : ""}
+              value={
+                returnAmount !== undefined
+                  ? `₦${formatAmount(returnAmount)}`
+                  : ""
+              }
               className="bg-gray-100 rounded-sm border border-zinc-600"
             />
           </div>
@@ -624,11 +632,15 @@ const AirtimeConverter = (props: Props) => {
             </div>
             <div className="flex items-center justify-between pb-2 border-b-2">
               <p>Amount: </p>
-              <span className="text-[#164e63]">₦{formatAmount(formData?.amount || 0)}</span>
+              <span className="text-[#164e63]">
+                ₦{formatAmount(formData?.amount || 0)}
+              </span>
             </div>
             <div className="flex items-center justify-between pb-2 border-b-2">
               <p>Amount to Receive: </p>
-              <span className="text-[#164e63]">₦{formatAmount(returnAmount)}</span>
+              <span className="text-[#164e63]">
+                ₦{formatAmount(returnAmount)}
+              </span>
             </div>
 
             <div className="flex items-center justify-between pb-2 border-b-2">

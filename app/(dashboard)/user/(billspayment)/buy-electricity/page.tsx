@@ -33,6 +33,7 @@ import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { ElectricityTransaction } from "@/components/Transactions/ElectricityTransactions";
 import { axiosInstance } from "@/lib/axios";
+import { useRouter } from "next/navigation";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -113,6 +114,8 @@ const BuyElectricity = (props: Props) => {
   const [cashbackAmount, setCashbackAmount] = useState(0);
 
   const { mutate: buyElectricity, isPending } = useBuyElectricity();
+
+  const router = useRouter()
 
   const openModal = () => {
     setIsOpen(true);
@@ -211,6 +214,7 @@ const BuyElectricity = (props: Props) => {
             toast.success(response?.data?.message);
             setIsValidating(false);
             closeModal();
+            router.push('/user')
           },
         });
       } else {

@@ -251,10 +251,11 @@ const BuyAirtime = () => {
             text: response?.data?.message,
           });
           closeModal();
+          router.push('/user')
         },
       });
     },
-    [buyAirtime, isSwitchOn, value]
+    [buyAirtime, isSwitchOn, router, value]
   );
 
   const handleSelectedData = async (selectedValue: string) => {

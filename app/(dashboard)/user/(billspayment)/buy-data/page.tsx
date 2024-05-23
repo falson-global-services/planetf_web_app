@@ -35,6 +35,7 @@ import { getCGs } from "@/query/getCGs";
 import { CGwallets } from "@/types/cg";
 import { formatAmount } from "@/utils/formatNumber";
 import { DataTransaction } from "@/components/Transactions/DataTransactions";
+import { useRouter } from "next/navigation";
 
 type Props = {};
 
@@ -191,6 +192,8 @@ const BuyData = (props: Props) => {
     DropdownIndicator: null,
   };
 
+  const router = useRouter()
+
   const handleKeyDown: KeyboardEventHandler = (event) => {
     if (!inputValue) return;
     const target = event.target as HTMLInputElement;
@@ -309,10 +312,11 @@ const BuyData = (props: Props) => {
             text: response?.data?.message,
           });
           closeModal();
+          router.push('/user')
         },
       });
     },
-    [buyData, isSwitchOn, selectedCategoryData, selectedPaymentMethod, value]
+    [buyData, isSwitchOn, router, selectedCategoryData, selectedPaymentMethod, value]
   );
 
   const handleSelectedData = (selectedValue: string) => {

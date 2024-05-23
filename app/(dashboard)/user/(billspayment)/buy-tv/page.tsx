@@ -36,6 +36,7 @@ import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { TvTransaction } from "@/components/Transactions/TvTransactions";
 import { axiosInstance } from "@/lib/axios";
+import { useRouter } from "next/navigation";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -123,6 +124,8 @@ const BuyTV = (props: Props) => {
   const [formData, setFormData] = useState<BuyTvFormValues | null>(null);
 
   const { mutate: buyTv, isPending } = useBuyTv();
+
+  const router = useRouter()
 
   const openModal = () => {
     setIsOpen(true);
@@ -229,6 +232,7 @@ const BuyTV = (props: Props) => {
               text: response?.data?.message,
             });
             closeModal();
+            router.push('/user')
           },
         });
       } else {
