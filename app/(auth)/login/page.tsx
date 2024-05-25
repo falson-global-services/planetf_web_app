@@ -93,11 +93,11 @@ const Login = (props: Props) => {
             <Image src={logo} alt="" width={50} height={50} />
             <span className="text-white text-lg">PlanetF</span>
           </div>
-          <div className="max-w-[296px] h-[205px]  ml-20">
+          <div className="max-w-[350px] h-[205px]  ml-20">
             <Image
               src={authImg}
               alt=""
-              width={400}
+              width={800}
               height={400}
               objectFit="cover"
             />
@@ -177,7 +177,7 @@ const Login = (props: Props) => {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#164e63] hover:opacity-80  text-white w-full px-4 py-3"
+                  className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#f6d10a] hover:opacity-80  text-white w-full px-4 py-3"
                 >
                   {isPending ? <Spinner /> : "Login"}
                 </button>
