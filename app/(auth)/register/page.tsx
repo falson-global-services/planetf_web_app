@@ -86,8 +86,9 @@ const Register = () => {
             icon: "success",
             title: "Success",
             text: response?.data?.message,
+          }).then(() => {
+            router.push("/email-verify");
           });
-          router.push("/verifyemail?cat=user-email");
         },
       });
     },

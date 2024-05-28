@@ -127,20 +127,20 @@ const Dashboard = ({ user }: Prop) => {
     //         .join("")}
     //     </ul>
 
-    // if (user && user?.user?.email_valid == 0) {
-    //   Swal.fire({
-    //     title: "Email Verification Required",
-    //     text: "Please verify your email to access all features.",
-    //     icon: "warning",
-    //     confirmButtonText: "Verify Email",
-    //     showCancelButton: true,
-    //     cancelButtonText: "Later",
-    //   }).then((result) => {
-    //     if (result.isConfirmed) {
-    //       window.location.href = "/email-verify";
-    //     }
-    //   });
-    // }
+    if (user && user?.user?.email_valid == 0) {
+      Swal.fire({
+        title: "Email Verification Required",
+        text: "Please verify your email to access all features.",
+        icon: "warning",
+        confirmButtonText: "Verify Email",
+        showCancelButton: true,
+        cancelButtonText: "Later",
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.location.href = "/email-verify";
+        }
+      });
+    }
   }, [banner, user]);
 
   return (

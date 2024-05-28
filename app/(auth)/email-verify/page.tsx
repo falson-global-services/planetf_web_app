@@ -46,8 +46,11 @@ const EmailVerify = (props: Props) => {
             icon: "success",
             title: "Success",
             text: response?.message,
+          }).then((result) => {
+            if (result.isConfirmed) {
+              router.push("/code-verify");
+            }
           });
-          router.push("/code-verify");
         },
       });
     },
