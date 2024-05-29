@@ -18,7 +18,7 @@ interface ApiResponseType {
 export const buyData = async ({ coded, promo, number, payment }: BuyDataFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> = await await axios.post(
+    const response: AxiosResponse<ApiResponseType> =  await axios.post(
       `${BASE_URL}/data`,
       {
         coded,

@@ -8,7 +8,7 @@ export const buyBundlesWithTransfer = async ({ cgwallet_id, user_name, amount }:
   const { token } = useToken();
 
   try {
-    const response = await await axios.post(
+    const response =  await axios.post(
       `${BASE_URL}/cg-bundles-transfer`,
       {
         cgwallet_id,

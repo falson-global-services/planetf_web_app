@@ -20,8 +20,6 @@ import logo from "@/images/planetf-.png";
 import authImg from "@/images/planet.jpeg";
 import Swal from "sweetalert2";
 
-
-
 type Props = {};
 
 const ForgotPassword = (props: Props) => {
@@ -73,7 +71,7 @@ const ForgotPassword = (props: Props) => {
     <div className="bg-[#164e63] lg:bg-transparent h-screen flex justify-center items-center ">
       <div className="bg-[url(/eeee.svg)] bg-no-repeat bg-contain overflow-x-hidden hidden lg:block h-screen flex-1 relative ">
         <div className="h-[50%] my-4 flex w-1/2 flex-col justify-between items-center ">
-        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <Image src={logo} alt="" width={50} height={50} />
             <span className="text-white text-lg">PlanetF</span>
           </div>
@@ -106,9 +104,12 @@ const ForgotPassword = (props: Props) => {
             className="mt-8 flex flex-col gap-4 "
             onSubmit={handleSubmit(handleRequestPasswordReset)}
           >
+            <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+              Username/Email/Phone
+            </label>
             <input
               type="text"
-              placeholder="username"
+              placeholder="Enter Your Username"
               {...register("user_name")}
               className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
             />

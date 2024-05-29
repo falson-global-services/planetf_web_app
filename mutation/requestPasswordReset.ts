@@ -6,7 +6,7 @@ export const requestPasswordReset = async ({
   user_name,
 }: ForgotPasswordFormOneValues) => {
   try {
-    const response = await axios.post(`/resetpassword`, {
+    const response = await axios.post(`${BASE_URL}/resetpassword`, {
       user_name,
     });
 

@@ -19,7 +19,7 @@ export const getTransaction = async (dateFrom: string, dateTo: string) => {
       config.params.date_to = dateTo;
     }
 
-    const response = await axios.get(`${BASE_URL}transactions`, config);
+    const response = await axios.get(`${BASE_URL}/transactions`, config);
 
     if (response?.data?.success === 1) {
       return response?.data;

@@ -16,6 +16,7 @@ interface Commission {
   discount?: string;
   name?: string;
   type?: string;
+  reseller?: string;
 }
 
 interface Commissions {

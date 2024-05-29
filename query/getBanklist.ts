@@ -9,7 +9,7 @@ export const getBanklist = async () => {
   const { token } = useToken();
 
   try {
-    const response = await axios.get(`${BASE_URL}banklist`, {
+    const response = await axios.get(`${BASE_URL}/banklist`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

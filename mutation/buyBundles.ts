@@ -9,7 +9,7 @@ export const buyBundles = async ({ bundle_id, paywith }: CGFormValues) => {
   const { token } = useToken();
 
   try {
-    const response = await await axios.post(
+    const response =  await axios.post(
       `${BASE_URL}/cg-bundles-buy`,
       {
         bundle_id,

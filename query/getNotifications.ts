@@ -9,7 +9,7 @@ export const getNotifications = async () => {
   const { token } = useToken();
 
   try {
-    const response = await axios.get(`${BASE_URL}all-notifications`, {
+    const response = await axios.get(`${BASE_URL}/all-notifications`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

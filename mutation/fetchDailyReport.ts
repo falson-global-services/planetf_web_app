@@ -21,8 +21,8 @@ export const fetchDailyReprt = async ({ date }: ReportFormValues) => {
       throw new Error('Invalid date format'); 
     }
 
-    const response: AxiosResponse<ApiResponseType> = await await axios.post(
-      `${BASE_URL}${BASE_URL}/report_daily`,
+    const response: AxiosResponse<ApiResponseType> =  await axios.post(
+      `${BASE_URL}/report_daily`,
       formData,
 
       {

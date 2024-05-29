@@ -11,7 +11,7 @@ import axios, { AxiosError } from "axios";
 export const verifyCode = async ({ email, code }: VerifyOtpFormValues) => {
   const { token } = useToken();
   try {
-    const response = await await axios.post(
+    const response =  await axios.post(
       `${BASE_URL}/email-verification-continue`,
       {
         email,

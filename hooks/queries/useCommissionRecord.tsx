@@ -11,7 +11,7 @@ export const useCommissionRecord = () => {
   return useQuery<unknown, Error, Commissions>({
     enabled: !!token,
     queryFn: () => getCommissionRecord(),
-    queryKey: ["transaction"],
+    queryKey: ["commission"],
     staleTime: 1000 * 60 * 5,
   });
 };

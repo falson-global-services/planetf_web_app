@@ -25,8 +25,8 @@ export const buyElectricity = async ({
 }: BuyElectricityFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> = await await axios.post(
-      `${BASE_URL}electricity`,
+    const response: AxiosResponse<ApiResponseType> =  await axios.post(
+      `${BASE_URL}/electricity`,
       {
         provider,
         amount,
