@@ -247,11 +247,13 @@ const BuyAirtime = () => {
           toast.success(response?.data?.message);
           Swal.fire({
             icon: "success",
-            title: "Success",
+            title: "Success!",
             text: response?.data?.message,
+            confirmButtonText: "Okay",
+          }).then(() => {
+            closeModal();
+            router.push("/user");
           });
-          closeModal();
-          router.push('/user')
         },
       });
     },

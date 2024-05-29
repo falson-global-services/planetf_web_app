@@ -86,7 +86,7 @@ const ResultChecker = (props: Props) => {
   const [totalAmount, setTotalAmount] = useState();
   const [data, setData] = useState<BuyDataProps[]>([]);
 
-  const router = useRouter()
+  const router = useRouter();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -139,10 +139,13 @@ const ResultChecker = (props: Props) => {
           toast.success(response?.data?.message);
           Swal.fire({
             icon: "success",
-            title: "Success",
+            title: "Success!",
             text: response?.data?.message,
+            confirmButtonText: "Okay",
+          }).then(() => {
+            closeModal();
+            router.push("/user");
           });
-          router.push('/user')
         },
       });
     },

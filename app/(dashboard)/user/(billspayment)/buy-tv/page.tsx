@@ -34,7 +34,7 @@ import Swal from "sweetalert2";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { TvTransaction } from "@/components/Transactions/TvTransactions";
-import  axios  from "axios";
+import axios from "axios";
 import { useRouter } from "next/navigation";
 
 const customStyles: Modal.Styles = {
@@ -124,7 +124,7 @@ const BuyTV = (props: Props) => {
 
   const { mutate: buyTv, isPending } = useBuyTv();
 
-  const router = useRouter()
+  const router = useRouter();
 
   const openModal = () => {
     setIsOpen(true);
@@ -227,11 +227,13 @@ const BuyTV = (props: Props) => {
             setIsValidating(false);
             Swal.fire({
               icon: "success",
-              title: "Success",
+              title: "Success!",
               text: response?.data?.message,
+              confirmButtonText: "Okay",
+            }).then(() => {
+              closeModal();
+              router.push("/user");
             });
-            closeModal();
-            router.push('/user')
           },
         });
       } else {

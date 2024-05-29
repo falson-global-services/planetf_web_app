@@ -114,7 +114,7 @@ const BuyElectricity = (props: Props) => {
 
   const { mutate: buyElectricity, isPending } = useBuyElectricity();
 
-  const router = useRouter()
+  const router = useRouter();
 
   const openModal = () => {
     setIsOpen(true);
@@ -212,8 +212,15 @@ const BuyElectricity = (props: Props) => {
             console.log(response?.data);
             toast.success(response?.data?.message);
             setIsValidating(false);
-            closeModal();
-            router.push('/user')
+            Swal.fire({
+              icon: "success",
+              title: "Success!",
+              text: response?.data?.message,
+              confirmButtonText: "Okay",
+            }).then(() => {
+              closeModal();
+              router.push("/user");
+            });
           },
         });
       } else {

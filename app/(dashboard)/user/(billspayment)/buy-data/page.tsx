@@ -192,7 +192,7 @@ const BuyData = (props: Props) => {
     DropdownIndicator: null,
   };
 
-  const router = useRouter()
+  const router = useRouter();
 
   const handleKeyDown: KeyboardEventHandler = (event) => {
     if (!inputValue) return;
@@ -308,15 +308,24 @@ const BuyData = (props: Props) => {
           toast.success(response?.data?.message);
           Swal.fire({
             icon: "success",
-            title: "Success",
+            title: "Success!",
             text: response?.data?.message,
+            confirmButtonText: "Okay",
+          }).then(() => {
+            closeModal();
+            router.push("/user");
           });
-          closeModal();
-          router.push('/user')
         },
       });
     },
-    [buyData, isSwitchOn, router, selectedCategoryData, selectedPaymentMethod, value]
+    [
+      buyData,
+      isSwitchOn,
+      router,
+      selectedCategoryData,
+      selectedPaymentMethod,
+      value,
+    ]
   );
 
   const handleSelectedData = (selectedValue: string) => {
@@ -850,11 +859,9 @@ const BuyData = (props: Props) => {
               {isSwitchOn ? (
                 <span className="text-[#164e63]">
                   ₦
-                  {
-                    (selectedCategoryData
-                      ? parseFloat(formatAmount(selectedCategoryData?.price))
-                      : 0) * value.length
-                  }
+                  {(selectedCategoryData
+                    ? parseFloat(formatAmount(selectedCategoryData?.price))
+                    : 0) * value.length}
                 </span>
               ) : (
                 <span className="text-[#164e63]">
