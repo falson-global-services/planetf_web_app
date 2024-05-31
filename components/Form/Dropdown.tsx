@@ -12,6 +12,7 @@ interface DropDownProps {
   label?: string;
   buttonstyle?: string;
   optionsStyle?: string;
+  searchable?: boolean;
 }
 
 export const DropDown = ({
@@ -22,8 +23,10 @@ export const DropDown = ({
   label,
   buttonstyle,
   error,
+  searchable,
 }: DropDownProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
   const [selectedValue, setSelectedValue] = useState(
     currentValue
       ? options.filter((op) => op.key === currentValue)[0]?.label
@@ -44,11 +47,27 @@ export const DropDown = ({
     closeDropDown();
   };
 
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(event.target.value);
+  };
+
+  const handleSearchFocus = (event: React.FocusEvent<HTMLInputElement>) => {
+    event.stopPropagation(); // Stop the blur event from bubbling up
+  };
+
+  const filteredOptions = searchTerm
+    ? options?.filter((option) =>
+        option?.label
+          .toLocaleLowerCase()
+          .includes(searchTerm?.toLocaleLowerCase())
+      )
+    : options;
+
   return (
     <button
       type="button"
       className="relative w-full flex flex-col"
-      onBlur={closeDropDown}
+      // onBlur={closeDropDown}
     >
       {label && <p className="w-full text-sm mb-3 text-start">{label}</p>}
       <div
@@ -75,7 +94,18 @@ export const DropDown = ({
 
       {isOpen && (
         <div className="absolute max-h-60 overflow-y-auto  w-full border border-gray-300 rounded-lg z-10 bg-white top-full mt-1">
-          {options.map((option, index) => {
+          {searchable && (
+            <input
+              type="text"
+              placeholder="Search..."
+              value={searchTerm}
+              onChange={handleSearchChange}
+              onFocus={handleSearchFocus}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm mb-2 outline-none"
+            />
+          )}
+
+          {filteredOptions?.map((option, index) => {
             return (
               <div key={index}>
                 {option.label && (

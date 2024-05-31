@@ -38,6 +38,22 @@ import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Check, ChevronsUpDown } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+} from "@/components/ui/command";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -131,6 +147,8 @@ const AirtimeConverter = (props: Props) => {
   const [loadingBankVerify, setLoadingBankVerify] = useState(false);
   const [isAmountTyped, setIsAmountTyped] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [valueData, setValueData] = useState("");
 
   const router = useRouter();
 
@@ -460,6 +478,7 @@ const AirtimeConverter = (props: Props) => {
                     <Spinner />
                   </div>
                 ) : (
+                  
                   <DropDown
                     options={
                       banklist?.map((category: BankListData) => ({
@@ -473,6 +492,7 @@ const AirtimeConverter = (props: Props) => {
                       handleBankSelect(selectedValue)
                     }
                     buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
+                    searchable
                   />
                 )}
               </div>

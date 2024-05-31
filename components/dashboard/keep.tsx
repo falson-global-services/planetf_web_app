@@ -234,19 +234,68 @@ export default Dashboard;
 //         confirmButtonText: "Ok",
 //         allowOutsideClick: false,
 
- // useEffect(() => {
-  //   if (!isLoading && !user?.user?.bvn) {
-  //     Swal.fire({
-  //       title: "Account Restricted",
-  //       html: "Your account was restricted based on CBN requirement. Kindly update your info to continue enjoying PlanetF services.",
-  //       icon: "warning",
-  //       showCancelButton: true,
-  //       confirmButtonText: "Update Info",
-  //       allowOutsideClick: false,
-  //     }).then((result) => {
-  //       if (result.isConfirmed) {
-  //         window.open("https://planet-f-kyc.vercel.app/", "_blank");
-  //       }
-  //     });
-  //   }
-  // }, [isLoading, user]);
+// useEffect(() => {
+//   if (!isLoading && !user?.user?.bvn) {
+//     Swal.fire({
+//       title: "Account Restricted",
+//       html: "Your account was restricted based on CBN requirement. Kindly update your info to continue enjoying PlanetF services.",
+//       icon: "warning",
+//       showCancelButton: true,
+//       confirmButtonText: "Update Info",
+//       allowOutsideClick: false,
+//     }).then((result) => {
+//       if (result.isConfirmed) {
+//         window.open("https://planet-f-kyc.vercel.app/", "_blank");
+//       }
+//     });
+//   }
+// }, [isLoading, user]);
+
+// <Popover open={open} onOpenChange={setOpen}>
+//                   <PopoverTrigger asChild>
+//                     <Button
+//                       variant="outline"
+//                       role="combobox"
+//                       aria-expanded={open}
+//                       className="w-[200px] justify-between"
+//                     >
+//                       {valueData
+//                         ? banklist?.find(
+//                             (category: BankListData) =>
+//                               category?.name === valueData
+//                           )?.name
+//                         : "Select Bank..."}
+//                       <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+//                     </Button>
+//                   </PopoverTrigger>
+//                   <PopoverContent className="w-[200px] p-0">
+//                     <Command>
+//                       <CommandInput placeholder="Search bank..." />
+//                       <CommandEmpty>No bank found.</CommandEmpty>
+//                       <CommandGroup>
+//                         {banklist?.map((cat) => (
+//                           <CommandItem
+//                             key={cat?.name}
+//                             value={cat?.name}
+//                             onSelect={(currentValue) => {
+//                               setValueData(
+//                                 currentValue === valueData ? "" : currentValue
+//                               );
+//                               setOpen(false);
+//                             }}
+//                           >
+//                             <Check
+//                               className={cn(
+//                                 "mr-2 h-4 w-4",
+//                                 valueData === cat?.name
+//                                   ? "opacity-100"
+//                                   : "opacity-0"
+//                               )}
+//                             />
+//                             {cat?.name}
+//                           </CommandItem>
+//                         ))}
+//                       </CommandGroup>
+//                     </Command>
+//                   </PopoverContent>
+//                 </Popover>
