@@ -37,6 +37,7 @@ import { useAirtimeConverter } from "@/hooks/queries/useAirtimeConverter";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { useRouter } from "next/navigation";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -424,6 +425,19 @@ const AirtimeConverter = (props: Props) => {
                   }
                 }}
               />
+              <div className="flex items-center space-x-2 my-3">
+                <Checkbox id="terms" />
+                <label
+                  htmlFor="terms"
+                  className="text-sm text-red-400 font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                >
+                  Dear Customer, Kindly note that the number in this box must
+                  correspond with the number your airtime is coming from,sendng
+                  from a different number is not acceptable and you won&apos;t
+                  be paid.Click on agree
+                </label>
+              </div>
+
               {errors?.number && (
                 <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
                   <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
@@ -499,7 +513,7 @@ const AirtimeConverter = (props: Props) => {
 
           <div className="w-full">
             <TextInput
-              label="Amount"
+              label="Amount (Exact amount you are sending)"
               placeholder="Enter your Amount"
               register={register}
               fieldName={"amount"}
