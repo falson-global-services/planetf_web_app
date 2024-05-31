@@ -27,7 +27,6 @@ const CodeVerify = (props: Props) => {
   const searchParams = useSearchParams()
   const user_email = searchParams.get("email")
 
-  console.log(user_email, "gdygy");
   
 
   const form = useForm<VerifyOtpFormValues>({
