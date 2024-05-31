@@ -27,17 +27,24 @@ export const EmailVerification = (props: Props) => {
     resolver: yupResolver(VerifyEmailSchema),
   });
 
+  const {
+    formState: { errors },
+    handleSubmit,
+    register,
+    getValues,
+  } = form;
+
   const { mutate: verifyEmail, isPending } = useVerifyEmail();
   const { data: user } = useUser();
   console.log(user, "useeee");
 
   const handleEmailVerification = useCallback(
     (values: VerifyEmailFormValues) => {
-      const payload = {
-        ...values,
-        email: user?.user?.email,
-      };
-      verifyEmail(payload, {
+      // const payload = {
+      //   ...values,
+      //   email: user?.user?.email,
+      // };
+      verifyEmail(values, {
         onError: (error: any) => {
           console.log(error.message);
           toast.error(error?.message);
@@ -54,19 +61,16 @@ export const EmailVerification = (props: Props) => {
             icon: "success",
             title: "Success",
             text: response?.message,
+          }).then(() => {
+            console.log("Email to navigate:", getValues("email"));
           });
-          router.push("/code-verify");
+          router.push(`/code-verify?email=${getValues("email")}`);
         },
       });
     },
-    [user?.user?.email, verifyEmail, router]
+    [verifyEmail, router, getValues]
   );
 
-  const {
-    formState: { errors },
-    handleSubmit,
-    register,
-  } = form;
   return (
     <div className="bg-[#164e63] lg:bg-transparent h-screen flex justify-center items-center ">
       <div className="bg-[url(/eeee.svg)] bg-no-repeat bg-contain overflow-x-hidden hidden lg:block h-screen flex-1 relative ">
@@ -108,7 +112,7 @@ export const EmailVerification = (props: Props) => {
               type="text"
               placeholder=""
               {...register("email")}
-              value={user?.user?.email || ""}
+              // value={user?.user?.email || ""}
               className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
             />
             {errors?.email && (

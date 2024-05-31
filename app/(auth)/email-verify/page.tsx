@@ -25,6 +25,13 @@ const EmailVerify = (props: Props) => {
     resolver: yupResolver(VerifyEmailSchema),
   });
 
+  const {
+    formState: { errors },
+    handleSubmit,
+    register,
+    getValues
+  } = form;
+
   const { mutate: verifyEmail, isPending } = useVerifyEmail();
 
   const handleEmailVerification = useCallback(
@@ -48,20 +55,16 @@ const EmailVerify = (props: Props) => {
             text: response?.message,
           }).then((result) => {
             if (result.isConfirmed) {
-              router.push("/code-verify");
+              router.push(`/code-verify?email=${getValues("email")}`);
             }
           });
         },
       });
     },
-    [verifyEmail, router]
+    [verifyEmail, router, getValues]
   );
 
-  const {
-    formState: { errors },
-    handleSubmit,
-    register,
-  } = form;
+  
 
   return (
     <div className="bg-[#164e63] lg:bg-transparent h-screen flex justify-center items-center ">

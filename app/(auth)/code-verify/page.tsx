@@ -10,7 +10,7 @@ import {
 import { yupResolver } from "@hookform/resolvers/yup";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -24,6 +24,12 @@ type Props = {};
 
 const CodeVerify = (props: Props) => {
   const router = useRouter();
+  const searchParams = useSearchParams()
+  const user_email = searchParams.get("email")
+
+  console.log(user_email, "gdygy");
+  
+
   const form = useForm<VerifyOtpFormValues>({
     defaultValues: {
       email: "",
@@ -41,7 +47,7 @@ const CodeVerify = (props: Props) => {
     (values: VerifyOtpFormValues) => {
       const payload = {
         ...values,
-        email: user?.user?.email,
+        email: `${user_email}`,
       };
       verifyCode(payload, {
         onError: (error: any) => {
@@ -60,12 +66,13 @@ const CodeVerify = (props: Props) => {
             icon: "success",
             title: "Success",
             text: response?.message,
+          }).then(() => {
+            router.push("/login");
           });
-          router.push("/login");
         },
       });
     },
-    [user?.user?.email, verifyCode, router]
+    [user_email, verifyCode, router]
   );
 
   const {
