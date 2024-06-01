@@ -65,7 +65,7 @@ const FundWalletDetails = (props: Props) => {
         <ArrowBack />
         <p>Back</p>
       </div>
-      <div className="bg-[#FDFDFD] w-1/3 rounded-lg px-3 flex flex-col ">
+      <div className="bg-[#FDFDFD] w-full md:w-1/3 rounded-lg px-3 flex flex-col ">
         <div className="flex items-center gap-12 py-5  px-3 cursor-pointer border-b border-b-[#ABABAB99]">
           <div className="w-9 h-9 rounded-full object-cover ">
             <Image
@@ -127,7 +127,7 @@ const FundWalletDetails = (props: Props) => {
           *** 1% VAT charge is applicable{" "}
         </p>
       </div>
-      <div className="bg-[#FDFDFD] w-1/3 rounded-lg py-5 px-3 flex flex-col gap-5">
+      <div className="bg-[#FDFDFD] w-full md:w-1/3 rounded-lg py-5 px-3 flex flex-col gap-5">
         <h3 className="text-[#222222] text-sm">
           Simple 3 steps to add money via Bank Transfer
         </h3>
