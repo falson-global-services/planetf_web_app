@@ -39,6 +39,10 @@ import { BudPayButton, closeBudPayPaymentModal } from "budpay-react-v2";
 import { ReadOnlyTextInput } from "@/components/Form/TextInput";
 import { ArrowRight } from "lucide-react";
 import { CiCreditCard2 } from "react-icons/ci";
+import wema from "@/images/wema.png";
+import sterling from "@/images/sterling.png";
+import moniepoint from "@/images/Moniepointlogo.png";
+import safehaven from "@/images/safeheaven.svg";
 
 type Props = {};
 
@@ -309,7 +313,6 @@ const Fundwallet = (props: Props) => {
   };
 
   console.log(accounts, "sftyfsa");
-  
 
   if (isLoading) {
     return <ScreenLoader />;
@@ -325,11 +328,26 @@ const Fundwallet = (props: Props) => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-9 gap-y-8  my-10 ">
         {accounts?.map((account) => (
           <div
-          onClick={() => router.push(`/user/fundwallet/${account?.id}`)}
+            onClick={() => router.push(`/user/fundwallet/${account?.id}`)}
             key={account?.id}
             className="flex items-center justify-between py-12 h-12 cursor-pointer bg-[#FDFDFD] rounded-lg p-3 hover:scale-105 transition"
           >
-            <div className="w-12 h-12 rounded-full object-cover bg-red-500"></div>
+            <div className="w-12 h-12 rounded-full object-cover ">
+              <Image
+                src={
+                  account?.bank_name == "Sterling bank"
+                    ? sterling
+                    : account?.bank_name == "Wema bank"
+                    ? wema
+                    : account?.bank_name == "Moniepoint Microfinance Bank"
+                    ? moniepoint
+                    : account?.bank_name == "SAFEHAVEN BANK"
+                    ? safehaven
+                    : ""
+                }
+                alt=""
+              />
+            </div>
             <h1 className="text-base  font-medium ">{account?.bank_name}</h1>
             <ArrowRight />
           </div>

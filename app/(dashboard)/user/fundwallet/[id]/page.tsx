@@ -3,7 +3,6 @@
 import { ArrowBack } from "@/icons/Arrows";
 import { getVirtualacount } from "@/query/getVirtualaccounts";
 import { ArrowRight } from "lucide-react";
-import { Account } from "next-auth";
 import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { CiCreditCard2 } from "react-icons/ci";
@@ -11,9 +10,17 @@ import { toast } from "react-toastify";
 
 type Props = {};
 
+type AccountDetails = {
+  id: string;
+  bank_name: string;
+  account_name: string;
+  account_number: string;
+};
+
+
 const FundWalletDetails = (props: Props) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [accounts, setAccounts] = useState<Account[] | null>([]);
+  const [accounts, setAccounts] = useState<AccountDetails[] | null>([]);
 
   const params = useParams();
   const router = useRouter();
@@ -55,7 +62,7 @@ const FundWalletDetails = (props: Props) => {
           <div className="flex flex-col gap-1">
             <p className="text-base text-[#7F7F7F]">Bank</p>
             <span className="text-base font-medium text-[#222]">
-              {selectedAccount?.bank_name}
+              {selectedAccount?.bank_name ?? ""}
             </span>
           </div>
           <ArrowRight />
