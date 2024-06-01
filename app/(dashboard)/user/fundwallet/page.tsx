@@ -43,6 +43,7 @@ import wema from "@/images/wema.png";
 import sterling from "@/images/sterling.png";
 import moniepoint from "@/images/Moniepointlogo.png";
 import safehaven from "@/images/safeheaven.svg";
+import { RWebShare } from "react-web-share";
 
 type Props = {};
 
@@ -401,18 +402,27 @@ const Fundwallet = (props: Props) => {
           </div>
           <ArrowRight />
         </div>
-        <div className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer hover:scale-105 transition">
-          <span className="w-12 h-12 flex items-center justify-center bg-[#F6F6F8] rounded-full">
-            @
-          </span>
-          <div className="flex flex-col gap-1">
-            <p className="text-base text-[#222222]">Share your @Username</p>
-            <span className="text-sm text-[#7F7F7F]">
-              Share your username and ask for money
+        <RWebShare
+          data={{
+            title: `username`,
+            url: `${user?.user?.user_name}`,
+            text: `Share your username`,
+          }}
+          onClick={() => toast.success("shared successfully!")}
+        >
+          <div className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer hover:scale-105 transition">
+            <span className="w-12 h-12 flex items-center justify-center bg-[#F6F6F8] rounded-full">
+              @
             </span>
+            <div className="flex flex-col gap-1">
+              <p className="text-base text-[#222222]">Share your @{user?.user?.user_name}</p>
+              <span className="text-sm text-[#7F7F7F]">
+                Share your username and ask for money
+              </span>
+            </div>
+            <ArrowRight />
           </div>
-          <ArrowRight />
-        </div>
+        </RWebShare>
         {/* <div className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer hover:scale-105 transition">
           <CiCreditCard2 size={48} />
           <div className="flex flex-col">

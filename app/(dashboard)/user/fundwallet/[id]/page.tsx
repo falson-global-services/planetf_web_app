@@ -5,8 +5,18 @@ import { getVirtualacount } from "@/query/getVirtualaccounts";
 import { ArrowRight } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import { CiCreditCard2 } from "react-icons/ci";
+import { CiBank, CiCreditCard2 } from "react-icons/ci";
 import { toast } from "react-toastify";
+import wema from "@/images/wema.png";
+import sterling from "@/images/sterling.png";
+import moniepoint from "@/images/Moniepointlogo.png";
+import safehaven from "@/images/safeheaven.svg";
+import Image from "next/image";
+import { FaRegUser } from "react-icons/fa6";
+import { CopyToClipboard } from "react-copy-to-clipboard";
+import Swal from "sweetalert2";
+import { ScreenLoader } from "@/components/ScreenLoader";
+
 
 type Props = {};
 
@@ -17,15 +27,12 @@ type AccountDetails = {
   account_number: string;
 };
 
-
 const FundWalletDetails = (props: Props) => {
   const [isLoading, setIsLoading] = useState(false);
   const [accounts, setAccounts] = useState<AccountDetails[] | null>([]);
 
   const params = useParams();
   const router = useRouter();
-
-  console.log(params.id, "para");
 
   useEffect(() => {
     const fetchirtualData = async () => {
@@ -45,10 +52,12 @@ const FundWalletDetails = (props: Props) => {
 
   const selectedAccount = accounts?.find((account) => account?.id == params.id);
 
-  console.log(selectedAccount, "ftyfsa");
+  if (isLoading) {
+    return <ScreenLoader />;
+  }
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-10 min-h-screen">
       <div
         onClick={() => router.back()}
         className="flex items-center gap-3 cursor-pointer"
@@ -56,39 +65,84 @@ const FundWalletDetails = (props: Props) => {
         <ArrowBack />
         <p>Back</p>
       </div>
-      <div className="bg-[#FDFDFD] w-1/2 rounded-lg px-3 flex flex-col ">
-        <div className="flex items-center justify-between py-5  px-3 cursor-pointer ">
-          <CiCreditCard2 size={48} />
-          <div className="flex flex-col gap-1">
+      <div className="bg-[#FDFDFD] w-1/3 rounded-lg px-3 flex flex-col ">
+        <div className="flex items-center gap-12 py-5  px-3 cursor-pointer border-b border-b-[#ABABAB99]">
+          <div className="w-9 h-9 rounded-full object-cover ">
+            <Image
+              src={
+                selectedAccount?.bank_name == "Sterling bank"
+                  ? sterling
+                  : selectedAccount?.bank_name == "Wema bank"
+                  ? wema
+                  : selectedAccount?.bank_name == "Moniepoint Microfinance Bank"
+                  ? moniepoint
+                  : selectedAccount?.bank_name == "SAFEHAVEN BANK"
+                  ? safehaven
+                  : ""
+              }
+              alt=""
+            />
+          </div>
+          <div className=" flex flex-col gap-1">
             <p className="text-base text-[#7F7F7F]">Bank</p>
             <span className="text-base font-medium text-[#222]">
               {selectedAccount?.bank_name ?? ""}
             </span>
           </div>
-          <ArrowRight />
         </div>
-        <div className="flex items-center justify-between py-5  px-3 cursor-pointer ">
-          <CiCreditCard2 size={48} />
-          <div className="flex flex-col gap-1">
+        <div className="flex items-center gap-10 py-5  px-3 cursor-pointer border-b border-b-[#ABABAB99]">
+          <FaRegUser size={36} />
+          <div className=" flex flex-col gap-1">
             <p className="text-base text-[#7F7F7F]">Name</p>
             <span className="text-base font-medium text-[#222]">
               {selectedAccount?.account_name}
             </span>
           </div>
-          <ArrowRight />
         </div>
-        <div className="flex items-center justify-between py-5  px-3 cursor-pointer ">
-          <CiCreditCard2 size={48} />
-          <div className="flex flex-col gap-1">
+        <div className="flex items-center gap-10 py-5  px-3 cursor-pointer border-b border-b-[#ABABAB99]">
+          <CiBank size={36} />
+          <div className=" flex flex-col gap-1">
             <p className="text-base text-[#7F7F7F]">Account number</p>
             <span className="text-base font-medium text-[#222222]">
               {selectedAccount?.account_number}
             </span>
           </div>
-          <p className="bg-[#164E63] flex items-center justify-center py-1.5 px-5 cursor-pointer rounded-[5px] text-white">
-            Copy
-          </p>
+          <CopyToClipboard
+            text={`${selectedAccount?.account_number}`}
+            onCopy={() =>
+              Swal.fire({
+                icon: "success",
+                title: `${selectedAccount?.account_number} Copied!`,
+                showConfirmButton: false,
+                timer: 1500,
+              })
+            }
+          >
+            <p className="bg-[#164E63] flex items-center justify-center py-1.5 px-5 cursor-pointer rounded-[5px] text-white">
+              Copy
+            </p>
+          </CopyToClipboard>
         </div>
+        <p className="text-center text-[#F13535] py-5">
+          *** 1% VAT charge is applicable{" "}
+        </p>
+      </div>
+      <div className="bg-[#FDFDFD] w-1/3 rounded-lg py-5 px-3 flex flex-col gap-5">
+        <h3 className="text-[#222222] text-sm">
+          Simple 3 steps to add money via Bank Transfer
+        </h3>
+        <ol className=" list-decimal px-3 ">
+          <li className="text-[#222222] text-sm">
+            Copy the account details above ({selectedAccount?.account_number})
+            is your Account number.
+          </li>
+          <li className="text-[#222222] text-sm my-6">
+            Open the bank app, you want to transfer from.
+          </li>
+          <li className="text-[#222222] text-sm">
+            Transfer the ammount you want to transfer to your PlanetF account.
+          </li>
+        </ol>
       </div>
     </div>
   );
