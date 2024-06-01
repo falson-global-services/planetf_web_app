@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import Cookies from "js-cookie";
 import { usePathname, useRouter } from "next/navigation";
 
+
 export const AutoLogout = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
   const pathname = usePathname();
@@ -30,7 +31,7 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
     if (timerRef.current) {
       clearTimeout(timerRef.current);
     }
-    timerRef.current = setTimeout(logout, 180000); // 3 minutes
+    timerRef.current = setTimeout(logout, 300000); // 5 minutes
   }, [logout]);
 
   useEffect(() => {
