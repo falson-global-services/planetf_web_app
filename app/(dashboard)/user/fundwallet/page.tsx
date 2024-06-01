@@ -43,6 +43,7 @@ import wema from "@/images/wema.png";
 import sterling from "@/images/sterling.png";
 import moniepoint from "@/images/Moniepointlogo.png";
 import safehaven from "@/images/safeheaven.svg";
+import { RWebShare } from "react-web-share";
 
 type Props = {};
 
@@ -401,18 +402,27 @@ const Fundwallet = (props: Props) => {
           </div>
           <ArrowRight />
         </div>
-        <div className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer hover:scale-105 transition">
-          <span className="w-12 h-12 flex items-center justify-center bg-[#F6F6F8] rounded-full">
-            @
-          </span>
-          <div className="flex flex-col gap-1">
-            <p className="text-base text-[#222222]">Share your @Username</p>
-            <span className="text-sm text-[#7F7F7F]">
-              Share your username and ask for money
+        <RWebShare
+          data={{
+            title: `username`,
+            url: `${user?.user?.user_name}`,
+            text: `Share your username`,
+          }}
+          onClick={() => toast.success("shared successfully!")}
+        >
+          <div className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer hover:scale-105 transition">
+            <span className="w-12 h-12 flex items-center justify-center bg-[#F6F6F8] rounded-full">
+              @
             </span>
+            <div className="flex flex-col gap-1">
+              <p className="text-base text-[#222222]">Share your @{user?.user?.user_name}</p>
+              <span className="text-sm text-[#7F7F7F]">
+                Share your username and ask for money
+              </span>
+            </div>
+            <ArrowRight />
           </div>
-          <ArrowRight />
-        </div>
+        </RWebShare>
         {/* <div className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer hover:scale-105 transition">
           <CiCreditCard2 size={48} />
           <div className="flex flex-col">
@@ -439,11 +449,11 @@ const Fundwallet = (props: Props) => {
           overlayClassName={`left-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500`}
           className="w-full h-full flex items-center justify-center"
         >
-          <div className="bg-white px-10 py-10 flex flex-col gap-10 w-[50%]">
+          <div className="bg-white rounded-lg px-10 py-10 flex flex-col gap-10 w-full md:w-[50%] z-[9999]">
             <h1 className="text-center text-2xl font-bold">
               Choose a Provider
             </h1>
-            <div className="flex items-center justify-between">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 items-center gap-y-10">
               <div className="flex flex-col gap-2">
                 <label className="flex items-center gap-3 cursor-pointer">
                   <input
@@ -455,7 +465,7 @@ const Fundwallet = (props: Props) => {
                   />
                   <Image src={budpay} alt="" className="w-[122px]" />
                 </label>
-                <span className="text-center">Budpay</span>
+                <span className="ml-10">Budpay</span>
               </div>
               <div className="flex flex-col gap-2">
                 <label className="flex items-center gap-3 cursor-pointer">
@@ -468,7 +478,7 @@ const Fundwallet = (props: Props) => {
                   />
                   <Image src={Flutter} alt="" className="w-[122px]" />
                 </label>
-                <span className="text-center">Flutterwave</span>
+                <span className="ml-10">Flutterwave</span>
               </div>
 
               <div className="flex flex-col gap-2 cursor-pointer">
@@ -482,7 +492,7 @@ const Fundwallet = (props: Props) => {
                   />
                   <Image src={Monify} alt="" className="w-[122px]" />
                 </label>
-                <span className="text-center">Monify</span>
+                <span className="ml-10">Monify</span>
               </div>
 
               <div className="flex flex-col gap-2 cursor-pointer">
@@ -496,7 +506,7 @@ const Fundwallet = (props: Props) => {
                   />
                   <Image src={Paystack} alt="" className="w-[122px]" />
                 </label>
-                <span className="text-center">Paystack</span>
+                <span className="ml-10">Paystack</span>
               </div>
             </div>
             {selectedPayment && (
