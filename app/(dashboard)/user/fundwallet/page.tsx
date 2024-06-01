@@ -37,6 +37,8 @@ import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/Spinner";
 import { BudPayButton, closeBudPayPaymentModal } from "budpay-react-v2";
 import { ReadOnlyTextInput } from "@/components/Form/TextInput";
+import { ArrowRight } from "lucide-react";
+import { CiCreditCard2 } from "react-icons/ci";
 
 type Props = {};
 
@@ -60,6 +62,7 @@ const customStyles: Modal.Styles = {
 };
 
 type Account = {
+  id: any;
   bank_name: string;
   account_number: string;
   account_name: string;
@@ -305,6 +308,9 @@ const Fundwallet = (props: Props) => {
     },
   };
 
+  console.log(accounts, "sftyfsa");
+  
+
   if (isLoading) {
     return <ScreenLoader />;
   }
@@ -312,38 +318,93 @@ const Fundwallet = (props: Props) => {
   return (
     <main>
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-medium text-[#1e293b]">Fund Wallet</h2>
+        <h2 className="text-lg font-semibold text-[#222222]">
+          Transfer with any of these Banks
+        </h2>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-        {accounts?.map((account, index) => (
-          <CustomCard className="" key={index}>
-            <CopyToClipboard
-              text={`${account?.account_number}`}
-              onCopy={() => onCopy(index)}
-            >
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between h-20 ">
-                  <h1 className="text-2xl  font-medium ">
-                    {account.bank_name}
-                  </h1>
-                  <p className="cursor-pointer">{copiedText[index]}</p>
-                </div>
-                <h1 className="text-3xl font-extrabold ">
-                  {account.account_number}
-                </h1>
-                <span className="text-base">{account?.account_name}</span>
-              </div>
-            </CopyToClipboard>
-          </CustomCard>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-9 gap-y-8  my-10 ">
+        {accounts?.map((account) => (
+          <div
+          onClick={() => router.push(`/user/fundwallet/${account?.id}`)}
+            key={account?.id}
+            className="flex items-center justify-between py-12 h-12 cursor-pointer bg-[#FDFDFD] rounded-lg p-3 hover:scale-105 transition"
+          >
+            <div className="w-12 h-12 rounded-full object-cover bg-red-500"></div>
+            <h1 className="text-base  font-medium ">{account?.bank_name}</h1>
+            <ArrowRight />
+          </div>
+          // <CustomCard className="" key={index}>
+          //   <CopyToClipboard
+          //     text={`${account?.account_number}`}
+          //     onCopy={() => onCopy(index)}
+          //   >
+          //     <div className="flex flex-col gap-3">
+          //       <div className="flex items-center justify-between h-20 ">
+          //         <h1 className="text-2xl  font-medium ">
+          //           {account.bank_name}
+          //         </h1>
+          //         <p className="cursor-pointer">{copiedText[index]}</p>
+          //       </div>
+          //       <h1 className="text-3xl font-extrabold ">
+          //         {account.account_number}
+          //       </h1>
+          //       <span className="text-base">{account?.account_name}</span>
+          //     </div>
+          //   </CopyToClipboard>
+          // </CustomCard>
         ))}
-        <CustomCard
+        {/* <CustomCard
           onClick={openModal}
           className="flex justify-center items-center"
         >
           <span className="text-4xl font-medium whitespace-nowrap ">
             Fund with card
           </span>
-        </CustomCard>
+        </CustomCard> */}
+      </div>
+
+      <div className="w-full my-9 flex items-center gap-1 ">
+        <div className="w-full relative h-[0px] border border-black/50 "></div>
+        <p className=" text-zinc-[#000000B2] text-base font-normal ">or</p>
+        <div className="w-full relative h-[0px] border border-black/50 "></div>
+      </div>
+
+      <div className=" grid grid-cols-1 md:grid-cols-2  gap-x-9 gap-y-8  my-10 ">
+        <div
+          onClick={openModal}
+          className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer hover:scale-105 transition"
+        >
+          <CiCreditCard2 size={48} />
+          <div className="flex flex-col gap-1">
+            <p className="text-base text-[#222222]">Card</p>
+            <span className="text-sm text-[#7F7F7F]">
+              Add money directly from your bank card
+            </span>
+          </div>
+          <ArrowRight />
+        </div>
+        <div className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer hover:scale-105 transition">
+          <span className="w-12 h-12 flex items-center justify-center bg-[#F6F6F8] rounded-full">
+            @
+          </span>
+          <div className="flex flex-col gap-1">
+            <p className="text-base text-[#222222]">Share your @Username</p>
+            <span className="text-sm text-[#7F7F7F]">
+              Share your username and ask for money
+            </span>
+          </div>
+          <ArrowRight />
+        </div>
+        {/* <div className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer hover:scale-105 transition">
+          <CiCreditCard2 size={48} />
+          <div className="flex flex-col">
+            <p className="text-base text-[#222222]">Card</p>
+            <span className="text-sm text-[#7F7F7F]">
+              Add money directly from your bank card
+            </span>
+          </div>
+          <ArrowRight />
+        </div> */}
       </div>
 
       <Transactions />
