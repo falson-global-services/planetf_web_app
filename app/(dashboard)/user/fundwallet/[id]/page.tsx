@@ -38,7 +38,7 @@ const FundWalletDetails = (props: Props) => {
 
   const selectedAccount = accounts?.find((account) => account?.id == params.id);
 
-  console.log(selectedAccount, "sftyfsa");
+  console.log(selectedAccount, "ftyfsa");
 
   return (
     <div className="flex flex-col gap-10">
