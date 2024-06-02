@@ -1,20 +1,67 @@
 "use client";
 
+import { ScreenLoader } from "@/components/ScreenLoader";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useUser } from "@/hooks/auth/useUser";
+import { useReferals } from "@/hooks/queries/useReferals";
 import { CopyIcon } from "@/icons/ReferIcons";
+import Image from "next/image";
 import React from "react";
 import CopyToClipboard from "react-copy-to-clipboard";
 import { toast } from "react-toastify";
 import { RWebShare } from "react-web-share";
 import Swal from "sweetalert2";
+import nodata from "@/images/empty.png";
+import avatar from "@/images/avatar.png";
+import moment from "moment"
 
 type Props = {};
 
 const ReferHistory = (props: Props) => {
   const { data: user, isPending } = useUser();
+  const { data: referals } = useReferals();
+
+  if (isPending) {
+    return <ScreenLoader />;
+  }
 
   return (
-    <div>
+    <div className="flex flex-col justify-between min-h-[70vh]">
+      <div className="min-h-[50vh] overflow-y-auto">
+        <div className="flex flex-col gap-5">
+          <p className="bg-[#164E63] rounded-t-[10px] py-10 flex items-center justify-center text-white uppercase">
+            INVITEES
+          </p>
+          {referals && referals?.length > 0 ? (
+            <div className="grid gap-6">
+              {referals?.map((refer: any) => (
+                <div key={refer?.id} className="flex items-center gap-8">
+                  <Avatar key={refer?.id} className="w-[32px] h-[32px]">
+                    <AvatarImage src={refer?.photo} />
+                    <AvatarFallback>
+                      <Image src={avatar} alt="avatar" />
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="flex flex-col">
+                    <p>{refer?.fullName}</p>
+                    <span>{moment(refer?.createdAt).startOf('hour').fromNow()}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col gap-5">
+              <Image src={nodata} alt="" className="w-full h-[400px] object-cover object-top"/>
+              <div className="flex flex-col gap-3 text-center">
+                <p className="font-bold text-2xl uppercase">Nothing</p>
+                <span className="text-sm">
+                  Referal list is empty
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
       <div className="grid grid-cols-2 gap-5 my-10 cursor-pointer">
         <CopyToClipboard
           text={`${user?.user?.user_name}`}
