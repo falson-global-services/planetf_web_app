@@ -109,7 +109,7 @@ const ForgotPassword = (props: Props) => {
             </label>
             <input
               type="text"
-              placeholder="Enter Your Username"
+              placeholder="Enter Your Username or email or phone"
               {...register("user_name")}
               className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
             />
