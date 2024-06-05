@@ -194,7 +194,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className=" block text-sm  text-[#7F7F7F]">Paid with:</h2>
             <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
-              Wallet
+              {action?.serverlog?.payment_method}
             </span>
           </div>
           {!isProductSwitchOn && (
