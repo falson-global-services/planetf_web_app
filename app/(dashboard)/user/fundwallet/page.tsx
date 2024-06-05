@@ -44,6 +44,8 @@ import sterling from "@/images/sterling.png";
 import moniepoint from "@/images/Moniepointlogo.png";
 import safehaven from "@/images/safeheaven.svg";
 import { RWebShare } from "react-web-share";
+import FundingTransactions from "@/components/Transactions/FundingTransactions";
+import Backdrop from "@/components/Backdrop";
 
 type Props = {};
 
@@ -435,7 +437,7 @@ const Fundwallet = (props: Props) => {
         </div> */}
       </div>
 
-      <Transactions />
+      <FundingTransactions />
 
       {isOpen && (
         <Modal
@@ -446,13 +448,23 @@ const Fundwallet = (props: Props) => {
           shouldCloseOnOverlayClick={true}
           shouldCloseOnEsc={true}
           contentLabel="Start Project Modal"
-          overlayClassName={`left-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500`}
-          className="w-full h-full flex items-center justify-center"
+          overlayClassName={`left-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 `}
+          className="w-full h-full flex items-center justify-center "
         >
-          <div className="bg-white rounded-lg px-10 py-10 flex flex-col gap-10 w-full md:w-[50%] z-[9999]">
+          <div className="bg-white rounded-lg px-10 py-10 flex flex-col gap-10 w-full md:w-[50%] z-[999]">
+           
+            <div className="flex items-center justify-between">
             <h1 className="text-center text-2xl font-bold">
               Choose a Provider
             </h1>
+              <button
+                type="button"
+                onClick={closeModal}
+                className=" text-lg text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full"
+              >
+                X
+              </button>
+            </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 items-center gap-y-10">
               <div className="flex flex-col gap-2">
                 <label className="flex items-center gap-3 cursor-pointer">
@@ -620,6 +632,7 @@ const Fundwallet = (props: Props) => {
           </div>
         </Modal>
       )}
+      {/* {isOpen && <Backdrop close={closeModal} />} */}
     </main>
   );
 };
