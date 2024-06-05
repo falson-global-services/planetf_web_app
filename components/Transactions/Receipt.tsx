@@ -14,6 +14,7 @@ import { Spinner } from "../Spinner";
 import { toast } from "react-toastify";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import Swal from "sweetalert2";
+import { CopyIcon } from "@/icons/ReferIcons";
 
 type Props = {
   action: any;
@@ -130,7 +131,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
             onCopy={() =>
               Swal.fire({
                 icon: "success",
-                title: "Copied!",
+                title: `${action?.ref} Copied!`,
                 showConfirmButton: false,
                 timer: 1500,
               })
@@ -138,9 +139,9 @@ export const Receipt = ({ action, noCashback }: Props) => {
           >
             <div className="w-full flex items-center justify-between leading-6 py-3 px-2">
               <h2 className=" text-sm  text-[#7F7F7F]">Reference: </h2>
-              <span className="max-w-[400px] text-right text-xs font-medium text-[#222] cursor-pointer">
-                {action?.ref} (Copy)
-              </span>
+              <p className="max-w-[400px] text-right text-xs font-medium text-[#222] cursor-pointer flex items-center gap-2">
+                {action?.ref} <CopyIcon />
+              </p>
             </div>
           </CopyToClipboard>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
@@ -161,7 +162,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
           </div>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className="  text-sm  text-[#7F7F7F]">Description:</h2>
-            <span className="max-w-[400px] text-right text-xs font-medium text-[#222]">
+            <span className="max-w-[400px] text-right text-xs font-medium text-[#222] ">
               {action?.description}
             </span>
           </div>
@@ -171,7 +172,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
               onCopy={() =>
                 Swal.fire({
                   icon: "success",
-                  title: "Copied!",
+                  title:`${action?.token} Copied!`,
                   showConfirmButton: false,
                   timer: 1500,
                 })
@@ -179,8 +180,8 @@ export const Receipt = ({ action, noCashback }: Props) => {
             >
               <div className="w-full flex items-center justify-between leading-6 py-3 px-2">
                 <h2 className=" text-sm  text-[#7F7F7F]">Token: </h2>
-                <span className="max-w-[400px] text-right text-xs font-medium text-[#222] cursor-pointer">
-                  {action?.token} (Copy)
+                <span className="max-w-[400px] text-right text-xs font-medium text-[#222] cursor-pointer flex items-center gap-2">
+                  {action?.token} <CopyIcon />
                 </span>
               </div>
             </CopyToClipboard>
