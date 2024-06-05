@@ -96,7 +96,6 @@ export const AllTables = ({
           </div>
         </div>
       </div>
-
       {filteredTrans?.length > 0 ? (
         <div>
           <div className="max-w-full overflow-x-auto no-scrollbar">
