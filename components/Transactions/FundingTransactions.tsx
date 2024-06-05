@@ -1,0 +1,88 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import { FiFileText } from "react-icons/fi";
+import { ScreenLoader } from "../ScreenLoader";
+import { getTransaction } from "@/query/getTransactions";
+import { toast } from "react-toastify";
+import { CSVLink } from "react-csv";
+import { DataTable } from "../tables/CustomTable";
+import { allTrnasactionscolumns } from "../tables/TableColumns";
+import { DateRange } from "react-day-picker";
+import { AllTables } from "../tables/AllTables";
+import { getWalletTransaction } from "@/query/getWalletTransactions";
+
+type Props = {};
+
+const FundingTransactions = (props: Props) => {
+  const [transactionData, setTransactionData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [dateRange, setDateRange] = useState(["", ""]);
+  const [startDate, endDate] = dateRange;
+
+  useEffect(() => {
+    const fetchTransactionData = async () => {
+      setIsLoading(true);
+      try {
+        const dateFrom = startDate
+          ? new Date(startDate).toISOString().split("T")[0]
+          : "";
+        const dateTo = endDate
+          ? new Date(endDate).toISOString().split("T")[0]
+          : "";
+
+        const data = await getWalletTransaction(`${dateFrom}`, `${dateTo}`);
+
+        setTransactionData(data?.data);
+        setIsLoading(false);
+      } catch (error: any) {
+        toast.error(error);
+        setIsLoading(false);
+      }
+    };
+    fetchTransactionData();
+  }, [endDate, startDate]);
+
+  if (isLoading) {
+    return <ScreenLoader />;
+  }
+
+  return (
+    <section className=" py-5 px-5 ">
+      <div>
+        <div className="flex flex-col sm:flex-row gap-4 sm:gap-0 sm:items-center justify-between">
+          <h1 className="bg-[#164e63] w-fit text-white px-5 py-2 text-lg font-medium rounded-sm">
+            Wallet Funding Transactions
+          </h1>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 bg-white shadow-sm transition duration-200 py-2 px-3 rounded-md cursor-pointer text-[#475569]">
+              <FiFileText />
+              <CSVLink
+                data={transactionData}
+                className=" font-medium whitespace-nowrap"
+              >
+                Export to Excel
+              </CSVLink>
+            </div>
+            <div className="flex items-center gap-2 bg-white shadow-sm transition duration-200 py-2 px-3 rounded-md cursor-pointer text-[#475569]">
+              <FiFileText />
+              <CSVLink
+                data={transactionData}
+                className="font-medium whitespace-nowrap"
+              >
+                Export to PDF
+              </CSVLink>
+            </div>
+          </div>
+        </div>
+        <AllTables
+          setDateRange={setDateRange}
+          startDate={startDate}
+          endDate={endDate}
+          data={transactionData}
+        />
+      </div>
+    </section>
+  );
+};
+
+export default FundingTransactions;
