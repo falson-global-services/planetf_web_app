@@ -99,7 +99,6 @@ const ForgotPassword = (props: Props) => {
           <h2 className="text-center text-2xl font-bold xl:text-left xl:text-3xl">
             Reset Password
           </h2>
-
           <form
             className="mt-8 flex flex-col gap-4 "
             onSubmit={handleSubmit(handleRequestPasswordReset)}
