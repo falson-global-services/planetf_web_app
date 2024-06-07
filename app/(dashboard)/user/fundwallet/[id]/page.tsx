@@ -17,7 +17,6 @@ import { CopyToClipboard } from "react-copy-to-clipboard";
 import Swal from "sweetalert2";
 import { ScreenLoader } from "@/components/ScreenLoader";
 
-
 type Props = {};
 
 type AccountDetails = {
@@ -65,7 +64,7 @@ const FundWalletDetails = (props: Props) => {
         <ArrowBack />
         <p>Back</p>
       </div>
-      <div className="bg-[#FDFDFD] w-full md:w-1/3 rounded-lg px-3 flex flex-col ">
+      <div className="bg-[#FDFDFD] w-full md:w-1/2 rounded-lg px-3 flex flex-col ">
         <div className="flex items-center gap-12 py-5  px-3 cursor-pointer border-b border-b-[#ABABAB99]">
           <div className="w-9 h-9 rounded-full object-cover ">
             <Image
@@ -99,14 +98,17 @@ const FundWalletDetails = (props: Props) => {
             </span>
           </div>
         </div>
-        <div className="flex items-center gap-10 py-5  px-3 cursor-pointer border-b border-b-[#ABABAB99]">
-          <CiBank size={36} />
-          <div className=" flex flex-col gap-1">
-            <p className="text-base text-[#7F7F7F]">Account number</p>
-            <span className="text-base font-medium text-[#222222]">
-              {selectedAccount?.account_number}
-            </span>
+        <div className="flex items-center justify-between py-5  px-3 cursor-pointer border-b border-b-[#ABABAB99]">
+          <div className="flex items-center gap-10">
+            <CiBank size={36} />
+            <div className=" flex flex-col gap-1">
+              <p className="text-base text-[#7F7F7F]">Account number</p>
+              <span className="text-base font-medium text-[#222222]">
+                {selectedAccount?.account_number}
+              </span>
+            </div>
           </div>
+
           <CopyToClipboard
             text={`${selectedAccount?.account_number}`}
             onCopy={() =>
@@ -127,7 +129,7 @@ const FundWalletDetails = (props: Props) => {
           *** 1% VAT charge is applicable{" "}
         </p>
       </div>
-      <div className="bg-[#FDFDFD] w-full md:w-1/3 rounded-lg py-5 px-3 flex flex-col gap-5">
+      <div className="bg-[#FDFDFD] w-full md:w-1/2 rounded-lg py-5 px-3 flex flex-col gap-5">
         <h3 className="text-[#222222] text-sm">
           Simple 3 steps to add money via Bank Transfer
         </h3>
