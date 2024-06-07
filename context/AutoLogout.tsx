@@ -20,7 +20,8 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
   const shouldAutoLogout = [
     "/login",
     "/register",
-    "/forgotPassword",
+    "/forgotpassword",
+    "/resetPassword",
     "/code-verify",
     "/email-verify",
     "/kyc",
