@@ -55,7 +55,7 @@ const ForgotPassword = (props: Props) => {
             title: "Success",
             text: response?.message,
           });
-          router.push("/login");
+          router.push("/resetpassword");
         },
       });
     },

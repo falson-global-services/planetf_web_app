@@ -11,6 +11,7 @@ export const middleware = async (request: NextRequest) => {
       pathname !== "/login" &&
       pathname !== "/register" &&
       pathname !== "/forgotpassword" &&
+      pathname !== "/resetpassword" &&
       pathname !== "/terms" &&
       pathname !== "/email-verify"&&
       pathname !== "/kyc"&&
