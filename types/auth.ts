@@ -24,6 +24,8 @@ export type UserProfile = {
   };
   others: {
     banner: string;
+    reseller_terms: string;
+    reseller_fee: string;
   };
   payment: {
     fund_rave_key: string;
