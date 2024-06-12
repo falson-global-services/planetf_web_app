@@ -237,7 +237,7 @@ const navbarLinks = [
   {
     id: 5,
     icon: <BsInbox size={24} className="-ml-3 xl:ml-0" />,
-    title: "Upgrade",
+    title: "Upgrade to Reseller",
     url: "/user/upgrade",
     // arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
   },

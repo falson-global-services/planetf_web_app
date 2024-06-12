@@ -30,7 +30,9 @@ const Upgrade = (props: Props) => {
     resolver: yupResolver(upgradeToResellerSchema),
   });
 
-  const { refetch } = useUser();
+  const { data: user, refetch } = useUser();
+
+  console.log(user?.others);
 
   const { mutate: upgrade, isPending } = useUpgradeToReseller();
 
