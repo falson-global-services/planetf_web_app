@@ -18,7 +18,7 @@ export const getCommissionList = async () => {
     console.log(response, 'res');
     
     if (response?.data?.success === 1) {
-      return response?.data?.data;
+      return response?.data;
     } else {
       throw new Error(response?.data?.message);
     }

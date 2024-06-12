@@ -34,8 +34,8 @@ export const CommissionList: FC<{}> = () => {
   }
 
   return (
-    <div className="my-5 flex flex-col gap-10">
-      {Object.entries(commissionData).map(([category, commissions]) => (
+    <div className="my-5 flex flex-col gap-10 pb-10">
+      {Object.entries(commissionData?.data).map(([category, commissions]) => (
         <div key={category}>
           <h2 className="uppercase text-base font-bold text-[#164e63]">
             {category}
@@ -47,7 +47,7 @@ export const CommissionList: FC<{}> = () => {
                   Provider
                 </th>
                 <th className="text-left p-2 border border-gray-500">User</th>
-                <th className="text-left p-2 border border-gray-500">Reseller</th>
+                
               </tr>
             </thead>
             <tbody>
@@ -65,15 +65,11 @@ export const CommissionList: FC<{}> = () => {
                         : commission?.name}
                     </td>
                     <td className="text-left p-2 border border-gray-500">
-                      {category === "airtime2cash" || category === "airtime"
+                      {category === "airtime2cash" 
                         ? commission?.discount + "%"
                         : commission?.discount}
                     </td>
-                    <td className="text-left p-2 border border-gray-500">
-                      {category === "airtime2cash" || category === "airtime"
-                        ? commission?.discount + "%"
-                        : commission?.discount}
-                    </td>
+                    
                   </tr>
                 )
               )}
