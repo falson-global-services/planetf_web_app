@@ -57,7 +57,7 @@ export const CommissionList: FC<{}> = () => {
                   index: React.Key | null | undefined
                 ) => (
                   <tr key={index} className="bg-white">
-                    <td className="text-left p-2 border border-gray-500">
+                    <td className="text-left p-2 border border-gray-500 capitalize">
                       {category === "airtime2cash" || category === "airtime"
                         ? commission?.network
                         : category === "cabletv"
