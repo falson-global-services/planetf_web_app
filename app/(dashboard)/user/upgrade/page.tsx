@@ -33,8 +33,6 @@ const Upgrade = (props: Props) => {
 
   const { data: user, refetch } = useUser();
 
-  console.log(user, "sgygsd");
-
   const { mutate: upgrade, isPending } = useUpgradeToReseller();
 
   const handleUpgrade = useCallback(
@@ -106,9 +104,7 @@ const Upgrade = (props: Props) => {
           <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
             Upgrade to Reseller
           </h2>
-          <p className="font-bold text-base">
-            {user?.others?.reseller_terms}
-          </p>
+          <p className="font-bold text-base">{user?.others?.reseller_terms}</p>
         </div>
 
         <form
@@ -182,7 +178,8 @@ const Upgrade = (props: Props) => {
           </CustomButton>
           <p className="text-red-500 font-semibold text sm ">
             {" "}
-            Note! A PAYMENT of ₦{user?.others?.reseller_fee} will be debited from your wallet
+            Note! A PAYMENT of ₦{user?.others?.reseller_fee} will be debited
+            from your wallet
           </p>
         </form>
       </div>
