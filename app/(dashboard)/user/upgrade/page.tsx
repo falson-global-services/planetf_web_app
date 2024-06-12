@@ -14,6 +14,7 @@ import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
+import { formatAmount } from "@/utils/formatNumber";
 
 type Props = {};
 
@@ -32,7 +33,7 @@ const Upgrade = (props: Props) => {
 
   const { data: user, refetch } = useUser();
 
-  console.log(user?.others);
+  console.log(user, "sgygsd");
 
   const { mutate: upgrade, isPending } = useUpgradeToReseller();
 
@@ -105,8 +106,8 @@ const Upgrade = (props: Props) => {
           <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
             Upgrade to Reseller
           </h2>
-          <p>
-            To become a reseller you must have a minimum of ₦2000 in your wallet
+          <p className="font-bold text-base">
+            {user?.others?.reseller_terms}
           </p>
         </div>
 
@@ -179,9 +180,9 @@ const Upgrade = (props: Props) => {
           >
             {isPending ? <Spinner /> : "Submit"}
           </CustomButton>
-          <p className="text-red-500 ">
+          <p className="text-red-500 font-semibold text sm ">
             {" "}
-            Note! A PAYMENT of #2000 will be debited from your wallet
+            Note! A PAYMENT of ₦{user?.others?.reseller_fee} will be debited from your wallet
           </p>
         </form>
       </div>
