@@ -14,6 +14,7 @@ export type UserProfile = {
     address: string;
     dob: string;
     gender: string;
+    api_key: string;
   };
   balances: {
     wallet: string;

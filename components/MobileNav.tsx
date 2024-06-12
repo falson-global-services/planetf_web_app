@@ -3,6 +3,7 @@ import { IoMdClose } from "react-icons/io";
 import { IoIosArrowDown } from "react-icons/io";
 import { BiHomeAlt, BiSolidUserAccount } from "react-icons/bi";
 import { BsGraphUpArrow, BsInbox } from "react-icons/bs";
+import { CgArrowAlignH } from "react-icons/cg";
 import {
   FiActivity,
   FiBox,
@@ -242,6 +243,13 @@ const navbarLinks = [
     title: "KYC",
     url: "/kyc",
     icon: <MdVerified size={24} className="" />,
+  },
+  {
+    id: 19,
+    icon: <CgArrowAlignH size={24}  />,
+    title: "Api Documentation",
+    url: "/user/documentation",
+    // arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
   },
   {
     id: 7,
