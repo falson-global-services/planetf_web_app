@@ -10,6 +10,15 @@ import axios, { AxiosError } from "axios";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type Props = {};
 
@@ -17,6 +26,7 @@ const AccountStatement = (props: Props) => {
   const { data: user, isPending: userPending } = useUser();
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
+  const [format, setFormat] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { token } = useToken();
 
@@ -44,6 +54,7 @@ const AccountStatement = (props: Props) => {
         {
           from: fromDate,
           to: toDate,
+          format,
         },
         {
           headers: {
@@ -88,7 +99,7 @@ const AccountStatement = (props: Props) => {
     <div>
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-10 rounded-md  w-8/12 bg-white  py-8 px-5"
+        className="flex flex-col gap-10 rounded-md  md:w-8/12 bg-white  py-8 px-5"
       >
         <div className="w-full ">
           <ReadOnlyTextInput
@@ -115,6 +126,21 @@ const AccountStatement = (props: Props) => {
             onChange={(e) => setToDate(e.target.value)}
             className="border rounded p-2 w-full"
           />
+        </div>
+        <div className="w-full">
+          <label className="block mb-2 text-[#164e63]">Format</label>
+          <Select onValueChange={(value) => setFormat(value)}>
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Select a Format" />
+            </SelectTrigger>
+            <SelectContent className="">
+              <SelectGroup>
+                {/* <SelectLabel>Fruits</SelectLabel> */}
+                <SelectItem value="pdf">PDF</SelectItem>
+                <SelectItem value="excel">EXCEL</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
         </div>
         <CustomButton
           type="submit"
