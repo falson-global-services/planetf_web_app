@@ -34,6 +34,7 @@ const VerifyIdentity = (props: Props) => {
   const [states, setStates] = useState<StateOption[]>([]);
   const [cities, setCities] = useState<CityOption[]>([]);
 
+
   const nigeria = State.getStatesOfCountry("NG");
 
   const allCities = City.getCitiesOfState("NG", selectedState);
@@ -48,7 +49,7 @@ const VerifyIdentity = (props: Props) => {
 
   const handleSubmitAddress = (e: { preventDefault: () => void; }) => {
     e.preventDefault()
-    router.push('/user')
+    // router.push('/user')
   }
 
   return (

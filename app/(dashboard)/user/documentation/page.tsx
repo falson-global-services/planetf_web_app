@@ -82,7 +82,6 @@ const Documentation = (props: Props) => {
           </CopyToClipboard>
         </>
       )}
-
       <MovingBanner user />
     </div>
   );
