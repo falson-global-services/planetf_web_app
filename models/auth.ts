@@ -80,6 +80,14 @@ export const forgotPasswordSchemaOne = yup.object().shape({
 
 export const VerifyEmailSchema = yup.object().shape({
   email: yup.string(),
+  
+});
+
+export const VerifyIdentitySchema = yup.object().shape({
+  email: yup.string().required("kindly input your email address"),
+  street: yup.string(),
+  city: yup.string(),
+  state: yup.string(),
 });
 
 export const VerifyOtpSchema = yup.object().shape({
@@ -404,6 +412,7 @@ export type ForgotPasswordFormOneValues = yup.InferType<
 export type BvnFormValues = yup.InferType<typeof verifyBVNSchema>;
 
 export type VerifyEmailFormValues = yup.InferType<typeof VerifyEmailSchema>;
+export type VerifyIdentityFormValues = yup.InferType<typeof VerifyIdentitySchema>;
 
 export type BuyAirtimeFormValues = yup.InferType<typeof buyAirtimeSchema>;
 
@@ -429,6 +438,7 @@ export type AuthFormTypes =
   | SignUpFormValues
   | VerifyOtpFormValues
   | VerifyEmailFormValues
+  | VerifyIdentityFormValues
   | SigninFormValues
   | UpgradeToResellerFormValues
   | ChangePinFormValues
@@ -451,6 +461,7 @@ export type AuthFormFields =
   | keyof SignUpFormValues
   | keyof UpgradeToResellerFormValues
   | keyof VerifyEmailFormValues
+  | keyof VerifyIdentityFormValues
   | keyof VerifyOtpFormValues
   | keyof SigninFormValues
   | keyof ChangePinFormValues

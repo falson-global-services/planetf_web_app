@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import kycImage from "@/images/Group 2.png";
 import rec1 from "@/images/Rectangle 6.png";
 import rec2 from "@/images//Rectangle 7.png";
@@ -13,6 +13,12 @@ import axios from "axios";
 import { Country, State, City } from "country-state-city";
 import { ICountry, IState, ICity } from "country-state-city";
 import { TextInput } from "@/components/Form/TextInput";
+import { useVerifyIdentity } from "@/hooks/auth/useVerifyIdentity";
+import { VerifyIdentityFormValues, VerifyIdentitySchema } from "@/models/auth";
+import { toast } from "react-toastify";
+import Swal from "sweetalert2";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
 
 type Props = {};
 
@@ -34,7 +40,6 @@ const VerifyIdentity = (props: Props) => {
   const [states, setStates] = useState<StateOption[]>([]);
   const [cities, setCities] = useState<CityOption[]>([]);
 
-
   const nigeria = State.getStatesOfCountry("NG");
 
   const allCities = City.getCitiesOfState("NG", selectedState);
@@ -47,10 +52,62 @@ const VerifyIdentity = (props: Props) => {
     setSelectedCity(selectedCity);
   };
 
-  const handleSubmitAddress = (e: { preventDefault: () => void; }) => {
-    e.preventDefault()
-    // router.push('/user')
-  }
+  const form = useForm<VerifyIdentityFormValues>({
+    defaultValues: {
+      email: "",
+      street: "",
+      state: "",
+      city: "",
+    },
+    mode: "all",
+    resolver: yupResolver(VerifyIdentitySchema),
+  });
+
+  const {
+    formState: { errors },
+    handleSubmit,
+    register,
+    getValues,
+  } = form;
+
+  const { mutate: verifyIdentity, isPending } = useVerifyIdentity();
+
+  const handleSubmitAddress = useCallback(
+    (values: VerifyIdentityFormValues) => {
+
+      const payload = {
+        ...values,
+        state: selectedState,
+        city: selectedCity
+      }
+      
+      verifyIdentity(payload, {
+        onError: (error: any) => {
+          console.log(error.message);
+          toast.error(error?.message);
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message,
+          });
+        },
+        onSuccess: (response: any) => {
+          console.log(response);
+          toast.success(response?.message);
+          Swal.fire({
+            icon: "success",
+            title: "Success",
+            text: response?.message,
+          }).then((result) => {
+            if (result.isConfirmed) {
+              router.push(`/user`);
+            }
+          });
+        },
+      });
+    },
+    [verifyIdentity, router]
+  );
 
   return (
     <>
@@ -95,7 +152,95 @@ const VerifyIdentity = (props: Props) => {
           </div>
         </div>
 
-        {userPending ? (
+        <div className="mx-auto my-auto w-[90%] sm:w-[60%] sm:px-8 lg:flex-1 lg:ml-20 lg:w-auto  lg:p-0  ">
+          <div className="lg:max-w-md  py-10 ">
+            <h1 className=" text-center text-zinc-900 text-base font-bold ">
+              Your data is secured and is for personal information
+              authentication and account safety.
+            </h1>
+
+            <form
+              onSubmit={handleSubmit(handleSubmitAddress)}
+              className="mt-10 flex flex-col gap-6 "
+            >
+              <div className="w-full">
+                <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+                  Email
+                </label>
+                <input
+                  type="text"
+                  placeholder="Email"
+                  {...register("email")}
+                  className="w-full text-sm border-gray-300 h-14 rounded-lg py-2 pl-6 pr-16 placeholder:text-gray-400 outline-none sm:leading-6 border"
+                />
+                {errors?.email && (
+                  <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+                    <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+                      !
+                    </div>
+                    <p>{errors?.email?.message}</p>
+                  </div>
+                )}
+              </div>
+              <DropDown
+                label="State"
+                options={
+                  nigeria?.map((category) => ({
+                    key: category?.isoCode,
+                    label: `${category?.name}`,
+                  })) || []
+                }
+                placeholder="Select a State"
+                onSelect={handleStateChange}
+              />
+              {selectedState && (
+                <DropDown
+                  label="City"
+                  options={
+                    allCities?.map((category) => ({
+                      key: category?.name,
+                      label: `${category?.name}`,
+                    })) || []
+                  }
+                  placeholder="Select a City"
+                  onSelect={handleCityChange}
+                />
+              )}
+
+              {selectedCity && (
+                <div className="w-full">
+                  <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+                    Address
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Enter your Address"
+                    {...register("street")}
+                    className="w-full text-sm border-gray-300 h-14 rounded-lg py-2 pl-6 pr-16 placeholder:text-gray-400 outline-none sm:leading-6 border"
+                  />
+                </div>
+              )}
+
+              <div className="flex items-center gap-3 mb-4">
+                <button
+                  type="submit"
+                  disabled={isPending}
+                  className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-green-500 rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  text-white w-full px-4 py-3"
+                >
+                  {isPending ? <Spinner /> : "Submit"}
+                </button>
+                <button
+                  onClick={() => router.back()}
+                  className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-[#299fbb] text-white rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  w-full px-4 py-3"
+                >
+                  Back
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        {/* {userPending ? (
           <ScreenLoader />
         ) : (
           <div className="mx-auto my-auto w-[90%] sm:w-[60%] sm:px-8 lg:flex-1 lg:ml-20 lg:w-auto  lg:p-0  ">
@@ -162,7 +307,7 @@ const VerifyIdentity = (props: Props) => {
               </form>
             </div>
           </div>
-        )}
+        )} */}
       </div>
     </>
   );
