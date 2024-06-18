@@ -1,4 +1,3 @@
-
 import axiosInstance from "@/lib/axios";
 import { SigninFormValues } from "@/models/auth";
 import axios, { AxiosError, AxiosResponse } from "axios";
@@ -18,7 +17,7 @@ export const signinWithEmail = async ({
   password,
 }: SigninFormValues) => {
   try {
-    const response: AxiosResponse<ApiResponseType> =  await axios.post(
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
       `${BASE_URL}/login`,
       {
         user_name,
@@ -26,9 +25,13 @@ export const signinWithEmail = async ({
       }
     );
 
-    if (response?.data?.success === 1) {
+    console.log(response, "loginshus");
+
+    if (response?.data?.success === 1 ) {
       Cookies.set("token", response?.data?.token);
       return { success: true, data: response?.data };
+    } else if (response?.data?.success === 3) {
+      return response?.data
     } else {
       throw new Error(response?.data?.message);
     }

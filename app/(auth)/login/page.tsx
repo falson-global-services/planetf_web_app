@@ -70,9 +70,23 @@ const Login = (props: Props) => {
           });
         },
         onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          router.push("/user");
+          console.log(response, "resrta");
+          if (response?.sucess === 1) {
+            toast.success(response?.data?.message);
+            router.push("/user");
+          } else {
+            toast.success(response?.message);
+            Swal.fire({
+              icon: "success",
+              title: "Success",
+              text: response?.message,
+            }).then((result) => {
+              if(result.isConfirmed) {
+                window.location.href = "/2fa-login"
+              }
+            });
+          }
+          
         },
       });
     },

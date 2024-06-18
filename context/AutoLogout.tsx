@@ -26,6 +26,7 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
     "/email-verify",
     "/kyc",
     "/identity-verify",
+    "/2fa-login",
   ]?.includes(pathname);
 
   const resetTimer = useCallback(() => {

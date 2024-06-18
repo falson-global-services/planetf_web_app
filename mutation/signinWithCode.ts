@@ -1,0 +1,46 @@
+
+import axiosInstance from "@/lib/axios";
+import { CodeSigninFormValues, SigninFormValues } from "@/models/auth";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import Cookies from "js-cookie";
+
+const BASE_URL = "https://softconnet.com.ng/api/v3";
+
+interface ApiResponseType {
+  token: string;
+  message: string | undefined;
+  success: number | undefined;
+  data: any;
+}
+
+export const 
+signinWithCode = async ({
+  user_name,
+  code,
+}: CodeSigninFormValues) => {
+  try {
+    const response: AxiosResponse<ApiResponseType> =  await axios.post(
+      `${BASE_URL}/login-2fa`,
+      {
+        user_name,
+        code,
+      }
+    );
+
+    console.log(response, "loginshus");
+    
+
+    if (response?.data?.success === 1) {
+      Cookies.set("token", response?.data?.data);
+      return { success: true, data: response?.data };
+    } else {
+      throw new Error(response?.data?.message);
+    }
+  } catch (error: unknown) {
+    if (error instanceof AxiosError) {
+      throw new Error(error?.response?.data?.error?.message);
+    } else if (error instanceof Error) {
+      throw error;
+    } else throw new Error("Error occurred while logging in");
+  }
+};
