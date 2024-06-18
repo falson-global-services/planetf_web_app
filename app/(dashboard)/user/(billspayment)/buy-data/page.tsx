@@ -15,9 +15,7 @@ import React, {
 import { useForm } from "react-hook-form";
 import clsx from "clsx";
 import { toast } from "react-toastify";
-import { useBuyAirtime } from "@/hooks/billsPayments/useBuyAirtime";
 import { useBuyData } from "@/hooks/billsPayments/useBuyData";
-import { ScreenLoader } from "@/components/ScreenLoader";
 import { getData } from "@/query/getdata";
 import mtnImage from "@/images/mtn.png";
 import gloImage from "@/images/glo.png";
