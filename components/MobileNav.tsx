@@ -256,33 +256,33 @@ const navbarLinks = [
     icon: <FiHardDrive size={24} />,
     title: "Settings",
     url: "/user/settings",
-    arrowIcon: <IoIosArrowDown />,
-    sublinks: [
-      {
-        id: 1,
-        title: "Enable Transaction Pin",
-        url: "/user/settings/enable-transaction-pin",
-        subIcon: <FaBarcode size={24} className="" />,
-      },
-      {
-        id: 2,
-        title: "Change Password",
-        url: "/user/settings/change-password",
-        subIcon: <MdPassword size={24} className="" />,
-      },
-      {
-        id: 3,
-        title: "Change Transaction Pin",
-        url: "/user/settings/change-transaction-pin",
-        subIcon: <MdLockReset size={24} className="" />,
-      },
-      // {
-      //   id: 4,
-      //   title: "2FA Security",
-      //   url: "/user/settings/security",
-      //   subIcon: <MdSecurity size={24} className="" />,
-      // },
-    ],
+    // arrowIcon: <IoIosArrowDown />,
+    // sublinks: [
+    //   {
+    //     id: 1,
+    //     title: "Enable Transaction Pin",
+    //     url: "/user/settings/enable-transaction-pin",
+    //     subIcon: <FaBarcode size={24} className="" />,
+    //   },
+    //   {
+    //     id: 2,
+    //     title: "Change Password",
+    //     url: "/user/settings/change-password",
+    //     subIcon: <MdPassword size={24} className="" />,
+    //   },
+    //   {
+    //     id: 3,
+    //     title: "Change Transaction Pin",
+    //     url: "/user/settings/change-transaction-pin",
+    //     subIcon: <MdLockReset size={24} className="" />,
+    //   },
+    //   // {
+    //   //   id: 4,
+    //   //   title: "2FA Security",
+    //   //   url: "/user/settings/security",
+    //   //   subIcon: <MdSecurity size={24} className="" />,
+    //   // },
+    // ],
   },
 ];
 
