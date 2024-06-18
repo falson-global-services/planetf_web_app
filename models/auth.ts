@@ -28,6 +28,11 @@ export const signInSchema = yup.object().shape({
   password: yup.string().required("Password is required"),
 });
 
+export const addReferalSchema = yup.object().shape({
+  referral: yup.string().required("Referal code is required"),
+  
+});
+
 export const changePasswordSchema = yup.object().shape({
   o_password: yup
     .string()
@@ -387,6 +392,8 @@ export const validateTvSchema = yup.object().shape({
 
 export type SignUpFormValues = yup.InferType<typeof signUpSchema>;
 
+export type AddReferalFormValues = yup.InferType<typeof addReferalSchema>;
+
 export type CGFormValues = yup.InferType<typeof buyCGBundleSchema>;
 
 export type CGFormTransferValues = yup.InferType<typeof transferCGBundleSchema>;
@@ -436,6 +443,7 @@ export type VerifyOtpFormValues = yup.InferType<typeof VerifyOtpSchema>;
 
 export type AuthFormTypes =
   | SignUpFormValues
+  | AddReferalFormValues
   | VerifyOtpFormValues
   | VerifyEmailFormValues
   | VerifyIdentityFormValues
@@ -459,6 +467,7 @@ export type AuthFormTypes =
 
 export type AuthFormFields =
   | keyof SignUpFormValues
+  | keyof AddReferalFormValues
   | keyof UpgradeToResellerFormValues
   | keyof VerifyEmailFormValues
   | keyof VerifyIdentityFormValues
