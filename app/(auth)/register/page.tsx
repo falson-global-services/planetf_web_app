@@ -2,7 +2,12 @@
 
 import { Spinner } from "@/components/Spinner";
 import { useSignup } from "@/hooks/auth/useSignUp";
-import { SignUpFormValues, signUpSchema } from "@/models/auth";
+import {
+  AddReferalFormValues,
+  SignUpFormValues,
+  addReferalSchema,
+  signUpSchema,
+} from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,6 +21,19 @@ import authImg from "@/images/planet.jpeg";
 import axios from "axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import Swal from "sweetalert2";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { useAddReferal } from "@/hooks/auth/useAddReferal";
 
 export interface Support {
   email: string;
@@ -63,7 +81,45 @@ const Register = () => {
     resolver: yupResolver(signUpSchema),
   });
 
+  const referalForm = useForm<AddReferalFormValues>({
+    defaultValues: {
+      referral: "",
+    },
+    mode: "all",
+    resolver: yupResolver(addReferalSchema),
+  });
+
   const { mutate: signUpUser, isPending } = useSignup();
+
+  const { mutate: addReferal, isPending: isReferalPending } = useAddReferal();
+
+  const handleAddReferal = useCallback(
+    (values: AddReferalFormValues) => {
+      addReferal(values, {
+        onError: (error: unknown) => {
+          if (error instanceof Error) {
+            console.log(error?.message);
+            toast.error(error?.message);
+            // Swal.fire({
+            //   icon: "error",
+            //   title: "Error",
+            //   text: error.message,
+            // });
+          }
+        },
+        onSuccess: (response: any) => {
+          console.log(response?.data);
+          toast.success(response?.data?.message);
+          Swal.fire({
+            icon: "success",
+            title: "Success",
+            text: response?.data?.message,
+          });
+        },
+      });
+    },
+    [addReferal]
+  );
 
   const handleSignUp = useCallback(
     (values: SignUpFormValues) => {
@@ -100,6 +156,12 @@ const Register = () => {
     handleSubmit,
     register,
   } = form;
+
+  const {
+    formState: { errors: referalErrors },
+    handleSubmit: handleReferalSubmit,
+    register: refralRegister,
+  } = referalForm;
 
   return (
     <div className="bg-[#164e63] lg:bg-transparent h-screen flex justify-center items-center ">
@@ -265,12 +327,66 @@ const Register = () => {
                 <p>{errors?.confirmPassword?.message}</p>
               </div>
             )}
-            <input
+            {/* <input
               type="text"
               placeholder="Referal (optional)"
               {...register("referral")}
               className="w-full text-sm border border-slate-200 px-4 py-3 rounded-md"
-            />
+            /> */}
+
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="outline" className="flex justify-end">
+                  I have an invitation code
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                {/* <DialogHeader>
+                  <DialogTitle>Edit profile</DialogTitle>
+                  <DialogDescription>
+                    Make changes to your profile here. Click save when you&apos;re
+                    done.
+                  </DialogDescription>
+                </DialogHeader> */}
+                <form onSubmit={handleReferalSubmit(handleAddReferal)} className="grid gap-4 py-4">
+                  <div className="grid  gap-4">
+                    <Label htmlFor="name" className="font-semibold text-xl">
+                      Enter invitation code
+                    </Label>
+                    {/* <Input
+                      id="name"
+                      defaultValue=""
+                      className=" border border-[#164e63] "
+                    /> */}
+                    <input
+                      type="text"
+                      placeholder="referal code"
+                      {...refralRegister("referral")}
+                      className="w-full text-sm border-[#164e63] px-4 py-3 rounded-md border"
+                    />
+                    {referalErrors?.referral && (
+                      <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+                        <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+                          !
+                        </div>
+                        <p>{referalErrors?.referral?.message}</p>
+                      </div>
+                    )}
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={isReferalPending}
+                    className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#164e63] hover:opacity-80  text-white w-full px-4 py-3 mt-10"
+                  >
+                    {isReferalPending ? <Spinner /> : "Apply"}
+                  </button>
+                </form>
+                {/* <DialogFooter>
+                  <Button onClick={handleAddReferal}>Apply</Button>
+                </DialogFooter> */}
+              </DialogContent> 
+            </Dialog>
+
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <input type="checkbox" {...register("agreeTerms")} />{" "}
