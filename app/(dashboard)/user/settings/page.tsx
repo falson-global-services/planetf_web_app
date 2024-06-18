@@ -1,13 +1,134 @@
 "use client";
+import CustomCard from "@/components/CustomCard";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import { useUser } from "@/hooks/auth/useUser";
+import { TbEdit } from "react-icons/tb";
+import { Switch } from "@/components/ui/switch";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { toast } from "react-toastify";
+import { useToken } from "@/hooks/auth/useToken";
 
 type Props = {};
 
+interface ApiResponseType {
+  token: string;
+  message: string | undefined;
+  success: number | undefined;
+  data: any;
+}
+
 const Settings = (props: Props) => {
-  return <main>settings</main>;
+  const { token } = useToken();
+  const {data:user, refetch} = useUser()
+  console.log(user?.user?.twofa, "üser___")
+  const [isTwoFaEnabled, setIsTwoFaEnabled] = useState(false);
+
+  useEffect(() => {
+    if (user && user.user && typeof user.user.twofa === 'number') {
+      setIsTwoFaEnabled(user.user.twofa === 1);
+    }
+  }, [user]); 
+
+  const handleSwitchChange = async () => {
+    setIsTwoFaEnabled((prev) => !prev);
+
+    try {
+      const response: AxiosResponse<ApiResponseType> = await axios.post(
+        "https://softconnet.com.ng/api/v3/securitySettings",
+        {
+          twofa: isTwoFaEnabled ? 0 : 1,
+          new_device_otp: 0,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      console.log(response.data, "udhuhdfu_");
+
+      if (response?.data?.success === 1) {
+        toast.success(response?.data?.message);
+        refetch()
+      } else {
+        toast.error(response?.data?.message);
+      }
+    } catch (error: unknown) {
+      if (error instanceof AxiosError) {
+        toast.error(error?.response?.data?.error?.message);
+      } else if (error instanceof Error) {
+        throw error;
+      } else throw new Error("Error occurred while logging in");
+    }
+  };
+
+  return (
+    <main className="flex flex-col gap-8 min-h-screen pb-12 ">
+      <div className="grid md:grid-cols-2 gap-5">
+        <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
+          <div className=" flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center justify-between">
+            <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
+              Enable Transaction Pin
+            </p>
+            <h4
+              // href={"/user/settings/enable-transaction-pin"}
+              className="text-base sm:text-2xl font-bold sm:text-right"
+            >
+              <div className="flex items-center space-x-2">
+                <Switch id="airplane-mode" />
+              </div>
+            </h4>
+          </div>
+        </CustomCard>
+        <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
+          <div className=" flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center justify-between">
+            <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
+              Change Password
+            </p>
+            <Link
+              href={"/user/settings/change-password"}
+              className="text-base sm:text-2xl font-bold sm:text-right"
+            >
+              <TbEdit size={30} />
+            </Link>
+          </div>
+        </CustomCard>
+        <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
+          <div className=" flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center justify-between">
+            <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
+              Change Transaction Pin
+            </p>
+            <Link
+              href={"/user/settings/change-transaction-pin"}
+              className="text-base sm:text-2xl font-bold sm:text-right"
+            >
+              <TbEdit size={30} />
+            </Link>
+          </div>
+        </CustomCard>
+        <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
+          <div className=" flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center justify-between">
+            <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
+              2FA Security
+            </p>
+            <h4 className="text-base sm:text-2xl font-bold sm:text-right">
+              <div className="flex items-center space-x-2">
+                <Switch
+                  id="twoFa-switch"
+                  checked={isTwoFaEnabled}
+                  onClick={handleSwitchChange}
+                />
+              </div>
+            </h4>
+          </div>
+        </CustomCard>
+      </div>
+    </main>
+  );
 };
 
 export default Settings;

@@ -33,7 +33,7 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
     if (timerRef.current) {
       clearTimeout(timerRef.current);
     }
-    timerRef.current = setTimeout(logout, 300000); // 5 minutes
+    timerRef.current = setTimeout(logout, 600000); // 10 minutes
   }, [logout]);
 
   useEffect(() => {
