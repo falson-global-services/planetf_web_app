@@ -10,6 +10,7 @@ import Link from "next/link";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { toast } from "react-toastify";
 import { useToken } from "@/hooks/auth/useToken";
+import Swal from "sweetalert2";
 
 type Props = {};
 
@@ -22,15 +23,15 @@ interface ApiResponseType {
 
 const Settings = (props: Props) => {
   const { token } = useToken();
-  const {data:user, refetch} = useUser()
-  console.log(user?.user?.twofa, "üser___")
+  const { data: user, refetch } = useUser();
+  console.log(user?.user?.twofa, "üser___");
   const [isTwoFaEnabled, setIsTwoFaEnabled] = useState(false);
 
   useEffect(() => {
-    if (user && user.user && typeof user.user.twofa === 'number') {
+    if (user && user.user && typeof user.user.twofa === "number") {
       setIsTwoFaEnabled(user.user.twofa === 1);
     }
-  }, [user]); 
+  }, [user]);
 
   const handleSwitchChange = async () => {
     setIsTwoFaEnabled((prev) => !prev);
@@ -53,9 +54,19 @@ const Settings = (props: Props) => {
 
       if (response?.data?.success === 1) {
         toast.success(response?.data?.message);
-        refetch()
+        Swal.fire({
+          icon: "success",
+          title: "Success",
+          text: response?.data?.message,
+        });
+        refetch();
       } else {
         toast.error(response?.data?.message);
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text: response?.data?.message,
+        });
       }
     } catch (error: unknown) {
       if (error instanceof AxiosError) {

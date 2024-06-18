@@ -71,7 +71,7 @@ const Login = (props: Props) => {
         },
         onSuccess: (response: any) => {
           console.log(response, "resrta");
-          if (response?.sucess === 1) {
+          if (response?.data?.success === 1) {
             toast.success(response?.data?.message);
             router.push("/user");
           } else {
