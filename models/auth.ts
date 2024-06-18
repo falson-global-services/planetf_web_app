@@ -23,6 +23,11 @@ export const signUpSchema = yup.object().shape({
   agreeTerms: yup.boolean().oneOf([true], "You must agree to terms and policy"),
 });
 
+export const codeSignInSchema = yup.object().shape({
+  user_name: yup.string().required("Username is required"),
+  code: yup.string().required("Enter code sent to your email"),
+});
+
 export const signInSchema = yup.object().shape({
   user_name: yup.string().required("Username is required"),
   password: yup.string().required("Password is required"),
@@ -400,6 +405,8 @@ export type CGFormTransferValues = yup.InferType<typeof transferCGBundleSchema>;
 
 export type SigninFormValues = yup.InferType<typeof signInSchema>;
 
+export type CodeSigninFormValues = yup.InferType<typeof codeSignInSchema>;
+
 export type ChangePinFormValues = yup.InferType<typeof changePinSchema>;
 
 export type UpgradeToResellerFormValues = yup.InferType<
@@ -448,6 +455,7 @@ export type AuthFormTypes =
   | VerifyEmailFormValues
   | VerifyIdentityFormValues
   | SigninFormValues
+  | CodeSigninFormValues
   | UpgradeToResellerFormValues
   | ChangePinFormValues
   | ChangePasswordFormValues
@@ -473,6 +481,7 @@ export type AuthFormFields =
   | keyof VerifyIdentityFormValues
   | keyof VerifyOtpFormValues
   | keyof SigninFormValues
+  | keyof CodeSigninFormValues
   | keyof ChangePinFormValues
   | keyof ChangePasswordFormValues
   | keyof CGFormValues
