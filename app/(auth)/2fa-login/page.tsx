@@ -3,7 +3,12 @@
 import { Spinner } from "@/components/Spinner";
 import { useEmailSignin } from "@/hooks/auth/useEmailSignin";
 import { OpenEyeIcon } from "@/icons/CloseEye";
-import { CodeSigninFormValues, SigninFormValues, codeSignInSchema, signInSchema } from "@/models/auth";
+import {
+  CodeSigninFormValues,
+  SigninFormValues,
+  codeSignInSchema,
+  signInSchema,
+} from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import Image from "next/image";
 import Link from "next/link";
@@ -73,11 +78,19 @@ const TwoFALogin = (props: Props) => {
         onSuccess: (response: any) => {
           console.log(response?.data);
           toast.success(response?.data?.message);
-          router.push("/user");
+          Swal.fire({
+            icon: "success",
+            title: "Success",
+            text: response?.message,
+          }).then((result) => {
+            if (result.isConfirmed) {
+              window.location.href = "/user";
+            }
+          });
         },
       });
     },
-    [loginWithCode, router]
+    [loginWithCode]
   );
 
   const {
@@ -156,8 +169,7 @@ const TwoFALogin = (props: Props) => {
                   <p>{errors?.code?.message}</p>
                 </div>
               )}
-             
-              
+
               <div className="flex items-center gap-3 mb-4 my-2">
                 <button
                   type="submit"
