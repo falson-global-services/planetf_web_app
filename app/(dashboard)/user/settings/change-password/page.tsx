@@ -4,8 +4,14 @@ import { CustomTitle } from "@/components/Form/CustomTitle";
 import { Spinner } from "@/components/Spinner";
 import { useChangePassword } from "@/hooks/auth/useChangePassword";
 import { useChangePin } from "@/hooks/auth/useChangePin";
+import { useUser } from "@/hooks/auth/useUser";
 import { OpenEyeIcon } from "@/icons/CloseEye";
-import { ChangePasswordFormValues, changePasswordSchema, changePinSchema, signUpSchema } from "@/models/auth";
+import {
+  ChangePasswordFormValues,
+  changePasswordSchema,
+  changePinSchema,
+  signUpSchema,
+} from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useRouter } from "next/navigation";
 import React, { useCallback, useState } from "react";
@@ -16,7 +22,8 @@ import Swal from "sweetalert2";
 type Props = {};
 
 const ChangePassword = (props: Props) => {
-  const router = useRouter()
+  const router = useRouter();
+  const { data: user } = useUser();
   const [showText, setShowText] = useState(false);
   const [showConfirmText, setShowConfirmText] = useState(false);
 
@@ -33,6 +40,7 @@ const ChangePassword = (props: Props) => {
       o_password: "",
       n_password: "",
       confirmPassword: "",
+      email: "",
     },
     mode: "all",
     resolver: yupResolver(changePasswordSchema),
@@ -48,7 +56,12 @@ const ChangePassword = (props: Props) => {
 
   const handleChangePassword = useCallback(
     (values: ChangePasswordFormValues) => {
-      changePassword(values, {
+      const payload = {
+        ...values,
+        email: `${user?.user?.email}`,
+      };
+
+      changePassword(payload, {
         onError: (error: unknown) => {
           if (error instanceof Error) {
             console.log(error?.message);
@@ -68,11 +81,11 @@ const ChangePassword = (props: Props) => {
             title: "Success",
             text: response?.data?.message,
           });
-          router.push('/login')
+          router.push("/login");
         },
       });
     },
-    [changePassword, router]
+    [changePassword, router, user?.user?.email]
   );
 
   return (

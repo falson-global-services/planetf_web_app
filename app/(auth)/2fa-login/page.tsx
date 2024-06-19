@@ -143,7 +143,7 @@ const TwoFALogin = (props: Props) => {
             >
               <input
                 type="text"
-                placeholder="Enter your username or email or phone number"
+                placeholder="Enter your username "
                 {...register("user_name")}
                 className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
               />
