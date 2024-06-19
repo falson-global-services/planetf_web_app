@@ -81,7 +81,7 @@ const Settings = (props: Props) => {
     <main className="flex flex-col gap-8 min-h-screen pb-12 ">
       <div className="grid md:grid-cols-2 gap-5">
         <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
-          <div className=" flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center justify-between">
+          <div className=" flex gap-3 sm:gap-0  sm:items-center justify-between">
             <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
               Enable Transaction Pin
             </p>
@@ -96,7 +96,7 @@ const Settings = (props: Props) => {
           </div>
         </CustomCard>
         <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
-          <div className=" flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center justify-between">
+          <div className=" flex gap-3 sm:gap-0  sm:items-center justify-between">
             <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
               Change Password
             </p>
@@ -109,7 +109,7 @@ const Settings = (props: Props) => {
           </div>
         </CustomCard>
         <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
-          <div className=" flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center justify-between">
+          <div className=" flex gap-3 sm:gap-0  sm:items-center justify-between">
             <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
               Change Transaction Pin
             </p>
@@ -122,7 +122,7 @@ const Settings = (props: Props) => {
           </div>
         </CustomCard>
         <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
-          <div className=" flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center justify-between">
+          <div className=" flex gap-3 sm:gap-0  sm:items-center justify-between">
             <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
               2FA Security
             </p>
