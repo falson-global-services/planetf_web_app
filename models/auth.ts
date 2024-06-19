@@ -50,6 +50,7 @@ export const changePasswordSchema = yup.object().shape({
   confirmPassword: yup
     .string()
     .oneOf([yup.ref("n_password"), undefined], "Password must match"),
+    email: yup.string(),
 });
 
 export const changePinSchema = yup.object().shape({

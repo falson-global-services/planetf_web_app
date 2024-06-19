@@ -44,6 +44,7 @@ const ResetPassword = (props: Props) => {
       o_password: "",
       n_password: "",
       confirmPassword: "",
+      email: "",
     },
     mode: "all",
     resolver: yupResolver(changePasswordSchema),
@@ -63,7 +64,6 @@ const ResetPassword = (props: Props) => {
               title: "Error",
               text: error.message,
             });
-          
           }
         },
         onSuccess: (response: any) => {
@@ -122,6 +122,25 @@ const ResetPassword = (props: Props) => {
             onSubmit={handleSubmit(handleChangePassword)}
             className="mt-8 flex flex-col gap-4 "
           >
+            <div className="flex flex-col">
+              <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+                Email
+              </label>
+              <input
+                type="email"
+                placeholder="Email"
+                {...register("email")}
+                className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
+              />
+              {errors?.email && (
+                <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+                  <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+                    !
+                  </div>
+                  <p>{errors?.email?.message}</p>
+                </div>
+              )}
+            </div>
             <div className="flex flex-col">
               <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
                 Enter Current Password
