@@ -106,7 +106,7 @@ const VerifyIdentity = (props: Props) => {
         },
       });
     },
-    [verifyIdentity, router]
+    [selectedState, selectedCity, verifyIdentity, router]
   );
 
   return (

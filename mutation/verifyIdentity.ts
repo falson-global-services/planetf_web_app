@@ -12,7 +12,7 @@ export const verifyIdentity = async ({ email, street, city,state }: VerifyIdenti
   const { token } = useToken();
   try {
     const response =  await axios.post(
-      `${BASE_URL}/kycUpdateInfo`,
+      `https://softconnet.com.ng/api/kycUpdateInfo`,
       {
         email,
         street,
