@@ -24,7 +24,7 @@ export const signUpSchema = yup.object().shape({
 });
 
 export const codeSignInSchema = yup.object().shape({
-  user_name: yup.string().required("Username is required"),
+  user_name: yup.string(),
   code: yup.string().required("Enter code sent to your email"),
 });
 

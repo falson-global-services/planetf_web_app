@@ -12,7 +12,7 @@ import {
 import { yupResolver } from "@hookform/resolvers/yup";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -32,6 +32,8 @@ interface Support {
 
 const TwoFALogin = (props: Props) => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const username = searchParams.get("username");
   const [showText, setShowText] = useState(false);
   const [support, setSupport] = useState<Support>({ email: "" });
 
@@ -65,32 +67,35 @@ const TwoFALogin = (props: Props) => {
 
   const handleSignin = useCallback(
     (values: CodeSigninFormValues) => {
-      loginWithCode(values, {
-        onError: (error: any) => {
-          console.log(error.message);
-          toast.error(error?.message);
-          Swal.fire({
-            icon: "error",
-            title: "Error",
-            text: error.message,
-          });
-        },
-        onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success",
-            text: response?.message,
-          }).then((result) => {
-            if (result.isConfirmed) {
-              window.location.href = "/user";
-            }
-          });
-        },
-      });
+      loginWithCode(
+        { ...values, user_name: `${username}` },
+        {
+          onError: (error: any) => {
+            console.log(error.message);
+            toast.error(error?.message);
+            Swal.fire({
+              icon: "error",
+              title: "Error",
+              text: error.message,
+            });
+          },
+          onSuccess: (response: any) => {
+            console.log(response?.data);
+            toast.success(response?.data?.message);
+            Swal.fire({
+              icon: "success",
+              title: "Success",
+              text: response?.message,
+            }).then((result) => {
+              if (result.isConfirmed) {
+                window.location.href = "/user";
+              }
+            });
+          },
+        }
+      );
     },
-    [loginWithCode]
+    [loginWithCode, username]
   );
 
   const {
@@ -141,7 +146,7 @@ const TwoFALogin = (props: Props) => {
               className="mt-8 flex flex-col gap-4 "
               onSubmit={handleSubmit(handleSignin)}
             >
-              <input
+              {/* <input
                 type="text"
                 placeholder="Enter your username "
                 {...register("user_name")}
@@ -154,7 +159,7 @@ const TwoFALogin = (props: Props) => {
                   </div>
                   <p>{errors?.user_name?.message}</p>
                 </div>
-              )}
+              )} */}
               <input
                 type="text"
                 placeholder="Enter your code"

@@ -55,6 +55,13 @@ const Login = (props: Props) => {
     resolver: yupResolver(signInSchema),
   });
 
+  const {
+    formState: { errors },
+    handleSubmit,
+    register,
+    getValues,
+  } = form;
+
   const { mutate: loginWithEmail, isPending } = useEmailSignin();
 
   const handleSignin = useCallback(
@@ -81,23 +88,16 @@ const Login = (props: Props) => {
               title: "Success",
               text: response?.message,
             }).then((result) => {
-              if(result.isConfirmed) {
-                window.location.href = "/2fa-login"
+              if (result.isConfirmed) {
+                router.push(`/2fa-login?username=${getValues("user_name")}`);
               }
             });
           }
-          
         },
       });
     },
-    [loginWithEmail, router]
+    [getValues, loginWithEmail, router]
   );
-
-  const {
-    formState: { errors },
-    handleSubmit,
-    register,
-  } = form;
 
   return (
     <div className="bg-[#164e63] lg:bg-transparent h-screen flex justify-center items-center ">
