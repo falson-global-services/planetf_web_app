@@ -156,7 +156,7 @@ const BuyElectricity = (props: Props) => {
       };
 
       const validationResponse = await axios.post(
-        `/validate`,
+        `${BASE_URL}/validate`,
         validationValues,
         {
           headers: {
