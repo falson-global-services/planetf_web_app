@@ -21,6 +21,8 @@ export const getWalletTransaction = async (dateFrom: string, dateTo: string) => 
 
     const response = await axios.get(`${BASE_URL}/transactions-funding`, config);
 
+    
+
     if (response?.data?.success === 1) {
       return response?.data;
     } else {

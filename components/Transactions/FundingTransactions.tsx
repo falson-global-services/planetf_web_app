@@ -42,6 +42,9 @@ const FundingTransactions = (props: Props) => {
     fetchTransactionData();
   }, [endDate, startDate]);
 
+  console.log(transactionData, "trans___");
+  
+
   if (isLoading) {
     return <ScreenLoader />;
   }
