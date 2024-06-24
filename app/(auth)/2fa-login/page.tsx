@@ -142,7 +142,7 @@ const TwoFALogin = (props: Props) => {
               <h2 className="text-center text-2xl font-bold xl:text-left xl:text-3xl">
                 Sign In
               </h2>
-              <h2 className="text-center text-xl font-medium xl:text-left ">
+              <h2 className="text-center  text-base font-medium xl:text-left ">
                 Enter the 2FA code sent to your email
               </h2>
             </div>
