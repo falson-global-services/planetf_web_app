@@ -138,9 +138,14 @@ const TwoFALogin = (props: Props) => {
         </div>
         <div className="bg-white shadow-lg rounded-md mx-auto my-auto  sm:px-8 lg:flex-1 lg:ml-20 lg:w-auto lg:bg-transparent lg:p-0 lg:shadow-none px-5 py-8">
           <div className="lg:max-w-md">
-            <h2 className="text-center text-2xl font-bold xl:text-left xl:text-3xl">
-              Sign In
-            </h2>
+            <div className="flex flex-col gap-2">
+              <h2 className="text-center text-2xl font-bold xl:text-left xl:text-3xl">
+                Sign In
+              </h2>
+              <h2 className="text-center  text-base font-medium xl:text-left ">
+                Enter the 2FA code sent to your email
+              </h2>
+            </div>
 
             <form
               className="mt-8 flex flex-col gap-4 "
