@@ -18,7 +18,7 @@ const Products = (props: Props) => {
           {user?.news}
         </Marquee>
       </div>
-      <div className="grid  sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 ">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 ">
         {billPayment?.map((bill) => (
           <CustomCard key={bill?.id} className="bg-white">
             <Link href={bill?.url} className="flex items-center flex-col gap-5">

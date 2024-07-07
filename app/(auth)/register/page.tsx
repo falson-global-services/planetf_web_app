@@ -327,37 +327,27 @@ const Register = () => {
                 <p>{errors?.confirmPassword?.message}</p>
               </div>
             )}
-            {/* <input
+            <input
               type="text"
               placeholder="Referal (optional)"
               {...register("referral")}
               className="w-full text-sm border border-slate-200 px-4 py-3 rounded-md"
-            /> */}
+            />
 
-            <Dialog>
+            {/* <Dialog>
               <DialogTrigger asChild>
                 <Button variant="outline" className="flex justify-end">
                   I have an invitation code
                 </Button>
               </DialogTrigger>
               <DialogContent className="sm:max-w-[425px]">
-                {/* <DialogHeader>
-                  <DialogTitle>Edit profile</DialogTitle>
-                  <DialogDescription>
-                    Make changes to your profile here. Click save when you&apos;re
-                    done.
-                  </DialogDescription>
-                </DialogHeader> */}
+                
                 <form onSubmit={handleReferalSubmit(handleAddReferal)} className="grid gap-4 py-4">
                   <div className="grid  gap-4">
                     <Label htmlFor="name" className="font-semibold text-xl">
                       Enter invitation code
                     </Label>
-                    {/* <Input
-                      id="name"
-                      defaultValue=""
-                      className=" border border-[#164e63] "
-                    /> */}
+                   
                     <input
                       type="text"
                       placeholder="referal code"
@@ -381,11 +371,11 @@ const Register = () => {
                     {isReferalPending ? <Spinner /> : "Apply"}
                   </button>
                 </form>
-                {/* <DialogFooter>
+                <DialogFooter>
                   <Button onClick={handleAddReferal}>Apply</Button>
-                </DialogFooter> */}
+                </DialogFooter>
               </DialogContent> 
-            </Dialog>
+            </Dialog> */}
 
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">

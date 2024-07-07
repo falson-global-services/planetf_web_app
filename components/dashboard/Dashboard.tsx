@@ -14,6 +14,14 @@ import {
 } from "react-icons/fa";
 import { IoPhonePortraitOutline, IoTvSharp } from "react-icons/io5";
 import Marquee from "react-fast-marquee";
+import {
+  AirtimeIcon,
+  AirtimeToCashIcon,
+  DataIcon,
+  EducationIcon,
+  ElectricityIcon,
+  TvIcon,
+} from "@/icons/ProductIcons";
 
 type Prop = {
   user: any;
@@ -24,54 +32,40 @@ export const billPayment = [
     id: 1,
     title: "Buy Airtime",
     url: "/user/buy-airtime",
-    subIcon: <FaPhoneAlt size={30} className="-ml-3 xl:ml-0 text-[#c49829]" />,
+    subIcon: <AirtimeIcon className=" " />,
   },
   // { id: 2, title: "Buy Airtime Pin", url: "/user/buy-airtimepin" },
   {
     id: 3,
     title: "Buy Data",
     url: "/user/buy-data",
-    subIcon: (
-      <IoPhonePortraitOutline
-        size={30}
-        className="-ml-3 xl:ml-0 text-[#222c38]"
-      />
-    ),
+    subIcon: <DataIcon />,
   },
   // { id: 4, title: "Buy Data Pin", url: "/user/buy-datapin" },
   {
     id: 5,
     title: "Buy TV",
     url: "/user/buy-tv",
-    subIcon: <IoTvSharp size={30} className="-ml-3 xl:ml-0 text-[#222c38]" />,
+    subIcon: <TvIcon />,
   },
   {
     id: 6,
     title: "Buy Electricity",
     url: "/user/buy-electricity",
-    subIcon: (
-      <FaRegLightbulb size={30} className="-ml-3 xl:ml-0 text-[#a75551]" />
-    ),
+    subIcon: <ElectricityIcon />,
   },
   // { id: 8, title: "Betting Topup", url: "/user/betting" },
   {
     id: 9,
     title: "Education",
     url: "/user/result-checker",
-    subIcon: (
-      <FaGraduationCap size={30} className="-ml-3 xl:ml-0 text-[#223487]" />
-    ),
+    subIcon: <EducationIcon />,
   },
   {
     id: 10,
     title: "Airtime To Cash",
     url: "/user/airtime-converter",
-    subIcon: (
-      <FaArrowRightArrowLeft
-        size={30}
-        className="-ml-3 xl:ml-0 text-[#222c38]"
-      />
-    ),
+    subIcon: <AirtimeToCashIcon />,
   },
 ];
 
@@ -107,15 +101,13 @@ const Dashboard = ({ user }: Prop) => {
       `,
       confirmButtonColor: "#164e63",
       confirmButtonText: "More",
-      showCancelButton: true, 
-      cancelButtonText: "OK", 
+      showCancelButton: true,
+      cancelButtonText: "OK",
       preConfirm: () => {
-        
-        window.location.href = '/user'; 
+        window.location.href = "/user";
       },
       allowOutsideClick: true,
     });
-  
 
     // <ul style="list-style-type:none; margin:10; ">
     //       ${user?.news
@@ -152,7 +144,7 @@ const Dashboard = ({ user }: Prop) => {
         </Marquee>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-        <CustomCard className="">
+        <CustomCard className="" hover>
           <Link
             href="/user/fundwallet"
             className="flex items-center justify-between"
@@ -168,7 +160,7 @@ const Dashboard = ({ user }: Prop) => {
             </div>
           </Link>
         </CustomCard>
-        <CustomCard className="">
+        <CustomCard className="" hover>
           <Link
             href="/user/refer"
             className="flex items-center justify-between"
@@ -184,7 +176,7 @@ const Dashboard = ({ user }: Prop) => {
             </div>
           </Link>
         </CustomCard>
-        <CustomCard className="">
+        <CustomCard className="" hover>
           <Link
             href="/user/commission/commission-record"
             className="flex items-center justify-between"
@@ -203,7 +195,7 @@ const Dashboard = ({ user }: Prop) => {
           </Link>
         </CustomCard>
 
-        <CustomCard className="">
+        <CustomCard className="" hover>
           <Link
             href="/user/salesreport"
             className="flex items-center justify-between"
@@ -220,9 +212,9 @@ const Dashboard = ({ user }: Prop) => {
         </CustomCard>
       </div>
 
-      <div className="grid  sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 ">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 ">
         {billPayment?.map((bill) => (
-          <CustomCard key={bill?.id} className="bg-white">
+          <CustomCard key={bill?.id} className="bg-white" hover>
             <Link href={bill?.url} className="flex items-center flex-col gap-5">
               {bill?.subIcon}
               <span className="text-black">{bill?.title}</span>

@@ -220,6 +220,11 @@ const Login = (props: Props) => {
             </p>
           </div>
         </div>
+        <div className="md:hidden flex items-center gap-5 mx-auto">
+          <Link href='/' className="text-[#f6d10a] text-sm">PlanetF.ng</Link>
+          <Link href={`mailto:${support?.email}`} className="text-[#f6d10a] text-sm">Support</Link>
+          <Link href='/user/documentation' className="text-[#f6d10a] text-sm">Documentation</Link>
+        </div>
       </div>
     </div>
   );
