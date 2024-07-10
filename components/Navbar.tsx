@@ -22,6 +22,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { MaleAvarter } from "@/icons/Avarters";
 
 type Props = {};
 
@@ -118,15 +119,7 @@ const Navbar = (props: Props) => {
             <Popover>
               <PopoverTrigger asChild>
                 <div className="w-8 h-8 rounded-full flex justify-center items-center relative cursor-pointer">
-                  <Image
-                    src={
-                      user?.user?.photo ||
-                      "https://e7.pngegg.com/pngimages/84/165/png-clipart-united-states-avatar-organization-information-user-avatar-service-computer-wallpaper-thumbnail.png"
-                    }
-                    alt=""
-                    className="rounded-full"
-                    fill={true}
-                  />
+                  <MaleAvarter />
                 </div>
               </PopoverTrigger>
               <PopoverContent
@@ -160,7 +153,7 @@ const Navbar = (props: Props) => {
               Dashboard
             </Link>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-5 ">
             <div className="hidden sm:flex items-center justify-between rounded-[50px] bg-slate-200 px-3 py-2">
               <input
                 type="text"
@@ -179,16 +172,8 @@ const Navbar = (props: Props) => {
             </div>
             <Popover>
               <PopoverTrigger asChild>
-                <div className="w-8 h-8 rounded-full flex justify-center items-center relative cursor-pointer">
-                  <Image
-                    src={
-                      user?.user?.photo ||
-                      "https://e7.pngegg.com/pngimages/84/165/png-clipart-united-states-avatar-organization-information-user-avatar-service-computer-wallpaper-thumbnail.png"
-                    }
-                    alt=""
-                    className="rounded-full"
-                    fill={true}
-                  />
+                <div className=" bg-slate-400/100 rounded-full w-8 h-8">
+                  <MaleAvarter />
                 </div>
               </PopoverTrigger>
               <PopoverContent

@@ -22,6 +22,7 @@ import {
   ElectricityIcon,
   TvIcon,
 } from "@/icons/ProductIcons";
+import { MdOutlineMoreHoriz } from "react-icons/md";
 
 type Prop = {
   user: any;
@@ -143,7 +144,7 @@ const Dashboard = ({ user }: Prop) => {
           {user?.news}
         </Marquee>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  gap-x-3 gap-y-4 my-5">
         <CustomCard className="" hover>
           <Link
             href="/user/fundwallet"
@@ -153,8 +154,10 @@ const Dashboard = ({ user }: Prop) => {
               <IoWalletOutline size={30} />
             </div>
             <div>
-              <h4 className="text-3xl font-bold text-right">₦ {wallet}</h4>
-              <p className="text-base font-semibold capitalize text-right">
+              <h4 className="text-2xl md:text-3xl font-bold text-right">
+                ₦ {wallet}
+              </h4>
+              <p className="text-sm md:text-base font-semibold capitalize text-right">
                 wallet balance
               </p>
             </div>
@@ -169,8 +172,10 @@ const Dashboard = ({ user }: Prop) => {
               <IoWalletOutline size={30} />
             </div>
             <div>
-              <h4 className="text-3xl font-bold text-right">₦ {bonus}</h4>
-              <p className="text-base font-semibold capitalize text-right">
+              <h4 className="text-2xl md:text-3xl font-bold text-right">
+                ₦ {bonus}
+              </h4>
+              <p className="text-sm md:text-base font-semibold capitalize text-right">
                 bonus balance
               </p>
             </div>
@@ -185,10 +190,10 @@ const Dashboard = ({ user }: Prop) => {
               <IoWalletOutline size={30} />
             </div>
             <div>
-              <h4 className="text-3xl font-bold text-right">
+              <h4 className="text-2xl md:text-3xl font-bold text-right">
                 ₦ {agent_commision}
               </h4>
-              <p className="text-base font-semibold capitalize text-right">
+              <p className="text-sm md:text-base font-semibold capitalize text-right">
                 commission balance
               </p>
             </div>
@@ -203,8 +208,8 @@ const Dashboard = ({ user }: Prop) => {
             <IoWalletOutline size={30} />
 
             <div>
-              <h4 className="text-2xl font-bold text-right">0</h4>
-              <p className="text-base font-semibold capitalize text-right">
+              <h4 className="text-2xl md:text-3xl font-bold text-right">0</h4>
+              <p className="text-sm md:text-base font-semibold capitalize text-right">
                 Transaction Count
               </p>
             </div>
@@ -212,8 +217,8 @@ const Dashboard = ({ user }: Prop) => {
         </CustomCard>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 ">
-        {billPayment?.map((bill) => (
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-5 mt-5">
+        {billPayment.slice(0, 3).map((bill) => (
           <CustomCard key={bill?.id} className="bg-white" hover>
             <Link href={bill?.url} className="flex items-center flex-col gap-5">
               {bill?.subIcon}
@@ -221,6 +226,15 @@ const Dashboard = ({ user }: Prop) => {
             </Link>
           </CustomCard>
         ))}
+        <CustomCard className="bg-white" hover>
+          <Link
+            href="/user/products"
+            className="flex items-center flex-col gap-5"
+          >
+            <MdOutlineMoreHoriz color="black" size={24} />
+            <span className="text-black">More</span>
+          </Link>
+        </CustomCard>
       </div>
     </>
   );
