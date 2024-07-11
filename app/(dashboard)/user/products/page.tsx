@@ -11,7 +11,7 @@ type Props = {};
 const Products = (props: Props) => {
   const { data: user } = useUser();
   return (
-    <div>
+    <div className="flex flex-col gap-10">
       <div className="bg-red-500 py-5 px-3 flex items-center gap-5 text-white rounded-[10px]">
         <h1 className="text-2xl font-bold whitespace-nowrap "> 🌟NEW</h1>
         <Marquee play pauseOnHover className="cursor-pointer text-2xl ">

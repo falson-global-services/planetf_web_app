@@ -35,7 +35,7 @@ const MovingBanner = ({ user }: Prop) => {
   return (
     <section className="my-20">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-medium text-[#1e293b]">Important Note</h2>
+        
         {/* <div className="flex items-center gap-2">
           <IoIosArrowBack
             size={40}
