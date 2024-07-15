@@ -21,6 +21,7 @@ import {
   EducationIcon,
   ElectricityIcon,
   TvIcon,
+  WalletTransferIcon,
 } from "@/icons/ProductIcons";
 import { MdOutlineMoreHoriz } from "react-icons/md";
 
@@ -67,6 +68,12 @@ export const billPayment = [
     title: "Airtime To Cash",
     url: "/user/airtime-converter",
     subIcon: <AirtimeToCashIcon />,
+  },
+  {
+    id: 10,
+    title: "Transfer To Wallet",
+    url: "/user/wallet-transfer",
+    subIcon: <WalletTransferIcon />,
   },
 ];
 
