@@ -14,3 +14,18 @@ export const ArrowBack = (props: SVGProps<SVGSVGElement>) => (
     />
   </svg>
 );
+
+export const ArrowRight = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={12}
+    height={22}
+    fill="none"
+    {...props}
+  >
+    <path
+      fill="currentColor"
+      d="M11.978 11.011a1.043 1.043 0 0 1-.326.77L1.87 21.67c-.435.439-1.11.439-1.544 0a1.096 1.096 0 0 1 0-1.561l9.022-9.121-9-9.099a1.096 1.096 0 0 1 0-1.56 1.068 1.068 0 0 1 1.543 0l9.783 9.89c.217.22.326.505.326.769l-.022.022Z"
+    />
+  </svg>
+)
