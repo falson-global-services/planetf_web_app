@@ -60,9 +60,12 @@ const Refer = (props: Props) => {
             <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
               Earn Money
             </p>
-            <h4 className="text-base sm:text-2xl font-bold sm:text-right">
-              ₦{formatCurrency(bonus)}
-            </h4>
+            <div>
+              <h4 className="text-base sm:text-2xl font-bold sm:text-right">
+                ₦{formatCurrency(bonus)}
+              </h4>
+              <Link href="/user/wallet-transfer">Transfer to Wallet</Link>
+            </div>
           </div>
         </CustomCard>
         <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC] px-8 !pb-8">
@@ -100,9 +103,7 @@ const Refer = (props: Props) => {
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <p className="text-sm">Total Referred</p>
-            <p className="text-sm mr-5">
-              {referals?.length} Friend
-            </p>
+            <p className="text-sm mr-5">{referals?.length} Friend</p>
           </div>
           <div className="bg-[#F9D206] border rounded-[10px] h-1.5 w-full " />
           <p className="text-center text-xs font-medium">
