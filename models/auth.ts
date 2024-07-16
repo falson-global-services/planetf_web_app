@@ -56,6 +56,25 @@ export const walletTransferSchema = yup.object().shape({
   narration: yup.string().required("narration field is required"),
 });
 
+export const bonusTransferSchema = yup.object().shape({
+  wallet: yup.string(),
+  amount: yup
+    .number()
+    .typeError("Amount must be a number")
+    .positive("Amount must be a positive number")
+    .test(
+      "max-balance",
+      "Amount exceeds Bonus balance",
+      function (value: any) {
+        const { commission } = this.options.context as { commission: number };
+        return value <= commission;
+      }
+    )
+    .required("Kindly input the amount"),
+
+  // narration: yup.string().required("narration field is required"),
+});
+
 export const usernameValidationSchema = yup.object().shape({
   user_name: yup.string().required("Receipient Username  is required"),
 });
@@ -423,6 +442,9 @@ export type AddReferalFormValues = yup.InferType<typeof addReferalSchema>;
 export type WalletTransferFormValues = yup.InferType<
   typeof walletTransferSchema
 >;
+export type BonusTransferFormValues = yup.InferType<
+  typeof bonusTransferSchema
+>;
 export type UsernameVaidationFormValues = yup.InferType<
   typeof usernameValidationSchema
 >;
@@ -482,6 +504,7 @@ export type AuthFormTypes =
   | SignUpFormValues
   | AddReferalFormValues
   | WalletTransferFormValues
+  | BonusTransferFormValues
   | UsernameVaidationFormValues
   | VerifyOtpFormValues
   | VerifyEmailFormValues
@@ -510,6 +533,7 @@ export type AuthFormFields =
   | keyof AddReferalFormValues
   | keyof UsernameVaidationFormValues
   | keyof WalletTransferFormValues
+  | keyof BonusTransferFormValues
   | keyof UpgradeToResellerFormValues
   | keyof VerifyEmailFormValues
   | keyof VerifyIdentityFormValues

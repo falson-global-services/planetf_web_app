@@ -43,8 +43,8 @@ const WalletTransfer = (props: Props) => {
 
   return (
     <div className="flex flex-col gap-10 min-h-screen">
-      <div className="grid md:grid-cols-2 lg:grid-cols-3  gap-y-3">
-        <div className="w-[355px] h-[180px] bg-gradient-to-br from-cyan-900 to-sky-500 rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3">
+        <div className=" h-[180px] bg-gradient-to-br from-cyan-900 to-sky-500 rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer">
           <h1 className="text-zinc-100 text-base ">Main Balance</h1>
           <div className="mt-7 flex items-center justify-between text-white">
             <div>
@@ -52,7 +52,7 @@ const WalletTransfer = (props: Props) => {
                 Available balance
               </h2>
               <h1 className="text-zinc-100 text-[22px] "> ₦{wallet}</h1>
-              <p className="text-white text-[10px]">Updated 10 sec ago</p>
+              {/* <p className="text-white text-[10px]">Updated 10 sec ago</p> */}
             </div>
             <div className="text-white">
               <ArrowRight />
@@ -63,7 +63,7 @@ const WalletTransfer = (props: Props) => {
             <div className="w-[92px] h-[90px] left-0 top-[40.38px] absolute bg-neutral-100/20 rounded-full" />
           </div>
         </div>
-        <div className="w-[355px] h-[180px] bg-gradient-to-r from-zinc-700 to-yellow-400  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer">
+        <div className=" h-[180px] bg-gradient-to-r from-zinc-700 to-yellow-400  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer">
           <h1 className="text-zinc-100 text-base ">Bonus Balance</h1>
           <div className="mt-7 flex items-center justify-between text-black">
             <div>
@@ -71,7 +71,7 @@ const WalletTransfer = (props: Props) => {
                 Available balance
               </h2>
               <h1 className="text-zinc-100 text-[22px] "> ₦ {bonus}</h1>
-              <p className="text-white text-[10px]">Updated 10 sec ago</p>
+              {/* <p className="text-white text-[10px]">Updated 10 sec ago</p> */}
             </div>
             <div className="text-black">
               <ArrowRight />
@@ -82,7 +82,7 @@ const WalletTransfer = (props: Props) => {
             <div className="w-[92px] h-[90px] left-0 top-[40.38px] absolute bg-neutral-100/20 rounded-full" />
           </div>
         </div>
-        <div className="w-[355px] h-[180px] bg-gradient-to-r from-zinc-700 to-yellow-400  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer">
+        <div className="h-[180px] bg-gradient-to-r from-zinc-700 to-yellow-400  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer">
           <h1 className="text-zinc-100 text-base ">Commision Balance</h1>
           <div className="mt-7 flex items-center justify-between text-white">
             <div>
@@ -93,7 +93,7 @@ const WalletTransfer = (props: Props) => {
                 {" "}
                 ₦ {agent_commision}
               </h1>
-              <p className="text-white text-[10px]">Updated 10 sec ago</p>
+              {/* <p className="text-white text-[10px]">Updated 10 sec ago</p> */}
             </div>
             <div className="text-black">
               <ArrowRight />
