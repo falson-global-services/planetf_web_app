@@ -54,7 +54,7 @@ export const WalletTables = ({
     setSearchTerm(e.target.value);
   };
 
-  const pageSize = 5;
+  const pageSize = 10;
 
   const startIndex = (currentPage - 1) * pageSize;
 

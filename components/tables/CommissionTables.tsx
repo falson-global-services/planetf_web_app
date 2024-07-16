@@ -12,6 +12,7 @@ import { formatAmount } from "@/utils/formatNumber";
 import { format } from "date-fns";
 import Image from "next/image";
 import nodata from "@/images/empty.png";
+import Link from "next/link";
 
 type Props = {
   setDateRange?: (dateRange: [string, string]) => void;
@@ -55,7 +56,7 @@ export const CommissionTables = ({
     setSearchTerm(e.target.value);
   };
 
-  const pageSize = 5;
+  const pageSize = 10;
 
   const startIndex = (currentPage - 1) * pageSize;
 
@@ -80,6 +81,9 @@ export const CommissionTables = ({
             className="max-w-sm"
           />
         </div>
+        {filteredTrans?.length > 0 && (
+          <Link href="/user/wallet-transfer">Transfer To Wallet</Link>
+        )}
         {/* <div className="flex items-center gap-3 w-full">
           <Label className=" whitespace-nowrap">Filter by:</Label>
           <div className="w-full">
