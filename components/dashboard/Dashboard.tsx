@@ -24,6 +24,7 @@ import {
   WalletTransferIcon,
 } from "@/icons/ProductIcons";
 import { MdOutlineMoreHoriz } from "react-icons/md";
+import { ArrowRight } from "@/icons/Arrows";
 
 type Prop = {
   user: any;
@@ -152,80 +153,103 @@ const Dashboard = ({ user }: Prop) => {
         </Marquee>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  gap-x-3 gap-y-4 my-5">
-        <CustomCard className="" hover>
-          <Link
-            href="/user/fundwallet"
-            className="flex items-center justify-between"
-          >
+        <Link
+          href="/user/fundwallet"
+          className=" h-[180px] bg-gradient-to-br from-cyan-900 to-sky-500 rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer"
+        >
+          <h1 className="text-zinc-100 text-base ">Main Balance</h1>
+          <div className="mt-7 flex items-center justify-between text-white">
             <div>
-              <IoWalletOutline size={30} />
+              <h2 className="text-white text-[11px] font-normal ">
+                Available balance
+              </h2>
+              <h1 className="text-zinc-100 text-[22px] "> ₦{wallet}</h1>
+              {/* <p className="text-white text-[10px]">Updated 10 sec ago</p> */}
             </div>
-            <div>
-              <h4 className="text-2xl md:text-3xl font-bold text-right">
-                ₦ {wallet}
-              </h4>
-              <p className="text-sm md:text-base font-semibold capitalize text-right">
-                wallet balance
-              </p>
+            <div className="text-white">
+              <ArrowRight />
             </div>
-          </Link>
-        </CustomCard>
-        <CustomCard className="" hover>
-          <Link
-            href="/user/refer"
-            className="flex items-center justify-between"
-          >
+          </div>
+          <div className="w-[92px] h-[130.38px] absolute right-0 top-7">
+            <div className="w-[92px] h-[90px] left-0 top-0 absolute bg-neutral-100/20 rounded-full" />
+            <div className="w-[92px] h-[90px] left-0 top-[40.38px] absolute bg-neutral-100/20 rounded-full" />
+          </div>
+        </Link>
+
+        <Link
+          href="/user/refer"
+          className=" h-[180px] bg-gradient-to-r from-zinc-700 to-yellow-400  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer"
+        >
+          <h1 className="text-zinc-100 text-base ">Bonus Balance</h1>
+          <div className="mt-7 flex items-center justify-between text-black">
             <div>
-              <IoWalletOutline size={30} />
+              <h2 className="text-white text-[11px] font-normal ">
+                Available balance
+              </h2>
+              <h1 className="text-zinc-100 text-[22px] "> ₦ {bonus}</h1>
+              {/* <p className="text-white text-[10px]">Updated 10 sec ago</p> */}
             </div>
-            <div>
-              <h4 className="text-2xl md:text-3xl font-bold text-right">
-                ₦ {bonus}
-              </h4>
-              <p className="text-sm md:text-base font-semibold capitalize text-right">
-                bonus balance
-              </p>
+            <div className="text-black">
+              <ArrowRight />
             </div>
-          </Link>
-        </CustomCard>
-        <CustomCard className="" hover>
-          <Link
-            href="/user/commission/commission-record"
-            className="flex items-center justify-between"
-          >
+          </div>
+          <div className="w-[92px] h-[130.38px] absolute right-0 top-7">
+            <div className="w-[92px] h-[90px] left-0 top-0 absolute bg-neutral-100/20 rounded-full" />
+            <div className="w-[92px] h-[90px] left-0 top-[40.38px] absolute bg-neutral-100/20 rounded-full" />
+          </div>
+        </Link>
+        <Link
+          href="/user/commission/commission-record"
+          className="h-[180px] bg-gradient-to-r from-zinc-700 to-yellow-400  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer"
+        >
+          <h1 className="text-zinc-100 text-base ">Commision Balance</h1>
+          <div className="mt-7 flex items-center justify-between text-white">
             <div>
-              <IoWalletOutline size={30} />
-            </div>
-            <div>
-              <h4 className="text-2xl md:text-3xl font-bold text-right">
+              <h2 className="text-white text-[11px] font-normal ">
+                Available balance
+              </h2>
+              <h1 className="text-zinc-100 text-[22px] ">
+                {" "}
                 ₦ {agent_commision}
-              </h4>
-              <p className="text-sm md:text-base font-semibold capitalize text-right">
-                commission balance
-              </p>
+              </h1>
+              {/* <p className="text-white text-[10px]">Updated 10 sec ago</p> */}
             </div>
-          </Link>
-        </CustomCard>
+            <div className="text-black">
+              <ArrowRight />
+            </div>
+          </div>
+          <div className="w-[92px] h-[130.38px] absolute right-0 top-7">
+            <div className="w-[92px] h-[90px] left-0 top-0 absolute bg-neutral-100/20 rounded-full" />
+            <div className="w-[92px] h-[90px] left-0 top-[40.38px] absolute bg-neutral-100/20 rounded-full" />
+          </div>
+        </Link>
 
-        <CustomCard className="" hover>
-          <Link
-            href="/user/salesreport"
-            className="flex items-center justify-between"
-          >
-            <IoWalletOutline size={30} />
-
+        <Link
+          href="/user/salesreport"
+          className="h-[180px] bg-gradient-to-r from-cyan-500 to-[#2d5f72]  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer"
+        >
+          <h1 className="text-zinc-100 text-base ">Transaction Count</h1>
+          <div className="mt-7 flex items-center justify-between text-white">
             <div>
-              <h4 className="text-2xl md:text-3xl font-bold text-right">0</h4>
-              <p className="text-sm md:text-base font-semibold capitalize text-right">
-                Transaction Count
-              </p>
+              <h2 className="text-white text-[11px] font-normal ">
+                Available Transaction
+              </h2>
+              <h1 className="text-zinc-100 text-[22px] ">0</h1>
+              {/* <p className="text-white text-[10px]">Updated 10 sec ago</p> */}
             </div>
-          </Link>
-        </CustomCard>
+            <div className="text-black">
+              <ArrowRight />
+            </div>
+          </div>
+          <div className="w-[92px] h-[130.38px] absolute right-0 top-7">
+            <div className="w-[92px] h-[90px] left-0 top-0 absolute bg-neutral-100/20 rounded-full" />
+            <div className="w-[92px] h-[90px] left-0 top-[40.38px] absolute bg-neutral-100/20 rounded-full" />
+          </div>
+        </Link>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-5 mt-5">
-        {billPayment.slice(0, 3).map((bill) => (
+        {billPayment.slice(0, 4).map((bill) => (
           <CustomCard key={bill?.id} className="bg-white" hover>
             <Link href={bill?.url} className="flex items-center flex-col gap-5">
               {bill?.subIcon}
