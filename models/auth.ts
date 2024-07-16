@@ -37,9 +37,23 @@ export const addReferalSchema = yup.object().shape({
   referral: yup.string().required("Referal code is required"),
 });
 export const walletTransferSchema = yup.object().shape({
-  user_name: yup.string().required("Receipient Username  is required"),
-  amount: yup.string().required("Kindly input the amount"),
+  user_name: yup.string(),
+  amount: yup
+    .number()
+    .typeError("Amount must be a number")
+    .positive("Amount must be a positive number")
+    .test(
+      "max-balance",
+      "Amount exceeds wallet balance",
+      function (value: any) {
+        const { wallet } = this.options.context as { wallet: number };
+        return value <= wallet;
+      }
+    )
+    .required("Kindly input the amount"),
+
   reference: yup.string(),
+  narration: yup.string().required("narration field is required"),
 });
 
 export const usernameValidationSchema = yup.object().shape({
@@ -406,8 +420,12 @@ export const validateTvSchema = yup.object().shape({
 export type SignUpFormValues = yup.InferType<typeof signUpSchema>;
 
 export type AddReferalFormValues = yup.InferType<typeof addReferalSchema>;
-export type WalletTransferFormValues = yup.InferType<typeof walletTransferSchema>;
-export type UsernameVaidationFormValues = yup.InferType<typeof usernameValidationSchema>;
+export type WalletTransferFormValues = yup.InferType<
+  typeof walletTransferSchema
+>;
+export type UsernameVaidationFormValues = yup.InferType<
+  typeof usernameValidationSchema
+>;
 
 export type CGFormValues = yup.InferType<typeof buyCGBundleSchema>;
 
