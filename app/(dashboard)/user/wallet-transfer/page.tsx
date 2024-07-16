@@ -12,26 +12,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Input } from "@/components/ui/input";
-import CustomButton from "@/components/Form/CustomButton";
-import { AlertIcon } from "@/icons/AlertIcon";
+
+import { Wallet2WalletTransfer } from "@/components/Transfer/Wallet2WalletTransfer";
+import { BonusTransfer } from "@/components/Transfer/BonusTransfer";
+import { CommissionTransfer } from "@/components/Transfer/CommissionTransfer";
 
 type Props = {};
 
 const WalletTransfer = (props: Props) => {
   const [transferMethod, setTransferMethod] = useState<string | null>(null);
-  const [amount, setAmount] = useState<string>("");
 
   const formatCurrency = (value: any) => {
     const parsedValue = Number(value);
@@ -53,8 +42,8 @@ const WalletTransfer = (props: Props) => {
   const agent_commision = formatCurrency(user?.balances?.agent_commision);
 
   return (
-    <div className="flex flex-col gap-10 h-screen">
-      <div className="grid grid-cols-3 gap-5">
+    <div className="flex flex-col gap-10 min-h-screen">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3  gap-y-3">
         <div className="w-[355px] h-[180px] bg-gradient-to-br from-cyan-900 to-sky-500 rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer">
           <h1 className="text-zinc-100 text-base ">Main Balance</h1>
           <div className="mt-7 flex items-center justify-between text-white">
@@ -117,7 +106,7 @@ const WalletTransfer = (props: Props) => {
         </div>
       </div>
 
-      <form className="w-[375px] px-5 pt-5 pb-12 bg-white rounded-[10px] flex flex-col gap-6">
+      <div className="max-w-[400px] px-5 pt-5 pb-12 bg-white rounded-[10px] flex flex-col gap-6">
         <div>
           <label className=" text-neutral-800 text-sm font-medium mb-5">
             Transfer method
@@ -140,46 +129,11 @@ const WalletTransfer = (props: Props) => {
             </SelectContent>
           </Select>
         </div>
-        {transferMethod && (
-          <div>
-            <label className="text-neutral-800 text-sm font-medium mb-5">
-              Amount
-            </label>
-            <Input
-              type="number"
-              placeholder=""
-              className="w-full h-12 bg-zinc-100"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-            />
-          </div>
-        )}
 
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            {amount && <CustomButton className="mt-16">Proceed</CustomButton>}
-          </AlertDialogTrigger>
-          <AlertDialogContent className="w-60 pt-8 pb-6 ">
-            <AlertDialogHeader className="mx-auto text-center">
-              <div className="mx-auto flex flex-col items-center gap-5">
-                <AlertIcon />
-                <p className=" text-black text-sm font-medium ">₦3,200.00</p>
-              </div>
-
-              <AlertDialogDescription>
-                <div className="max-w-[197px] text-center text-zinc-500 text-[13px] font-normal tracking-tight">
-                  About to transfer ₦3,200 from your commission wallet to Main
-                  wallet{" "}
-                </div>
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction>Proceed</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      </form>
+        {transferMethod === "wallet" && <Wallet2WalletTransfer />}
+        {transferMethod === "commission" && <CommissionTransfer />}
+        {transferMethod === "bonus" && <BonusTransfer />}
+      </div>
     </div>
   );
 };
