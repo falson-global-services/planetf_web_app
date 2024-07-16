@@ -35,7 +35,15 @@ export const signInSchema = yup.object().shape({
 
 export const addReferalSchema = yup.object().shape({
   referral: yup.string().required("Referal code is required"),
-  
+});
+export const walletTransferSchema = yup.object().shape({
+  user_name: yup.string().required("Receipient Username  is required"),
+  amount: yup.string().required("Kindly input the amount"),
+  reference: yup.string(),
+});
+
+export const usernameValidationSchema = yup.object().shape({
+  user_name: yup.string().required("Receipient Username  is required"),
 });
 
 export const changePasswordSchema = yup.object().shape({
@@ -50,7 +58,7 @@ export const changePasswordSchema = yup.object().shape({
   confirmPassword: yup
     .string()
     .oneOf([yup.ref("n_password"), undefined], "Password must match"),
-    email: yup.string(),
+  email: yup.string(),
 });
 
 export const changePinSchema = yup.object().shape({
@@ -91,7 +99,6 @@ export const forgotPasswordSchemaOne = yup.object().shape({
 
 export const VerifyEmailSchema = yup.object().shape({
   email: yup.string(),
-  
 });
 
 export const VerifyIdentitySchema = yup.object().shape({
@@ -399,6 +406,8 @@ export const validateTvSchema = yup.object().shape({
 export type SignUpFormValues = yup.InferType<typeof signUpSchema>;
 
 export type AddReferalFormValues = yup.InferType<typeof addReferalSchema>;
+export type WalletTransferFormValues = yup.InferType<typeof walletTransferSchema>;
+export type UsernameVaidationFormValues = yup.InferType<typeof usernameValidationSchema>;
 
 export type CGFormValues = yup.InferType<typeof buyCGBundleSchema>;
 
@@ -427,7 +436,9 @@ export type ForgotPasswordFormOneValues = yup.InferType<
 export type BvnFormValues = yup.InferType<typeof verifyBVNSchema>;
 
 export type VerifyEmailFormValues = yup.InferType<typeof VerifyEmailSchema>;
-export type VerifyIdentityFormValues = yup.InferType<typeof VerifyIdentitySchema>;
+export type VerifyIdentityFormValues = yup.InferType<
+  typeof VerifyIdentitySchema
+>;
 
 export type BuyAirtimeFormValues = yup.InferType<typeof buyAirtimeSchema>;
 
@@ -452,6 +463,8 @@ export type VerifyOtpFormValues = yup.InferType<typeof VerifyOtpSchema>;
 export type AuthFormTypes =
   | SignUpFormValues
   | AddReferalFormValues
+  | WalletTransferFormValues
+  | UsernameVaidationFormValues
   | VerifyOtpFormValues
   | VerifyEmailFormValues
   | VerifyIdentityFormValues
@@ -477,6 +490,8 @@ export type AuthFormTypes =
 export type AuthFormFields =
   | keyof SignUpFormValues
   | keyof AddReferalFormValues
+  | keyof UsernameVaidationFormValues
+  | keyof WalletTransferFormValues
   | keyof UpgradeToResellerFormValues
   | keyof VerifyEmailFormValues
   | keyof VerifyIdentityFormValues
