@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { Input } from "../ui/input";
 import {
   AlertDialog,
@@ -14,14 +14,84 @@ import {
 } from "@/components/ui/alert-dialog";
 import CustomButton from "../Form/CustomButton";
 import { AlertIcon } from "@/icons/AlertIcon";
+import { useForm } from "react-hook-form";
+import { useUser } from "@/hooks/auth/useUser";
+import { useRouter } from "next/navigation";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { BonusTransferFormValues, bonusTransferSchema } from "@/models/auth";
+import { useBonusTransfer } from "@/hooks/transfer/useWalletTransfer";
+import { toast } from "react-toastify";
+import Swal from "sweetalert2";
+import { formatAmount } from "@/utils/formatNumber";
+import { Spinner } from "../Spinner";
 
 type Props = {};
 
 export const BonusTransfer = (props: Props) => {
-  const [amount, setAmount] = useState<string>("");
+  const { data: user, refetch } = useUser();
+  const router = useRouter();
+
+  const form = useForm<BonusTransferFormValues>({
+    defaultValues: {
+      wallet: "",
+      amount: undefined,
+    },
+    mode: "all",
+    resolver: yupResolver(bonusTransferSchema),
+    context: { commission: user?.balances?.bonus },
+  });
+
+  const {
+    formState: { errors },
+    handleSubmit,
+    register,
+    getValues,
+    setValue,
+    reset,
+    watch,
+  } = form;
+
+  const { mutate: bonusTransfer, isPending } = useBonusTransfer();
+
+  const handleBonusTransfer = useCallback(
+    (values: BonusTransferFormValues) => {
+      bonusTransfer(
+        { ...values, wallet: "bonus" },
+        {
+          onError: (error: any) => {
+            console.log(error.message);
+            toast.error(error?.message);
+            Swal.fire({
+              icon: "error",
+              title: "Error",
+              text: error.message,
+            });
+          },
+          onSuccess: (response: any) => {
+            console.log(response, "resrta");
+            toast.success(response?.data?.message);
+            Swal.fire({
+              icon: "success",
+              title: "Success",
+              text: response?.data?.message,
+            });
+            reset();
+            refetch();
+            router.push("/user");
+          },
+        }
+      );
+    },
+    [bonusTransfer, refetch, reset, router]
+  );
+
+  const amountValue = watch("amount");
 
   return (
-    <form>
+    <form
+      onSubmit={handleSubmit(handleBonusTransfer)}
+      className="flex flex-col gap-6"
+    >
       <div>
         <label className="text-neutral-800 text-sm font-medium mb-5">
           Amount
@@ -30,31 +100,44 @@ export const BonusTransfer = (props: Props) => {
           type="number"
           placeholder=""
           className="w-full h-12 bg-zinc-100"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
+          {...register("amount")}
         />
+        {errors?.amount && (
+          <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+            <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+              !
+            </div>
+            <p>{errors?.amount?.message}</p>
+          </div>
+        )}
       </div>
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          {amount && <CustomButton className="mt-16">Proceed</CustomButton>}
+          {amountValue && <CustomButton className="">Proceed</CustomButton>}
         </AlertDialogTrigger>
-        <AlertDialogContent className="w-60 pt-8 pb-6 ">
+        <AlertDialogContent className="w-[300px] pt-8 pb-6 ">
           <AlertDialogHeader className="mx-auto text-center">
             <div className="mx-auto flex flex-col items-center gap-5">
               <AlertIcon />
-              <p className=" text-black text-sm font-medium ">₦3,200.00</p>
+              <p className=" text-black text-sm font-medium ">
+                ₦{formatAmount(getValues("amount"))}
+              </p>
             </div>
 
             <AlertDialogDescription>
               <div className="max-w-[197px] text-center text-zinc-500 text-[13px] font-normal tracking-tight">
-                About to transfer ₦3,200 from your commission wallet to Main
-                wallet{" "}
+                {`About to transfer ₦${formatAmount(
+                  getValues("amount")
+                )} from your Commission Bonus to your
+                wallet`}
               </div>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction>Proceed</AlertDialogAction>
+            <CustomButton onClick={() => handleSubmit(handleBonusTransfer)()}>
+              {isPending ? <Spinner /> : "Proceed"}
+            </CustomButton>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
