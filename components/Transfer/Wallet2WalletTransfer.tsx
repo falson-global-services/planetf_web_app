@@ -31,11 +31,12 @@ import { Spinner } from "../Spinner";
 import { useWalletTransfer } from "@/hooks/transfer/useWalletTransfer";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
+import { useRouter } from "next/navigation";
 
 type Props = {};
 
 export const Wallet2WalletTransfer = (props: Props) => {
-  // const router = useRouter()
+  const router = useRouter();
   const [usernameVerified, setUsernameVerified] = useState<boolean>(false);
 
   const { data: user, refetch } = useUser();
@@ -51,11 +52,13 @@ export const Wallet2WalletTransfer = (props: Props) => {
   const transferForm = useForm<WalletTransferFormValues>({
     defaultValues: {
       user_name: "",
-      amount: "",
+      amount: undefined, 
       reference: "",
+      narration: "",
     },
     mode: "all",
     resolver: yupResolver(walletTransferSchema),
+    context: { wallet: user?.balances?.wallet },
   });
 
   const {
@@ -110,8 +113,10 @@ export const Wallet2WalletTransfer = (props: Props) => {
 
   const handleWalletTransfer = useCallback(
     (values: WalletTransferFormValues) => {
+      const reference = `REF-${Math.random().toString(36).substring(2, 15)}`;
+
       walletTransfer(
-        { ...values, user_name: getValues("user_name"), reference: "" },
+        { ...values, user_name: getValues("user_name"), reference },
         {
           onError: (error: any) => {
             console.log(error.message);
@@ -132,11 +137,12 @@ export const Wallet2WalletTransfer = (props: Props) => {
             });
             reset();
             refetch();
+            router.push("/user");
           },
         }
       );
     },
-    [getValues, refetch, reset, walletTransfer]
+    [getValues, refetch, reset, router, walletTransfer]
   );
 
   const handleUsernameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -145,6 +151,8 @@ export const Wallet2WalletTransfer = (props: Props) => {
   };
 
   const amountValue = transferWatch("amount");
+  const description = transferWatch("narration");
+ 
 
   return (
     <form
@@ -193,16 +201,38 @@ export const Wallet2WalletTransfer = (props: Props) => {
             className="w-full h-12 bg-zinc-100"
             {...transferRegister("amount")}
           />
+          {transferErrors?.amount && (
+            <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+              <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+                !
+              </div>
+              <p>{transferErrors?.amount?.message}</p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {amountValue && (
+        <div>
+          <label className="text-neutral-800 text-sm font-medium mb-5">
+            Narration
+          </label>
+          <Input
+            type="text"
+            placeholder=""
+            className="w-full h-12 bg-zinc-100"
+            {...transferRegister("narration")}
+          />
         </div>
       )}
 
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          {usernameVerified && amountValue && (
-            <CustomButton className="mt-16">Proceed</CustomButton>
+          {usernameVerified && amountValue && description && (
+            <CustomButton className="">Proceed</CustomButton>
           )}
         </AlertDialogTrigger>
-        <AlertDialogContent className="w-60 pt-8 pb-6 ">
+        <AlertDialogContent className="w-[300px] pt-8 pb-6 ">
           <AlertDialogHeader className="mx-auto text-center">
             <div className="mx-auto flex flex-col items-center gap-5">
               <AlertIcon />

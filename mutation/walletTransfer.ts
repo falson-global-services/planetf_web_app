@@ -15,7 +15,8 @@ interface ApiResponseType {
 export const walletTransfer = async ({
   user_name,
   amount,
-  reference
+  reference,
+  narration
 }: WalletTransferFormValues) => {
   const { token } = useToken();
   try {
@@ -24,7 +25,8 @@ export const walletTransfer = async ({
       {
         user_name,
         amount,
-        reference
+        reference,
+        narration
       },
       {
         headers: {
