@@ -105,7 +105,7 @@ const EmailVerify = (props: Props) => {
           >
             <input
               type="text"
-              placeholder="Email"
+              placeholder="Enter your registered email address"
               {...register("email")}
               className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
             />
