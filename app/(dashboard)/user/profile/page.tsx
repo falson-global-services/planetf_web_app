@@ -2,12 +2,14 @@
 import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import { useUser } from "@/hooks/auth/useUser";
+import { useReferals } from "@/hooks/queries/useReferals";
 import React from "react";
 
 type Props = {};
 
 const Profile = (props: Props) => {
   const { data: user, isLoading } = useUser();
+  const { data: referals } = useReferals();
 
   console.log(user, "user");
 
@@ -26,7 +28,9 @@ const Profile = (props: Props) => {
           <p className="text-lg font-medium text-[#163e63] uppercase">
             Account type: <span className="text-xs">{user?.user?.status}</span>
           </p>
-          <p className="text-lg font-medium text-[#163e63]">Referral(s): 0</p>
+          <p className="text-lg font-medium text-[#163e63]">
+            Referral(s): {referals?.length}
+          </p>
         </div>
       </div>
       <div className="flex flex-col md:flex-row items-center w-full gap-5">
