@@ -43,8 +43,8 @@ const ReferHistory = (props: Props) => {
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col">
-                    <p>{refer?.fullName}</p>
-                    <span>{moment(refer?.createdAt).startOf('hour').fromNow()}</span>
+                    <p>{refer?.user_name}</p>
+                    <span className="text-sm ">{moment(refer?.reg_date).format('MMMM Do YYYY')}</span>
                   </div>
                 </div>
               ))}
