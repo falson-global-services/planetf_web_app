@@ -16,6 +16,7 @@ export const signUp = async ({
   email,
   password,
   referral,
+  full_name
 }: SignUpFormValues) => {
   try {
     const response: AxiosResponse<ApiResponseType> =  await axios.post(
@@ -26,6 +27,7 @@ export const signUp = async ({
         password,
         phoneno,
         referral,
+        full_name
       }
     );
     console.log(response, "ressssss");

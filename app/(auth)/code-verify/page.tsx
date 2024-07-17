@@ -119,7 +119,7 @@ const CodeVerify = (props: Props) => {
           >
             <input
               type="number"
-              placeholder="Code"
+              placeholder="Enter the code sent to your email"
               {...register("code")}
               className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
             />

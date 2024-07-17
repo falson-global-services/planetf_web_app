@@ -75,7 +75,7 @@ const Register = () => {
       password: "",
       confirmPassword: "",
       referral: "",
-      fullName: "",
+      full_name: "",
     },
     mode: "all",
     resolver: yupResolver(signUpSchema),
@@ -203,15 +203,15 @@ const Register = () => {
             <input
               type="text"
               placeholder="FullName"
-              {...register("fullName")}
+              {...register("full_name")}
               className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
             />
-            {errors?.fullName && (
+            {errors?.full_name && (
               <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
                 <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
                   !
                 </div>
-                <p>{errors?.fullName?.message}</p>
+                <p>{errors?.full_name?.message}</p>
               </div>
             )}
             <input
