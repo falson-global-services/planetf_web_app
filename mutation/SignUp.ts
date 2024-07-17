@@ -1,6 +1,7 @@
 import { SignUpFormValues } from "@/models/auth";
-import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
+
+const BASE_URL = "https://softconnet.com.ng/api/v3";
 
 interface ApiResponseType {
   token: string;
