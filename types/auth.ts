@@ -5,6 +5,7 @@ export type UserProfile = {
     email_valid: number;
     photo: string;
     user_name: string;
+    full_name: string;
     status: string;
     referral_plan: string;
     bvn: boolean;
