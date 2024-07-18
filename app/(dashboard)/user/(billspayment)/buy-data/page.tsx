@@ -381,7 +381,7 @@ const BuyData = (props: Props) => {
         allowOutsideClick: false,
       }).then((result) => {
         if (result.isConfirmed) {
-          window.open("https://planet-f-kyc.vercel.app/", "_blank");
+          router.push("/kyc");
         }
       });
     }
