@@ -210,7 +210,7 @@ const navbarLinks = [
         id: 6,
         title: "Statement of Account",
         url: "/user/account-statement",
-        subIcon: <BiSolidUserAccount size={24}  />,
+        subIcon: <BiSolidUserAccount size={24} />,
       },
     ],
   },
@@ -235,7 +235,7 @@ const navbarLinks = [
     //     url: "/user/promo-code",
     //     subIcon: <FaBarcode size={24} className="" />,
     //   },
-      
+
     // ],
   },
   {
@@ -246,7 +246,7 @@ const navbarLinks = [
   },
   {
     id: 19,
-    icon: <CgArrowAlignH size={24}  />,
+    icon: <CgArrowAlignH size={24} />,
     title: "Api Documentation",
     url: "/user/documentation",
     // arrowIcon: <IoIosArrowDown className="hidden xl:block" />,
@@ -311,7 +311,6 @@ const MobileNav = ({ setShowMobileMenu, showMobileMenu }: Props) => {
   };
 
   useEffect(() => {
-    // Set the default values for fromDate and toDate when the component mounts
     setFromDate(getFirstDayOfMonth());
     setToDate(new Date().toISOString().split("T")[0]);
   }, []);
@@ -330,50 +329,7 @@ const MobileNav = ({ setShowMobileMenu, showMobileMenu }: Props) => {
     );
   };
 
-  const handleSubmit = async () => {
-    setIsLoading(true);
-    try {
-      const response = await axios.post(
-        `account-statement`,
-        {
-          from: fromDate,
-          to: toDate,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      if (response?.data?.success === 1) {
-        Swal.fire({
-          icon: "success",
-          title: "Success",
-          text: response?.data?.message,
-        });
-        closeModal();
-        setIsLoading(false);
-      } else {
-        Swal.fire({
-          icon: "error",
-          title: "Error",
-          text: response?.data?.message,
-        });
-        setIsLoading(false);
-
-        throw new Error(response?.data?.message);
-      }
-    } catch (error: unknown) {
-      if (error instanceof AxiosError) {
-        setIsLoading(false);
-        toast.error(error?.response?.data?.error?.message);
-        throw new Error(error?.response?.data?.error?.message);
-      } else if (error instanceof Error) {
-        throw error;
-      } else throw new Error("Error occurred while creating account");
-    }
-  };
+  
 
   return (
     <div
@@ -454,17 +410,6 @@ const MobileNav = ({ setShowMobileMenu, showMobileMenu }: Props) => {
                 )}
               </li>
             ))}
-            <button
-              className={`flex items-center justify-start gap-2 text-white`}
-              onClick={openModal}
-            >
-              <div className="flex items-center gap-2">
-                <BiSolidUserAccount size={24} />
-                <span className="flex text-sm font-medium text-white">
-                  Statement Of Account
-                </span>
-              </div>
-            </button>
           </ul>
         </nav>
         <div
@@ -476,59 +421,7 @@ const MobileNav = ({ setShowMobileMenu, showMobileMenu }: Props) => {
           </div>
         </div>
       </div>
-      {isStatementModalOpen && (
-        <Modal
-          isOpen={isStatementModalOpen}
-          onRequestClose={closeModal}
-          style={createPostModalStyles}
-          ariaHideApp={false}
-          shouldCloseOnOverlayClick={true}
-          shouldCloseOnEsc={true}
-          contentLabel=" Modal"
-          overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
-          className="w-full h-screen flex items-center justify-center "
-        >
-          <div className="bg-white px-7 py-6 rounded-2xl flex flex-col gap-10 w-full text-[#000] z-50">
-            <div className=" flex justify-between items-center border-b pb-6 ">
-              <h1 className=" text-xl text-center font-semibold">
-                Your Statement of account
-              </h1>
-              <button onClick={closeModal} className="">
-                <CloseIcon />
-              </button>
-            </div>
-            <div className="flex flex-col gap-5">
-              <div className="flex items-center gap-5">
-                <div className="w-full">
-                  <label className="block mb-2">From:</label>
-                  <input
-                    type="date"
-                    value={fromDate}
-                    onChange={(e) => setFromDate(e.target.value)}
-                    className="border rounded p-2 w-full"
-                  />
-                </div>
-                <div className="w-full">
-                  <label className="block mb-2">To:</label>
-                  <input
-                    type="date"
-                    value={toDate}
-                    onChange={(e) => setToDate(e.target.value)}
-                    className="border rounded p-2 w-full"
-                  />
-                </div>
-              </div>
 
-              <CustomButton
-                onClick={handleSubmit}
-                className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80"
-              >
-                {isLoading ? <Spinner /> : "Generate"}
-              </CustomButton>
-            </div>
-          </div>
-        </Modal>
-      )}
     </div>
   );
 };
