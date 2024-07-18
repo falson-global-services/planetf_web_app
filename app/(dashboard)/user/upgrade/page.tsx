@@ -97,6 +97,17 @@ const Upgrade = (props: Props) => {
     });
   }, []);
 
+  const formatResellerAmount = (amount: number | string) => {
+    return `₦${Number(amount).toLocaleString()}`;
+  };
+
+  const resellerTerms = user?.others?.reseller_terms?.replace(
+    /#(\d+)/g,
+    (_, amount) => formatResellerAmount(amount)
+  );
+
+  console.log(user);
+
   return (
     <main className=" min-h-screen rounded-md  w-full ">
       <div className="w-full lg:w-11/12 mx-auto flex flex-col gap-8">
@@ -104,7 +115,7 @@ const Upgrade = (props: Props) => {
           <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
             Upgrade to Reseller
           </h2>
-          <p className="font-bold text-base">{user?.others?.reseller_terms}</p>
+          <p className="font-bold text-base">{resellerTerms}</p>
         </div>
 
         <form
@@ -144,7 +155,7 @@ const Upgrade = (props: Props) => {
           <div className="w-full relative">
             <TextInput
               label="BVN"
-              placeholder="Enter your Full Name"
+              placeholder="Enter your BVN number"
               register={register}
               fieldName={"bvn"}
               error={errors.bvn}
@@ -176,10 +187,9 @@ const Upgrade = (props: Props) => {
           >
             {isPending ? <Spinner /> : "Submit"}
           </CustomButton>
-          <p className="text-red-500 font-semibold text sm ">
-            {" "}
-            Note! A PAYMENT of ₦{user?.others?.reseller_fee} will be debited
-            from your wallet
+          <p className="text-red-500 font-semibold text sm">
+            Note! A PAYMENT of ₦{formatAmount(user?.others?.reseller_fee ?? 0)}{" "}
+            will be debited from your wallet
           </p>
         </form>
       </div>
