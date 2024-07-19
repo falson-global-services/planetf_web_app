@@ -275,32 +275,30 @@ const BuyAirtime = () => {
     }
   };
 
-  const amount = watch("amount");
+  const amountInputed = watch("amount");
 
   useEffect(() => {
-    if (amount !== undefined && selectedCategory) {
-      const amountValue = parseFloat(amount);
+    if (amountInputed !== undefined && selectedCategory) {
+      const amountValue = parseFloat(amountInputed);
 
       if (!isNaN(amountValue) && isFinite(amountValue)) {
         let cashback;
 
         if (isSwitchOn && value.length > 0) {
-          // If multiple numbers are selected, multiply cashback by the number of selected phone numbers
+          
           cashback =
             (selectedCategory.discount / 100) * amountValue * value.length;
         } else {
-          // Otherwise, calculate cashback as usual
+         
           cashback = (selectedCategory.discount / 100) * amountValue;
         }
-
-        // const cashback = (selectedCategory.discount / 100) * amountValue;
 
         setCashbackAmount(parseFloat(cashback.toFixed(2)));
       } else {
         setCashbackAmount(0);
       }
     }
-  }, [amount, isSwitchOn, selectedCategory, setValue, value]);
+  }, [amountInputed, isSwitchOn, selectedCategory, setValue, value]);
 
   const inputStyles: Partial<Styles> = {
     control: (provided: any, state: any) => ({
@@ -379,6 +377,9 @@ const BuyAirtime = () => {
     // ...
   ];
 
+  console.log(cashbackAmount, "cashhh");
+  
+
   return (
     <div className=" min-h-screen rounded-md  w-full ">
       <div className="w-full lg:w-11/12 mx-auto">
@@ -432,7 +433,7 @@ const BuyAirtime = () => {
               placeholder="Enter your Amount"
               register={register}
               fieldName={"amount"}
-              value={amount && `₦${amount}`}
+              value={amountInputed && `₦${amountInputed}`}
               error={errors.amount}
               className="bg-gray-100 rounded-sm border border-zinc-600 "
             />
