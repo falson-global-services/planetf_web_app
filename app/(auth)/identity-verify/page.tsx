@@ -58,6 +58,7 @@ const VerifyIdentity = (props: Props) => {
       street: "",
       state: "",
       city: "",
+      dob: ""
     },
     mode: "all",
     resolver: yupResolver(VerifyIdentitySchema),
@@ -179,6 +180,25 @@ const VerifyIdentity = (props: Props) => {
                       !
                     </div>
                     <p>{errors?.email?.message}</p>
+                  </div>
+                )}
+              </div>
+              <div className="w-full">
+                <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+                  DOB
+                </label>
+                <input
+                  type="date"
+                  placeholder="Enter your date of birth"
+                  {...register("dob")}
+                  className="w-full text-sm border-gray-300 h-14 rounded-lg py-2 pl-6 pr-16 placeholder:text-gray-400 outline-none sm:leading-6 border"
+                />
+                {errors?.dob && (
+                  <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+                    <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+                      !
+                    </div>
+                    <p>{errors?.dob?.message}</p>
                   </div>
                 )}
               </div>

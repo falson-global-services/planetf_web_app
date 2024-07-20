@@ -8,16 +8,23 @@ import {
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 
-export const verifyIdentity = async ({ email, street, city,state }: VerifyIdentityFormValues) => {
+export const verifyIdentity = async ({
+  email,
+  street,
+  city,
+  state,
+  dob,
+}: VerifyIdentityFormValues) => {
   const { token } = useToken();
   try {
-    const response =  await axios.post(
+    const response = await axios.post(
       `https://softconnet.com.ng/api/kycUpdateInfo`,
       {
         email,
         street,
         city,
         state,
+        dob,
       },
       {
         headers: {
@@ -39,7 +46,7 @@ export const verifyIdentity = async ({ email, street, city,state }: VerifyIdenti
   } catch (error: unknown) {
     if (error instanceof AxiosError) {
       console.log(error, "err");
-      
+
       throw new Error(error?.response?.data?.message);
     } else if (error instanceof Error) {
       throw error;
