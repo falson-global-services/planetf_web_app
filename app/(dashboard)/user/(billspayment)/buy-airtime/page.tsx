@@ -282,15 +282,16 @@ const BuyAirtime = () => {
       const amountValue = parseFloat(amountInputed);
 
       if (!isNaN(amountValue) && isFinite(amountValue)) {
+        const discountValue = parseFloat(
+          String(selectedCategory.discount).replace("%", "")
+        );
+
         let cashback;
 
         if (isSwitchOn && value.length > 0) {
-          
-          cashback =
-            (selectedCategory.discount / 100) * amountValue * value.length;
+          cashback = (discountValue / 100) * amountValue * value.length;
         } else {
-         
-          cashback = (selectedCategory.discount / 100) * amountValue;
+          cashback = (discountValue / 100) * amountValue;
         }
 
         setCashbackAmount(parseFloat(cashback.toFixed(2)));
@@ -367,18 +368,7 @@ const BuyAirtime = () => {
     }
   };
 
-  const siddata = [
-    {
-      id: "728ed52f",
-      amount: 100,
-      status: "pending",
-      email: "m@example.com",
-    },
-    // ...
-  ];
-
   console.log(cashbackAmount, "cashhh");
-  
 
   return (
     <div className=" min-h-screen rounded-md  w-full ">
