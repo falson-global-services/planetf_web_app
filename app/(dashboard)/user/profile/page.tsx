@@ -81,14 +81,14 @@ const Profile = (props: Props) => {
         {user?.user?.bvn && (
           <ReadOnlyTextInput
             label="BVN"
-            value={user?.user?.bvn ? `${user?.user?.bvn}` : ""}
+            value={user?.user?.bvn ? `****` : ""}
           />
         )}
 
         {user?.user?.nin && (
           <ReadOnlyTextInput
             label="NIN"
-            value={user?.user?.nin ? `${user?.user?.nin}` : ""}
+            value={user?.user?.nin ? `****` : ""}
           />
         )}
       </div>
