@@ -139,6 +139,7 @@ export const VerifyIdentitySchema = yup.object().shape({
   street: yup.string(),
   city: yup.string(),
   state: yup.string(),
+  dob: yup.string(),
 });
 
 export const VerifyOtpSchema = yup.object().shape({
