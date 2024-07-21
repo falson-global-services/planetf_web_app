@@ -23,7 +23,7 @@ const Commission = (props: Props) => {
           <button
             className={`flex flex-1 items-center md:justify-center sm:text-xl md:text-3xl font-medium py-6 border-b border-b-[#E1DDDD] transition ease-in duration-200 ${
               selectedTab === "user"
-                ? "border-b-[#164e63] border-b-[6px]"
+                ? "!border-b-[#164e63] border-b-[6px]"
                 : ""
             }`}
             onClick={() => handleTabClick("user")}
@@ -33,7 +33,7 @@ const Commission = (props: Props) => {
           <button
             className={`flex flex-1 items-center justify-center sm:text-xl md:text-3xl font-medium py-6 border-b border-b-[#E1DDDD] transition ease-in duration-200  ${
               selectedTab === "reseller"
-                ? "border-b-[#164e63] border-b-[6px]"
+                ? "!border-b-[#164e63] border-b-[6px]"
                 : ""
             }`}
             onClick={() => handleTabClick("reseller")}
