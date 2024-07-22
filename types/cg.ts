@@ -30,3 +30,7 @@ export interface CGbundles {
   updated_at?: string;
   created_by?: string;
 }
+
+export interface DataPlans {
+  product_code: string
+}
