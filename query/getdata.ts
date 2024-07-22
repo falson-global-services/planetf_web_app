@@ -1,9 +1,8 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 
-
+const BASE_URL = "https://softconnet.com.ng/api/v3"
 
 export const getData = async (category: string) => {
   const { token } = useToken();

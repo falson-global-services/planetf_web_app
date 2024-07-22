@@ -34,6 +34,8 @@ import { CGwallets } from "@/types/cg";
 import { formatAmount } from "@/utils/formatNumber";
 import { DataTransaction } from "@/components/Transactions/DataTransactions";
 import { useRouter } from "next/navigation";
+import { useGetDataPlans } from "@/hooks/queries/useGetDataPlans";
+import { getDataCategories } from "@/query/getdataCategories";
 
 type Props = {};
 
@@ -56,85 +58,12 @@ const customStyles: Modal.Styles = {
   },
 };
 
-interface BuyDataProps {
+export interface BuyDataProps {
   coded: string;
   name: string;
   network: string;
   price: string;
 }
-
-const categories = [
-  {
-    id: "2",
-    name: "GLO",
-    img: gloImage,
-  },
-
-  {
-    id: "4",
-    name: "9mobile",
-    img: mobileImage,
-  },
-];
-
-const mtnTypes = [
-  {
-    id: "1",
-    name: "MTN-SME",
-    img: mtnImage,
-  },
-  {
-    id: "10",
-    name: "MTN-SME2",
-    img: mtnImage,
-  },
-  {
-    id: "2",
-    name: "MTN-CG",
-    img: mtnImage,
-  },
-  {
-    id: "3",
-    name: "MTN-DG",
-    img: mtnImage,
-  },
-];
-
-// const gloTypes = [
-//   {
-//     id: "1",
-//     name: "GLO-SME",
-//     img: gloImage,
-//   },
-//   {
-//     id: "2",
-//     name: "GLO-CG",
-//     img: gloImage,
-//   },
-//   {
-//     id: "3",
-//     name: "GLO-DG",
-//     img: gloImage,
-//   },
-// ];
-
-const airtelTypes = [
-  // {
-  //   id: "1",
-  //   name: "AIRTEL-SME",
-  //   img: airtelImage,
-  // },
-  {
-    id: "2",
-    name: "AIRTEL-CG",
-    img: airtelImage,
-  },
-  {
-    id: "3",
-    name: "AIRTEL-DG",
-    img: airtelImage,
-  },
-];
 
 interface Option {
   readonly label: string;
@@ -171,11 +100,7 @@ const BuyData = (props: Props) => {
   >(null);
 
   const [formData, setFormData] = useState<BuyDataFormValues | null>(null);
-  const [activeNetwork, setActiveNetwork] = useState<string | null>(null);
-  const [activeMtnNetwork, setActiveMtnNetwork] = useState<string | null>(null);
-  const [activeAirtelNetwork, setActiveAirtelNetwork] = useState<string | null>(
-    null
-  );
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [inputValue, setInputValue] = React.useState("");
   const [value, setValues] = React.useState<readonly Option[]>([]);
   const [numberErr, setNumberErr] = useState(false);
@@ -255,19 +180,49 @@ const BuyData = (props: Props) => {
     register,
   } = form;
 
-  const handleImageClick = async (categoryName: string) => {
+  const { data: mtnCat } = useGetDataPlans(`MTN`);
+  const { data: gloCat } = useGetDataPlans(`GLO`);
+  const { data: airtelCat } = useGetDataPlans(`AIRTEL`);
+  const { data: mobileCat } = useGetDataPlans(`9MOBILE`);
+
+  const allData = [
+    ...(mtnCat || [])?.map((item) => ({ ...item, network: "MTN" })),
+    ...(gloCat || [])?.map((item) => ({ ...item, network: "GLO" })),
+    ...(airtelCat || [])?.map((item) => ({ ...item, network: "AIRTEL" })),
+    ...(mobileCat || [])?.map((item) => ({ ...item, network: "9MOBILE" })),
+  ];
+
+  console.log(allData);
+
+  const renderNetworkImage = (network: string) => {
+    switch (network) {
+      case "MTN":
+        return mtnImage;
+      case "GLO":
+        return gloImage;
+      case "AIRTEL":
+        return airtelImage;
+      case "9MOBILE":
+        return mobileImage;
+      default:
+        return null;
+    }
+  };
+
+  const handleImageClick = async (network: string, categoryName: string) => {
     try {
       setIsLoading(true);
-      const categoryData = await getData(categoryName);
-
+      const categoryData = await getDataCategories(network, categoryName);
       setData(categoryData);
       setSelectedCategory(categoryName);
+      setActiveCategory(`${network}-${categoryName}`);
       setIsLoading(false);
     } catch (error: any) {
       toast.error(error.message);
       setIsLoading(false);
     }
   };
+
   const handleBuyData = useCallback(
     (values: BuyDataFormValues) => {
       let phoneNumbers;
@@ -331,7 +286,6 @@ const BuyData = (props: Props) => {
       (category) => category?.coded === selectedValue
     );
 
-    console.log(selectedCategory, "se;e");
 
     if (selectedCategory) {
       setValue("coded", selectedCategory?.coded);
@@ -452,122 +406,42 @@ const BuyData = (props: Props) => {
             </label>
 
             <div className="flex items-center gap-10 flex-wrap">
-              <div className="flex items-center gap-10 my-3 ">
-                {mtnTypes.map((category) => (
-                  <div key={category.id} className="flex flex-col gap-2">
+              <div className=" grid grid-cols-4 items-center gap-10 my-3 ">
+                {allData?.map((category, index: number) => (
+                  <div
+                    key={index}
+                    className="flex flex-col justify-center items-center  gap-2"
+                  >
                     <button
                       onClick={(e) => {
                         e.preventDefault();
-                        handleImageClick(category.name.split("-")[0]);
-                        setActiveMtnNetwork(category?.id);
-                        setDataCategeory(category?.name);
+                        handleImageClick(
+                          category?.network,
+                          category?.product_code
+                        );
+                        setDataCategeory(category?.product_code);
                       }}
                       className={clsx("focus:outline-none", {
                         "bg-[#164e63]/20 p-2 rounded-full":
-                          activeMtnNetwork === category?.id,
+                          activeCategory ===
+                          `${category.network}-${category.product_code}`,
                       })}
                     >
                       <Image
-                        src={category.img}
-                        alt={`${selectedCategory} Logo`}
-                        className="cursor-pointer"
+                         src={renderNetworkImage(category?.network) || mtnImage}
+                        alt={`${category.network} Logo`}
+                        className="cursor-pointer "
                         width={42}
                         height={42}
                       />
                     </button>
-                    <span className="text-sm font-medium">
-                      {category?.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-x-10 my-3 ">
-                {airtelTypes.map((category) => (
-                  <div key={category.id} className="flex flex-col gap-2">
-                    <button
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleImageClick(category.name.split("-")[0]);
-                        setActiveAirtelNetwork(category?.id);
-                        setDataCategeory(category?.name);
-                      }}
-                      className={clsx("focus:outline-none", {
-                        "bg-[#164e63]/20 p-2 rounded-full":
-                          activeAirtelNetwork === category?.id,
-                      })}
-                    >
-                      <Image
-                        src={category.img}
-                        alt={`${selectedCategory} Logo`}
-                        className="cursor-pointer"
-                        width={42}
-                        height={42}
-                      />
-                    </button>
-                    <span className="text-sm font-medium">
-                      {category?.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-10 -mt-5 ">
-                {categories.map((category) => (
-                  <div key={category.id} className="flex flex-col gap-2">
-                    <button
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleImageClick(category.name);
-                        setActiveNetwork(category?.id);
-                      }}
-                      className={clsx("focus:outline-none", {
-                        "bg-[#164e63]/20 p-2 rounded-full":
-                          activeNetwork === category?.id,
-                      })}
-                    >
-                      <Image
-                        src={category.img}
-                        alt={`${selectedCategory} Logo`}
-                        className="cursor-pointer"
-                        width={42}
-                        height={42}
-                      />
-                    </button>
-                    <span className="text-sm font-medium">
-                      {category?.name}
+                    <span className="text-sm font-medium whitespace-nowrap mx-auto">
+                      {category?.product_code}
                     </span>
                   </div>
                 ))}
               </div>
             </div>
-
-            {/* <div className="flex items-center justify-between my-3 ">
-              {gloTypes.map((category) => (
-                <div key={category.id} className="flex flex-col gap-2">
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleImageClick(category.name);
-                      setActiveNetwork(category?.id);
-                    }}
-                    className={clsx("focus:outline-none", {
-                      "bg-[#164e63]/20 p-2 rounded-full":
-                        activeNetwork === category?.id,
-                    })}
-                  >
-                    <Image
-                      src={category.img}
-                      alt={`${selectedCategory} Logo`}
-                      className="cursor-pointer"
-                      width={42}
-                      height={42}
-                    />
-                  </button>
-                  <span className="text-sm font-medium">{category?.name}</span>
-                </div>
-              ))}
-            </div> */}
           </div>
 
           {isLoading ? (
@@ -578,25 +452,12 @@ const BuyData = (props: Props) => {
             data?.length > 0 && (
               <DropDown
                 options={
-                  data
-                    ?.filter((category) => {
-                      if (
-                        category.network === "MTN" ||
-                        category.network === "AIRTEL"
-                      ) {
-                        return category.name.includes(
-                          dataCategory.split("-")[1]
-                        );
-                      } else {
-                        return true;
-                      }
-                    })
-                    .map((category) => ({
-                      key: category?.coded,
-                      label: `${category?.network} - ${
-                        category?.name
-                      } - ₦${formatAmount(category?.price)} `,
-                    })) || []
+                  data?.map((category) => ({
+                    key: category?.coded,
+                    label: `${category?.network} - ${
+                      category?.name
+                    } - ₦${formatAmount(category?.price)} `,
+                  })) || []
                 }
                 placeholder={"----Choose---"}
                 onSelect={handleSelectedData}
