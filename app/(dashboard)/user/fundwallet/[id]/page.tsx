@@ -135,9 +135,9 @@ const FundWalletDetails = (props: Props) => {
         </div>
         <p className="text-center text-[#F13535] py-5">
           {selectedAccount?.provider === "monnify"
-            ? "*** 1% VAT charge is applicable"
+            ? "1% VAT charge is applicable"
             : selectedAccount?.provider === "budpay"
-            ? "*** ₦35 charge is applicable"
+            ? "₦35 charge is applicable"
             : ""}
         </p>
       </div>
