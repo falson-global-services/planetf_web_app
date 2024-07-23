@@ -365,9 +365,9 @@ const Fundwallet = (props: Props) => {
             </div>
             <span className="text-[#F13535]  text-center">
               {account?.provider === "monnify"
-                ? "*** 1% VAT charge is applicable"
+                ? " 1% VAT charge is applicable"
                 : account?.provider === "budpay"
-                ? "*** ₦35 charge is applicable"
+                ? " ₦35 charge is applicable"
                 : ""}
             </span>
           </div>
