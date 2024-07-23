@@ -39,10 +39,13 @@ import { BudPayButton, closeBudPayPaymentModal } from "budpay-react-v2";
 import { ReadOnlyTextInput } from "@/components/Form/TextInput";
 import { ArrowRight } from "lucide-react";
 import { CiCreditCard2 } from "react-icons/ci";
-import wema from "@/images/wema.png";
+import wema from "@/images/wemab.jpg";
 import sterling from "@/images/sterling.png";
-import moniepoint from "@/images/Moniepointlogo.png";
-import safehaven from "@/images/safeheaven.svg";
+import moniepoint from "@/images/moniepoint.png";
+import safehaven from "@/images/safehaven.jpg";
+import netbank from "@/images/netb.png";
+import premiumbank from "@/images/premiumbank.jpg";
+import creditCard from "@/images/cardbg.png";
 import { RWebShare } from "react-web-share";
 import FundingTransactions from "@/components/Transactions/FundingTransactions";
 import Backdrop from "@/components/Backdrop";
@@ -73,6 +76,7 @@ type Account = {
   bank_name: string;
   account_number: string;
   account_name: string;
+  provider: string;
 };
 
 const Fundwallet = (props: Props) => {
@@ -87,8 +91,6 @@ const Fundwallet = (props: Props) => {
   const [paymentLoading, setPaymentLoading] = useState<boolean>(false);
 
   const { data: user } = useUser();
-
-  console.log(user?.payment, "user");
 
   const router = useRouter();
 
@@ -316,6 +318,7 @@ const Fundwallet = (props: Props) => {
   };
 
   console.log(accounts, "sftyfsa");
+  console.log(user, "user");
 
   if (isLoading) {
     return <ScreenLoader />;
@@ -333,55 +336,42 @@ const Fundwallet = (props: Props) => {
           <div
             onClick={() => router.push(`/user/fundwallet/${account?.id}`)}
             key={account?.id}
-            className="flex items-center justify-between py-12 h-12 cursor-pointer bg-[#FDFDFD] rounded-lg p-3 hover:scale-105 transition"
+            className="flex flex-col gap-6 py-8  cursor-pointer bg-[#FDFDFD] rounded-lg px-3 hover:scale-105 transition"
           >
-            <div className="w-12 h-12 rounded-full object-cover ">
-              <Image
-                src={
-                  account?.bank_name == "Sterling bank"
-                    ? sterling
-                    : account?.bank_name == "Wema bank"
-                    ? wema
-                    : account?.bank_name == "Moniepoint Microfinance Bank"
-                    ? moniepoint
-                    : account?.bank_name == "SAFEHAVEN BANK"
-                    ? safehaven
-                    : ""
-                }
-                alt=""
-              />
+            <div className="flex items-center justify-between">
+              <div className="w-20 h-20 rounded-full object-cover ">
+                <Image
+                  src={
+                    account?.bank_name == "Sterling bank"
+                      ? sterling
+                      : account?.bank_name == "Wema bank"
+                      ? wema
+                      : account?.bank_name == "Moniepoint Microfinance Bank"
+                      ? moniepoint
+                      : account?.bank_name == "SAFEHAVEN BANK"
+                      ? safehaven
+                      : account?.bank_name == "Premium Trust Bank"
+                      ? premiumbank
+                      : account?.bank_name == "NETBANK BANK"
+                      ? netbank
+                      : ""
+                  }
+                  alt="funding bank"
+                  className="w-full h-full object-cover rounded-full"
+                />
+              </div>
+              <h1 className="text-sm  font-medium ">{account?.bank_name}</h1>
+              <ArrowRight />
             </div>
-            <h1 className="text-base  font-medium ">{account?.bank_name}</h1>
-            <ArrowRight />
+            <span className="text-[#F13535]  text-center">
+              {account?.provider === "monnify"
+                ? "*** 1% VAT charge is applicable"
+                : account?.provider === "budpay"
+                ? "*** ₦35 charge is applicable"
+                : ""}
+            </span>
           </div>
-          // <CustomCard className="" key={index}>
-          //   <CopyToClipboard
-          //     text={`${account?.account_number}`}
-          //     onCopy={() => onCopy(index)}
-          //   >
-          //     <div className="flex flex-col gap-3">
-          //       <div className="flex items-center justify-between h-20 ">
-          //         <h1 className="text-2xl  font-medium ">
-          //           {account.bank_name}
-          //         </h1>
-          //         <p className="cursor-pointer">{copiedText[index]}</p>
-          //       </div>
-          //       <h1 className="text-3xl font-extrabold ">
-          //         {account.account_number}
-          //       </h1>
-          //       <span className="text-base">{account?.account_name}</span>
-          //     </div>
-          //   </CopyToClipboard>
-          // </CustomCard>
         ))}
-        {/* <CustomCard
-          onClick={openModal}
-          className="flex justify-center items-center"
-        >
-          <span className="text-4xl font-medium whitespace-nowrap ">
-            Fund with card
-          </span>
-        </CustomCard> */}
       </div>
 
       <div className="w-full my-9 flex items-center gap-1 ">
@@ -393,12 +383,12 @@ const Fundwallet = (props: Props) => {
       <div className=" grid grid-cols-1 md:grid-cols-2  gap-x-9 gap-y-8  my-10 ">
         <div
           onClick={openModal}
-          className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer hover:scale-105 transition"
+          className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer "
         >
-          <CiCreditCard2 size={48} />
+          <Image src={creditCard} alt="card" className="w-20 h-20 object-cover"  />
           <div className="flex flex-col gap-1">
-            <p className="text-base text-[#222222]">Card</p>
-            <span className="text-sm text-[#7F7F7F]">
+            <p className=" text-sm md:text-base text-[#222222]">Card</p>
+            <span className="text-xs md:text-sm text-[#7F7F7F]">
               Add money directly from your bank card
             </span>
           </div>
@@ -412,13 +402,15 @@ const Fundwallet = (props: Props) => {
           }}
           onClick={() => toast.success("shared successfully!")}
         >
-          <div className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer hover:scale-105 transition">
-            <span className="w-12 h-12 flex items-center justify-center bg-[#F6F6F8] rounded-full">
+          <div className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer ">
+            <span className="w-20 h-20 flex items-center justify-center bg-[#F6F6F8] rounded-full">
               @
             </span>
             <div className="flex flex-col gap-1">
-              <p className="text-base text-[#222222]">Share your @{user?.user?.user_name}</p>
-              <span className="text-sm text-[#7F7F7F]">
+              <p className="text-sm md:text-base text-[#222222]">
+                Share your @{user?.user?.user_name}
+              </p>
+              <span className="text-xs md:text-sm text-[#7F7F7F]">
                 Share your username and ask for money
               </span>
             </div>
@@ -452,11 +444,10 @@ const Fundwallet = (props: Props) => {
           className="w-full h-full flex items-center justify-center "
         >
           <div className="bg-white rounded-lg px-10 py-10 flex flex-col gap-10 w-full md:w-[50%] z-[999]">
-           
             <div className="flex items-center justify-between">
-            <h1 className="text-center text-2xl font-bold">
-              Choose a Provider
-            </h1>
+              <h1 className="text-center text-2xl font-bold">
+                Choose a Provider
+              </h1>
               <button
                 type="button"
                 onClick={closeModal}

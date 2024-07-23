@@ -7,10 +7,12 @@ import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { CiBank, CiCreditCard2 } from "react-icons/ci";
 import { toast } from "react-toastify";
-import wema from "@/images/wema.png";
+import wema from "@/images/wemab.jpg";
 import sterling from "@/images/sterling.png";
-import moniepoint from "@/images/Moniepointlogo.png";
-import safehaven from "@/images/safeheaven.svg";
+import moniepoint from "@/images/moniepoint.png";
+import safehaven from "@/images/safehaven.jpg";
+import netbank from "@/images/netb.png";
+import premiumbank from "@/images/premiumbank.jpg";
 import Image from "next/image";
 import { FaRegUser } from "react-icons/fa6";
 import { CopyToClipboard } from "react-copy-to-clipboard";
@@ -24,6 +26,7 @@ type AccountDetails = {
   bank_name: string;
   account_name: string;
   account_number: string;
+  provider: string;
 };
 
 const FundWalletDetails = (props: Props) => {
@@ -77,9 +80,14 @@ const FundWalletDetails = (props: Props) => {
                   ? moniepoint
                   : selectedAccount?.bank_name == "SAFEHAVEN BANK"
                   ? safehaven
+                  : selectedAccount?.bank_name == "Premium Trust Bank"
+                  ? premiumbank
+                  : selectedAccount?.bank_name == "NETBANK BANK"
+                  ? netbank
                   : ""
               }
-              alt=""
+              alt="funding bank"
+              className="w-full h-full object-cover rounded-full"
             />
           </div>
           <div className=" flex flex-col gap-1">
@@ -126,7 +134,11 @@ const FundWalletDetails = (props: Props) => {
           </CopyToClipboard>
         </div>
         <p className="text-center text-[#F13535] py-5">
-          *** 1% VAT charge is applicable{" "}
+          {selectedAccount?.provider === "monnify"
+            ? "*** 1% VAT charge is applicable"
+            : selectedAccount?.provider === "budpay"
+            ? "*** ₦35 charge is applicable"
+            : ""}
         </p>
       </div>
       <div className="bg-[#FDFDFD] w-full md:w-1/2 rounded-lg py-5 px-3 flex flex-col gap-5">
