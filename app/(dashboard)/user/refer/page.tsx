@@ -106,9 +106,7 @@ const Refer = (props: Props) => {
             <p className="text-sm mr-5">{referals?.length} Friend</p>
           </div>
           <div className="bg-[#F9D206] border rounded-[10px] h-1.5 w-full " />
-          <p className="text-center text-xs font-medium">
-            0 out of 0 referrals completed KYC
-          </p>
+          
         </div>
       </CustomCard>
 
