@@ -38,6 +38,7 @@ type Props = {};
 export const Wallet2WalletTransfer = (props: Props) => {
   const router = useRouter();
   const [usernameVerified, setUsernameVerified] = useState<boolean>(false);
+  const [accountName, setAccountName] = useState("");
 
   const { data: user, refetch } = useUser();
 
@@ -52,7 +53,7 @@ export const Wallet2WalletTransfer = (props: Props) => {
   const transferForm = useForm<WalletTransferFormValues>({
     defaultValues: {
       user_name: "",
-      amount: undefined, 
+      amount: undefined,
       reference: "",
       narration: "",
     },
@@ -97,7 +98,7 @@ export const Wallet2WalletTransfer = (props: Props) => {
           setUsernameVerified(false);
         },
         onSuccess: (response: any) => {
-          console.log(response, "resrta");
+          console.log(response, "resrta_verifi");
           toast.success(response?.data?.message);
           Swal.fire({
             icon: "success",
@@ -105,6 +106,7 @@ export const Wallet2WalletTransfer = (props: Props) => {
             text: response?.data?.message,
           });
           setUsernameVerified(true);
+          setAccountName(response?.data?.data);
         },
       });
     },
@@ -152,7 +154,6 @@ export const Wallet2WalletTransfer = (props: Props) => {
 
   const amountValue = transferWatch("amount");
   const description = transferWatch("narration");
- 
 
   return (
     <form
@@ -161,7 +162,7 @@ export const Wallet2WalletTransfer = (props: Props) => {
     >
       <div className="">
         <label className="text-neutral-800 text-sm font-medium mb-5">
-          Recipient&apos;s Username
+          Recipient&apos;s Username/Email/Phonenumber
         </label>
         <Input
           type="text"
@@ -171,7 +172,10 @@ export const Wallet2WalletTransfer = (props: Props) => {
           onChange={handleUsernameChange}
         />
         {usernameVerified ? (
-          <CheckCircleIcon className="h-6 w-6 text-green-500 mt-2" />
+          <div className="flex items-center gap-3 mt-2">
+            <CheckCircleIcon className="h-6 w-6 text-green-500 " />
+            <span className="text-sm font-medium text-neutral-800">{accountName}</span>
+          </div>
         ) : (
           <Button
             type="button"
