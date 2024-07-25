@@ -203,18 +203,31 @@ export const buyAirtimeSchema = yup.object().shape({
   provider: yup.string(),
   discount: yup.string(),
   amount: yup
-    .string()
-    .required("Amount is required")
+    .number()
+    .typeError("Amount must be a number")
+    .positive("Amount must be a positive number")
     .test(
-      "is-valid-number",
-      "Amount must be a valid number",
-      (value: string) => {
-        if (!isNaN(Number(value))) {
-          return true;
-        }
-        return false;
+      "max-balance",
+      "Amount exceeds wallet balance",
+      function (value: any) {
+        const { wallet } = this.options.context as { wallet: number };
+        return value <= wallet;
       }
-    ),
+    )
+    .required("Kindly input the amount"),
+  // amount: yup
+  //   .string()
+  //   .required("Amount is required")
+  //   .test(
+  //     "is-valid-number",
+  //     "Amount must be a valid number",
+  //     (value: string) => {
+  //       if (!isNaN(Number(value))) {
+  //         return true;
+  //       }
+  //       return false;
+  //     }
+  //   ),
 
   payment: yup.string(),
   promo: yup.string(),
