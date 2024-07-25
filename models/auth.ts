@@ -62,14 +62,10 @@ export const bonusTransferSchema = yup.object().shape({
     .number()
     .typeError("Amount must be a number")
     .positive("Amount must be a positive number")
-    .test(
-      "max-balance",
-      "Amount exceeds Bonus balance",
-      function (value: any) {
-        const { commission } = this.options.context as { commission: number };
-        return value <= commission;
-      }
-    )
+    .test("max-balance", "Amount exceeds Bonus balance", function (value: any) {
+      const { commission } = this.options.context as { commission: number };
+      return value <= commission;
+    })
     .required("Kindly input the amount"),
 
   // narration: yup.string().required("narration field is required"),
@@ -167,14 +163,20 @@ export const verifyBVNSchema = yup.object().shape({
       }
       return false;
     }),
-  nin: yup.string(),
-  // .required("NIN is required")
-  // .test("is-valid-phone", "Not a valid phone number", (nin) => {
-  //   if (Number(nin) && nin.length >= 10 && nin.length <= 11) {
-  //     return true;
-  //   }
-  //   return false;
-  // }),
+});
+
+export const verifyNINSchema = yup.object().shape({
+  email: yup.string(),
+
+  nin: yup
+    .string()
+    .required("NIN is required")
+    .test("is-valid-phone", "Not a valid phone number", (nin) => {
+      if (Number(nin) && nin.length >= 10 && nin.length <= 11) {
+        return true;
+      }
+      return false;
+    }),
 });
 
 export const reportSchema = yup.object().shape({
@@ -443,9 +445,7 @@ export type AddReferalFormValues = yup.InferType<typeof addReferalSchema>;
 export type WalletTransferFormValues = yup.InferType<
   typeof walletTransferSchema
 >;
-export type BonusTransferFormValues = yup.InferType<
-  typeof bonusTransferSchema
->;
+export type BonusTransferFormValues = yup.InferType<typeof bonusTransferSchema>;
 export type UsernameVaidationFormValues = yup.InferType<
   typeof usernameValidationSchema
 >;
@@ -475,6 +475,7 @@ export type ForgotPasswordFormOneValues = yup.InferType<
 >;
 
 export type BvnFormValues = yup.InferType<typeof verifyBVNSchema>;
+export type NinFormValues = yup.InferType<typeof verifyNINSchema>;
 
 export type VerifyEmailFormValues = yup.InferType<typeof VerifyEmailSchema>;
 export type VerifyIdentityFormValues = yup.InferType<
@@ -527,6 +528,7 @@ export type AuthFormTypes =
   | ConvertAirtimeFormValues
   | ReportFormValues
   | BvnFormValues
+  | NinFormValues
   | ValidateTvFormValues;
 
 export type AuthFormFields =
@@ -555,4 +557,5 @@ export type AuthFormFields =
   | keyof ValidateTvFormValues
   | keyof ReportFormValues
   | keyof BvnFormValues
+  | keyof NinFormValues
   | keyof ValidateTvFormValues;
