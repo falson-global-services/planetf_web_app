@@ -593,6 +593,12 @@ const BuyData = (props: Props) => {
                           category.name.includes("wallet")
                         );
                       }
+                      if (selectedCategoryData?.name?.includes("AWOOF")) {
+                        return (
+                          category.name.includes("MTN AWOOF") ||
+                          category.name.includes("wallet")
+                        );
+                      }
                     }
                     if (selectedCategoryData?.network === "AIRTEL") {
                       if (selectedCategoryData?.name?.includes("CG")) {
@@ -615,10 +621,22 @@ const BuyData = (props: Props) => {
                         category.name.includes("wallet")
                       );
                     }
+                    if (selectedCategoryData?.network === "GLO CG") {
+                      return (
+                        category.name.includes("GLO CG") ||
+                        category.name.includes("wallet")
+                      );
+                    }
 
                     if (selectedCategoryData?.network === "9MOBILE") {
                       return (
                         category.name.includes("9MOBILE") ||
+                        category.name.includes("wallet")
+                      );
+                    }
+                    if (selectedCategoryData?.network === "9MOBILE SME") {
+                      return (
+                        category.name.includes("9MOBILE SME") ||
                         category.name.includes("wallet")
                       );
                     }
