@@ -1,7 +1,12 @@
 "use client";
 
 import { Spinner } from "@/components/Spinner";
-import { BvnFormValues, verifyBVNSchema } from "@/models/auth";
+import {
+  BvnFormValues,
+  NinFormValues,
+  verifyBVNSchema,
+  verifyNINSchema,
+} from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import Image from "next/image";
 import React, { useCallback, useState } from "react";
@@ -13,7 +18,7 @@ import rec2 from "@/images//Rectangle 7.png";
 import Modal from "react-modal";
 import { useModal } from "@/context/useModal";
 import { CheckIcon } from "@/icons/CheckIcon";
-import { useVerifyBvn } from "@/hooks/auth/useVerifyBvn";
+import { useVerifyBvn, useVerifyNin } from "@/hooks/auth/useVerifyBvn";
 import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
 import { useUser } from "@/hooks/auth/useUser";
 import { useRouter } from "next/navigation";
@@ -67,6 +72,15 @@ const KYC = (props: Props) => {
     resolver: yupResolver(verifyBVNSchema),
   });
 
+  const ninForm = useForm<NinFormValues>({
+    defaultValues: {
+      email: "",
+      nin: "",
+    },
+    mode: "all",
+    resolver: yupResolver(verifyNINSchema),
+  });
+
   const { openModal, closeModal, isOpen } = useModal();
   const [verificationData, setVerificationData] = useState<any | null>(null);
   const [verificationMethod, setVerificationMethod] = useState<KYCProps | null>(
@@ -74,6 +88,7 @@ const KYC = (props: Props) => {
   );
 
   const { mutate: bvn, isPending } = useVerifyBvn();
+  const { mutate: nin, isPending: ninIsPending } = useVerifyNin();
   const router = useRouter();
 
   const { data: user, isPending: userPending } = useUser();
@@ -100,12 +115,41 @@ const KYC = (props: Props) => {
     },
     [bvn, openModal, user?.user?.email]
   );
+
+  const handleVerifyNin = useCallback(
+    (values: NinFormValues) => {
+      const payload = {
+        ...values,
+        email: user?.user?.email,
+      };
+      nin(payload, {
+        onError: (error: any) => {
+          console.log(error.message);
+          toast.error(error?.message);
+        },
+        onSuccess: (response: any) => {
+          console.log(response?.data);
+          toast.success(response?.data?.message);
+          setVerificationData(response?.data);
+          openModal();
+        },
+      });
+    },
+    [nin, openModal, user?.user?.email]
+  );
   const {
     formState: { errors },
     handleSubmit,
     register,
     setValue,
   } = form;
+
+  const {
+    formState: { errors: ninErrors },
+    handleSubmit: ninHandleSbmit,
+    register: ninRegister,
+    setValue: ninSetValue,
+  } = ninForm;
 
   const handleSelectedData = (selectedValue: string) => {
     const selectedCategory = mode?.find(
@@ -114,6 +158,7 @@ const KYC = (props: Props) => {
 
     if (selectedCategory) {
       setValue("bvn", selectedCategory?.name);
+      ninSetValue("nin", selectedCategory?.name);
       setVerificationMethod(selectedCategory);
     }
   };
@@ -173,7 +218,11 @@ const KYC = (props: Props) => {
 
               <form
                 className="mt-10 flex flex-col gap-6 "
-                onSubmit={handleSubmit(handleVerifyBvn)}
+                onSubmit={
+                  verificationMethod?.name == "BVN"
+                    ? handleSubmit(handleVerifyBvn)
+                    : ninHandleSbmit(handleVerifyNin)
+                }
               >
                 {/* <div className="w-full ">
                   <ReadOnlyTextInput
@@ -215,9 +264,9 @@ const KYC = (props: Props) => {
                     <TextInput
                       label="NIN (₦65)"
                       placeholder="12345678910"
-                      register={register}
-                      fieldName={"bvn"}
-                      error={errors.bvn}
+                      register={ninRegister}
+                      fieldName={"nin"}
+                      error={ninErrors.nin}
                     />
                   </div>
                 )}
@@ -225,10 +274,10 @@ const KYC = (props: Props) => {
                 <div className="flex items-center gap-3 mb-4">
                   <button
                     type="submit"
-                    disabled={isPending}
+                    disabled={isPending || ninIsPending}
                     className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-green-500 rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  text-white w-full px-4 py-3"
                   >
-                    {isPending ? <Spinner /> : "Validate"}
+                    {isPending || ninIsPending ? <Spinner /> : "Validate"}
                   </button>
                   <button
                     onClick={() => router.back()}

@@ -1,4 +1,4 @@
-import { BvnFormValues } from "@/models/auth";
+import { BvnFormValues, NinFormValues } from "@/models/auth";
 import axios, { AxiosError, AxiosResponse } from "axios";
 
 const BASE_URL = process.env.NEXT_PUBLIC_PLANETF_API;
@@ -12,12 +12,40 @@ interface ApiResponseType {
 
 export const verifyBvn = async ({ email, bvn }: BvnFormValues) => {
   try {
-    const response: AxiosResponse<ApiResponseType> =  await axios.post(
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
       `https://softconnet.com.ng/api/kycUpdate`,
+
       {
         email,
-        bvn,
-        // nin,
+        bvn, 
+      }
+    );
+
+    if (response?.data?.success === 1) {
+      return { success: true, data: response?.data };
+    } else {
+      throw new Error(response?.data?.message);
+    }
+  } catch (error: unknown) {
+    if (error instanceof AxiosError) {
+      console.log(error);
+
+      throw new Error(error?.response?.data?.error?.message);
+    } else if (error instanceof Error) {
+      console.log(error.message);
+      throw new Error(error?.message);
+    } else throw new Error("Error occurred while logging in");
+  }
+};
+
+export const verifyNin = async ({ email, nin }: NinFormValues) => {
+  try {
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
+      `https://softconnet.com.ng/api/kycUpdate`,
+
+      {
+        email,
+        nin, 
       }
     );
 

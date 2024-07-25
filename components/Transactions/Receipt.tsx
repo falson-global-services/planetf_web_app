@@ -96,6 +96,9 @@ export const Receipt = ({ action, noCashback }: Props) => {
     setIsProductSwitchOn((prev) => !prev);
   };
 
+  console.log(action, "_actyru");
+  
+
   return (
     <DialogContent className=" sm:max-w-[600px] overflow-y-scroll h-[90vh] scrol my-auto bg-[#f7f7f7] ">
       <div id="receipt" className="grid gap-4 py-4 rounded-[10px] ">
