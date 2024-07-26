@@ -31,7 +31,7 @@ const EnableTransactionPin = (props: Props) => {
       promo: "0",
       ref: "",
       number: "",
-      amount: "",
+      amount: undefined,
       discount: "",
     },
     mode: "all",
