@@ -85,6 +85,8 @@ const createOption = (label: string) => ({
 });
 
 const BuyAirtime = () => {
+  const { data: user, refetch } = useUser();
+
   const form = useForm<BuyAirtimeFormValues>({
     defaultValues: {
       provider: "",
@@ -92,11 +94,12 @@ const BuyAirtime = () => {
       promo: "0",
       ref: "",
       number: "",
-      amount: "",
+      amount: undefined,
       discount: "",
     },
     mode: "all",
     resolver: yupResolver(buyAirtimeSchema),
+    context: { wallet: user?.balances?.wallet },
   });
 
   const [data, setData] = useState<BuyDataProps[]>([]);
@@ -172,8 +175,6 @@ const BuyAirtime = () => {
 
   const { mutate: buyAirtime, isPending } = useBuyAirtime();
 
-  const { data: user } = useUser();
-
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
@@ -192,7 +193,7 @@ const BuyAirtime = () => {
   }, []);
 
   const {
-    formState: { errors },
+    formState: { errors, isValid },
     handleSubmit,
     setValue,
     getValues,
@@ -205,17 +206,17 @@ const BuyAirtime = () => {
   const handleBuyAirtime = useCallback(
     (values: BuyAirtimeFormValues) => {
       let phoneNumbers;
-      let amountToSend;
+      let amountToSend: number;
 
       const selectedPhoneNumbers = value.map((option) => option.value);
 
       const totalAmount = isSwitchOn
-        ? parseFloat(values.amount) * selectedPhoneNumbers?.length
-        : parseFloat(values?.amount);
+        ? values?.amount * selectedPhoneNumbers?.length
+        : values?.amount;
 
       if (isSwitchOn) {
         phoneNumbers = selectedPhoneNumbers.join(",");
-        amountToSend = totalAmount.toString();
+        amountToSend = totalAmount;
       } else {
         phoneNumbers = values.number;
         amountToSend = values.amount;
@@ -271,7 +272,8 @@ const BuyAirtime = () => {
       setSelectedCategory(category);
 
       setValue("provider", category?.network);
-      setValue("amount", "");
+      setValue("amount", undefined as unknown as number);
+
     }
   };
 
@@ -279,7 +281,7 @@ const BuyAirtime = () => {
 
   useEffect(() => {
     if (amountInputed !== undefined && selectedCategory) {
-      const amountValue = parseFloat(amountInputed);
+      const amountValue = amountInputed;
 
       if (!isNaN(amountValue) && isFinite(amountValue)) {
         const discountValue = parseFloat(
@@ -317,7 +319,7 @@ const BuyAirtime = () => {
 
   useEffect(() => {
     if (formData && formData.amount && value.length > 0) {
-      const total = parseFloat(formData.amount) * value.length;
+      const total = formData?.amount * value.length;
       setTotalAmount(total);
     } else {
       setTotalAmount(0);
@@ -555,7 +557,11 @@ const BuyAirtime = () => {
               e.preventDefault();
               handleClick();
             }}
-            className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80"
+            className={clsx(
+              "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
+              { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid }
+            )}
+            disabled={!isValid}
           >
             Proceed
           </CustomButton>
