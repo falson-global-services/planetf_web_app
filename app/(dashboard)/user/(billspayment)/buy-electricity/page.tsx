@@ -231,7 +231,7 @@ const BuyElectricity = (props: Props) => {
   );
 
   const {
-    formState: { errors },
+    formState: { errors, isValid },
     handleSubmit,
     setValue,
     getValues,
@@ -456,10 +456,10 @@ const BuyElectricity = (props: Props) => {
                 className={clsx({
                   "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80":
                     true,
-                  "opacity-70 cursor-not-allowed":
-                    isPending || isLoading || isValidating,
+                  "opacity-40 hover:opacity-40 cursor-not-allowed":
+                    isPending || isLoading || isValidating || !isValid,
                 })}
-                disabled={isPending || isLoading || isValidating}
+                disabled={isPending || isLoading || isValidating || !isValid}
               >
                 {isPending || isValidating ? <Spinner /> : "Proceed"}
               </CustomButton>
