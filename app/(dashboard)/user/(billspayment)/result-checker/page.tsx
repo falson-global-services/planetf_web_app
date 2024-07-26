@@ -153,7 +153,7 @@ const ResultChecker = (props: Props) => {
   );
 
   const {
-    formState: { errors },
+    formState: { errors, isValid },
     handleSubmit,
     setValue,
     getValues,
@@ -308,7 +308,11 @@ const ResultChecker = (props: Props) => {
                 e.preventDefault();
                 handleClick();
               }}
-              className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80"
+              className={clsx(
+                "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
+                { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid }
+              )}
+              disabled={!isValid}
             >
               Pay
             </CustomButton>

@@ -171,7 +171,7 @@ const BuyData = (props: Props) => {
   // console.log(walletBalance, "wal");
 
   const {
-    formState: { errors },
+    formState: { errors, isValid },
     handleSubmit,
     setValue,
     getValues,
@@ -285,7 +285,6 @@ const BuyData = (props: Props) => {
     const selectedCategory = data?.find(
       (category) => category?.coded === selectedValue
     );
-
 
     if (selectedCategory) {
       setValue("coded", selectedCategory?.coded);
@@ -428,7 +427,7 @@ const BuyData = (props: Props) => {
                       })}
                     >
                       <Image
-                         src={renderNetworkImage(category?.network) || mtnImage}
+                        src={renderNetworkImage(category?.network) || mtnImage}
                         alt={`${category.network} Logo`}
                         className="cursor-pointer "
                         width={42}
@@ -658,7 +657,11 @@ const BuyData = (props: Props) => {
               e.preventDefault();
               handleClick();
             }}
-            className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80 mb-5"
+            className={clsx(
+              "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
+              { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid }
+            )}
+            disabled={!isValid}
           >
             Proceed
           </CustomButton>
