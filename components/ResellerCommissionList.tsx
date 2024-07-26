@@ -6,7 +6,11 @@ import { ScreenLoader } from "./ScreenLoader";
 import { formatAmount } from "@/utils/formatNumber";
 
 type Props = {};
-type CommissionCategory = "airtime" | "airtime2cash" | "cabletv" | "electricity";
+type CommissionCategory =
+  | "airtime"
+  | "airtime2cash"
+  | "cabletv"
+  | "electricity";
 
 interface Commission {
   network?: string;
@@ -37,43 +41,52 @@ export const ResellerCommissionList: FC<Props> = () => {
   return (
     <div className="my-5 flex flex-col gap-10 pb-10">
       {commissionData.reseller &&
-        Object.entries(commissionData.reseller).map(([category, commissions]) => (
-          <div key={category}>
-            <h2 className=" text-base font-bold text-[#164e63] uppercase">
-              {category}
-            </h2>
-            <table className="w-full mt-2 table-auto">
-              <thead>
-                <tr className="bg-gray-300">
-                  <th className="text-left p-2 border border-gray-500">
-                    Provider
-                  </th>
-                  <th className="text-left p-2 border border-gray-500">Reseller</th>
-                </tr>
-              </thead>
-              <tbody>
-                {commissions?.map((commission: Commission, index: React.Key | null | undefined) => (
-                  <tr key={index} className="bg-white">
-                    <td className="text-left p-2 border border-gray-500 capitalize">
-                      {category === "airtime2cash" || category === "airtime"
-                        ? commission?.network
-                        : category === "cabletv"
-                        ? commission?.type
-                        : commission?.name}
-                    </td>
-                    <td className="text-left p-2 border border-gray-500">
-                      {category === "airtime"
-                        ? commission?.level1
-                        : category === "cabletv"
-                        ? `₦${formatAmount(commission?.level1 || '')}`
-                        : commission?.discount}
-                    </td>
+        Object.entries(commissionData.reseller).map(
+          ([category, commissions]) => (
+            <div key={category}>
+              <h2 className=" text-base font-bold text-[#164e63] uppercase">
+                {category}
+              </h2>
+              <table className="w-full mt-2 table-auto">
+                <thead>
+                  <tr className="bg-gray-300">
+                    <th className="text-left p-2 border border-gray-500">
+                      Provider
+                    </th>
+                    <th className="text-left p-2 border border-gray-500">
+                      Reseller
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ))}
+                </thead>
+                <tbody>
+                  {commissions?.map(
+                    (
+                      commission: Commission,
+                      index: React.Key | null | undefined
+                    ) => (
+                      <tr key={index} className="bg-white">
+                        <td className="text-left p-2 border border-gray-500 capitalize">
+                          {category === "airtime2cash" || category === "airtime"
+                            ? commission?.network
+                            : category === "cabletv"
+                            ? commission?.type
+                            : commission?.name}
+                        </td>
+                        <td className="text-left p-2 border border-gray-500">
+                          {category === "airtime"
+                            ? commission?.level1
+                            : category === "cabletv"
+                            ? commission?.level1?.replace("%%", "%")
+                            : commission?.discount}
+                        </td>
+                      </tr>
+                    )
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )
+        )}
     </div>
   );
 };
