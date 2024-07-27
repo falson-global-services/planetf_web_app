@@ -166,9 +166,9 @@ const BuyData = (props: Props) => {
 
   const { data: user, isLoading: userLoading } = useUser();
 
-  // const walletBalance = user?.balances?.wallet;
+  const walletBalance = user?.balances?.wallet;
 
-  // console.log(walletBalance, "wal");
+  console.log(walletBalance, "wal");
 
   const {
     formState: { errors, isValid },
@@ -372,7 +372,7 @@ const BuyData = (props: Props) => {
           id: 0,
           user_id: 16204,
           name: "wallet",
-          balance: `₦${formatAmount(user?.balances?.wallet || 0)}`,
+          balance: `₦${formatAmount(walletBalance || 0)}`,
           status: 1,
           created_at: "2022-07-22T21:59:05.000000Z",
           updated_at: "2024-01-07T16:58:17.000000Z",
@@ -385,7 +385,7 @@ const BuyData = (props: Props) => {
       }
     };
     fetchCGData();
-  }, [user]);
+  }, [user, walletBalance]);
 
   if (userLoading) {
     return <div>Loading...</div>;
