@@ -372,7 +372,7 @@ const BuyData = (props: Props) => {
           id: 0,
           user_id: 16204,
           name: "wallet",
-          balance: `₦${formatAmount(walletBalance || 0)}`,
+          balance: `₦${formatAmount(Number(walletBalance))}`,
           status: 1,
           created_at: "2022-07-22T21:59:05.000000Z",
           updated_at: "2024-01-07T16:58:17.000000Z",
