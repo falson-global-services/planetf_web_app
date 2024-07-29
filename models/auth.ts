@@ -402,7 +402,19 @@ export const buyElectricitySchema = yup.object().shape({
   payment: yup.string(),
   promo: yup.string(),
   ref: yup.string(),
-  amount: yup.string().required("Price is required"),
+  amount: yup
+    .number()
+    .typeError("Amount must be a number")
+    .positive("Amount must be a positive number")
+    .test(
+      "max-balance",
+      "Amount exceeds wallet balance",
+      function (value: any) {
+        const { wallet } = this.options.context as { wallet: number };
+        return value <= wallet;
+      }
+    )
+    .required("Kindly input the amount"),
   number: yup.string().required("Meter number is required"),
   // .test("is-valid-phone", "Not a valid phone number", (phone) => {
   //   if (Number(phone) && phone.length >= 10 && phone.length <= 11) {
