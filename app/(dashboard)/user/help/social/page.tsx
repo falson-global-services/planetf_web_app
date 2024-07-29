@@ -51,7 +51,7 @@ const SocialHandles = (props: Props) => {
   return (
     <div className="flex flex-col gap-10 pb-16">
       <BackButton />
-      <div className=" rounded-[10px]  w-full grid grid-cols-1 xl:grid-cols-2 gap-x-8">
+      <div className=" rounded-[10px]  w-full grid grid-cols-1 xl:grid-cols-2 gap-y-5 gap-x-8">
         {support?.map((sup: Support) => (
           <a
             key={sup?.id}

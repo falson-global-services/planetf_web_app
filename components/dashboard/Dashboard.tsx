@@ -25,6 +25,7 @@ import {
 } from "@/icons/ProductIcons";
 import { MdOutlineMoreHoriz } from "react-icons/md";
 import { ArrowRight } from "@/icons/Arrows";
+import { PlusCircle } from "lucide-react";
 
 type Prop = {
   user: any;
@@ -155,7 +156,7 @@ const Dashboard = ({ user }: Prop) => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  gap-x-3 gap-y-4 my-5">
         <Link
           href="/user/fundwallet"
-          className=" h-[180px] bg-gradient-to-br from-cyan-900 to-sky-500 rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer"
+          className="  bg-gradient-to-br from-cyan-900 to-sky-500 rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer hover:scale-105 transition duration-200"
         >
           <h1 className="text-zinc-100 text-base ">Main Balance</h1>
           <div className="mt-7 flex items-center justify-between text-white">
@@ -170,6 +171,10 @@ const Dashboard = ({ user }: Prop) => {
               <ArrowRight />
             </div>
           </div>
+          <div className="flex items-center gap-1 text-white mt-2">
+            <PlusCircle />
+            <span className=" text-[11px] font-normal ">Add Money</span>
+          </div>
           <div className="w-[92px] h-[130.38px] absolute right-0 top-7">
             <div className="w-[92px] h-[90px] left-0 top-0 absolute bg-neutral-100/20 rounded-full" />
             <div className="w-[92px] h-[90px] left-0 top-[40.38px] absolute bg-neutral-100/20 rounded-full" />
@@ -178,7 +183,7 @@ const Dashboard = ({ user }: Prop) => {
 
         <Link
           href="/user/refer"
-          className=" h-[180px] bg-gradient-to-r from-zinc-700 to-yellow-400  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer"
+          className="  bg-gradient-to-r from-zinc-700 to-yellow-400  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer hover:scale-105 transition duration-200"
         >
           <h1 className="text-zinc-100 text-base ">Bonus Balance</h1>
           <div className="mt-7 flex items-center justify-between text-black">
@@ -200,7 +205,7 @@ const Dashboard = ({ user }: Prop) => {
         </Link>
         <Link
           href="/user/commission/commission-record"
-          className="h-[180px] bg-gradient-to-r from-zinc-700 to-yellow-400  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer"
+          className="hover:scale-105 transition duration-200 bg-gradient-to-r from-zinc-700 to-yellow-400  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer"
         >
           <h1 className="text-zinc-100 text-base ">Commision Balance</h1>
           <div className="mt-7 flex items-center justify-between text-white">
@@ -226,7 +231,7 @@ const Dashboard = ({ user }: Prop) => {
 
         <Link
           href="/user/salesreport"
-          className="h-[180px] bg-gradient-to-r from-cyan-500 to-[#2d5f72]  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer"
+          className="hover:scale-105 transition duration-200 bg-gradient-to-r from-cyan-500 to-[#2d5f72]  rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer"
         >
           <h1 className="text-zinc-100 text-base ">Transaction Count</h1>
           <div className="mt-7 flex items-center justify-between text-white">
@@ -250,14 +255,14 @@ const Dashboard = ({ user }: Prop) => {
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-5 mt-5">
         {billPayment.slice(0, 4).map((bill) => (
-          <CustomCard key={bill?.id} className="bg-white" hover>
+          <CustomCard key={bill?.id} className="bg-white">
             <Link href={bill?.url} className="flex items-center flex-col gap-5">
               {bill?.subIcon}
               <span className="text-black">{bill?.title}</span>
             </Link>
           </CustomCard>
         ))}
-        <CustomCard className="bg-white" hover>
+        <CustomCard className="bg-white" >
           <Link
             href="/user/products"
             className="flex items-center flex-col gap-5"
