@@ -33,6 +33,7 @@ import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { ElectricityTransaction } from "@/components/Transactions/ElectricityTransactions";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -79,6 +80,8 @@ interface ValidatedData {
 }
 
 const BuyElectricity = (props: Props) => {
+  const { data: user } = useUser();
+
   const form = useForm<BuyElectricityFormValues>({
     defaultValues: {
       provider: "",
@@ -86,11 +89,12 @@ const BuyElectricity = (props: Props) => {
       promo: "0",
       ref: "",
       number: "",
-      amount: "",
+      amount: undefined,
       phone: "",
     },
     mode: "all",
     resolver: yupResolver(buyElectricitySchema),
+    context: { wallet: user?.balances?.wallet },
   });
 
   const { token } = useToken();
@@ -111,6 +115,7 @@ const BuyElectricity = (props: Props) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const [cashbackAmount, setCashbackAmount] = useState(0);
+  const [meterVerified, setMeterVerified] = useState<boolean>(false);
 
   const { mutate: buyElectricity, isPending } = useBuyElectricity();
 
@@ -124,7 +129,7 @@ const BuyElectricity = (props: Props) => {
     setIsOpen(false);
   };
 
-  const { data: user } = useUser();
+  
 
   useEffect(() => {
     const fetchData = async () => {
@@ -143,14 +148,14 @@ const BuyElectricity = (props: Props) => {
     fetchData();
   }, []);
 
-  const handleValidateData = async (values: BuyElectricityFormValues) => {
+  const handleValidateData = async () => {
     setIsValidated(false);
     setIsValidating(true);
 
     try {
       const validationValues = {
-        provider: values.provider,
-        number: values.number,
+        provider: getValues("provider"),
+        number: getValues("number"),
         service: "electricity",
         type: "PREPAID",
       };
@@ -173,11 +178,11 @@ const BuyElectricity = (props: Props) => {
         setIsValidating(false);
         setButtonType("buy");
         toast.success(validationResponse?.data?.message);
-        Swal.fire({
-          icon: "success",
-          title: "Success",
-          text: validationResponse?.data?.message,
-        });
+        // Swal.fire({
+        //   icon: "success",
+        //   title: "Success",
+        //   text: validationResponse?.data?.message,
+        // });
       } else {
         toast.error(validationResponse?.data?.message);
         Swal.fire({
@@ -199,33 +204,29 @@ const BuyElectricity = (props: Props) => {
 
   const handleBuyElectricity = useCallback(
     async (values: BuyElectricityFormValues) => {
-      if (isValidated) {
-        buyElectricity(values, {
-          onError: (error: unknown) => {
-            if (error instanceof Error) {
-              console.log(error?.message);
-              toast.error(error?.message);
-              setIsValidating(false);
-            }
-          },
-          onSuccess: (response: any) => {
-            console.log(response?.data);
-            toast.success(response?.data?.message);
+      buyElectricity(values, {
+        onError: (error: unknown) => {
+          if (error instanceof Error) {
+            console.log(error?.message);
+            toast.error(error?.message);
             setIsValidating(false);
-            Swal.fire({
-              icon: "success",
-              title: "Success!",
-              text: response?.data?.message,
-              confirmButtonText: "Okay",
-            }).then(() => {
-              closeModal();
-              router.push("/user");
-            });
-          },
-        });
-      } else {
-        await handleValidateData(values);
-      }
+          }
+        },
+        onSuccess: (response: any) => {
+          console.log(response?.data);
+          toast.success(response?.data?.message);
+          setIsValidating(false);
+          Swal.fire({
+            icon: "success",
+            title: "Success!",
+            text: response?.data?.message,
+            confirmButtonText: "Okay",
+          }).then(() => {
+            closeModal();
+            router.push("/user");
+          });
+        },
+      });
     },
     [buyElectricity, selectedCategory, isValidated]
   );
@@ -250,7 +251,7 @@ const BuyElectricity = (props: Props) => {
     console.log(category, "net");
     if (category) {
       setValue("provider", category?.code);
-      setValue("amount", "");
+      setValue("amount",undefined as unknown as number);
       setSelectedCategoryData(category);
     }
   };
@@ -259,7 +260,7 @@ const BuyElectricity = (props: Props) => {
 
   useEffect(() => {
     if (amount !== undefined && selectedCategoryData) {
-      const amountValue = parseFloat(amount);
+      const amountValue = amount;
       const discount = parseFloat(selectedCategoryData.discount);
 
       if (!isNaN(amountValue) && isFinite(amountValue)) {
@@ -305,7 +306,7 @@ const BuyElectricity = (props: Props) => {
 
         <form
           className="mt-8 flex flex-col gap-4 lg:w-1/2 "
-          onSubmit={handleSubmit(handleValidateData)}
+          // onSubmit={handleSubmit(handleValidateData)}
         >
           <div className="w-full">
             <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
@@ -359,124 +360,141 @@ const BuyElectricity = (props: Props) => {
               error={errors.number}
               className="bg-gray-100 rounded-sm border border-zinc-600"
             />
-          </div>
-
-          <div className="w-full">
-            <TextInput
-              label="Amount"
-              placeholder="Enter Amount"
-              register={register}
-              fieldName={"amount"}
-              value={amount && `₦${formatAmount(amount)}`}
-              error={errors.amount}
-              className={`bg-gray-100 rounded-sm border  ${errors.amount ? 'border-red-500 text-red-500' : ' border-zinc-600'} `}
-            />
-          </div>
-
-          <div className="w-full">
-            <ReadOnlyTextInput
-              label="Cashback"
-              placeholder=""
-              value={
-                cashbackAmount !== undefined
-                  ? `₦${formatAmount(cashbackAmount)}`
-                  : ""
-              }
-              className="bg-gray-100 rounded-sm border border-zinc-600"
-            />
-          </div>
-
-          <div className="w-full">
-            <div className="w-full">
-              <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-                Phone Numbers
-              </label>
-              <input
-                type="text"
-                placeholder="Phone Number"
-                {...register("phone")}
-                className="w-full bg-gray-100 h-14 rounded-lg py-2 pl-6 pr-16 placeholder:text-gray-400 outline-none text-sm sm:leading-6 border border-zinc-600"
-                onKeyPress={(event) => {
-                  const isValidInput = /^\d+$/.test(event.key);
-                  if (!isValidInput) {
-                    event.preventDefault();
-                  }
-                }}
-                onKeyUp={(event) => {
-                  const target = event.target as HTMLInputElement;
-                  const phoneNumber = target.value;
-
-                  if (phoneNumber.length === 11) {
-                    target.blur();
-                  }
-                }}
-              />
-              {errors?.phone && (
-                <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                  <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                    !
-                  </div>
-                  <p>{errors?.phone?.message}</p>
+            {isValidated ? (
+              <div className="flex flex-col gap-4 mt-4">
+                <div className="w-full ">
+                  <ReadOnlyTextInput
+                    label="Customer Name"
+                    value={validatedData?.customerName}
+                    placeholder={validatedData?.customerName}
+                    className="bg-gray-100 rounded-sm border border-zinc-600"
+                  />
                 </div>
-              )}
-            </div>
-
-            <p className="text-red-500 text-base font-medium">
-              Dear Customer always be certain that you have entered the correct
-              number as PLANETF will not be responsible for any number entered
-              incorrectly. Thank You.{" "}
-            </p>
+                <div className="w-full ">
+                  <ReadOnlyTextInput
+                    label="Customer Address"
+                    value={validatedData?.customerAddress}
+                    placeholder={validatedData?.customerAddress}
+                    className="bg-gray-100 rounded-sm border border-zinc-600"
+                  />
+                </div>
+              </div>
+            ) : (
+              <Button
+                type="button"
+                className="mt-2"
+                onClick={handleValidateData}
+              >
+                {isValidating ? <Spinner /> : "Verify"}
+              </Button>
+            )}
           </div>
-
           {isValidated && (
-            <>
-              <div className="w-full ">
-                <ReadOnlyTextInput
-                  label="Customer Name"
-                  value={validatedData?.customerName}
-                  placeholder={validatedData?.customerName}
-                  className="bg-gray-100 rounded-sm border border-zinc-600"
-                />
-              </div>
-              <div className="w-full ">
-                <ReadOnlyTextInput
-                  label="Customer Address"
-                  value={validatedData?.customerAddress}
-                  placeholder={validatedData?.customerAddress}
-                  className="bg-gray-100 rounded-sm border border-zinc-600"
-                />
-              </div>
-            </>
+            <div className="w-full">
+              <TextInput
+                label="Amount"
+                placeholder="Enter Amount"
+                register={register}
+                fieldName={"amount"}
+                value={amount && `₦${formatAmount(amount)}`}
+                error={errors.amount}
+                className={`bg-gray-100 rounded-sm border  ${
+                  errors.amount
+                    ? "border-red-500 text-red-500"
+                    : " border-zinc-600"
+                } `}
+              />
+            </div>
           )}
 
-          <div className="w-full mx-auto h-9 my-10">
-            {buttonType === "validate" && (
-              <CustomButton
-                type="submit"
-                className={clsx({
-                  "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80":
-                    true,
-                  "opacity-40 hover:opacity-40 cursor-not-allowed":
-                    isPending || isLoading || isValidating || !isValid,
-                })}
-                disabled={isPending || isLoading || isValidating || !isValid}
-              >
-                {isPending || isValidating ? <Spinner /> : "Proceed"}
-              </CustomButton>
-            )}
+          {isValidated && (
+            <div className="w-full">
+              <ReadOnlyTextInput
+                label="Cashback"
+                placeholder=""
+                value={
+                  cashbackAmount !== undefined
+                    ? `₦${formatAmount(cashbackAmount)}`
+                    : ""
+                }
+                className="bg-gray-100 rounded-sm border border-zinc-600"
+              />
+            </div>
+          )}
+          {isValidated && (
+            <div className="w-full">
+              <div className="w-full">
+                <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+                  Phone Numbers
+                </label>
+                <input
+                  type="text"
+                  placeholder="Phone Number"
+                  {...register("phone")}
+                  className="w-full bg-gray-100 h-14 rounded-lg py-2 pl-6 pr-16 placeholder:text-gray-400 outline-none text-sm sm:leading-6 border border-zinc-600"
+                  onKeyPress={(event) => {
+                    const isValidInput = /^\d+$/.test(event.key);
+                    if (!isValidInput) {
+                      event.preventDefault();
+                    }
+                  }}
+                  onKeyUp={(event) => {
+                    const target = event.target as HTMLInputElement;
+                    const phoneNumber = target.value;
 
-            {buttonType === "buy" && (
-              <CustomButton
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleClick();
-                }}
-                className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80"
-              >
-                Pay
-              </CustomButton>
-            )}
-          </div>
+                    if (phoneNumber.length === 11) {
+                      target.blur();
+                    }
+                  }}
+                />
+                {errors?.phone && (
+                  <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+                    <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+                      !
+                    </div>
+                    <p>{errors?.phone?.message}</p>
+                  </div>
+                )}
+              </div>
+
+              <p className="text-red-500 text-base font-medium">
+                Dear Customer always be certain that you have entered the
+                correct number as PLANETF will not be responsible for any number
+                entered incorrectly. Thank You.{" "}
+              </p>
+            </div>
+          )}
+
+          {isValidated && (
+            <div className="w-full mx-auto h-9 my-10">
+              {buttonType === "validate" && (
+                <CustomButton
+                  type="submit"
+                  className={clsx({
+                    "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80":
+                      true,
+                    "opacity-40 hover:opacity-40 cursor-not-allowed":
+                      isPending || isLoading || isValidating || !isValid,
+                  })}
+                  disabled={isPending || isLoading || isValidating || !isValid}
+                >
+                  {isPending || isValidating ? <Spinner /> : "Proceed"}
+                </CustomButton>
+              )}
+
+              {buttonType === "buy" && (
+                <CustomButton
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleClick();
+                  }}
+                  className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80"
+                >
+                  Pay
+                </CustomButton>
+              )}
+            </div>
+          )}
         </form>
       </div>
 
