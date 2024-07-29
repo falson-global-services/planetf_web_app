@@ -169,7 +169,6 @@ const BuyData = (props: Props) => {
 
   const walletBalance = user?.balances?.wallet;
 
-  console.log(walletBalance, "wal");
 
   const {
     formState: { errors, isValid },
@@ -429,11 +428,11 @@ const BuyData = (props: Props) => {
             </label>
 
             <div className="flex items-center gap-10 flex-wrap">
-              <div className=" grid grid-cols-3 lg:grid-cols-4 items-center gap-10 my-3 ">
+              <div className="w-full grid grid-cols-3 lg:grid-cols-4 items-center gap-10 my-3 ">
                 {allData?.map((category, index: number) => (
                   <div
                     key={index}
-                    className="flex flex-col justify-center items-center  gap-2"
+                    className="flex flex-col   gap-2"
                   >
                     <button
                       onClick={(e) => {
@@ -458,7 +457,7 @@ const BuyData = (props: Props) => {
                         height={42}
                       />
                     </button>
-                    <span className="text-sm font-medium whitespace-nowrap mx-auto">
+                    <span className="text-sm font-medium whitespace-nowrap ml-2">
                       {category?.product_code}
                     </span>
                   </div>
