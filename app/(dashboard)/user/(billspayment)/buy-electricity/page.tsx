@@ -369,7 +369,7 @@ const BuyElectricity = (props: Props) => {
               fieldName={"amount"}
               value={amount && `₦${formatAmount(amount)}`}
               error={errors.amount}
-              className="bg-gray-100 rounded-sm border border-zinc-600"
+              className={`bg-gray-100 rounded-sm border  ${errors.amount ? 'border-red-500 text-red-500' : ' border-zinc-600'} `}
             />
           </div>
 

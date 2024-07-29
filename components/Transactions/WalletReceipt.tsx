@@ -11,7 +11,7 @@ import { BASE_URL } from "@/utils/baseUrl";
 import { Support } from "@/app/(auth)/register/page";
 import { Spinner } from "../Spinner";
 import { toast } from "react-toastify";
-import  axios  from "axios";
+import axios from "axios";
 
 type Props = {
   action: any;
@@ -83,7 +83,6 @@ export const WalletReceipt = ({ action }: Props) => {
   };
 
   console.log(action, "act");
-  
 
   return (
     <DialogContent className=" sm:max-w-[600px] overflow-y-scroll h-[90vh] scrol my-auto bg-[#f7f7f7] ">
@@ -150,32 +149,31 @@ export const WalletReceipt = ({ action }: Props) => {
             </span>
           </div>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
-            <h2 className=" block text-sm  text-[#7F7F7F]">account Nō:</h2>
-            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
-             {action?.user_name}
-            </span>
-          </div>
-          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className=" block text-sm  text-[#7F7F7F]">Fund with:</h2>
             <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
               Wallet
             </span>
           </div>
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
-            <h2 className=" block text-sm  text-[#7F7F7F]">
-              Amount Transferred
-            </h2>
+            <h2 className=" block text-sm  text-[#7F7F7F]">account Nō:</h2>
             <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
-              {action?.amount}GB
+              {action?.user_name}
             </span>
           </div>
 
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className=" block text-sm  text-[#7F7F7F]">
-            Amount Credited
+              Amount Transferred
             </h2>
             <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
-              {action?.amount}GB
+            ₦{formatAmount(action?.amount)}
+            </span>
+          </div>
+
+          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+            <h2 className=" block text-sm  text-[#7F7F7F]">Amount Credited</h2>
+            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+              ₦{formatAmount(action?.amount)}
             </span>
           </div>
 
