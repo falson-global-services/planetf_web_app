@@ -110,6 +110,7 @@ const BuyData = (props: Props) => {
   const [dataCategory, setDataCategeory] = useState("");
   const [dataWallet, setDataWallet] = useState<CGwallets[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  // const [balanceError, setBalanceError] = useState<Boolean>(false);
 
   const components = {
     DropdownIndicator: null,
@@ -387,6 +388,29 @@ const BuyData = (props: Props) => {
     fetchCGData();
   }, [user, walletBalance]);
 
+  const amountBalance = (
+    walletBalance: any,
+    selectedCategoryPrice: string | undefined
+  ) => {
+    const price = selectedCategoryPrice
+      ? parseFloat(selectedCategoryPrice)
+      : undefined;
+
+    if (walletBalance !== undefined && price !== undefined) {
+      if (walletBalance < price) {
+        return true; // or you can set balanceError here
+      }
+    }
+
+    return false; // or you can set balanceError here
+  };
+
+  const balanceError = amountBalance(
+    walletBalance,
+    selectedCategoryData?.price
+  );
+
+
   if (userLoading) {
     return <div>Loading...</div>;
   }
@@ -474,8 +498,20 @@ const BuyData = (props: Props) => {
                   ? `₦ ${formatAmount(selectedCategoryData?.price)}`
                   : ""
               }
-              className="bg-gray-100 rounded-sm border border-zinc-600"
+              className={`bg-gray-100 rounded-sm border  ${
+                balanceError
+                  ? "border-red-500 text-red-500"
+                  : " border-zinc-600"
+              } `}
             />
+            {balanceError && (
+              <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+                <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+                  !
+                </div>
+                <p>Amount exceeds wallet balance</p>
+              </div>
+            )}
           </div>
           {isSwitchOn ? (
             <div className="w-full relative">
@@ -659,9 +695,12 @@ const BuyData = (props: Props) => {
             }}
             className={clsx(
               "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
-              { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid }
+              {
+                "opacity-40 hover:opacity-40 cursor-not-allowed":
+                  !isValid || balanceError,
+              }
             )}
-            disabled={!isValid}
+            disabled={!isValid || balanceError}
           >
             Proceed
           </CustomButton>
