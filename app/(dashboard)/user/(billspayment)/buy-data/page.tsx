@@ -428,7 +428,7 @@ const BuyData = (props: Props) => {
             </label>
 
             <div className="flex items-center gap-10 flex-wrap">
-              <div className="w-full grid grid-cols-3 lg:grid-cols-4 items-center gap-10 my-3 ">
+              <div className="w-full grid grid-cols-4 items-center gap-10 my-3 ">
                 {allData?.map((category, index: number) => (
                   <div
                     key={index}
