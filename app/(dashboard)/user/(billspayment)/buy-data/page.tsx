@@ -432,7 +432,7 @@ const BuyData = (props: Props) => {
                 {allData?.map((category, index: number) => (
                   <div
                     key={index}
-                    className="flex flex-col   gap-2"
+                    className="flex flex-col justify-center items-center  gap-2"
                   >
                     <button
                       onClick={(e) => {
@@ -457,7 +457,7 @@ const BuyData = (props: Props) => {
                         height={42}
                       />
                     </button>
-                    <span className="text-sm font-medium whitespace-nowrap ml-2">
+                    <span className="text-sm font-medium whitespace-nowrap mx-auto">
                       {category?.product_code}
                     </span>
                   </div>
