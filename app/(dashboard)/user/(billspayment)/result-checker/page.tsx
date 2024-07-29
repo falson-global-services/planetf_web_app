@@ -88,6 +88,10 @@ const ResultChecker = (props: Props) => {
 
   const router = useRouter();
 
+  const walletBalance = user?.balances?.wallet;
+
+  console.log(walletBalance, "wal");
+
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
@@ -207,6 +211,29 @@ const ResultChecker = (props: Props) => {
     }
   };
 
+  const amountBalance = (
+    walletBalance: any,
+    selectedCategoryPrice: string | undefined
+  ) => {
+    const price = selectedCategoryPrice
+      ? parseFloat(selectedCategoryPrice)
+      : undefined;
+
+    if (walletBalance !== undefined && price !== undefined) {
+      if (walletBalance < price) {
+        return true; // or you can set balanceError here
+      }
+    }
+
+    return false; // or you can set balanceError here
+  };
+
+  const balanceError = amountBalance(
+    walletBalance,
+    selectedCategoryData?.price
+  );
+
+
   return (
     <div className="  rounded-md  w-full ">
       <div className="w-full lg:w-11/12 mx-auto">
@@ -251,8 +278,20 @@ const ResultChecker = (props: Props) => {
                   ? `₦ ${formatAmount(selectedCategoryData.price)}`
                   : ""
               }
-              className="bg-gray-100 rounded-sm border border-zinc-600"
+              className={`bg-gray-100 rounded-sm border  ${
+                balanceError
+                  ? "border-red-500 text-red-500"
+                  : " border-zinc-600"
+              } `}
             />
+             {balanceError && (
+              <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+                <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+                  !
+                </div>
+                <p>Amount exceeds wallet balance</p>
+              </div>
+            )}
           </div>
 
           <div className="w-full">
@@ -310,9 +349,9 @@ const ResultChecker = (props: Props) => {
               }}
               className={clsx(
                 "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
-                { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid }
+                { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid || balanceError }
               )}
-              disabled={!isValid}
+              disabled={!isValid || balanceError}
             >
               Pay
             </CustomButton>
