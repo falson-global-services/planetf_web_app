@@ -162,6 +162,10 @@ const KycVerify = (props: Props) => {
     }
   };
 
+  if (userPending) {
+    return <ScreenLoader />;
+  }
+
   return (
     <>
       <div className="flex flex-col lg:flex-row justify-center items-center ">
@@ -205,90 +209,86 @@ const KycVerify = (props: Props) => {
           </div>
         </div>
 
-        {userPending ? (
-          <ScreenLoader />
-        ) : (
-          <div className="mx-auto my-auto w-[90%] sm:w-[60%] sm:px-8 lg:flex-1 lg:ml-20 lg:w-auto  lg:p-0  ">
-            <div className="lg:max-w-md  py-10 ">
-              <h1 className=" text-center text-zinc-900 text-base font-bold ">
-                Your data is secured and is for personal information
-                authentication and account safety.
-              </h1>
+        <div className="mx-auto my-auto w-[90%] sm:w-[60%] sm:px-8 lg:flex-1 lg:ml-20 lg:w-auto  lg:p-0  ">
+          <div className="lg:max-w-md  py-10 ">
+            <h1 className=" text-center text-zinc-900 text-base font-bold ">
+              Your data is secured and is for personal information
+              authentication and account safety.
+            </h1>
 
-              <form
-                className="mt-10 flex flex-col gap-6 "
-                onSubmit={
-                  verificationMethod?.name == "BVN"
-                    ? handleSubmit(handleVerifyBvn)
-                    : ninHandleSbmit(handleVerifyNin)
-                }
-              >
-                {/* <div className="w-full ">
+            <form
+              className="mt-10 flex flex-col gap-6 "
+              onSubmit={
+                verificationMethod?.name == "BVN"
+                  ? handleSubmit(handleVerifyBvn)
+                  : ninHandleSbmit(handleVerifyNin)
+              }
+            >
+              {/* <div className="w-full ">
                   <ReadOnlyTextInput
                     label="Emaill address:"
                     placeholder=""
                     value={`${user?.user?.email}`}
                   />
                 </div> */}
-                <label className="block text-base capitalize font-semibold leading-6 text-gray-900 mb-2">
-                  Identification method
-                </label>
-                <DropDown
-                  label="ID Type"
-                  options={
-                    mode?.map((category) => ({
-                      key: category?.name,
-                      label: `${category?.name}`,
-                    })) || []
-                  }
-                  placeholder={"Select an ID type"}
-                  onSelect={handleSelectedData}
-                  buttonstyle="w-full border   !h-14 text-sm"
-                />
+              <label className="block text-base capitalize font-semibold leading-6 text-gray-900 mb-2">
+                Identification method
+              </label>
+              <DropDown
+                label="ID Type"
+                options={
+                  mode?.map((category) => ({
+                    key: category?.name,
+                    label: `${category?.name}`,
+                  })) || []
+                }
+                placeholder={"Select an ID type"}
+                onSelect={handleSelectedData}
+                buttonstyle="w-full border   !h-14 text-sm"
+              />
 
-                {verificationMethod?.name == "BVN" && (
-                  <div className="w-full">
-                    <TextInput
-                      label="Bvn (₦10)"
-                      placeholder="12345678910"
-                      register={register}
-                      fieldName={"bvn"}
-                      error={errors.bvn}
-                    />
-                  </div>
-                )}
-
-                {verificationMethod?.name === "NIN" && (
-                  <div className="w-full">
-                    <TextInput
-                      label="NIN (₦65)"
-                      placeholder="12345678910"
-                      register={ninRegister}
-                      fieldName={"nin"}
-                      error={ninErrors.nin}
-                    />
-                  </div>
-                )}
-
-                <div className="flex items-center gap-3 mb-4">
-                  <button
-                    type="submit"
-                    disabled={isPending || ninIsPending}
-                    className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-green-500 rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  text-white w-full px-4 py-3"
-                  >
-                    {isPending || ninIsPending ? <Spinner /> : "Validate"}
-                  </button>
-                  <button
-                    onClick={() => router.back()}
-                    className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-[#299fbb] text-white rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  w-full px-4 py-3"
-                  >
-                    Back
-                  </button>
+              {verificationMethod?.name == "BVN" && (
+                <div className="w-full">
+                  <TextInput
+                    label="Bvn (₦10)"
+                    placeholder="12345678910"
+                    register={register}
+                    fieldName={"bvn"}
+                    error={errors.bvn}
+                  />
                 </div>
-              </form>
-            </div>
+              )}
+
+              {verificationMethod?.name === "NIN" && (
+                <div className="w-full">
+                  <TextInput
+                    label="NIN (₦65)"
+                    placeholder="12345678910"
+                    register={ninRegister}
+                    fieldName={"nin"}
+                    error={ninErrors.nin}
+                  />
+                </div>
+              )}
+
+              <div className="flex items-center gap-3 mb-4">
+                <button
+                  type="submit"
+                  disabled={isPending || ninIsPending}
+                  className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-green-500 rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  text-white w-full px-4 py-3"
+                >
+                  {isPending || ninIsPending ? <Spinner /> : "Validate"}
+                </button>
+                <button
+                  onClick={() => router.back()}
+                  className="transition duration-200 shadow-sm inline-flex items-center justify-center bg-[#299fbb] text-white rounded-[50px] font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50  hover:opacity-80  w-full px-4 py-3"
+                >
+                  Back
+                </button>
+              </div>
+            </form>
           </div>
-        )}
+        </div>
 
         {isOpen && (
           <Modal
