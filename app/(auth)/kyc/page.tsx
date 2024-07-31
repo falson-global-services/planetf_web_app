@@ -1,5 +1,5 @@
 "use client";
-
+import React, { useCallback, useState } from "react";
 import { Spinner } from "@/components/Spinner";
 import {
   BvnFormValues,
@@ -9,7 +9,6 @@ import {
 } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import Image from "next/image";
-import React, { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import kycImage from "@/images/Group 2.png";
