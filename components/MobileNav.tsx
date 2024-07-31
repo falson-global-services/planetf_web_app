@@ -241,7 +241,7 @@ const navbarLinks = [
   {
     id: 12,
     title: "KYC",
-    url: "/kyc",
+    url: "/kyc-verify",
     icon: <MdVerified size={24} className="" />,
   },
   {
