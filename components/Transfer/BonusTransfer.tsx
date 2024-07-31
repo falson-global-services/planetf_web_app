@@ -24,6 +24,7 @@ import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import { formatAmount } from "@/utils/formatNumber";
 import { Spinner } from "../Spinner";
+import clsx from "clsx";
 
 type Props = {};
 
@@ -42,7 +43,7 @@ export const BonusTransfer = (props: Props) => {
   });
 
   const {
-    formState: { errors },
+    formState: { errors, isValid },
     handleSubmit,
     register,
     getValues,
@@ -113,7 +114,17 @@ export const BonusTransfer = (props: Props) => {
       </div>
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          {amountValue && <CustomButton className="">Proceed</CustomButton>}
+          {isValid && (
+            <CustomButton
+              className={clsx(
+                "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
+                { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid }
+              )}
+              disabled={!isValid}
+            >
+              Proceed
+            </CustomButton>
+          )}
         </AlertDialogTrigger>
         <AlertDialogContent className="w-[300px] pt-8 pb-6 ">
           <AlertDialogHeader className="mx-auto text-center">

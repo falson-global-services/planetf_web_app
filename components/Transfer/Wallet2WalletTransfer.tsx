@@ -32,6 +32,7 @@ import { useWalletTransfer } from "@/hooks/transfer/useWalletTransfer";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { useRouter } from "next/navigation";
+import clsx from "clsx";
 
 type Props = {};
 
@@ -71,7 +72,7 @@ export const Wallet2WalletTransfer = (props: Props) => {
   } = form;
 
   const {
-    formState: { errors: transferErrors },
+    formState: { errors: transferErrors, isValid },
     handleSubmit: transferHandleSubmit,
     register: transferRegister,
     getValues: transferGetValues,
@@ -174,7 +175,9 @@ export const Wallet2WalletTransfer = (props: Props) => {
         {usernameVerified ? (
           <div className="flex items-center gap-3 mt-2">
             <CheckCircleIcon className="h-6 w-6 text-green-500 " />
-            <span className="text-sm font-medium text-neutral-800">{accountName}</span>
+            <span className="text-sm font-medium text-neutral-800">
+              {accountName}
+            </span>
           </div>
         ) : (
           <Button
@@ -232,8 +235,16 @@ export const Wallet2WalletTransfer = (props: Props) => {
 
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          {usernameVerified && amountValue && description && (
-            <CustomButton className="">Proceed</CustomButton>
+          {usernameVerified && amountValue && description && isValid && (
+            <CustomButton
+              className={clsx(
+                "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
+                { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid }
+              )}
+              disabled={!isValid}
+            >
+              Proceed
+            </CustomButton>
           )}
         </AlertDialogTrigger>
         <AlertDialogContent className="w-[300px] pt-8 pb-6 ">
