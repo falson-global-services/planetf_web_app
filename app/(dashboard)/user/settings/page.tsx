@@ -24,7 +24,7 @@ interface ApiResponseType {
 const Settings = (props: Props) => {
   const { token } = useToken();
   const { data: user, refetch } = useUser();
-  console.log(user?.user?.twofa, "üser___");
+  console.log(user, "üser___");
   const [isTwoFaEnabled, setIsTwoFaEnabled] = useState(false);
 
   useEffect(() => {

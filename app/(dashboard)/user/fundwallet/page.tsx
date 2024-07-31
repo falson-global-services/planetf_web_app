@@ -336,10 +336,10 @@ const Fundwallet = (props: Props) => {
           <div
             onClick={() => router.push(`/user/fundwallet/${account?.id}`)}
             key={account?.id}
-            className="flex flex-col gap-6 py-8  cursor-pointer bg-[#FDFDFD] rounded-lg px-3 hover:scale-105 transition"
+            className="flex flex-col gap-6 py-3 lg:py-8  cursor-pointer bg-[#FDFDFD] rounded-lg px-3 hover:scale-105 transition"
           >
             <div className="flex items-center justify-between">
-              <div className="w-20 h-20 rounded-full object-cover ">
+              <div className="w-16 h-16 rounded-full object-cover ">
                 <Image
                   src={
                     account?.bank_name == "Sterling bank"
