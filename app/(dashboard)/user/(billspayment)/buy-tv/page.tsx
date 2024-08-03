@@ -142,7 +142,11 @@ const BuyTV = (props: Props) => {
       setIsLoading(true);
       const categoryData = await getTv(categoryName);
       console.log(categoryData, "data");
-      setData(categoryData);
+
+      const sortedCategoryData = categoryData?.sort((a: { price: string; }, b: { price: string; }) => {
+        return parseFloat(a.price) - parseFloat(b.price);
+      });
+      setData(sortedCategoryData);
       setSelectedCategory(categoryName);
       setIsLoading(false);
     } catch (error: any) {
