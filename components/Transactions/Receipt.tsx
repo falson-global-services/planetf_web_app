@@ -97,7 +97,6 @@ export const Receipt = ({ action, noCashback }: Props) => {
   };
 
   console.log(action, "_actyru");
-  
 
   return (
     <DialogContent className=" sm:max-w-[600px] overflow-y-scroll h-[90vh] scrol my-auto bg-[#f7f7f7] ">
@@ -175,7 +174,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
               onCopy={() =>
                 Swal.fire({
                   icon: "success",
-                  title:`${action?.token} Copied!`,
+                  title: `${action?.token} Copied!`,
                   showConfirmButton: false,
                   timer: 1500,
                 })
@@ -195,12 +194,14 @@ export const Receipt = ({ action, noCashback }: Props) => {
               {format(new Date(action?.created_at), "MMM dd, yyyy HH:mm:ss")}{" "}
             </span>
           </div>
-          <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
-            <h2 className=" block text-sm  text-[#7F7F7F]">Paid with:</h2>
-            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
-              {action?.serverlog?.payment_method}
-            </span>
-          </div>
+          {action?.serverlog?.payment_method && (
+            <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
+              <h2 className=" block text-sm  text-[#7F7F7F]">Paid with:</h2>
+              <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+                {action?.serverlog?.payment_method}
+              </span>
+            </div>
+          )}
           {!isProductSwitchOn && (
             <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
               <h2 className=" block text-sm  text-[#7F7F7F]">Product Amount</h2>
