@@ -213,7 +213,12 @@ const BuyData = (props: Props) => {
     try {
       setIsLoading(true);
       const categoryData = await getDataCategories(network, categoryName);
-      setData(categoryData);
+
+      const sortedCategoryData = categoryData?.sort((a: { price: string; }, b: { price: string; }) => {
+        return parseFloat(a.price) - parseFloat(b.price);
+      });
+  
+      setData(sortedCategoryData);
       setSelectedCategory(categoryName);
       setActiveCategory(`${network}-${categoryName}`);
       setIsLoading(false);
@@ -409,6 +414,9 @@ const BuyData = (props: Props) => {
     walletBalance,
     selectedCategoryData?.price
   );
+
+  console.log(data, 'datata');
+  
 
 
   if (userLoading) {
