@@ -169,7 +169,6 @@ const BuyData = (props: Props) => {
 
   const walletBalance = user?.balances?.wallet;
 
-
   const {
     formState: { errors, isValid },
     handleSubmit,
@@ -214,10 +213,12 @@ const BuyData = (props: Props) => {
       setIsLoading(true);
       const categoryData = await getDataCategories(network, categoryName);
 
-      const sortedCategoryData = categoryData?.sort((a: { price: string; }, b: { price: string; }) => {
-        return parseFloat(a.price) - parseFloat(b.price);
-      });
-  
+      const sortedCategoryData = categoryData?.sort(
+        (a: { price: string }, b: { price: string }) => {
+          return parseFloat(a.price) - parseFloat(b.price);
+        }
+      );
+
       setData(sortedCategoryData);
       setSelectedCategory(categoryName);
       setActiveCategory(`${network}-${categoryName}`);
@@ -415,9 +416,7 @@ const BuyData = (props: Props) => {
     selectedCategoryData?.price
   );
 
-  console.log(data, 'datata');
-  
-
+  console.log(selectedCategoryData, "datata");
 
   if (userLoading) {
     return <div>Loading...</div>;
@@ -639,6 +638,11 @@ const BuyData = (props: Props) => {
                       if (selectedCategoryData?.name?.includes("AWOOF")) {
                         return (
                           category.name.includes("MTN AWOOF") ||
+                          category.name.includes("wallet")
+                        );
+                      } else {
+                        return (
+                          category.name.includes("MTN") ||
                           category.name.includes("wallet")
                         );
                       }
