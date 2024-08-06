@@ -100,7 +100,7 @@ const Login = (props: Props) => {
   );
 
   return (
-    <div className="bg-[#164e63] lg:bg-transparent h-screen flex justify-center items-center ">
+    <div className="bg-[#164e63] lg:bg-transparent min-h-screen flex justify-center items-center ">
       <div className="bg-[url(/eeee.svg)] bg-no-repeat bg-contain overflow-x-hidden hidden lg:block h-screen flex-1 relative ">
         <div className="h-[50%] my-4 flex w-1/2 flex-col justify-between items-center ">
           <div className="flex items-center gap-2">
@@ -220,10 +220,10 @@ const Login = (props: Props) => {
             </p>
           </div>
         </div>
-        <div className="md:hidden flex items-center gap-5 mx-auto">
-          <Link href='/' className="text-[#f6d10a] text-sm">PlanetF.ng</Link>
-          <Link href={`mailto:${support?.email}`} className="text-[#f6d10a] text-sm">Support</Link>
-          <Link href='/user/documentation' className="text-[#f6d10a] text-sm">Documentation</Link>
+        <div className="md:hidden flex items-center gap-3 mx-auto pb-3">
+          <Link href='/' className="bg-[#f6d10a] w-fit px-3 py-2 rounded-lg duration-300 border flex items-center  justify-center text-[#164e63] text-sm font-medium">PlanetF.ng</Link>
+          <Link href={`mailto:${support?.email}`} className="text-[#f6d10a] w-fit px-3 py-2 rounded-lg duration-300 border flex items-center  justify-center bg-[#164e63] text-sm font-medium">Support</Link>
+          <Link href='/user/documentation' className="text-black w-fit px-3 py-2 rounded-lg duration-300 border border-[#f6d10a] flex items-center  justify-center bg-white text-sm font-medium">Documentation</Link>
         </div>
       </div>
     </div>
