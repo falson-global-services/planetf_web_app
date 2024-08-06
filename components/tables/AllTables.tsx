@@ -29,7 +29,7 @@ type Props = {
   date:any;
   data: any;
   noCashback?: boolean;
-  receipt: string;
+  receipt?: string;
 };
 
 export const AllTables = ({

@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import { CSVLink } from "react-csv";
 import { getPendingTransaction } from "@/query/getPendingTransactions";
 import { AllTables } from "../tables/AllTables";
+import { DateRange } from "react-day-picker";
 
 type Props = {};
 
@@ -14,18 +15,21 @@ const PendingTransactions = (props: Props) => {
   const [isLoading, setIsLoading] = useState(false);
   const [dateRange, setDateRange] = useState(["", ""]);
   const [startDate, endDate] = dateRange;
+  const [date, setDate] = useState<DateRange | undefined>({
+    from: new Date(2024, 0, 1),
+    to: new Date(Date.now()),
+  });
 
   useEffect(() => {
     const fetchTransactionData = async () => {
       setIsLoading(true);
       try {
-        const dateFrom = startDate
-          ? new Date(startDate).toISOString().split("T")[0]
-          : "";
-        const dateTo = endDate
-          ? new Date(endDate).toISOString().split("T")[0]
-          : "";
-
+        const dateFrom = date?.from
+        ? new Date(date?.from).toISOString().split("T")[0]
+        : "";
+      const dateTo = date?.to
+        ? new Date(date?.to).toISOString().split("T")[0]
+        : "";
         const data = await getPendingTransaction(`${dateFrom}`, `${dateTo}`);
 
         setTransactionData(data?.data);
@@ -36,7 +40,7 @@ const PendingTransactions = (props: Props) => {
       }
     };
     fetchTransactionData();
-  }, [endDate, startDate]);
+  }, [date?.from, date?.to, endDate, startDate]);
 
   if (isLoading) {
     return <ScreenLoader />;
@@ -71,10 +75,11 @@ const PendingTransactions = (props: Props) => {
           </div>
         </div>
         <AllTables
-          setDateRange={setDateRange}
-          startDate={startDate}
-          endDate={endDate}
-          data={transactionData}
+           startDate={date?.from}
+           endDate={date?.to}
+           setDate={setDate}
+           date={date}
+           data={transactionData}
         />
       </div>
     </section>
