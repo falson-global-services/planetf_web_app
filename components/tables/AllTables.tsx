@@ -5,32 +5,47 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { Pagination } from "../Form/Pagination";
 import { Dialog, DialogTrigger } from "../ui/dialog";
-import { Button } from "../ui/button";
 import { Receipt } from "../Transactions/Receipt";
 import { Transactions } from "@/types/transaction";
 import { formatAmount } from "@/utils/formatNumber";
-import { format } from "date-fns";
 import nodata from "@/images/empty.png";
 import Image from "next/image";
+import { addDays, format } from "date-fns";
+import { Calendar as CalendarIcon } from "lucide-react";
+import { DateRange } from "react-day-picker";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 type Props = {
-  setDateRange: (dateRange: [string, string]) => void;
+  setDate: any;
   startDate: any;
   endDate: any;
+  date:any;
   data: any;
-  noCashback?: boolean
+  noCashback?: boolean;
+  receipt: string;
 };
 
 export const AllTables = ({
-  setDateRange,
+  setDate,
   startDate,
   endDate,
   data,
-  noCashback
+  noCashback,
+  receipt,
+  date
 }: Props) => {
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [filteredTrans, setFilteredTrans] = useState<Transactions[]>([]);
+ 
+
 
   console.log(data, "fdrahghgd");
 
@@ -69,7 +84,7 @@ export const AllTables = ({
   };
 
   return (
-    <div className="my-16">
+    <div className="my-16" id={receipt}>
       <div className="flex flex-col gap-4 lg:flex-row items-center py-4 lg:justify-between w-full">
         <div className="flex items-center gap-3 w-full">
           <Label>Search:</Label>
@@ -80,9 +95,48 @@ export const AllTables = ({
             className="max-w-sm"
           />
         </div>
-        <div className="flex items-center gap-3 w-full">
+        <div className="flex items-center gap-3 w-full  justify-end">
           <Label className=" whitespace-nowrap">Filter by:</Label>
-          <div className="w-full">
+          <div className={cn("grid gap-2 ")}>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  id="date"
+                  variant={"outline"}
+                  className={cn(
+                    "w-full justify-start text-left font-normal",
+                    !date && "text-muted-foreground"
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {startDate ? (
+                    endDate ? (
+                      <>
+                        {format(startDate, "LLL dd, y")} -{" "}
+                        {format(endDate, "LLL dd, y")}
+                      </>
+                    ) : (
+                      format(startDate, "LLL dd, y")
+                    )
+                  ) : (
+                    <span>Pick a date</span>
+                  )}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  initialFocus
+                  mode="range"
+                  defaultMonth={startDate}
+                  selected={date}
+                  onSelect={setDate}
+                  numberOfMonths={2}
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
+
+          {/* <div className="w-full">
             <DatePicker
               selectsRange={true}
               startDate={startDate}
@@ -93,7 +147,7 @@ export const AllTables = ({
               isClearable={true}
               className="flex h-10 w-full rounded-md border px-3 py-2 text-sm"
             />
-          </div>
+          </div> */}
         </div>
       </div>
       {filteredTrans?.length > 0 ? (
@@ -207,19 +261,21 @@ export const AllTables = ({
         </div>
       ) : (
         <tr>
-        <td
-          className="px-6 py-4 text-[#163e63] text-xl font-semibold text-center "
-          colSpan={8}
-        >
-          <div className="flex flex-col gap-5">
-            <Image src={nodata} alt="" />
-            <div className="flex flex-col gap-3">
-              <p className="font-bold text-2xl uppercase">Nothing</p>
-              <span className="text-sm">Transaction History list is empty</span>
+          <td
+            className="px-6 py-4 text-[#163e63] text-xl font-semibold text-center "
+            colSpan={8}
+          >
+            <div className="flex flex-col gap-5">
+              <Image src={nodata} alt="" />
+              <div className="flex flex-col gap-3">
+                <p className="font-bold text-2xl uppercase">Nothing</p>
+                <span className="text-sm">
+                  Transaction History list is empty
+                </span>
+              </div>
             </div>
-          </div>
-        </td>
-      </tr>
+          </td>
+        </tr>
       )}
     </div>
   );
