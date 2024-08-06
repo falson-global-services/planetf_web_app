@@ -23,6 +23,8 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { MaleAvarter } from "@/icons/Avarters";
+import { useNotififcations } from "@/hooks/queries/useNotifications";
+import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 
 type Props = {};
 
@@ -33,10 +35,12 @@ const Navbar = (props: Props) => {
   const [showModal, setShowModal] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [notificationModal, setNotificationModal] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const popoverContentRef = useRef<HTMLDivElement>(null);
 
   const { data: user } = useUser();
+  const { data: notification } = useNotififcations();
   console.log(user);
 
   useEffect(() => {
@@ -101,11 +105,21 @@ const Navbar = (props: Props) => {
           />
           <div className="hidden md:flex items-center gap-5">
             <button
-              onClick={() => setIsNotificationOpen(!isNotificationOpen)}
+              onClick={() => setNotificationModal(true)}
               className="relative"
             >
-              <AiOutlineBell size={24} className="text-slate-400/100" />
-              <div className="bg-red-500 absolute top-0 right-1 w-2 h-2 rounded-full" />
+              <Dialog>
+                <DialogTrigger>
+                  <AiOutlineBell size={24} className="text-slate-400/100 " />
+                  {notification?.length && notification?.length > 0 && (
+                    <div className="bg-red-500 absolute top-0 right-1 w-2 h-2 rounded-full" />
+                  )}
+                </DialogTrigger>
+                <Notification
+                  openModal={notificationModal}
+                  onClose={setNotificationModal}
+                />
+              </Dialog>
             </button>
 
             <Popover>
@@ -159,11 +173,21 @@ const Navbar = (props: Props) => {
               className="sm:hidden text-slate-400/100"
             /> */}
             <button
-              onClick={() => setIsNotificationOpen(!isNotificationOpen)}
+              onClick={() => setNotificationModal(true)}
               className="relative"
             >
-              <AiOutlineBell size={24} className="text-slate-400/100" />
-              <div className="bg-red-500 absolute top-0 right-1 w-2 h-2 rounded-full" />
+              <Dialog>
+                <DialogTrigger>
+                  <AiOutlineBell size={24} className="text-slate-400/100 " />
+                  {notification?.length && notification?.length > 0 && (
+                    <div className="bg-red-500 absolute top-0 right-1 w-2 h-2 rounded-full" />
+                  )}
+                </DialogTrigger>
+                <Notification
+                  openModal={notificationModal}
+                  onClose={setNotificationModal}
+                />
+              </Dialog>
             </button>
             <Popover>
               <PopoverTrigger asChild>
@@ -206,7 +230,6 @@ const Navbar = (props: Props) => {
           showMobileMenu={showMobileMenu}
         />
       )}
-      {isNotificationOpen && <Notification close={setIsNotificationOpen} />}
       {(showModal || isNotificationOpen) && <Backdrop close={handleClose} />}
     </header>
   );

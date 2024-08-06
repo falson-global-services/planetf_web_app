@@ -221,11 +221,11 @@ export const Receipt = ({ action, noCashback }: Props) => {
               </span>
             </div>
           )}
-          {!noCashback && (
+          {action?.commission && (
             <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
               <h2 className=" block text-sm  text-[#7F7F7F]">Cashback:</h2>
               <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
-                ₦{action?.cashback ? formatAmount(action?.cashback) : "00.00"}
+                ₦{formatAmount(action?.commission)}
               </span>
             </div>
           )}
