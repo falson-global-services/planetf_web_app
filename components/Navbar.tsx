@@ -111,7 +111,7 @@ const Navbar = (props: Props) => {
               <Dialog>
                 <DialogTrigger>
                   <AiOutlineBell size={24} className="text-slate-400/100 " />
-                  {notification?.length && notification?.length > 0 && (
+                  {Array.isArray(notification) && notification.length > 0 && (
                     <div className="bg-red-500 absolute top-0 right-1 w-2 h-2 rounded-full" />
                   )}
                 </DialogTrigger>
@@ -179,7 +179,7 @@ const Navbar = (props: Props) => {
               <Dialog>
                 <DialogTrigger>
                   <AiOutlineBell size={24} className="text-slate-400/100 " />
-                  {notification?.length && notification?.length > 0 && (
+                  {Array.isArray(notification) && notification.length > 0 && (
                     <div className="bg-red-500 absolute top-0 right-1 w-2 h-2 rounded-full" />
                   )}
                 </DialogTrigger>
