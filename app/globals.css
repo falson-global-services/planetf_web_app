@@ -91,3 +91,21 @@
 .swal-confirm-button{
   background-color: red;
 }
+
+.scrol::-webkit-scrollbar {
+  width: 1px;
+  height: 2px;
+}
+
+.scrol::-webkit-scrollbar-thumb {
+  background: darkgrey;
+}
+
+.scrol::-webkit-scrollbar-thumb:hover {
+  background: #094C36;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
