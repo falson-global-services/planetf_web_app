@@ -641,10 +641,7 @@ const BuyData = (props: Props) => {
                           category.name.includes("wallet")
                         );
                       } else {
-                        return (
-                          category.name.includes("MTN") ||
-                          category.name.includes("wallet")
-                        );
+                        return category.name.includes("wallet");
                       }
                     }
                     if (selectedCategoryData?.network === "AIRTEL") {
@@ -659,6 +656,9 @@ const BuyData = (props: Props) => {
                           category.name.includes("AIRTEL DG") ||
                           category.name.includes("wallet")
                         );
+                      }
+                      else {
+                        return category.name.includes("wallet");
                       }
                     }
 

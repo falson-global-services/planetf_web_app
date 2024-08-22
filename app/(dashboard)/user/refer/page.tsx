@@ -24,6 +24,7 @@ import { Autoplay } from "swiper/modules";
 import { useSliders } from "@/hooks/queries/useSliders";
 import { SliderData } from "@/types/auth";
 import { useReferals } from "@/hooks/queries/useReferals";
+import { useRouter } from "next/navigation";
 
 type Props = {};
 
@@ -31,6 +32,7 @@ const Refer = (props: Props) => {
   const { data: user, isPending } = useUser();
   const { data: slider } = useSliders();
   const { data: referals } = useReferals();
+  const router = useRouter();
   console.log(referals, "refr");
 
   const formatCurrency = (value: any) => {
@@ -48,6 +50,24 @@ const Refer = (props: Props) => {
 
   const bonus = formatCurrency(user?.balances?.bonus);
 
+  const handleWalletTransferClick = (e: React.MouseEvent) => {
+    if (!user?.user?.bvn && !user?.user?.nin) {
+      e.preventDefault();
+      Swal.fire({
+        title: "Account Restricted",
+        html: "Complete your KYC to use transfer <br /> <br /> Complete your KYC to use bonus <br /> </br /> Complete your KYC to use commission",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Complete KYC",
+        allowOutsideClick: false,
+      }).then((result) => {
+        if (result.isConfirmed) {
+          router.push("/kyc");
+        }
+      });
+    }
+  };
+
   if (isPending) {
     return <ScreenLoader />;
   }
@@ -64,7 +84,13 @@ const Refer = (props: Props) => {
               <h4 className="text-base sm:text-2xl font-bold sm:text-right">
                 ₦{formatCurrency(bonus)}
               </h4>
-              <Link href="/user/wallet-transfer">Transfer to Wallet</Link>
+              <Link
+                href="/user/wallet-transfer"
+                onClick={handleWalletTransferClick}
+                className="hover:text-emerald-500"
+              >
+                Transfer to Wallet
+              </Link>
             </div>
           </div>
         </CustomCard>
@@ -106,7 +132,6 @@ const Refer = (props: Props) => {
             <p className="text-sm mr-5">{referals?.length} Friend</p>
           </div>
           <div className="bg-[#F9D206] border rounded-[10px] h-1.5 w-full " />
-          
         </div>
       </CustomCard>
 

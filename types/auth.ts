@@ -36,6 +36,9 @@ export type UserProfile = {
     fund_monnify_contractcode: string;
     fund_paystack_secret: string;
     fund_budpay_secret: string;
+    monnify_funding_charges: string;
+    budpay_funding_charges: string;
+    paylony_funding_charges: string;
     funding_charges: string;
   };
 };

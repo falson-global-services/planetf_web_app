@@ -15,7 +15,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import logo from "@/images/planetf-.png";
 import authImg from "@/images/planet.jpeg";
 import Swal from "sweetalert2";

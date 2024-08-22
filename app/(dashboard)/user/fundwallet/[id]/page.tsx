@@ -18,6 +18,7 @@ import { FaRegUser } from "react-icons/fa6";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import Swal from "sweetalert2";
 import { ScreenLoader } from "@/components/ScreenLoader";
+import { useUser } from "@/hooks/auth/useUser";
 
 type Props = {};
 
@@ -52,6 +53,9 @@ const FundWalletDetails = (props: Props) => {
     fetchirtualData();
   }, []);
 
+  
+  const { data: user } = useUser();
+
   const selectedAccount = accounts?.find((account) => account?.id == params.id);
 
   if (isLoading) {
@@ -75,6 +79,8 @@ const FundWalletDetails = (props: Props) => {
                 selectedAccount?.bank_name == "Sterling bank"
                   ? sterling
                   : selectedAccount?.bank_name == "Wema bank"
+                  ? wema
+                  : selectedAccount?.bank_name == "Wema Bank"
                   ? wema
                   : selectedAccount?.bank_name == "Moniepoint Microfinance Bank"
                   ? moniepoint
@@ -135,10 +141,10 @@ const FundWalletDetails = (props: Props) => {
         </div>
         <p className="text-center text-[#F13535] py-5">
           {selectedAccount?.provider === "monnify"
-            ? "1% VAT charge is applicable"
+            ? `1% VAT charge is applicable`
             : selectedAccount?.provider === "budpay"
-            ? "₦35 charge is applicable"
-            : ""}
+            ? `₦35 charge is applicable`
+            : `₦30 charge is applicable"`}
         </p>
       </div>
       <div className="bg-[#FDFDFD] w-full md:w-1/2 rounded-lg py-5 px-3 flex flex-col gap-5">

@@ -17,7 +17,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import logo from "@/images/planetf-.png";
 import authImg from "@/images/planet.jpeg";
 import Swal from "sweetalert2";
@@ -59,21 +59,11 @@ const ResetPassword = (props: Props) => {
           if (error instanceof Error) {
             console.log(error?.message);
             toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error.message,
-            });
           }
         },
         onSuccess: (response: any) => {
           console.log(response?.data);
           toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success",
-            text: response?.data?.message,
-          });
           router.push("/login");
         },
       });
@@ -143,7 +133,7 @@ const ResetPassword = (props: Props) => {
             </div>
             <div className="flex flex-col">
               <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-                Enter Current Password
+                Enter Password sent to your email
               </label>
               <div className="relative">
                 <input

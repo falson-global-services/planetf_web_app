@@ -49,7 +49,7 @@ export const UserProvider = ({ children }: UserDataProps) => {
 
         if (error instanceof AxiosError) {
           setLoading(false);
-          throw new Error(error?.response?.data?.error?.message);
+          // throw new Error(error?.response?.data?.error?.message);
         } else if (error instanceof Error) {
           setLoading(false);
           throw error;

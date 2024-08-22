@@ -4,7 +4,6 @@ import MovingBanner from "@/components/MovingBanner";
 import { useUser } from "@/hooks/auth/useUser";
 import { CopyIcon } from "@/icons/ReferIcons";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 
 import React from "react";
 import CopyToClipboard from "react-copy-to-clipboard";

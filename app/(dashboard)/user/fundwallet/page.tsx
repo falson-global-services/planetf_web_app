@@ -48,7 +48,6 @@ import premiumbank from "@/images/premiumbank.jpg";
 import creditCard from "@/images/cardbg.png";
 import { RWebShare } from "react-web-share";
 import FundingTransactions from "@/components/Transactions/FundingTransactions";
-import Backdrop from "@/components/Backdrop";
 
 type Props = {};
 
@@ -77,6 +76,7 @@ type Account = {
   account_number: string;
   account_name: string;
   provider: string;
+  monnify_funding_charges: string;
 };
 
 const Fundwallet = (props: Props) => {
@@ -318,7 +318,7 @@ const Fundwallet = (props: Props) => {
   };
 
   console.log(accounts, "sftyfsa");
-  console.log(user, "user");
+  console.log(user?.payment, "user");
 
   if (isLoading) {
     return <ScreenLoader />;
@@ -346,6 +346,8 @@ const Fundwallet = (props: Props) => {
                       ? sterling
                       : account?.bank_name == "Wema bank"
                       ? wema
+                      : account?.bank_name == "Wema Bank"
+                      ? wema
                       : account?.bank_name == "Moniepoint Microfinance Bank"
                       ? moniepoint
                       : account?.bank_name == "SAFEHAVEN BANK"
@@ -364,11 +366,16 @@ const Fundwallet = (props: Props) => {
               <ArrowRight />
             </div>
             <span className="text-[#F13535]  text-center">
+              {/* {account?.provider === "monnify"
+                ? `₦${user?.payment?.monnify_funding_charges} charge is applicable`
+                : account?.provider === "budpay"
+                ? `₦${user?.payment?.budpay_funding_charges} charge is applicable`
+                : `₦${user?.payment?.paylony_funding_charges} charge is applicable`} */}
               {account?.provider === "monnify"
                 ? " 1% VAT charge is applicable"
                 : account?.provider === "budpay"
                 ? " ₦35 charge is applicable"
-                : ""}
+                : "₦30 charge is applicable"}
             </span>
           </div>
         ))}
@@ -385,7 +392,11 @@ const Fundwallet = (props: Props) => {
           onClick={openModal}
           className="flex items-center justify-between py-8 bg-[#FDFDFD] rounded-lg px-3 cursor-pointer "
         >
-          <Image src={creditCard} alt="card" className="w-20 h-20 object-cover"  />
+          <Image
+            src={creditCard}
+            alt="card"
+            className="w-20 h-20 object-cover"
+          />
           <div className="flex flex-col gap-1">
             <p className=" text-sm md:text-base text-[#222222]">Card</p>
             <span className="text-xs md:text-sm text-[#7F7F7F]">

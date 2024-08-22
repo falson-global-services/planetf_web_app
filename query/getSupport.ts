@@ -6,13 +6,13 @@ import axios, { AxiosError } from "axios";
 
 
 export const getSupport = async () => {
-  const { token } = useToken();
+  // const { token } = useToken();
 
   try {
     const response = await axios.get(`${BASE_URL}/support`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      // headers: {
+      //   Authorization: `Bearer ${token}`,
+      // },
     });
     
 

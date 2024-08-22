@@ -26,6 +26,8 @@ import {
 import { MdOutlineMoreHoriz } from "react-icons/md";
 import { ArrowRight } from "@/icons/Arrows";
 import { PlusCircle } from "lucide-react";
+import { DateRange } from "react-day-picker";
+import { getTransaction } from "@/query/getTransactions";
 
 type Prop = {
   user: any;
@@ -98,6 +100,12 @@ const Dashboard = ({ user }: Prop) => {
   const agent_commision = formatCurrency(user?.balances?.agent_commision);
   const points = formatCurrency(user?.balances?.points);
   const general_market = formatCurrency(user?.balances?.general_market);
+  const [transactionData, setTransactionData] = useState([]);
+  const [date, setDate] = useState<DateRange | undefined>({
+    from: new Date(2024, 0, 1),
+    to: new Date(Date.now()),
+  });
+  const [isLoading, setIsLoading] = useState(false);
 
   console.log(user, "user");
 
@@ -118,6 +126,7 @@ const Dashboard = ({ user }: Prop) => {
       },
       allowOutsideClick: true,
     });
+    
 
     // <ul style="list-style-type:none; margin:10; ">
     //       ${user?.news
@@ -144,6 +153,32 @@ const Dashboard = ({ user }: Prop) => {
       });
     }
   }, [banner, user]);
+
+  useEffect(() => {
+    const fetchTransactionData = async () => {
+      setIsLoading(true);
+      try {
+        const dateFrom = date?.from
+          ? new Date(date?.from).toISOString().split("T")[0]
+          : "";
+        const dateTo = date?.to
+          ? new Date(date?.to).toISOString().split("T")[0]
+          : "";
+
+        const data = await getTransaction(`${dateFrom}`, `${dateTo}`);
+
+        setTransactionData(data?.data);
+        setIsLoading(false);
+      } catch (error: any) {
+      
+        setIsLoading(false);
+      }
+    };
+    fetchTransactionData();
+  }, [date?.from, date?.to]);
+
+  
+
 
   return (
     <>
@@ -239,7 +274,7 @@ const Dashboard = ({ user }: Prop) => {
               <h2 className="text-white text-[11px] font-normal ">
                 Available Transaction
               </h2>
-              <h1 className="text-zinc-100 text-[22px] ">0</h1>
+              <h1 className="text-zinc-100 text-[22px] ">{transactionData?.length}</h1>
               {/* <p className="text-white text-[10px]">Updated 10 sec ago</p> */}
             </div>
             <div className="text-black">

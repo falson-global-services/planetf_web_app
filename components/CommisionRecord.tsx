@@ -17,7 +17,7 @@ const CommisionRecord = (props: Props) => {
 
   return (
     <div>
-      <CommissionTables data={commissionData?.data} />
+      <CommissionTables data={commissionData?.data} isPending={isPending} />
     </div>
   );
 };

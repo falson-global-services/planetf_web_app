@@ -33,6 +33,8 @@ const Upgrade = (props: Props) => {
 
   const { data: user, refetch } = useUser();
 
+  
+
   const { mutate: upgrade, isPending } = useUpgradeToReseller();
 
   const handleUpgrade = useCallback(
@@ -111,7 +113,7 @@ const Upgrade = (props: Props) => {
   return (
     <main className=" min-h-screen rounded-md  w-full ">
       <div className="w-full lg:w-11/12 mx-auto flex flex-col gap-8">
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 md:w-1/2">
           <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
             Upgrade to Reseller
           </h2>

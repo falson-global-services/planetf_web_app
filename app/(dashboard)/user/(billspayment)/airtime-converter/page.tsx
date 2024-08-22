@@ -594,7 +594,7 @@ const AirtimeConverter = (props: Props) => {
           overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
           className="w-full h-full flex items-center justify-center"
         >
-          <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[50%]">
+          <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[50%] overflow-y-scroll max-h-[90vh] my-auto scrol">
             <div className="flex justify-between">
               <h1 className="text-2xl font-bold">Airtime-Converter</h1>
               <button

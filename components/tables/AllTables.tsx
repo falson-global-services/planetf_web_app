@@ -21,12 +21,13 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import DynamicDateRangePicker from "../Form/DynamicDateRangePicker";
 
 type Props = {
   setDate: any;
   startDate: any;
   endDate: any;
-  date:any;
+  date: any;
   data: any;
   noCashback?: boolean;
   receipt?: string;
@@ -39,13 +40,11 @@ export const AllTables = ({
   data,
   noCashback,
   receipt,
-  date
+  date,
 }: Props) => {
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [filteredTrans, setFilteredTrans] = useState<Transactions[]>([]);
- 
-
 
   console.log(data, "fdrahghgd");
 
@@ -83,6 +82,11 @@ export const AllTables = ({
     setCurrentPage(page);
   };
 
+  const handleRangeSelect = (start: Date, end: Date) => {
+    console.log("Selected range:", start, end);
+    setDate();
+  };
+
   return (
     <div className="my-16" id={receipt}>
       <div className="flex flex-col gap-4 lg:flex-row items-center py-4 lg:justify-between w-full">
@@ -96,6 +100,13 @@ export const AllTables = ({
           />
         </div>
         <div className="flex items-center gap-3 w-full  justify-end">
+          <Label className=" whitespace-nowrap">Filter by:</Label>
+          <DynamicDateRangePicker
+            placeholder="Date"
+            onRangeSelect={() => handleRangeSelect(date.from, date.to)}
+          />
+        </div>
+        {/* <div className="flex items-center gap-3 w-full  justify-end">
           <Label className=" whitespace-nowrap">Filter by:</Label>
           <div className={cn("grid gap-2 ")}>
             <Popover>
@@ -136,19 +147,8 @@ export const AllTables = ({
             </Popover>
           </div>
 
-          {/* <div className="w-full">
-            <DatePicker
-              selectsRange={true}
-              startDate={startDate}
-              endDate={endDate}
-              onChange={(update: any) => {
-                setDateRange(update);
-              }}
-              isClearable={true}
-              className="flex h-10 w-full rounded-md border px-3 py-2 text-sm"
-            />
-          </div> */}
-        </div>
+         
+        </div> */}
       </div>
       {filteredTrans?.length > 0 ? (
         <div>
