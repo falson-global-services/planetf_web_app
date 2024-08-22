@@ -27,7 +27,6 @@ export default function RootLayout({
           <Sidebar />
           <div className=" pt-10 sm:pt-36 bg-slate-100 w-full md:w-11/12 xl:w-[80%] px-3 md:px-5">
             <div className="pb-24">{children}</div>
-
             <div className="fixed bottom-5 right-7 ">
               <CustomerCare />
             </div>

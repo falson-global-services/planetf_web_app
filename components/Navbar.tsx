@@ -14,9 +14,6 @@ import { useUser } from "@/hooks/auth/useUser";
 import logo from "@/images/planetf-.png";
 import Backdrop from "./Backdrop";
 import Notification from "./notifications/Notification";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Popover,
   PopoverContent,

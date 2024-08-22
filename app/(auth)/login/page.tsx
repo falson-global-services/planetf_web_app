@@ -17,6 +17,8 @@ import axios from "axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import Swal from "sweetalert2";
 import axiosInstance from "@/lib/axios";
+import { useGetSupport } from "@/hooks/queries/useGetSupport";
+import { ScreenLoader } from "@/components/ScreenLoader";
 
 type Props = {};
 
@@ -27,20 +29,10 @@ interface Support {
 const Login = (props: Props) => {
   const router = useRouter();
   const [showText, setShowText] = useState(false);
-  const [support, setSupport] = useState<Support>({ email: "" });
 
-  useEffect(() => {
-    const fetchSuport = async () => {
-      const response = await axios.get(`${BASE_URL}/support`);
+  const { data: support, isPending: supportPending  } = useGetSupport();
 
-      if (response?.data?.success === 1) {
-        setSupport(response?.data?.data);
-      } else {
-        throw new Error(response?.data?.message);
-      }
-    };
-    fetchSuport();
-  }, []);
+  console.log(support);
 
   const togglePassword = () => {
     setShowText((showText) => !showText);
@@ -98,6 +90,14 @@ const Login = (props: Props) => {
     },
     [getValues, loginWithEmail, router]
   );
+
+  useEffect(() => {
+    router.refresh();
+  }, [router]);
+
+  if (supportPending) {
+    return <ScreenLoader />;
+  }
 
   return (
     <div className="bg-[#164e63] lg:bg-transparent min-h-screen flex justify-center items-center ">
@@ -220,10 +220,25 @@ const Login = (props: Props) => {
             </p>
           </div>
         </div>
-        <div className="md:hidden flex items-center gap-3 mx-auto pb-3">
-          <Link href='/' className="bg-[#f6d10a] w-fit px-3 py-2 rounded-lg duration-300 border flex items-center  justify-center text-[#164e63] text-sm font-medium">PlanetF.ng</Link>
-          <Link href={`mailto:${support?.email}`} className="text-[#f6d10a] w-fit px-3 py-2 rounded-lg duration-300 border flex items-center  justify-center bg-[#164e63] text-sm font-medium">Support</Link>
-          <Link href='/user/documentation' className="text-black w-fit px-3 py-2 rounded-lg duration-300 border border-[#f6d10a] flex items-center  justify-center bg-white text-sm font-medium">Documentation</Link>
+        <div className=" flex items-center gap-3 mx-auto lg:mx-20 lg:w-full lg:max-w-md  pb-3">
+          <Link
+            href="/"
+            className="bg-[#f6d10a] w-fit md:w-full px-3 py-2 rounded-lg duration-300 border flex items-center  justify-center text-[#164e63] text-sm font-medium"
+          >
+            PlanetF.ng
+          </Link>
+          <Link
+            href={`mailto:${support?.email}`}
+            className="text-[#f6d10a] w-fit md:w-full px-3 py-2 rounded-lg duration-300 border flex items-center  justify-center bg-[#164e63] text-sm font-medium"
+          >
+            Support
+          </Link>
+          <Link
+            href="/user/documentation"
+            className="text-black w-fit md:w-full px-3 py-2 rounded-lg duration-300 border border-[#f6d10a] flex items-center  justify-center bg-white text-sm font-medium"
+          >
+            Documentation
+          </Link>
         </div>
       </div>
     </div>

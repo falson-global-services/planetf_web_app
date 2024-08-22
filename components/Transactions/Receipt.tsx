@@ -204,7 +204,11 @@ export const Receipt = ({ action, noCashback }: Props) => {
           )}
           {!isProductSwitchOn && (
             <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
-              <h2 className=" block text-sm  text-[#7F7F7F]">Product Amount</h2>
+              <h2 className=" block text-sm  text-[#7F7F7F]">
+                {action?.name === "Commission"
+                  ? "Bonus Amount"
+                  : "Product Amount"}
+              </h2>
               <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
                 {" "}
                 {!isProductSwitchOn
@@ -213,7 +217,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
               </span>
             </div>
           )}
-          {!isSwitchOn && (
+          {!isSwitchOn && action?.name !== "Commission" && (
             <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
               <h2 className=" block text-sm  text-[#7F7F7F]">Amount paid</h2>
               <span className="text-xs max-w-[400px] text-right font-medium text-[#F13535]">
@@ -238,20 +242,22 @@ export const Receipt = ({ action, noCashback }: Props) => {
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-between">
-        <div className="flex flex-col gap-2">
-          <p className="text-xs text-[#7F7F7F]">Hide amount Paid</p>
-          <Switch onClick={toggleSwitch} checked={isSwitchOn} />
+      {action?.name !== "Commission" && (
+        <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-2">
+            <p className="text-xs text-[#7F7F7F]">Hide amount Paid</p>
+            <Switch onClick={toggleSwitch} checked={isSwitchOn} />
+          </div>
+          <div className="flex flex-col gap-2">
+            <p className="text-xs text-[#7F7F7F]">Hide Product amount</p>
+            <Switch
+              className=" "
+              onClick={toggleProductSwitch}
+              checked={isProductSwitchOn}
+            />
+          </div>
         </div>
-        <div className="flex flex-col gap-2">
-          <p className="text-xs text-[#7F7F7F]">Hide Product amount</p>
-          <Switch
-            className=" "
-            onClick={toggleProductSwitch}
-            checked={isProductSwitchOn}
-          />
-        </div>
-      </div>
+      )}
 
       <DialogFooter className="grid sm:grid-cols-3">
         <Button onClick={downloadAsPDF} className="bg-[#163e63]">

@@ -13,6 +13,10 @@ import { format } from "date-fns";
 import Image from "next/image";
 import nodata from "@/images/empty.png";
 import Link from "next/link";
+import { ScreenLoader } from "../ScreenLoader";
+import Swal from "sweetalert2";
+import { useRouter } from "next/navigation";
+import { useUser } from "@/hooks/auth/useUser";
 
 type Props = {
   setDateRange?: (dateRange: [string, string]) => void;
@@ -20,6 +24,7 @@ type Props = {
   endDate?: any;
   data: any;
   noCashback?: boolean;
+  isPending?: boolean;
 };
 
 export const CommissionTables = ({
@@ -28,10 +33,13 @@ export const CommissionTables = ({
   endDate,
   data,
   noCashback,
+  isPending,
 }: Props) => {
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [filteredTrans, setFilteredTrans] = useState<Transactions[]>([]);
+  const { data: user } = useUser();
+  const router = useRouter();
 
   console.log(data, "fdrahghgd");
 
@@ -69,6 +77,28 @@ export const CommissionTables = ({
     setCurrentPage(page);
   };
 
+  const handleWalletTransferClick = (e: React.MouseEvent) => {
+    if (!user?.user?.bvn && !user?.user?.nin) {
+      e.preventDefault();
+      Swal.fire({
+        title: "Account Restricted",
+        html: "Complete your KYC to use transfer <br /> <br /> Complete your KYC to use bonus <br /> </br /> Complete your KYC to use commission",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Complete KYC",
+        allowOutsideClick: false,
+      }).then((result) => {
+        if (result.isConfirmed) {
+          router.push("/kyc");
+        }
+      });
+    }
+  };
+
+  if (isPending) {
+    return <ScreenLoader />;
+  }
+
   return (
     <div className="my-16">
       <div className="flex flex-col gap-4 lg:flex-row items-center py-4 lg:justify-between w-full">
@@ -82,7 +112,13 @@ export const CommissionTables = ({
           />
         </div>
         {filteredTrans?.length > 0 && (
-          <Link href="/user/wallet-transfer">Transfer To Wallet</Link>
+          <Link
+            href="/user/wallet-transfer"
+            onClick={handleWalletTransferClick}
+            className="hover:text-emerald-500 whitespace-nowrap"
+          >
+            Transfer To Wallet
+          </Link>
         )}
         {/* <div className="flex items-center gap-3 w-full">
           <Label className=" whitespace-nowrap">Filter by:</Label>

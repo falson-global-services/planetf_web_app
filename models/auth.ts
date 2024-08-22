@@ -297,13 +297,17 @@ export const convertAirtimeSchema = yup.object().shape({
     }),
   accountNumber: yup
     .string()
-    .required("account number is required")
-    .test("is-valid-phone", "Not a valid phone number", (phone: string) => {
-      if (!isNaN(Number(phone)) && phone.length >= 10 && phone.length <= 11) {
-        return true;
+    .notRequired() 
+    .test(
+      "is-valid-account-number",
+      "Account number must be a valid number",
+      (value: string | undefined | null) => {
+        if (value === null || value === undefined || value === "") return true; 
+        return (
+          !isNaN(Number(value)) && value.length >= 10 && value.length <= 11
+        );
       }
-      return false;
-    }),
+    ),
 });
 
 export const buyDataSchema = yup.object().shape({

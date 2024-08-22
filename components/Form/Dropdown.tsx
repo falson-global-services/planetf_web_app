@@ -111,7 +111,7 @@ export const DropDown = ({
                 {option.label && (
                   <div
                     className={clsx({
-                      "w-full h-12 hover:bg-blue-100 flex items-center text-gray-500 px-4":
+                      "w-full h-12 hover:bg-blue-100 flex items-center text-gray-500 text-sm md:text-base px-3 md:px-4 whitespace-nowrap":
                         true,
                       "rounded-b-lg": index === options.length - 1,
                       "rounded-t-lg": index === 0,
