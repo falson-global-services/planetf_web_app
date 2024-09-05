@@ -199,6 +199,12 @@ export const upgradeToResellerSchema = yup.object().shape({
     }),
 });
 
+export const bizVeificationSchema = yup.object().shape({
+  biz: yup.string().required("Kindly Enter Your Business Name"),
+  ref: yup.string(),
+ 
+});
+
 export const buyAirtimeSchema = yup.object().shape({
   provider: yup.string(),
   discount: yup.string(),
@@ -259,6 +265,29 @@ export const buyAirtimeSchema = yup.object().shape({
     }),
 });
 
+export const buyAirtimePinSchema = yup.object().shape({
+  network: yup.string(),
+  amount: yup
+    .number()
+    .typeError("Amount must be a number")
+    .positive("Amount must be a positive number")
+    .test(
+      "max-balance",
+      "Amount exceeds wallet balance",
+      function (value: any) {
+        const { wallet } = this.options.context as { wallet: number };
+        return value <= wallet;
+      }
+    )
+    .required("Kindly input the amount"),
+  quantity: yup
+    .number()
+    .typeError("Quantity must be a number")
+    .positive("Quantity must be a positive number"),
+
+  ref: yup.string(),
+});
+
 export const convertAirtimeSchema = yup.object().shape({
   network: yup.string(),
   discount: yup.number(),
@@ -297,12 +326,12 @@ export const convertAirtimeSchema = yup.object().shape({
     }),
   accountNumber: yup
     .string()
-    .notRequired() 
+    .notRequired()
     .test(
       "is-valid-account-number",
       "Account number must be a valid number",
       (value: string | undefined | null) => {
-        if (value === null || value === undefined || value === "") return true; 
+        if (value === null || value === undefined || value === "") return true;
         return (
           !isNaN(Number(value)) && value.length >= 10 && value.length <= 11
         );
@@ -493,6 +522,10 @@ export type UpgradeToResellerFormValues = yup.InferType<
   typeof upgradeToResellerSchema
 >;
 
+export type BizFormValues = yup.InferType<
+  typeof bizVeificationSchema
+>;
+
 export type ChangePasswordFormValues = yup.InferType<
   typeof changePasswordSchema
 >;
@@ -512,6 +545,7 @@ export type VerifyIdentityFormValues = yup.InferType<
 >;
 
 export type BuyAirtimeFormValues = yup.InferType<typeof buyAirtimeSchema>;
+export type BuyAirtimePinFormValues = yup.InferType<typeof buyAirtimePinSchema>;
 
 export type ConvertAirtimeFormValues = yup.InferType<
   typeof convertAirtimeSchema
@@ -549,6 +583,7 @@ export type AuthFormTypes =
   | CGFormTransferValues
   | ForgotPasswordFormOneValues
   | BuyAirtimeFormValues
+  | BuyAirtimePinFormValues
   | BuyDataFormValues
   | BuyBettingFormValues
   | BuyTvFormValues
@@ -557,6 +592,7 @@ export type AuthFormTypes =
   | ConvertAirtimeFormValues
   | ReportFormValues
   | BvnFormValues
+  | BizFormValues
   | NinFormValues
   | ValidateTvFormValues;
 
@@ -586,5 +622,6 @@ export type AuthFormFields =
   | keyof ValidateTvFormValues
   | keyof ReportFormValues
   | keyof BvnFormValues
+  | keyof BizFormValues
   | keyof NinFormValues
   | keyof ValidateTvFormValues;

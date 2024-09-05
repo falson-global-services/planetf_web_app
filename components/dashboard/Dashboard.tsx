@@ -40,7 +40,12 @@ export const billPayment = [
     url: "/user/buy-airtime",
     subIcon: <AirtimeIcon className=" " />,
   },
-  // { id: 2, title: "Buy Airtime Pin", url: "/user/buy-airtimepin" },
+  {
+    id: 2,
+    title: "Buy Airtime Pin",
+    subIcon: <AirtimeIcon className=" " />,
+    url: "/user/buy-airtimepin",
+  },
   {
     id: 3,
     title: "Buy Data",
@@ -77,6 +82,12 @@ export const billPayment = [
     id: 10,
     title: "Transfer To Wallet",
     url: "/user/wallet-transfer",
+    subIcon: <WalletTransferIcon />,
+  },
+  {
+    id: 11,
+    title: "Biz Verification",
+    url: "/user/biz-verification",
     subIcon: <WalletTransferIcon />,
   },
 ];
@@ -126,7 +137,6 @@ const Dashboard = ({ user }: Prop) => {
       },
       allowOutsideClick: true,
     });
-    
 
     // <ul style="list-style-type:none; margin:10; ">
     //       ${user?.news
@@ -170,15 +180,11 @@ const Dashboard = ({ user }: Prop) => {
         setTransactionData(data?.data);
         setIsLoading(false);
       } catch (error: any) {
-      
         setIsLoading(false);
       }
     };
     fetchTransactionData();
   }, [date?.from, date?.to]);
-
-  
-
 
   return (
     <>
@@ -274,7 +280,9 @@ const Dashboard = ({ user }: Prop) => {
               <h2 className="text-white text-[11px] font-normal ">
                 Available Transaction
               </h2>
-              <h1 className="text-zinc-100 text-[22px] ">{transactionData?.length}</h1>
+              <h1 className="text-zinc-100 text-[22px] ">
+                {transactionData?.length}
+              </h1>
               {/* <p className="text-white text-[10px]">Updated 10 sec ago</p> */}
             </div>
             <div className="text-black">
@@ -297,7 +305,7 @@ const Dashboard = ({ user }: Prop) => {
             </Link>
           </CustomCard>
         ))}
-        <CustomCard className="bg-white" >
+        <CustomCard className="bg-white">
           <Link
             href="/user/products"
             className="flex items-center flex-col gap-5"
