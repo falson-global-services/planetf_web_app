@@ -4,7 +4,12 @@ import CustomButton from "@/components/Form/CustomButton";
 import { DropDown } from "@/components/Form/Dropdown";
 import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
 import { Spinner } from "@/components/Spinner";
-import { BuyAirtimeFormValues, buyAirtimeSchema } from "@/models/auth";
+import {
+  BuyAirtimeFormValues,
+  BuyAirtimePinFormValues,
+  buyAirtimePinSchema,
+  buyAirtimeSchema,
+} from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import React, {
   KeyboardEventHandler,
@@ -15,7 +20,10 @@ import React, {
 import { useForm } from "react-hook-form";
 import clsx from "clsx";
 import { toast } from "react-toastify";
-import { useBuyAirtime } from "@/hooks/billsPayments/useBuyAirtime";
+import {
+  useBuyAirtime,
+  useBuyAirtimePin,
+} from "@/hooks/billsPayments/useBuyAirtime";
 import { getAirtime } from "@/query/getAirtime";
 import mtnImage from "@/images/mtn.png";
 import gloImage from "@/images/glo.png";
@@ -87,24 +95,22 @@ const createOption = (label: string) => ({
 const BuyAirtimePin = () => {
   const { data: user, refetch } = useUser();
 
-  const form = useForm<BuyAirtimeFormValues>({
+  const form = useForm<BuyAirtimePinFormValues>({
     defaultValues: {
-      provider: "",
-      payment: "",
-      promo: "0",
+      network: "",
       ref: "",
-      number: "",
       amount: undefined,
-      discount: "",
     },
     mode: "all",
-    resolver: yupResolver(buyAirtimeSchema),
+    resolver: yupResolver(buyAirtimePinSchema),
     context: { wallet: user?.balances?.wallet },
   });
 
   const [data, setData] = useState<BuyDataProps[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [formData, setFormData] = useState<BuyAirtimeFormValues | null>(null);
+  const [formData, setFormData] = useState<BuyAirtimePinFormValues | null>(
+    null
+  );
   const [activeNetwork, setActiveNetwork] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<BuyDataProps | null>(
     null
@@ -126,45 +132,6 @@ const BuyAirtimePin = () => {
 
   const router = useRouter();
 
-  const handleKeyDown: KeyboardEventHandler = (event) => {
-    if (!inputValue) return;
-    const target = event.target as HTMLInputElement;
-    switch (event.key) {
-      case "Enter":
-      case "Tab":
-        if (!/^\d+$/.test(inputValue)) {
-          setNumberValidation(true);
-          return;
-        }
-        // Check if phone number has reached desired length (11 digits)
-        if (inputValue.length === 11) {
-          // Blur the input field to make it lose focus
-          target.blur();
-          setNumberErr(false);
-          setNumberValidation(false);
-          setNumberIsComplete(false);
-          setValues((prev) => [...prev, createOption(inputValue)]);
-          setInputValue("");
-        } else {
-          // Set error state if the number is less than 11 digits
-          setNumberErr(true);
-          setNumberValidation(true);
-          setNumberIsComplete(true);
-        }
-        event.preventDefault();
-    }
-  };
-
-  const onInputChange = (newValue: string) => {
-    const newValueString = newValue.toString();
-    if (newValueString !== "" && !isNaN(parseFloat(newValueString))) {
-      setInputValue(newValueString);
-      setIsNumberValid(false);
-    } else {
-      setIsNumberValid(true);
-    }
-  };
-
   const openModal = () => {
     setIsOpen(true);
   };
@@ -173,7 +140,7 @@ const BuyAirtimePin = () => {
     setIsOpen(false);
   };
 
-  const { mutate: buyAirtime, isPending } = useBuyAirtime();
+  const { mutate: buyAirtimePin, isPending } = useBuyAirtimePin();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -203,35 +170,16 @@ const BuyAirtimePin = () => {
     watch,
   } = form;
 
-  const handleBuyAirtime = useCallback(
-    (values: BuyAirtimeFormValues) => {
-      let phoneNumbers;
-      let amountToSend: number;
-
-      const selectedPhoneNumbers = value.map((option) => option.value);
-
-      const totalAmount = isSwitchOn
-        ? values?.amount * selectedPhoneNumbers?.length
-        : values?.amount;
-
-      if (isSwitchOn) {
-        phoneNumbers = selectedPhoneNumbers.join(",");
-        amountToSend = totalAmount;
-      } else {
-        phoneNumbers = values.number;
-        amountToSend = values.amount;
-      }
-
-      const provider = values?.provider ? values?.provider.toUpperCase() : "";
+  const handleBuyAirtimePin = useCallback(
+    (values: BuyAirtimePinFormValues) => {
+      const network = values?.network ? values?.network.toUpperCase() : "";
 
       const payload = {
         ...values,
-        amount: amountToSend,
-        number: phoneNumbers,
-        provider,
+        network,
       };
 
-      buyAirtime(payload, {
+      buyAirtimePin(payload, {
         onError: (error: unknown) => {
           if (error instanceof Error) {
             console.log(error?.message);
@@ -258,7 +206,7 @@ const BuyAirtimePin = () => {
         },
       });
     },
-    [buyAirtime, isSwitchOn, router, value]
+    [buyAirtimePin, router]
   );
 
   const handleSelectedData = async (selectedValue: string) => {
@@ -271,9 +219,8 @@ const BuyAirtimePin = () => {
     if (category) {
       setSelectedCategory(category);
 
-      setValue("provider", category?.network);
+      setValue("network", category?.network);
       setValue("amount", undefined as unknown as number);
-
     }
   };
 
@@ -326,26 +273,8 @@ const BuyAirtimePin = () => {
     }
   }, [formData, value]);
 
-  const toggleSwitch = () => {
-    setIsSwitchOn((prev) => !prev);
-  };
-
   const proceedWithPurchase = () => {
     setFormData(getValues());
-    const phoneNumbers = value.map((option) => option.value);
-    console.log("Phone numbers:", phoneNumbers);
-
-    if (isSwitchOn) {
-      if (!phoneNumbers || phoneNumbers.length === 0) {
-        setNumberErr(true);
-        return;
-      }
-    } else {
-      if (!formData?.number) {
-        setNumberErr(true);
-        return;
-      }
-    }
 
     openModal();
     setNumberErr(false);
@@ -381,7 +310,7 @@ const BuyAirtimePin = () => {
 
         <form
           className="mt-8 flex flex-col gap-4 md:w-1/2 "
-          onSubmit={handleSubmit(handleBuyAirtime)}
+          onSubmit={handleSubmit(handleBuyAirtimePin)}
         >
           <div className="w-full ">
             <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
@@ -427,130 +356,17 @@ const BuyAirtimePin = () => {
               fieldName={"amount"}
               value={amountInputed && `₦${amountInputed}`}
               error={errors.amount}
+              className="bg-gray-100 rounded-sm border border-zinc-600 mb-4"
+            />
+            <TextInput
+              label="Quantity"
+              placeholder="Enter your Quantity"
+              register={register}
+              fieldName={"quantity"}
+              error={errors.quantity}
               className="bg-gray-100 rounded-sm border border-zinc-600 "
             />
           </div>
-          <div className="w-full">
-            <ReadOnlyTextInput
-              label="Cashback"
-              placeholder=""
-              value={
-                cashbackAmount !== undefined
-                  ? `₦${formatAmount(cashbackAmount)}`
-                  : ""
-              }
-              className="bg-gray-100 rounded-sm border border-zinc-600"
-            />
-          </div>
-
-          {isSwitchOn ? (
-            <div className="w-full relative ">
-              <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-                Phone Numbers (kindly press enter after inputing numbers)
-              </label>
-              <CreatableSelect
-                components={components}
-                inputValue={inputValue}
-                isClearable
-                isMulti
-                menuIsOpen={false}
-                onChange={(newValue) => setValues(newValue)}
-                onInputChange={(newValue) => onInputChange(newValue)}
-                onKeyDown={handleKeyDown}
-                placeholder="Enter phone number"
-                value={value}
-                styles={inputStyles}
-
-                // className="bg-gray-100 w-full h-14 rounded-sm border border-zinc-600 flex items-center "
-              />
-              {numberErr && (
-                <p className="text-red-500 text-base font-medium mt-3">
-                  Kindly Enter your phone number and press Enter
-                </p>
-              )}
-
-              {!isNumberValid && (
-                <p className="text-red-500 text-base font-medium mt-3">
-                  Phone number must contain only digits
-                </p>
-              )}
-              {numberValidation && (
-                <p className="text-red-500 text-base font-medium mt-3">
-                  Phone number must not be less than 11 digits
-                </p>
-              )}
-            </div>
-          ) : (
-            <div className="w-full">
-              <div className="w-full">
-                <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-                  Phone Numbers
-                </label>
-                <input
-                  type="text"
-                  placeholder="Phone Number"
-                  {...register("number")}
-                  className="w-full bg-gray-100 h-14 rounded-lg py-2 pl-6 pr-16 placeholder:text-gray-400 outline-none text-sm sm:leading-6 border border-zinc-600"
-                  onKeyPress={(event) => {
-                    const isValidInput = /^\d+$/.test(event.key);
-                    if (!isValidInput) {
-                      event.preventDefault();
-                    }
-                  }}
-                  onKeyUp={(event) => {
-                    const target = event.target as HTMLInputElement;
-                    const phoneNumber = target.value;
-
-                    if (phoneNumber.length === 11) {
-                      target.blur();
-                    }
-                  }}
-                />
-                {errors?.number && (
-                  <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                    <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                      !
-                    </div>
-                    <p>{errors?.number?.message}</p>
-                  </div>
-                )}
-              </div>
-              {/* <TextInput
-                label="Phone Number"
-                placeholder="Enter phone number"
-                register={register}
-                fieldName={"number"}
-                error={errors.number}
-                className="bg-gray-100 rounded-sm border border-zinc-600"
-                onKeyPress={(event) => {
-                  const isValidInput = /^\d+$/.test(event.key);
-                  if (!isValidInput) {
-                    event.preventDefault();
-                  }
-                }}
-                onKeyUp={(event) => {
-                  const target = event.target as HTMLInputElement; // Cast event target to HTMLInputElement
-                  const phoneNumber = target.value; // Access the value property
-                  // Check if phone number has reached desired length (11 digits)
-                  if (phoneNumber.length === 11) {
-                    // Blur the input field to make it lose focus
-                    target.blur();
-                  }
-                }}
-              /> */}
-            </div>
-          )}
-
-          <div className="flex items-center gap-3">
-            <p className="text-base font-medium">Add multiple numbers</p>
-            <Switch onClick={toggleSwitch} checked={isSwitchOn} />
-          </div>
-
-          <p className="text-red-500/80 text-base font-medium ">
-            Dear Customer always be certain that you have entered the correct
-            number as PLANETF will not be responsible for any number entered
-            incorrectly. Thank You.{" "}
-          </p>
 
           <CustomButton
             onClick={(e) => {
@@ -585,7 +401,7 @@ const BuyAirtimePin = () => {
         >
           <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[50%]">
             <div className="flex justify-between">
-              <h1 className="text-2xl font-bold">Airtime Top-Up</h1>
+              <h1 className="text-2xl font-bold">Airtime Pin</h1>
               <button
                 type="button"
                 onClick={closeModal}
@@ -598,31 +414,31 @@ const BuyAirtimePin = () => {
             <div className="flex items-center justify-between pb-2 border-b-2">
               <p>Network Provider: </p>
               {/* <span className="text-[#164e63] uppercase">{`${formData?.provider} `}</span> */}
-              {formData?.provider == "mtn" ? (
+              {formData?.network == "mtn" ? (
                 <Image
                   src={mtnImage}
-                  alt={formData?.provider}
+                  alt={formData?.network}
                   width={42}
                   height={42}
                 />
-              ) : formData?.provider == "glo" ? (
+              ) : formData?.network == "glo" ? (
                 <Image
                   src={gloImage}
-                  alt={formData?.provider}
+                  alt={formData?.network}
                   width={42}
                   height={42}
                 />
-              ) : formData?.provider == "airtel" ? (
+              ) : formData?.network == "airtel" ? (
                 <Image
                   src={airtelImage}
-                  alt={formData?.provider}
+                  alt={formData?.network}
                   width={42}
                   height={42}
                 />
               ) : (
                 <Image
                   src={mobileImage}
-                  alt={`${formData?.provider}`}
+                  alt={`${formData?.network}`}
                   width={42}
                   height={42}
                 />
@@ -643,12 +459,12 @@ const BuyAirtimePin = () => {
             </div>
 
             <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Cashback: </p>
+              <p>Quantity: </p>
               <span className="text-[#164e63]">
-                ₦{formatAmount(cashbackAmount.toFixed(2))}
+              <span className="text-[#164e63]">{formData?.quantity}</span>
               </span>
             </div>
-            <div className="flex items-center justify-between pb-2 border-b-2">
+            {/* <div className="flex items-center justify-between pb-2 border-b-2">
               <p>Recipient Numbers: </p>
               {isSwitchOn ? (
                 <span className="text-[#164e63]">
@@ -657,13 +473,13 @@ const BuyAirtimePin = () => {
               ) : (
                 <span className="text-[#164e63]">{formData?.number}</span>
               )}
-            </div>
+            </div> */}
 
             <div className="w-1/2 mx-auto">
               <CustomButton
                 onClick={() => {
                   if (formData) {
-                    handleBuyAirtime(formData);
+                    handleBuyAirtimePin(formData);
                   }
                 }}
                 className={clsx({
