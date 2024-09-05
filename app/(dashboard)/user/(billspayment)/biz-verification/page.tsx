@@ -146,6 +146,7 @@ const BizVerification = (props: Props) => {
           {/* <p className="text-red-500 font-semibold text sm">
             Note! A PAYMENT of ₦{formatAmount(user?.others?.reseller_fee ?? 0)}{" "}
             will be debited from your wallet
+    
           </p> */}
         </form>
       </div>
