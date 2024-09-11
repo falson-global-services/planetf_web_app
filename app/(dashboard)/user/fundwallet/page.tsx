@@ -468,32 +468,36 @@ const Fundwallet = (props: Props) => {
               </button>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 items-center gap-y-10">
-              <div className="flex flex-col gap-2">
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="payment"
-                    value="Flutterwave"
-                    checked={selectedPayment === "budpay"}
-                    onChange={() => handleSelectPayment("budpay")}
-                  />
-                  <Image src={budpay} alt="" className="w-[122px]" />
-                </label>
-                <span className="ml-10">Budpay</span>
-              </div>
-              <div className="flex flex-col gap-2">
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="payment"
-                    value="Flutterwave"
-                    checked={selectedPayment === "Flutterwave"}
-                    onChange={() => handleSelectPayment("Flutterwave")}
-                  />
-                  <Image src={Flutter} alt="" className="w-[122px]" />
-                </label>
-                <span className="ml-10">Flutterwave</span>
-              </div>
+              {user?.payment?.fund_budpay !== "0" && (
+                <div className="flex flex-col gap-2">
+                  <label className="flex items-center gap-3 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="payment"
+                      value="budpay"
+                      checked={selectedPayment === "budpay"}
+                      onChange={() => handleSelectPayment("budpay")}
+                    />
+                    <Image src={budpay} alt="" className="w-[122px]" />
+                  </label>
+                  <span className="ml-10">Budpay</span>
+                </div>
+              )}
+              {user?.payment?.fund_monnify !== "0" && (
+                <div className="flex flex-col gap-2">
+                  <label className="flex items-center gap-3 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="payment"
+                      value="Monify"
+                      checked={selectedPayment === "Monify"}
+                      onChange={() => handleSelectPayment("Monify")}
+                    />
+                    <Image src={Monify} alt="" className="w-[122px]" />
+                  </label>
+                  <span className="ml-10">Monify</span>
+                </div>
+              )}
 
               <div className="flex flex-col gap-2 cursor-pointer">
                 <label className="flex items-center gap-3 cursor-pointer">
@@ -501,27 +505,29 @@ const Fundwallet = (props: Props) => {
                     type="radio"
                     name="payment"
                     value="Monify"
-                    checked={selectedPayment === "Monify"}
-                    onChange={() => handleSelectPayment("Monify")}
+                    checked={selectedPayment === "flutterwave"}
+                    onChange={() => handleSelectPayment("flutterwave")}
                   />
-                  <Image src={Monify} alt="" className="w-[122px]" />
+                  <Image src={Flutter} alt="" className="w-[122px]" />
                 </label>
-                <span className="ml-10">Monify</span>
+                <span className="ml-10">flutterwave</span>
               </div>
 
-              <div className="flex flex-col gap-2 cursor-pointer">
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="payment"
-                    value="Paystack"
-                    checked={selectedPayment === "Paystack"}
-                    onChange={() => handleSelectPayment("Paystack")}
-                  />
-                  <Image src={Paystack} alt="" className="w-[122px]" />
-                </label>
-                <span className="ml-10">Paystack</span>
-              </div>
+              {user?.payment?.fund_paystack != "0" && (
+                <div className="flex flex-col gap-2">
+                  <label className="flex items-center gap-3 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="payment"
+                      value="Paystack"
+                      checked={selectedPayment === "Paystack"}
+                      onChange={() => handleSelectPayment("Paystack")}
+                    />
+                    <Image src={Paystack} alt="" className="w-[122px]" />
+                  </label>
+                  <span className="ml-10">Paystack</span>
+                </div>
+              )}
             </div>
             {selectedPayment && (
               <>

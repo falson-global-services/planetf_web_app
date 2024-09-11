@@ -40,6 +40,10 @@ export type UserProfile = {
     budpay_funding_charges: string;
     paylony_funding_charges: string;
     funding_charges: string;
+    fund_budpay: string;
+    fund_paystack: string;
+    fund_monnify: string;
+    fund_flutterwave: string;
   };
 };
 

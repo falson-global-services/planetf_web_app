@@ -2,7 +2,13 @@ import * as yup from "yup";
 
 export const signUpSchema = yup.object().shape({
   user_name: yup.string().required("Username is required"),
-  full_name: yup.string().required("Full Name is required"),
+  full_name: yup
+    .string()
+    .required("Full Name is required")
+    .matches(
+      /^[a-zA-Z]+ [a-zA-Z]+$/,
+      "Full name must include first and last name separated by a space"
+    ),
   phoneno: yup
     .string()
     .matches(
@@ -10,7 +16,6 @@ export const signUpSchema = yup.object().shape({
       "Phone number must start with 0 and be 11 digits long"
     )
     .required("Phone number is required"),
-
   email: yup.string().email("Invalid email").required("Email is required"),
   password: yup
     .string()
@@ -202,7 +207,6 @@ export const upgradeToResellerSchema = yup.object().shape({
 export const bizVeificationSchema = yup.object().shape({
   biz: yup.string().required("Kindly Enter Your Business Name"),
   ref: yup.string(),
- 
 });
 
 export const buyAirtimeSchema = yup.object().shape({
@@ -522,9 +526,7 @@ export type UpgradeToResellerFormValues = yup.InferType<
   typeof upgradeToResellerSchema
 >;
 
-export type BizFormValues = yup.InferType<
-  typeof bizVeificationSchema
->;
+export type BizFormValues = yup.InferType<typeof bizVeificationSchema>;
 
 export type ChangePasswordFormValues = yup.InferType<
   typeof changePasswordSchema
