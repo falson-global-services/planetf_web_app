@@ -197,7 +197,7 @@ const Dashboard = ({ user }: Prop) => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  gap-x-3 gap-y-4 my-5">
         <Link
           href="/user/fundwallet"
-          className="  bg-gradient-to-br from-cyan-900 to-sky-500 rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer hover:scale-105 transition duration-200"
+          className="  bg-gradient-to-br from-[#2d5f72] to-[#279baa] rounded-[10px] border border-white py-3.5 px-7 relative cursor-pointer hover:scale-105 transition duration-200"
         >
           <h1 className="text-zinc-100 text-base ">Main Balance</h1>
           <div className="mt-7 flex items-center justify-between text-white">
@@ -208,14 +208,15 @@ const Dashboard = ({ user }: Prop) => {
               <h1 className="text-zinc-100 text-[22px] "> ₦{wallet}</h1>
               {/* <p className="text-white text-[10px]">Updated 10 sec ago</p> */}
             </div>
-            <div className="text-white">
+            {/* <div className="text-white">
               <ArrowRight />
+            </div> */}
+            <div className="bg-[#d3ba1d] h-10 px-2 rounded-lg flex items-center duration-300 justify-center gap-1 text-[#164e63] z-10">
+              {/* <PlusCircle /> */}
+              <span className=" text-sm font-semibold ">Add Money</span>
             </div>
           </div>
-          <div className="flex items-center gap-1 text-white mt-2">
-            <PlusCircle />
-            <span className=" text-[11px] font-normal ">Add Money</span>
-          </div>
+
           <div className="w-[92px] h-[130.38px] absolute right-0 top-7">
             <div className="w-[92px] h-[90px] left-0 top-0 absolute bg-neutral-100/20 rounded-full" />
             <div className="w-[92px] h-[90px] left-0 top-[40.38px] absolute bg-neutral-100/20 rounded-full" />
