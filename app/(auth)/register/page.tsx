@@ -155,6 +155,7 @@ const Register = () => {
     formState: { errors, isValid },
     handleSubmit,
     register,
+    setValue
   } = form;
 
   const {
@@ -204,6 +205,10 @@ const Register = () => {
               type="text"
               placeholder="FullName"
               {...register("full_name")}
+              onBlur={(e) => {
+                const trimmedValue = e.target.value.trim();
+                setValue("full_name", trimmedValue); 
+              }}
               className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
             />
             {errors?.full_name && (
@@ -402,8 +407,7 @@ const Register = () => {
                 type="submit"
                 disabled={isPending || !isValid}
                 className={`transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#164e63] hover:opacity-80  text-white w-full px-4 py-3 ${
-                  isPending ||
-                  (!isValid && "opacity-70 !cursor-not-allowed ")
+                  isPending || (!isValid && "opacity-70 !cursor-not-allowed ")
                 }`}
               >
                 {isPending ? <Spinner /> : "Register"}

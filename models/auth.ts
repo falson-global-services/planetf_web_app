@@ -7,7 +7,7 @@ export const signUpSchema = yup.object().shape({
     .required("Full Name is required")
     .matches(
       /^[a-zA-Z]+ [a-zA-Z]+$/,
-      "Full name must include first and last name separated by a space"
+      "Full name must include First and Last Name separated by a space"
     ),
   phoneno: yup
     .string()
