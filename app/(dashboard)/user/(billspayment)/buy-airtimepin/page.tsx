@@ -87,10 +87,28 @@ interface Option {
   readonly value: string;
 }
 
-const createOption = (label: string) => ({
-  label,
-  value: label,
-});
+const amountData = [
+  {
+    id: 1,
+    label: "100",
+    amount: "100",
+  },
+  {
+    id: 2,
+    label: "200",
+    amount: "200",
+  },
+  {
+    id: 3,
+    label: "500",
+    amount: "500",
+  },
+  {
+    id: 4,
+    label: "1000",
+    amount: "1000",
+  },
+];
 
 const BuyAirtimePin = () => {
   const { data: user, refetch } = useUser();
@@ -224,6 +242,12 @@ const BuyAirtimePin = () => {
     }
   };
 
+  const handleSelectedAmount = async (selectedValue: string) => {
+    const selectedAmount = parseInt(selectedValue, 10);
+
+    setValue("amount", selectedAmount);
+  };
+
   const amountInputed = watch("amount");
 
   useEffect(() => {
@@ -305,7 +329,7 @@ const BuyAirtimePin = () => {
     <div className=" min-h-screen rounded-md  w-full ">
       <div className="w-full lg:w-11/12 mx-auto">
         <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
-          Airtime TopUp
+          Airtime Pin
         </h2>
 
         <form
@@ -346,18 +370,22 @@ const BuyAirtimePin = () => {
             )}
           </div>
           <div className="w-full relative">
-            {/* <span className="absolute top-12 z-50 flex items-center pl-3 ">
-              ₦
-            </span> */}
-            <TextInput
-              label="Amount"
-              placeholder="Enter your Amount"
-              register={register}
-              fieldName={"amount"}
-              value={amountInputed && `₦${amountInputed}`}
-              error={errors.amount}
-              className="bg-gray-100 rounded-sm border border-zinc-600 mb-4"
-            />
+            <div className="w-full mb-3">
+              <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+                Amount
+              </label>
+              <DropDown
+                options={
+                  amountData?.map((category) => ({
+                    key: category?.label,
+                    label: `₦${formatAmount(category?.amount)} `,
+                  })) || []
+                }
+                onSelect={handleSelectedAmount}
+                placeholder={"Select Amount"}
+                buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
+              />
+            </div>
             <TextInput
               label="Quantity"
               placeholder="Enter your Quantity"
@@ -461,7 +489,7 @@ const BuyAirtimePin = () => {
             <div className="flex items-center justify-between pb-2 border-b-2">
               <p>Quantity: </p>
               <span className="text-[#164e63]">
-              <span className="text-[#164e63]">{formData?.quantity}</span>
+                <span className="text-[#164e63]">{formData?.quantity}</span>
               </span>
             </div>
             {/* <div className="flex items-center justify-between pb-2 border-b-2">
@@ -489,7 +517,7 @@ const BuyAirtimePin = () => {
                 })}
                 disabled={isPending || isLoading}
               >
-                {isPending ? <Spinner /> : "Buy Airtime"}
+                {isPending ? <Spinner /> : "Buy Airtime Pin"}
               </CustomButton>
             </div>
           </div>

@@ -211,7 +211,7 @@ const Dashboard = ({ user }: Prop) => {
             {/* <div className="text-white">
               <ArrowRight />
             </div> */}
-            <div className="bg-[#d3ba1d] h-10 px-2 rounded-lg flex items-center duration-300 justify-center gap-1 text-[#164e63] z-10">
+            <div className="bg-white h-10 px-2 rounded-lg flex items-center duration-300 justify-center gap-1 text-[#164e63] z-10">
               {/* <PlusCircle /> */}
               <span className=" text-sm font-semibold ">Add Money</span>
             </div>
