@@ -6,7 +6,6 @@ import { ArrowRight } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { CiBank, CiCreditCard2 } from "react-icons/ci";
-import { toast } from "react-toastify";
 import wema from "@/images/wemab.jpg";
 import sterling from "@/images/sterling.png";
 import moniepoint from "@/images/moniepoint.png";
@@ -19,6 +18,7 @@ import { CopyToClipboard } from "react-copy-to-clipboard";
 import Swal from "sweetalert2";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import { useUser } from "@/hooks/auth/useUser";
+import { toast } from "sonner";
 
 type Props = {};
 
@@ -53,8 +53,13 @@ const FundWalletDetails = (props: Props) => {
     fetchirtualData();
   }, []);
 
-  
   const { data: user } = useUser();
+  const payment = user?.payment;
+  const monifyFundingMessage = user?.payment?.monnify_funding_message;
+  const budPayFundingMessage = user?.payment?.budpay_funding_message;
+  const paylonyFundingMessage = user?.payment?.paylony_funding_message;
+
+  console.log(payment, "funding____");
 
   const selectedAccount = accounts?.find((account) => account?.id == params.id);
 
@@ -71,6 +76,13 @@ const FundWalletDetails = (props: Props) => {
         <ArrowBack />
         <p>Back</p>
       </div>
+      <h2 className="text-sm w-full md:w-1/2 leading-5 text-[#F13535] font-semibold">
+        {selectedAccount?.provider === "monnify"
+          ? monifyFundingMessage
+          : selectedAccount?.provider === "budpay"
+          ? budPayFundingMessage
+          : paylonyFundingMessage}
+      </h2>
       <div className="bg-[#FDFDFD] w-full md:w-1/2 rounded-lg px-3 flex flex-col ">
         <div className="flex items-center gap-12 py-5  px-3 cursor-pointer border-b border-b-[#ABABAB99]">
           <div className="w-9 h-9 rounded-full object-cover ">

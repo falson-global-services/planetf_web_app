@@ -1,9 +1,6 @@
 "use client";
 
-import CustomCard from "@/components/CustomCard";
 import { ScreenLoader } from "@/components/ScreenLoader";
-import Transactions from "@/components/Transactions/Transactions";
-import { getVirtualacount } from "@/query/getVirtualaccounts";
 import React, { useEffect, useState } from "react";
 import { FiRefreshCcw } from "react-icons/fi";
 import { toast } from "react-toastify";
@@ -48,6 +45,7 @@ import premiumbank from "@/images/premiumbank.jpg";
 import creditCard from "@/images/cardbg.png";
 import { RWebShare } from "react-web-share";
 import FundingTransactions from "@/components/Transactions/FundingTransactions";
+import { getVirtualacount } from "@/query/getVirtualaccounts";
 
 type Props = {};
 
@@ -326,10 +324,15 @@ const Fundwallet = (props: Props) => {
 
   return (
     <main>
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-[#222222]">
-          Transfer with any of these Banks
+      <div className="space-y-4">
+        <h2 className="text-xl font-semibold text-[#222222] capitalize">
+          Click on any preferred account below to copy your PlanetF account
+          details.
         </h2>
+        <span className="text-[#F13535] text-base font-medium">
+          Note: Funding attracts different charges depending on the payment
+          gateway.
+        </span>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-9 gap-y-8  my-10 ">
         {accounts?.map((account) => (
@@ -365,18 +368,18 @@ const Fundwallet = (props: Props) => {
               <h1 className="text-sm  font-medium ">{account?.bank_name}</h1>
               <ArrowRight />
             </div>
-            <span className="text-[#F13535]  text-center">
-              {/* {account?.provider === "monnify"
+            {/* <span className="text-[#F13535]  text-center">
+              {account?.provider === "monnify"
                 ? `₦${user?.payment?.monnify_funding_charges} charge is applicable`
                 : account?.provider === "budpay"
                 ? `₦${user?.payment?.budpay_funding_charges} charge is applicable`
-                : `₦${user?.payment?.paylony_funding_charges} charge is applicable`} */}
+                : `₦${user?.payment?.paylony_funding_charges} charge is applicable`}
               {account?.provider === "monnify"
                 ? " 1% VAT charge is applicable"
                 : account?.provider === "budpay"
                 ? " ₦35 charge is applicable"
                 : "₦30 charge is applicable"}
-            </span>
+            </span> */}
           </div>
         ))}
       </div>

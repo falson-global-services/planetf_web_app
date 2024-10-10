@@ -37,8 +37,11 @@ export type UserProfile = {
     fund_paystack_secret: string;
     fund_budpay_secret: string;
     monnify_funding_charges: string;
+    monnify_funding_message: string;
     budpay_funding_charges: string;
+    budpay_funding_message: string;
     paylony_funding_charges: string;
+    paylony_funding_message: string;
     funding_charges: string;
     fund_budpay: string;
     fund_paystack: string;
