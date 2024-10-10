@@ -29,6 +29,9 @@ export type UserProfile = {
     banner: string;
     reseller_terms: string;
     reseller_fee: string;
+    budpay_funding_message: string;
+    paylony_funding_message: string;
+    monnify_funding_message: string;
   };
   payment: {
     fund_rave_key: string;

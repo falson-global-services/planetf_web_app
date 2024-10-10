@@ -54,12 +54,10 @@ const FundWalletDetails = (props: Props) => {
   }, []);
 
   const { data: user } = useUser();
-  const payment = user?.payment;
-  const monifyFundingMessage = user?.payment?.monnify_funding_message;
-  const budPayFundingMessage = user?.payment?.budpay_funding_message;
-  const paylonyFundingMessage = user?.payment?.paylony_funding_message;
-
-  console.log(payment, "funding____");
+  const payment = user?.others;
+  const monifyFundingMessage = payment?.monnify_funding_message;
+  const budPayFundingMessage = payment?.budpay_funding_message;
+  const paylonyFundingMessage = payment?.paylony_funding_message;
 
   const selectedAccount = accounts?.find((account) => account?.id == params.id);
 
