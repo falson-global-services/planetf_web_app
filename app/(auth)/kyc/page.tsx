@@ -10,7 +10,6 @@ import {
 import { yupResolver } from "@hookform/resolvers/yup";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
 import kycImage from "@/images/Group 2.png";
 import rec1 from "@/images/Rectangle 6.png";
 import rec2 from "@/images//Rectangle 7.png";
@@ -23,6 +22,7 @@ import { useUser } from "@/hooks/auth/useUser";
 import { useRouter } from "next/navigation";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import { DropDown } from "@/components/Form/Dropdown";
+import { toast } from "sonner";
 
 const customStyles: Modal.Styles = {
   overlay: {
