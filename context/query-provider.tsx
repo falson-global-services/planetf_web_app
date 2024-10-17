@@ -17,7 +17,7 @@ export default function QueryProviders({ children }: Props) {
   const queryclient = new QueryClient({
     queryCache: new QueryCache({
       onError: (err) => {
-        console.log(err, "err");
+        console.log(err, "er__stackr");
 
         if (
           err.message === "invalid signature" ||

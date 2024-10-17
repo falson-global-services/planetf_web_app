@@ -60,14 +60,9 @@ const Login = (props: Props) => {
         onError: (error: any) => {
           console.log(error.message);
           toast.error(error?.message);
-          // Swal.fire({
-          //   icon: "error",
-          //   title: "Error",
-          //   text: error.message,
-          // });
+         
         },
         onSuccess: (response: any) => {
-          console.log(response, "resrta");
           if (response?.data?.success === 1) {
             toast.success(response?.data?.message);
             router.push("/user");
