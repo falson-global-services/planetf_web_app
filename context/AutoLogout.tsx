@@ -1,12 +1,13 @@
 "use client";
 
-import { ReactNode, useEffect, useRef, useCallback } from "react";
+import { ReactNode, useEffect, useRef, useCallback, useState } from "react";
 import { toast } from "react-toastify";
 import Cookies from "js-cookie";
 import { usePathname, useRouter } from "next/navigation";
 
-
 export const AutoLogout = ({ children }: { children: ReactNode }) => {
+  const [isClient, setIsClient] = useState(false);
+
   const router = useRouter();
   const pathname = usePathname();
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -14,7 +15,9 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
   const logout = useCallback(() => {
     toast.error("Session expired due to inactivity.");
     Cookies.remove("token");
-    router.push("/login");
+    setTimeout(() => {
+      router.push("/login");
+    }, 0); // Delay navigation slightly
   }, [router]);
 
   const shouldAutoLogout = [
@@ -67,6 +70,14 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
       };
     }
   }, [resetTimer, shouldAutoLogout]);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return null;
+  }
 
   return <>{children}</>;
 };

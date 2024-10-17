@@ -21,7 +21,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={roboto.className}>
+      <div className={roboto.className}>
         <Toaster position="top-center" theme="system" richColors />
         <Navbar />
 
@@ -34,7 +34,7 @@ export default function RootLayout({
             </div>
           </div>
         </div>
-      </body>
+      </div>
     </html>
   );
 }
