@@ -5,9 +5,7 @@ import { useUser } from "@/hooks/auth/useUser";
 import Image from "next/image";
 import React from "react";
 import refer from "@/images/newrefer.png";
-import { ReadOnlyTextInput } from "@/components/Form/TextInput";
 import { RWebShare } from "react-web-share";
-import CustomButton from "@/components/Form/CustomButton";
 import { toast } from "react-toastify";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import Link from "next/link";
@@ -224,9 +222,9 @@ const Refer = (props: Props) => {
 
         <RWebShare
           data={{
-            title: `Referal Code`,
-            url: `${user?.user?.user_name}`,
-            text: `Share your referal Code`,
+            title: `Join Now and Earn Rewards!`,
+            url: `${window.location.origin}/register?referral=${user?.user?.user_name}`,
+            text: `Sign up using my referral code "${user?.user?.user_name}" and start earning rewards!`,
           }}
           onClick={() => toast.success("shared successfully!")}
         >
