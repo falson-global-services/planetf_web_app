@@ -11,7 +11,7 @@ import {
 import { yupResolver } from "@hookform/resolvers/yup";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -21,18 +21,7 @@ import authImg from "@/images/planet.jpeg";
 import axios from "axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import Swal from "sweetalert2";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+
 import { useAddReferal } from "@/hooks/auth/useAddReferal";
 
 export interface Support {
@@ -41,6 +30,8 @@ export interface Support {
 
 const Register = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
   const [showText, setShowText] = useState(false);
   const [showConfirmText, setShowConfirmText] = useState(false);
 
@@ -58,6 +49,8 @@ const Register = () => {
     };
     fetchSuport();
   }, []);
+
+
 
   const togglePassword = () => {
     setShowText((showText) => !showText);
@@ -155,7 +148,7 @@ const Register = () => {
     formState: { errors, isValid },
     handleSubmit,
     register,
-    setValue
+    setValue,
   } = form;
 
   const {
@@ -163,6 +156,13 @@ const Register = () => {
     handleSubmit: handleReferalSubmit,
     register: refralRegister,
   } = referalForm;
+
+  useEffect(() => {
+    const referralCode = searchParams.get("referral") || ""; 
+    if (referralCode) {
+      setValue("referral", referralCode); 
+    }
+  }, [searchParams, setValue]);
 
   return (
     <div className="bg-[#164e63] lg:bg-transparent h-screen flex justify-center items-center ">
@@ -207,7 +207,7 @@ const Register = () => {
               {...register("full_name")}
               onBlur={(e) => {
                 const trimmedValue = e.target.value.trim();
-                setValue("full_name", trimmedValue); 
+                setValue("full_name", trimmedValue);
               }}
               className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
             />

@@ -13,7 +13,7 @@ import { RWebShare } from "react-web-share";
 import Swal from "sweetalert2";
 import nodata from "@/images/empty.png";
 import avatar from "@/images/avatar.png";
-import moment from "moment"
+import moment from "moment";
 
 type Props = {};
 
@@ -44,19 +44,23 @@ const ReferHistory = (props: Props) => {
                   </Avatar>
                   <div className="flex flex-col">
                     <p>{refer?.user_name}</p>
-                    <span className="text-sm ">{moment(refer?.reg_date).format('MMMM Do YYYY')}</span>
+                    <span className="text-sm ">
+                      {moment(refer?.reg_date).format("MMMM Do YYYY")}
+                    </span>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
             <div className="flex flex-col gap-5">
-              <Image src={nodata} alt="" className="w-full h-[400px] object-cover object-top"/>
+              <Image
+                src={nodata}
+                alt=""
+                className="w-full h-[400px] object-cover object-top"
+              />
               <div className="flex flex-col gap-3 text-center">
                 <p className="font-bold text-2xl uppercase">Nothing</p>
-                <span className="text-sm">
-                  Referal list is empty
-                </span>
+                <span className="text-sm">Referal list is empty</span>
               </div>
             </div>
           )}
@@ -89,9 +93,9 @@ const ReferHistory = (props: Props) => {
 
         <RWebShare
           data={{
-            title: `Referal Code`,
-            url: `${user?.user?.user_name}`,
-            text: `Share your referal Code`,
+            title: `Join Now and Earn Rewards!`,
+            url: `${window.location.origin}/register?referral=${user?.user?.user_name}`,
+            text: `Sign up using my referral code "${user?.user?.user_name}" and start earning rewards!`,
           }}
           onClick={() => toast.success("shared successfully!")}
         >

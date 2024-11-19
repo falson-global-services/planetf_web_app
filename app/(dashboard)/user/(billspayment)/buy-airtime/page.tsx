@@ -1,7 +1,6 @@
 "use client";
 
 import CustomButton from "@/components/Form/CustomButton";
-import { DropDown } from "@/components/Form/Dropdown";
 import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
 import { Spinner } from "@/components/Spinner";
 import { BuyAirtimeFormValues, buyAirtimeSchema } from "@/models/auth";
@@ -14,7 +13,6 @@ import React, {
 } from "react";
 import { useForm } from "react-hook-form";
 import clsx from "clsx";
-import { toast } from "react-toastify";
 import { useBuyAirtime } from "@/hooks/billsPayments/useBuyAirtime";
 import { getAirtime } from "@/query/getAirtime";
 import mtnImage from "@/images/mtn.png";
@@ -30,8 +28,8 @@ import Swal from "sweetalert2";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { useRouter } from "next/navigation";
-import { DataTable } from "@/components/tables/CustomTable";
 import { AirtimeTransaction } from "@/components/Transactions/AirtimeTransactions";
+import { toast } from "sonner";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -239,7 +237,7 @@ const BuyAirtime = () => {
             Swal.fire({
               icon: "error",
               title: "Error",
-              text: error.message,
+              text: error?.message,
             });
           }
         },
