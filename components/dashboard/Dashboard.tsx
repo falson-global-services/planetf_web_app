@@ -2,17 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import CustomCard from "../CustomCard";
-import { IoWalletOutline } from "react-icons/io5";
 import Link from "next/link";
 import Swal from "sweetalert2";
-import { FaArrowRightArrowLeft } from "react-icons/fa6";
-import {
-  FaGraduationCap,
-  FaPhoneAlt,
-  FaRegLightbulb,
-  FaWallet,
-} from "react-icons/fa";
-import { IoPhonePortraitOutline, IoTvSharp } from "react-icons/io5";
+
 import Marquee from "react-fast-marquee";
 import {
   AirtimeIcon,
@@ -25,7 +17,6 @@ import {
 } from "@/icons/ProductIcons";
 import { MdOutlineMoreHoriz } from "react-icons/md";
 import { ArrowRight } from "@/icons/Arrows";
-import { PlusCircle } from "lucide-react";
 import { DateRange } from "react-day-picker";
 import { getTransaction } from "@/query/getTransactions";
 
@@ -118,8 +109,6 @@ const Dashboard = ({ user }: Prop) => {
   });
   const [isLoading, setIsLoading] = useState(false);
 
-  console.log(user, "user");
-
   const banner = user?.others?.banner;
 
   useEffect(() => {
@@ -133,7 +122,7 @@ const Dashboard = ({ user }: Prop) => {
       showCancelButton: true,
       cancelButtonText: "OK",
       preConfirm: () => {
-        window.location.href = "/user";
+        window.location.href = "https://whatsapp.com/channel/0029VaFQ40b6BIEk0xhylQ0I";
       },
       allowOutsideClick: true,
     });
