@@ -118,7 +118,7 @@ const Dashboard = ({ user }: Prop) => {
         <img src="https://softconnet.com.ng/banners/${banner}" alt="Banner Image" width="500" height="200" style="display:block; margin:auto;">
       `,
       confirmButtonColor: "#164e63",
-      confirmButtonText: "More",
+      confirmButtonText: "Join Our Whatsapp Channel",
       showCancelButton: true,
       cancelButtonText: "OK",
       preConfirm: () => {
