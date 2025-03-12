@@ -6,9 +6,7 @@ import { DropDown } from "@/components/Form/Dropdown";
 import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
 import { Spinner } from "@/components/Spinner";
 import {
-  BuyDataFormValues,
   BuyTvFormValues,
-  buyDataSchema,
   buyTvSchema,
 } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -16,10 +14,6 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import clsx from "clsx";
 import { toast } from "react-toastify";
-import { useBuyAirtime } from "@/hooks/billsPayments/useBuyAirtime";
-import { useBuyData } from "@/hooks/billsPayments/useBuyData";
-import { ScreenLoader } from "@/components/ScreenLoader";
-import { getData } from "@/query/getdata";
 import { useBuyTv } from "@/hooks/billsPayments/useBuyTv";
 import { getTv } from "@/query/getTv";
 import { BASE_URL } from "@/utils/baseUrl";
@@ -27,8 +21,8 @@ import { useToken } from "@/hooks/auth/useToken";
 import gotvImage from "@/images/gotv.png";
 import dstvImage from "@/images/dstv.png";
 import starImage from "@/images/startimes.png";
+import showmaxImage from "@/images/showmax.png";
 import Image from "next/image";
-import { useModal } from "@/context/useModal";
 import Modal from "react-modal";
 import Swal from "sweetalert2";
 import { useUser } from "@/hooks/auth/useUser";
@@ -86,6 +80,11 @@ const categories = [
     id: "3",
     name: "startimes",
     img: starImage,
+  },
+  {
+    id: "4",
+    name: "showmax",
+    img: showmaxImage,
   },
 ];
 
@@ -359,7 +358,7 @@ const BuyTV = (props: Props) => {
                       handleImageClick(category.name);
                       setActiveNetwork(category?.id);
                     }}
-                    className={clsx("focus:outline-none", {
+                    className={clsx("focus:outline-none  w-14 h-14", {
                       "bg-[#164e63]/20 p-2 rounded-full":
                         activeNetwork === category?.id,
                     })}
@@ -367,7 +366,7 @@ const BuyTV = (props: Props) => {
                     <Image
                       src={category.img}
                       alt={`${selectedCategory} Logo`}
-                      className="cursor-pointer"
+                      className="cursor-pointer object-cover "
                       width={42}
                       height={42}
                     />

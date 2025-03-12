@@ -26,10 +26,17 @@ const Settings = (props: Props) => {
   const { data: user, refetch } = useUser();
   console.log(user, "üser___");
   const [isTwoFaEnabled, setIsTwoFaEnabled] = useState(false);
+  const [isTransactionPinEnabled, setIsTransactionPinEnabled] = useState(false);
 
   useEffect(() => {
     if (user && user.user && typeof user.user.twofa === "number") {
       setIsTwoFaEnabled(user.user.twofa === 1);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (user && user.user && typeof user.user.pin_enabled === "number") {
+      setIsTransactionPinEnabled(user.user.pin_enabled === 1);
     }
   }, [user]);
 
@@ -42,6 +49,50 @@ const Settings = (props: Props) => {
         {
           twofa: isTwoFaEnabled ? 0 : 1,
           new_device_otp: 0,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      console.log(response.data, "udhuhdfu_");
+
+      if (response?.data?.success === 1) {
+        toast.success(response?.data?.message);
+        Swal.fire({
+          icon: "success",
+          title: "Success",
+          text: response?.data?.message,
+        });
+        refetch();
+      } else {
+        toast.error(response?.data?.message);
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text: response?.data?.message,
+        });
+      }
+    } catch (error: unknown) {
+      if (error instanceof AxiosError) {
+        toast.error(error?.response?.data?.error?.message);
+      } else if (error instanceof Error) {
+        throw error;
+      } else throw new Error("Error occurred while logging in");
+    }
+  };
+
+  const handleEnablePin = async () => {
+    setIsTransactionPinEnabled((prev) => !prev);
+
+    try {
+      const response: AxiosResponse<ApiResponseType> = await axios.post(
+        "https://softconnet.com.ng/api/v2/toggle-pin'",
+        {
+          pin_enabled: isTransactionPinEnabled ? 0 : 1,
+          // new_device_otp: 0,
         },
         {
           headers: {
@@ -90,7 +141,11 @@ const Settings = (props: Props) => {
               className="text-base sm:text-2xl font-bold sm:text-right"
             >
               <div className="flex items-center space-x-2">
-                <Switch id="airplane-mode" />
+                <Switch
+                  id="tpin-switch"
+                  checked={isTransactionPinEnabled}
+                  onClick={handleEnablePin}
+                />
               </div>
             </h4>
           </div>
