@@ -11,6 +11,7 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { toast } from "react-toastify";
 import { useToken } from "@/hooks/auth/useToken";
 import Swal from "sweetalert2";
+import { BASE_URL } from "@/utils/baseUrl";
 
 type Props = {};
 
@@ -24,7 +25,6 @@ interface ApiResponseType {
 const Settings = (props: Props) => {
   const { token } = useToken();
   const { data: user, refetch } = useUser();
-  console.log(user, "üser___");
   const [isTwoFaEnabled, setIsTwoFaEnabled] = useState(false);
   const [isTransactionPinEnabled, setIsTransactionPinEnabled] = useState(false);
 
@@ -88,12 +88,8 @@ const Settings = (props: Props) => {
     setIsTransactionPinEnabled((prev) => !prev);
 
     try {
-      const response: AxiosResponse<ApiResponseType> = await axios.post(
-        "https://softconnet.com.ng/api/v2/toggle-pin'",
-        {
-          pin_enabled: isTransactionPinEnabled ? 0 : 1,
-          // new_device_otp: 0,
-        },
+      const response: AxiosResponse<ApiResponseType> = await axios.get(
+        `${BASE_URL}/toggle-pin`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

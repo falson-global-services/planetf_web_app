@@ -36,6 +36,7 @@ import { DataTransaction } from "@/components/Transactions/DataTransactions";
 import { useRouter } from "next/navigation";
 import { useGetDataPlans } from "@/hooks/queries/useGetDataPlans";
 import { getDataCategories } from "@/query/getdataCategories";
+import PinModal from "@/components/ui/PinModal";
 
 type Props = {};
 
@@ -656,8 +657,7 @@ const BuyData = (props: Props) => {
                           category.name.includes("AIRTEL DG") ||
                           category.name.includes("wallet")
                         );
-                      }
-                      else {
+                      } else {
                         return category.name.includes("wallet");
                       }
                     }
@@ -831,6 +831,7 @@ const BuyData = (props: Props) => {
               >
                 {isPending ? <Spinner /> : "Buy Data"}
               </CustomButton>
+              <PinModal register={register} errors={errors} />
             </div>
           </div>
         </Modal>

@@ -288,7 +288,8 @@ export const buyAirtimePinSchema = yup.object().shape({
     .number()
     .typeError("Quantity must be a number")
     .positive("Quantity must be a positive number"),
-
+  payment: yup.string(),
+  promo: yup.string(),
   ref: yup.string(),
 });
 
