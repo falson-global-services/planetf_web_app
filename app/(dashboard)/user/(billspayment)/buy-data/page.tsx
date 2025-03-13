@@ -37,6 +37,7 @@ import { useRouter } from "next/navigation";
 import { useGetDataPlans } from "@/hooks/queries/useGetDataPlans";
 import { getDataCategories } from "@/query/getdataCategories";
 import PinModal from "@/components/ui/PinModal";
+import { useEnabledPin } from "@/hooks/useEnabledPin";
 
 type Props = {};
 
@@ -111,11 +112,14 @@ const BuyData = (props: Props) => {
   const [dataCategory, setDataCategeory] = useState("");
   const [dataWallet, setDataWallet] = useState<CGwallets[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  // const [balanceError, setBalanceError] = useState<Boolean>(false);
+  const [isPinModalOpen, setIsPinModalOpen] = useState(false);
+  const [pendingPayload, setPendingPayload] = useState<BuyDataFormValues | null>(null);
 
   const components = {
     DropdownIndicator: null,
   };
+
+  const { isPinEnabled } = useEnabledPin();
 
   const router = useRouter();
 
@@ -172,11 +176,8 @@ const BuyData = (props: Props) => {
 
   const {
     formState: { errors, isValid },
-    handleSubmit,
     setValue,
     getValues,
-    clearErrors,
-    setError,
     register,
   } = form;
 
@@ -192,7 +193,6 @@ const BuyData = (props: Props) => {
     ...(mobileCat || [])?.map((item) => ({ ...item, network: "9MOBILE" })),
   ];
 
-  console.log(allData);
 
   const renderNetworkImage = (network: string) => {
     switch (network) {
@@ -231,7 +231,7 @@ const BuyData = (props: Props) => {
   };
 
   const handleBuyData = useCallback(
-    (values: BuyDataFormValues) => {
+    (values: BuyDataFormValues, pin?: string) => {
       let phoneNumbers;
       if (isSwitchOn) {
         phoneNumbers = value.map((option) => option.value).join(",");
@@ -244,11 +244,18 @@ const BuyData = (props: Props) => {
         : 0;
       const totalAmount = amountPerNumber * phoneNumbers.length;
 
+      if (isPinEnabled) {
+        setIsPinModalOpen(true);
+        return;
+      }
+
       const payload = {
         ...values,
         number: phoneNumbers,
         amount: totalAmount.toString(),
         payment: selectedPaymentMethod || undefined,
+        ...(pin && { pin }),
+        
       };
 
       buyData(payload, {
@@ -287,6 +294,23 @@ const BuyData = (props: Props) => {
       value,
     ]
   );
+
+  const handleOpenPinOrSubmit = (values: BuyDataFormValues) => {
+    if (isPinEnabled) {
+      setPendingPayload(values); // Store the payload
+      setIsPinModalOpen(true); // Open the PIN modal
+    } else {
+      handleBuyData(values); // Directly call if no PIN required
+    }
+  };
+
+  const handlePinSubmit = (pin: string) => {
+    if (pendingPayload) {
+      handleBuyData(pendingPayload, pin);
+      setIsPinModalOpen(false); // Close PIN modal
+      setPendingPayload(null); // Reset payload
+    }
+  };
 
   const handleSelectedData = (selectedValue: string) => {
     const selectedCategory = data?.find(
@@ -819,7 +843,7 @@ const BuyData = (props: Props) => {
               <CustomButton
                 onClick={() => {
                   if (formData) {
-                    handleBuyData(formData);
+                    handleOpenPinOrSubmit(formData);
                   }
                 }}
                 className={clsx({
@@ -831,7 +855,11 @@ const BuyData = (props: Props) => {
               >
                 {isPending ? <Spinner /> : "Buy Data"}
               </CustomButton>
-              <PinModal register={register} errors={errors} />
+              <PinModal
+                isOpen={isPinModalOpen}
+                onClose={() => setIsPinModalOpen(false)}
+                onSubmit={handlePinSubmit}
+              />
             </div>
           </div>
         </Modal>

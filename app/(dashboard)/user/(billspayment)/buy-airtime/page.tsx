@@ -227,6 +227,7 @@ const BuyAirtime = () => {
         amount: amountToSend,
         number: phoneNumbers,
         provider,
+        pin: "0000"
       };
 
       buyAirtime(payload, {
