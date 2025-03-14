@@ -20,6 +20,7 @@ export const buyAirtime = async ({
   promo,
   number,
   amount,
+  pin
 }: BuyAirtimeFormValues) => {
   const { token } = useToken();
   try {
@@ -33,6 +34,7 @@ export const buyAirtime = async ({
         ref: Date.now(),
         number,
         amount,
+        pin
       },
       {
         headers: {

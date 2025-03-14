@@ -2,24 +2,15 @@
 
 import CustomButton from "@/components/Form/CustomButton";
 import { DropDown } from "@/components/Form/Dropdown";
-import {TextInput } from "@/components/Form/TextInput";
+import { TextInput } from "@/components/Form/TextInput";
 import { Spinner } from "@/components/Spinner";
-import {
-  BuyAirtimePinFormValues,
-  buyAirtimePinSchema,
-} from "@/models/auth";
+import { BuyAirtimePinFormValues, buyAirtimePinSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
-import React, {
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import clsx from "clsx";
 import { toast } from "react-toastify";
-import {
-  useBuyAirtimePin,
-} from "@/hooks/billsPayments/useBuyAirtime";
+import { useBuyAirtimePin } from "@/hooks/billsPayments/useBuyAirtime";
 import { getAirtime } from "@/query/getAirtime";
 import mtnImage from "@/images/mtn.png";
 import gloImage from "@/images/glo.png";
@@ -139,14 +130,12 @@ const BuyAirtimePin = () => {
   const [isSwitchOn, setIsSwitchOn] = useState(false);
   const [cashbackAmount, setCashbackAmount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
-    const [selectedCategoryData, setSelectedCategoryData] =
-      useState<BuyDataProps | null>(null);
-    const [dataWallet, setDataWallet] = useState<CGwallets[]>([]);
-      const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<
-        string | null
-      >(null);
-
-
+  const [selectedCategoryData, setSelectedCategoryData] =
+    useState<BuyDataProps | null>(null);
+  const [dataWallet, setDataWallet] = useState<CGwallets[]>([]);
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<
+    string | null
+  >(null);
 
   const router = useRouter();
 
@@ -278,20 +267,6 @@ const BuyAirtimePin = () => {
     setSelectedPaymentMethod(selectedValue);
   };
 
-  const inputStyles: Partial<Styles> = {
-    control: (provided: any, state: any) => ({
-      ...provided,
-      backgroundColor: "#f5f5f5",
-      border: "1px solid #D1D5DB",
-      borderRadius: "0.5rem",
-      minHeight: "3.5rem",
-    }),
-    input: (provided: any, state: any) => ({
-      ...provided,
-      color: "#111827",
-    }),
-  };
-
   useEffect(() => {
     if (formData && formData.amount && value.length > 0) {
       const total = formData?.amount * value.length;
@@ -326,8 +301,6 @@ const BuyAirtimePin = () => {
       });
     }
   };
-
-  console.log(cashbackAmount, "cashhh");
 
   return (
     <div className=" min-h-screen rounded-md  w-full ">
@@ -397,103 +370,6 @@ const BuyAirtimePin = () => {
               fieldName={"quantity"}
               error={errors.quantity}
               className="bg-gray-100 rounded-sm border border-zinc-600 "
-            />
-          </div>
-
-          <div className="w-full mb-3">
-            <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-              Payment Method
-            </label>
-            <DropDown
-              options={
-                dataWallet
-                  ?.filter((category) => {
-                    if (selectedCategoryData?.network === "MTN") {
-                      if (selectedCategoryData?.name?.includes("SME")) {
-                        return (
-                          category.name.includes("MTN SME") ||
-                          category.name.includes("wallet")
-                        );
-                      }
-                      if (selectedCategoryData?.name?.includes("SME2")) {
-                        return (
-                          category.name.includes("MTN SME2") ||
-                          category.name.includes("wallet")
-                        );
-                      }
-                      if (selectedCategoryData?.name?.includes("CG")) {
-                        return (
-                          category.name.includes("MTN CG") ||
-                          category.name.includes("wallet")
-                        );
-                      }
-                      if (selectedCategoryData?.name?.includes("DG")) {
-                        return (
-                          category.name.includes("MTN DG") ||
-                          category.name.includes("wallet")
-                        );
-                      }
-                      if (selectedCategoryData?.name?.includes("AWOOF")) {
-                        return (
-                          category.name.includes("MTN AWOOF") ||
-                          category.name.includes("wallet")
-                        );
-                      } else {
-                        return category.name.includes("wallet");
-                      }
-                    }
-                    if (selectedCategoryData?.network === "AIRTEL") {
-                      if (selectedCategoryData?.name?.includes("CG")) {
-                        return (
-                          category.name.includes("AIRTEL CG") ||
-                          category.name.includes("wallet")
-                        );
-                      }
-                      if (selectedCategoryData?.name?.includes("DG")) {
-                        return (
-                          category.name.includes("AIRTEL DG") ||
-                          category.name.includes("wallet")
-                        );
-                      } else {
-                        return category.name.includes("wallet");
-                      }
-                    }
-
-                    if (selectedCategoryData?.network === "GLO") {
-                      return (
-                        category.name.includes("GLO") ||
-                        category.name.includes("wallet")
-                      );
-                    }
-                    if (selectedCategoryData?.network === "GLO CG") {
-                      return (
-                        category.name.includes("GLO CG") ||
-                        category.name.includes("wallet")
-                      );
-                    }
-
-                    if (selectedCategoryData?.network === "9MOBILE") {
-                      return (
-                        category.name.includes("9MOBILE") ||
-                        category.name.includes("wallet")
-                      );
-                    }
-                    if (selectedCategoryData?.network === "9MOBILE SME") {
-                      return (
-                        category.name.includes("9MOBILE SME") ||
-                        category.name.includes("wallet")
-                      );
-                    }
-                  })
-                  ?.map((category: { name: string; balance: string }) => ({
-                    key: category.name,
-                    label: `${category.name} - ${category?.balance}`,
-                    value: category.name,
-                  })) || []
-              }
-              placeholder={"Select Payment Method "}
-              onSelect={(selectedValue) => selectPaymentMethod(selectedValue)}
-              buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
             />
           </div>
 

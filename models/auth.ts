@@ -225,20 +225,6 @@ export const buyAirtimeSchema = yup.object().shape({
       }
     )
     .required("Kindly input the amount"),
-  // amount: yup
-  //   .string()
-  //   .required("Amount is required")
-  //   .test(
-  //     "is-valid-number",
-  //     "Amount must be a valid number",
-  //     (value: string) => {
-  //       if (!isNaN(Number(value))) {
-  //         return true;
-  //       }
-  //       return false;
-  //     }
-  //   ),
-
   payment: yup.string(),
   promo: yup.string(),
   ref: yup.string(),
