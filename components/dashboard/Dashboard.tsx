@@ -70,17 +70,23 @@ export const billPayment = [
     subIcon: <AirtimeToCashIcon />,
   },
   {
-    id: 10,
+    id: 11,
     title: "Transfer To Wallet",
     url: "/user/wallet-transfer",
     subIcon: <WalletTransferIcon />,
   },
   {
-    id: 11,
+    id: 12,
     title: "Biz Verification",
     url: "/user/biz-verification",
     subIcon: <WalletTransferIcon />,
   },
+  // {
+  //   id: 13,
+  //   title: "Recharge card",
+  //   url: "/user/buy-datapin",
+  //   subIcon: <AirtimeIcon className=" " />,
+  // },
 ];
 
 const Dashboard = ({ user }: Prop) => {
@@ -122,7 +128,8 @@ const Dashboard = ({ user }: Prop) => {
       showCancelButton: true,
       cancelButtonText: "OK",
       preConfirm: () => {
-        window.location.href = "https://whatsapp.com/channel/0029VaFQ40b6BIEk0xhylQ0I";
+        window.location.href =
+          "https://whatsapp.com/channel/0029VaFQ40b6BIEk0xhylQ0I";
       },
       allowOutsideClick: true,
     });

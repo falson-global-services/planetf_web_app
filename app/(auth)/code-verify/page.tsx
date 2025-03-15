@@ -1,6 +1,5 @@
 "use client";
 import { Spinner } from "@/components/Spinner";
-import { useVerifyEmail } from "@/hooks/auth/useVerifyEmail";
 import {
   VerifyEmailFormValues,
   VerifyEmailSchema,

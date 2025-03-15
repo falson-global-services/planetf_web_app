@@ -17,6 +17,7 @@ export type UserProfile = {
     gender: string;
     api_key: string;
     twofa: number
+    pin_enabled: number
   };
   balances: {
     wallet: string;

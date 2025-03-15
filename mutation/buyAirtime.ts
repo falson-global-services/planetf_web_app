@@ -1,6 +1,10 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import { BuyAirtimeFormValues, BuyAirtimePinFormValues, SignUpFormValues } from "@/models/auth";
+import {
+  BuyAirtimeFormValues,
+  BuyAirtimePinFormValues,
+  SignUpFormValues,
+} from "@/models/auth";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
 
@@ -16,10 +20,11 @@ export const buyAirtime = async ({
   promo,
   number,
   amount,
+  pin
 }: BuyAirtimeFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> =  await axios.post(
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
       `${BASE_URL}/airtime`,
       {
         provider,
@@ -29,6 +34,7 @@ export const buyAirtime = async ({
         ref: Date.now(),
         number,
         amount,
+        pin
       },
       {
         headers: {
@@ -59,10 +65,11 @@ export const buyAirtimePin = async ({
   network,
   amount,
   quantity,
+  pin,
 }: BuyAirtimePinFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> =  await axios.post(
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
       `${BASE_URL}/epins`,
       {
         network,
@@ -70,7 +77,8 @@ export const buyAirtimePin = async ({
         payment: "wallet",
         ref: Date.now(),
         amount,
-        quantity
+        quantity,
+        pin,
       },
       {
         headers: {

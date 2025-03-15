@@ -11,6 +11,7 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { toast } from "react-toastify";
 import { useToken } from "@/hooks/auth/useToken";
 import Swal from "sweetalert2";
+import { BASE_URL } from "@/utils/baseUrl";
 
 type Props = {};
 
@@ -24,12 +25,18 @@ interface ApiResponseType {
 const Settings = (props: Props) => {
   const { token } = useToken();
   const { data: user, refetch } = useUser();
-  console.log(user, "üser___");
   const [isTwoFaEnabled, setIsTwoFaEnabled] = useState(false);
+  const [isTransactionPinEnabled, setIsTransactionPinEnabled] = useState(false);
 
   useEffect(() => {
     if (user && user.user && typeof user.user.twofa === "number") {
       setIsTwoFaEnabled(user.user.twofa === 1);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (user && user.user && typeof user.user.pin_enabled === "number") {
+      setIsTransactionPinEnabled(user.user.pin_enabled === 1);
     }
   }, [user]);
 
@@ -77,6 +84,46 @@ const Settings = (props: Props) => {
     }
   };
 
+  const handleEnablePin = async () => {
+    setIsTransactionPinEnabled((prev) => !prev);
+
+    try {
+      const response: AxiosResponse<ApiResponseType> = await axios.get(
+        `${BASE_URL}/toggle-pin`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      console.log(response.data, "udhuhdfu_");
+
+      if (response?.data?.success === 1) {
+        toast.success(response?.data?.message);
+        Swal.fire({
+          icon: "success",
+          title: "Success",
+          text: response?.data?.message,
+        });
+        refetch();
+      } else {
+        toast.error(response?.data?.message);
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text: response?.data?.message,
+        });
+      }
+    } catch (error: unknown) {
+      if (error instanceof AxiosError) {
+        toast.error(error?.response?.data?.error?.message);
+      } else if (error instanceof Error) {
+        throw error;
+      } else throw new Error("Error occurred while logging in");
+    }
+  };
+
   return (
     <main className="flex flex-col gap-8 min-h-screen pb-12 ">
       <div className="grid md:grid-cols-2 gap-5">
@@ -90,7 +137,11 @@ const Settings = (props: Props) => {
               className="text-base sm:text-2xl font-bold sm:text-right"
             >
               <div className="flex items-center space-x-2">
-                <Switch id="airplane-mode" />
+                <Switch
+                  id="tpin-switch"
+                  checked={isTransactionPinEnabled}
+                  onClick={handleEnablePin}
+                />
               </div>
             </h4>
           </div>

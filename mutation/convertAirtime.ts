@@ -1,6 +1,10 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import { BuyAirtimeFormValues, ConvertAirtimeFormValues, SignUpFormValues } from "@/models/auth";
+import {
+  BuyAirtimeFormValues,
+  ConvertAirtimeFormValues,
+  SignUpFormValues,
+} from "@/models/auth";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
 
@@ -15,10 +19,11 @@ export const convertAirtime = async ({
   network,
   number,
   amount,
+  pin,
 }: ConvertAirtimeFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> =  await axios.post(
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
       `${BASE_URL}/airtimeconverter`,
       {
         network,
@@ -26,11 +31,12 @@ export const convertAirtime = async ({
         ref: Date.now(),
         number,
         amount,
+        pin,
       },
       {
         headers: {
           Authorization: `Bearer ${token}`,
-          version: '1.0',
+          version: "1.0",
         },
       }
     );

@@ -30,6 +30,8 @@ import { formatAmount } from "@/utils/formatNumber";
 import { useRouter } from "next/navigation";
 import { AirtimeTransaction } from "@/components/Transactions/AirtimeTransactions";
 import { toast } from "sonner";
+import { useEnabledPin } from "@/hooks/useEnabledPin";
+import { promptForPin } from "@/hooks/promptForPin";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -83,7 +85,8 @@ const createOption = (label: string) => ({
 });
 
 const BuyAirtime = () => {
-  const { data: user, refetch } = useUser();
+  const { data: user } = useUser();
+  const { isPinEnabled } = useEnabledPin();
 
   const form = useForm<BuyAirtimeFormValues>({
     defaultValues: {
@@ -94,6 +97,7 @@ const BuyAirtime = () => {
       number: "",
       amount: undefined,
       discount: "",
+      pin: undefined,
     },
     mode: "all",
     resolver: yupResolver(buyAirtimeSchema),
@@ -195,22 +199,48 @@ const BuyAirtime = () => {
     handleSubmit,
     setValue,
     getValues,
-    clearErrors,
-    setError,
     register,
     watch,
   } = form;
 
+  const handleAirtimeResponse = (payload: any) => {
+    buyAirtime(payload, {
+      onError: (error: unknown) => {
+        if (error instanceof Error) {
+          console.error(error.message);
+          toast.error(error.message);
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message,
+          });
+        }
+      },
+      onSuccess: (response: any) => {
+        console.log(response?.data);
+        toast.success(response?.data?.message);
+        Swal.fire({
+          icon: "success",
+          title: "Success!",
+          text: response?.data?.message,
+          confirmButtonText: "Okay",
+        }).then(() => {
+          closeModal();
+          router.push("/user");
+        });
+      },
+    });
+  };
+
   const handleBuyAirtime = useCallback(
-    (values: BuyAirtimeFormValues) => {
+    async (values: BuyAirtimeFormValues) => {
       let phoneNumbers;
       let amountToSend: number;
 
       const selectedPhoneNumbers = value.map((option) => option.value);
-
       const totalAmount = isSwitchOn
-        ? values?.amount * selectedPhoneNumbers?.length
-        : values?.amount;
+        ? values.amount * selectedPhoneNumbers.length
+        : values.amount;
 
       if (isSwitchOn) {
         phoneNumbers = selectedPhoneNumbers.join(",");
@@ -220,43 +250,29 @@ const BuyAirtime = () => {
         amountToSend = values.amount;
       }
 
-      const provider = values?.provider ? values?.provider.toUpperCase() : "";
+      const provider = values?.provider?.toUpperCase() || "";
 
-      const payload = {
+      // Create the base payload
+      const payload: any = {
         ...values,
         amount: amountToSend,
         number: phoneNumbers,
         provider,
       };
 
-      buyAirtime(payload, {
-        onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error?.message,
-            });
-          }
-        },
-        onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success!",
-            text: response?.data?.message,
-            confirmButtonText: "Okay",
-          }).then(() => {
-            closeModal();
-            router.push("/user");
-          });
-        },
-      });
+      try {
+        if (isPinEnabled) {
+          const pin = await promptForPin();
+          if (!pin) return;
+          payload.pin = pin;
+        }
+
+        handleAirtimeResponse(payload);
+      } catch (error) {
+        console.error("Error handling airtime purchase:", error);
+      }
     },
-    [buyAirtime, isSwitchOn, router, value]
+    [buyAirtime, isSwitchOn, router, value, isPinEnabled]
   );
 
   const handleSelectedData = async (selectedValue: string) => {
@@ -264,14 +280,11 @@ const BuyAirtime = () => {
       (category) => category?.network === selectedValue
     );
 
-    console.log(category, "net");
-
     if (category) {
       setSelectedCategory(category);
 
       setValue("provider", category?.network);
       setValue("amount", undefined as unknown as number);
-
     }
   };
 
@@ -426,7 +439,11 @@ const BuyAirtime = () => {
               fieldName={"amount"}
               value={amountInputed && `₦${amountInputed}`}
               error={errors.amount}
-              className={`bg-gray-100 rounded-sm border  ${errors.amount ? 'border-red-500 text-red-500' : ' border-zinc-600'} `}
+              className={`bg-gray-100 rounded-sm border  ${
+                errors.amount
+                  ? "border-red-500 text-red-500"
+                  : " border-zinc-600"
+              } `}
             />
           </div>
           <div className="w-full">
@@ -514,29 +531,6 @@ const BuyAirtime = () => {
                   </div>
                 )}
               </div>
-              {/* <TextInput
-                label="Phone Number"
-                placeholder="Enter phone number"
-                register={register}
-                fieldName={"number"}
-                error={errors.number}
-                className="bg-gray-100 rounded-sm border border-zinc-600"
-                onKeyPress={(event) => {
-                  const isValidInput = /^\d+$/.test(event.key);
-                  if (!isValidInput) {
-                    event.preventDefault();
-                  }
-                }}
-                onKeyUp={(event) => {
-                  const target = event.target as HTMLInputElement; // Cast event target to HTMLInputElement
-                  const phoneNumber = target.value; // Access the value property
-                  // Check if phone number has reached desired length (11 digits)
-                  if (phoneNumber.length === 11) {
-                    // Blur the input field to make it lose focus
-                    target.blur();
-                  }
-                }}
-              /> */}
             </div>
           )}
 

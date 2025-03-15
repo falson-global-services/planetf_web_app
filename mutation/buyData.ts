@@ -15,10 +15,16 @@ interface ApiResponseType {
   data: any;
 }
 
-export const buyData = async ({ coded, promo, number, payment }: BuyDataFormValues) => {
+export const buyData = async ({
+  coded,
+  promo,
+  number,
+  payment,
+  pin,
+}: BuyDataFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> =  await axios.post(
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
       `${BASE_URL}/data`,
       {
         coded,
@@ -27,6 +33,7 @@ export const buyData = async ({ coded, promo, number, payment }: BuyDataFormValu
         promo,
         ref: Date.now(),
         number,
+        pin,
       },
       {
         headers: {

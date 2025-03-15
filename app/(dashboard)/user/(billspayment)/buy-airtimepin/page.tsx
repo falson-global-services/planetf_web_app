@@ -2,28 +2,15 @@
 
 import CustomButton from "@/components/Form/CustomButton";
 import { DropDown } from "@/components/Form/Dropdown";
-import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
+import { TextInput } from "@/components/Form/TextInput";
 import { Spinner } from "@/components/Spinner";
-import {
-  BuyAirtimeFormValues,
-  BuyAirtimePinFormValues,
-  buyAirtimePinSchema,
-  buyAirtimeSchema,
-} from "@/models/auth";
+import { BuyAirtimePinFormValues, buyAirtimePinSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
-import React, {
-  KeyboardEventHandler,
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import clsx from "clsx";
 import { toast } from "react-toastify";
-import {
-  useBuyAirtime,
-  useBuyAirtimePin,
-} from "@/hooks/billsPayments/useBuyAirtime";
+import { useBuyAirtimePin } from "@/hooks/billsPayments/useBuyAirtime";
 import { getAirtime } from "@/query/getAirtime";
 import mtnImage from "@/images/mtn.png";
 import gloImage from "@/images/glo.png";
@@ -40,6 +27,9 @@ import { formatAmount } from "@/utils/formatNumber";
 import { useRouter } from "next/navigation";
 import { DataTable } from "@/components/tables/CustomTable";
 import { AirtimeTransaction } from "@/components/Transactions/AirtimeTransactions";
+import { CGwallets } from "@/types/cg";
+import { useEnabledPin } from "@/hooks/useEnabledPin";
+import { promptForPin } from "@/hooks/promptForPin";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -111,13 +101,17 @@ const amountData = [
 ];
 
 const BuyAirtimePin = () => {
-  const { data: user, refetch } = useUser();
+  const { data: user } = useUser();
 
   const form = useForm<BuyAirtimePinFormValues>({
     defaultValues: {
       network: "",
+      payment: "",
+      promo: "0",
       ref: "",
       amount: undefined,
+      quantity: undefined,
+      pin: undefined,
     },
     mode: "all",
     resolver: yupResolver(buyAirtimePinSchema),
@@ -133,22 +127,21 @@ const BuyAirtimePin = () => {
   const [selectedCategory, setSelectedCategory] = useState<BuyDataProps | null>(
     null
   );
-  const [inputValue, setInputValue] = React.useState("");
   const [value, setValues] = React.useState<readonly Option[]>([]);
   const [numberErr, setNumberErr] = useState(false);
-  const [numberValidation, setNumberValidation] = useState(false);
-  const [numberIsComplete, setNumberIsComplete] = useState(false);
-  const [isNumberValid, setIsNumberValid] = useState(false);
   const [totalAmount, setTotalAmount] = useState<number>(0);
   const [isSwitchOn, setIsSwitchOn] = useState(false);
   const [cashbackAmount, setCashbackAmount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
-
-  const components = {
-    DropdownIndicator: null,
-  };
+  const [selectedCategoryData, setSelectedCategoryData] =
+    useState<BuyDataProps | null>(null);
+  const [dataWallet, setDataWallet] = useState<CGwallets[]>([]);
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<
+    string | null
+  >(null);
 
   const router = useRouter();
+  const { isPinEnabled } = useEnabledPin();
 
   const openModal = () => {
     setIsOpen(true);
@@ -188,8 +181,37 @@ const BuyAirtimePin = () => {
     watch,
   } = form;
 
+  const handleAirtimeResponse = (payload: any) => {
+    buyAirtimePin(payload, {
+      onError: (error: unknown) => {
+        if (error instanceof Error) {
+          console.log(error?.message);
+          toast.error(error?.message);
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message,
+          });
+        }
+      },
+      onSuccess: (response: any) => {
+        console.log(response?.data);
+        toast.success(response?.data?.message);
+        Swal.fire({
+          icon: "success",
+          title: "Success!",
+          text: response?.data?.message,
+          confirmButtonText: "Okay",
+        }).then(() => {
+          closeModal();
+          router.push("/user");
+        });
+      },
+    });
+  };
+
   const handleBuyAirtimePin = useCallback(
-    (values: BuyAirtimePinFormValues) => {
+    async (values: BuyAirtimePinFormValues) => {
       const network = values?.network ? values?.network.toUpperCase() : "";
 
       const payload = {
@@ -197,34 +219,20 @@ const BuyAirtimePin = () => {
         network,
       };
 
-      buyAirtimePin(payload, {
-        onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error.message,
-            });
-          }
-        },
-        onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success!",
-            text: response?.data?.message,
-            confirmButtonText: "Okay",
-          }).then(() => {
-            closeModal();
-            router.push("/user");
-          });
-        },
-      });
+      try {
+        if (isPinEnabled) {
+          const pin = await promptForPin();
+          if (!pin) return;
+          payload.pin = pin;
+        }
+
+        handleAirtimeResponse(payload);
+      } catch (error) {
+        console.error("Error handling airtime purchase:", error);
+      }
     },
-    [buyAirtimePin, router]
+
+    [buyAirtimePin, router, isPinEnabled]
   );
 
   const handleSelectedData = async (selectedValue: string) => {
@@ -274,18 +282,8 @@ const BuyAirtimePin = () => {
     }
   }, [amountInputed, isSwitchOn, selectedCategory, setValue, value]);
 
-  const inputStyles: Partial<Styles> = {
-    control: (provided: any, state: any) => ({
-      ...provided,
-      backgroundColor: "#f5f5f5",
-      border: "1px solid #D1D5DB",
-      borderRadius: "0.5rem",
-      minHeight: "3.5rem",
-    }),
-    input: (provided: any, state: any) => ({
-      ...provided,
-      color: "#111827",
-    }),
+  const selectPaymentMethod = (selectedValue: string) => {
+    setSelectedPaymentMethod(selectedValue);
   };
 
   useEffect(() => {
@@ -322,8 +320,6 @@ const BuyAirtimePin = () => {
       });
     }
   };
-
-  console.log(cashbackAmount, "cashhh");
 
   return (
     <div className=" min-h-screen rounded-md  w-full ">

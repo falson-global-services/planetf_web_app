@@ -21,7 +21,8 @@ export const buyElectricity = async ({
   amount,
   promo,
   number,
-  phone
+  phone,
+  pin
 }: BuyElectricityFormValues) => {
   const { token } = useToken();
   try {
@@ -34,7 +35,8 @@ export const buyElectricity = async ({
         promo,
         ref: Date.now(),
         number,
-        phone
+        phone,
+        pin
       },
       {
         headers: {

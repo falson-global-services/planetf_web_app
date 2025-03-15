@@ -34,6 +34,8 @@ import { formatAmount } from "@/utils/formatNumber";
 import { ElectricityTransaction } from "@/components/Transactions/ElectricityTransactions";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { promptForPin } from "@/hooks/promptForPin";
+import { useEnabledPin } from "@/hooks/useEnabledPin";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -81,6 +83,7 @@ interface ValidatedData {
 
 const BuyElectricity = (props: Props) => {
   const { data: user } = useUser();
+  const { isPinEnabled } = useEnabledPin();
 
   const form = useForm<BuyElectricityFormValues>({
     defaultValues: {
@@ -91,6 +94,7 @@ const BuyElectricity = (props: Props) => {
       number: "",
       amount: undefined,
       phone: "",
+      pin: "",
     },
     mode: "all",
     resolver: yupResolver(buyElectricitySchema),
@@ -129,14 +133,11 @@ const BuyElectricity = (props: Props) => {
     setIsOpen(false);
   };
 
-  
-
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
         const data = await getElectricity();
-        console.log(data, "data");
         setData(data);
 
         setIsLoading(false);
@@ -202,33 +203,47 @@ const BuyElectricity = (props: Props) => {
     }
   };
 
+  const handleElectricityResponse = (values: any) => {
+    buyElectricity(values, {
+      onError: (error: unknown) => {
+        if (error instanceof Error) {
+          console.log(error?.message);
+          toast.error(error?.message);
+          setIsValidating(false);
+        }
+      },
+      onSuccess: (response: any) => {
+        console.log(response?.data);
+        toast.success(response?.data?.message);
+        setIsValidating(false);
+        Swal.fire({
+          icon: "success",
+          title: "Success!",
+          text: response?.data?.message,
+          confirmButtonText: "Okay",
+        }).then(() => {
+          closeModal();
+          router.push("/user");
+        });
+      },
+    });
+  };
+
   const handleBuyElectricity = useCallback(
     async (values: BuyElectricityFormValues) => {
-      buyElectricity(values, {
-        onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-            setIsValidating(false);
-          }
-        },
-        onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          setIsValidating(false);
-          Swal.fire({
-            icon: "success",
-            title: "Success!",
-            text: response?.data?.message,
-            confirmButtonText: "Okay",
-          }).then(() => {
-            closeModal();
-            router.push("/user");
-          });
-        },
-      });
+      try {
+        if (isPinEnabled) {
+          const pin = await promptForPin();
+          if (!pin) return;
+          values.pin = pin;
+        }
+
+        handleElectricityResponse(values);
+      } catch (error) {
+        console.error("Error handling airtime purchase:", error);
+      }
     },
-    [buyElectricity, selectedCategory, isValidated]
+    [buyElectricity, selectedCategory, isValidated, isPinEnabled]
   );
 
   const {
@@ -251,7 +266,7 @@ const BuyElectricity = (props: Props) => {
     console.log(category, "net");
     if (category) {
       setValue("provider", category?.code);
-      setValue("amount",undefined as unknown as number);
+      setValue("amount", undefined as unknown as number);
       setSelectedCategoryData(category);
     }
   };

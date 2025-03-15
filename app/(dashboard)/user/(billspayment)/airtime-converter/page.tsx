@@ -7,7 +7,6 @@ import { DropDown } from "@/components/Form/Dropdown";
 import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
 import { Spinner } from "@/components/Spinner";
 import {
-  BuyAirtimeFormValues,
   ConvertAirtimeFormValues,
   buyAirtimeSchema,
   convertAirtimeSchema,
@@ -54,6 +53,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useEnabledPin } from "@/hooks/useEnabledPin";
+import { promptForPin } from "@/hooks/promptForPin";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -128,6 +129,7 @@ const AirtimeConverter = (props: Props) => {
       code: "",
       discount: 0,
       revNumber: "",
+      pin: undefined,
     },
     mode: "all",
     resolver: yupResolver(convertAirtimeSchema),
@@ -151,6 +153,7 @@ const AirtimeConverter = (props: Props) => {
   const [valueData, setValueData] = useState("");
 
   const router = useRouter();
+  const { isPinEnabled } = useEnabledPin();
 
   const { mutate: convertAirtime, isPending } = useConvertAirtime();
 
@@ -167,47 +170,57 @@ const AirtimeConverter = (props: Props) => {
   const { data: banklist, isPending: banklistPending } = useBankList();
   const { data: airtimeData, isPending: airtimePending } =
     useAirtimeConverter();
-  console.log(airtimeData, "airt");
+
+  const handleAirtimeResponse = (values: any) => {
+    convertAirtime(values, {
+      onError: (error: unknown) => {
+        if (error instanceof Error) {
+          console.log(error?.message);
+          toast.error(error?.message);
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message,
+          });
+        }
+      },
+      onSuccess: (response: any) => {
+        console.log(response?.data);
+        // toast.success(response?.data?.message);
+        Swal.fire({
+          icon: "success",
+          title: "Success!",
+          text: response?.data?.message,
+          confirmButtonText: "Okay",
+        }).then(() => {
+          closeModal();
+          router.push("/user");
+        });
+      },
+    });
+  };
 
   const handleConvertAirtime = useCallback(
-    (values: ConvertAirtimeFormValues) => {
-      convertAirtime(values, {
-        onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error.message,
-            });
-          }
-        },
-        onSuccess: (response: any) => {
-          console.log(response?.data);
-          // toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success!",
-            text: response?.data?.message,
-            confirmButtonText: "Okay",
-          }).then(() => {
-            closeModal();
-            router.push("/user");
-          });
-        },
-      });
+   async (values: ConvertAirtimeFormValues) => {
+      try {
+        if (isPinEnabled) {
+          const pin = await promptForPin();
+          if (!pin) return;
+          values.pin = pin;
+        }
+
+        handleAirtimeResponse(values);
+      } catch (error) {
+        console.error("Error handling airtime purchase:", error);
+      }
     },
     [convertAirtime, closeModal]
   );
 
   const {
     formState: { errors, isValid },
-    handleSubmit,
     setValue,
     getValues,
-    clearErrors,
-    setError,
     register,
     watch,
   } = form;
@@ -539,7 +552,11 @@ const AirtimeConverter = (props: Props) => {
               error={errors.amount}
               onChange={handleAmountChange}
               value={amount && `₦${formatAmount(amount)}`}
-              className={`bg-gray-100 rounded-sm border  ${errors.amount ? 'border-red-500 text-red-500' : ' border-zinc-600'} `}
+              className={`bg-gray-100 rounded-sm border  ${
+                errors.amount
+                  ? "border-red-500 text-red-500"
+                  : " border-zinc-600"
+              } `}
             />
           </div>
 

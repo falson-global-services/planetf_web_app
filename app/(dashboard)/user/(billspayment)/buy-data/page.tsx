@@ -2,7 +2,7 @@
 
 import CustomButton from "@/components/Form/CustomButton";
 import { DropDown } from "@/components/Form/Dropdown";
-import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
+import { ReadOnlyTextInput } from "@/components/Form/TextInput";
 import { Spinner } from "@/components/Spinner";
 import { BuyDataFormValues, buyDataSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -16,7 +16,6 @@ import { useForm } from "react-hook-form";
 import clsx from "clsx";
 import { toast } from "react-toastify";
 import { useBuyData } from "@/hooks/billsPayments/useBuyData";
-import { getData } from "@/query/getdata";
 import mtnImage from "@/images/mtn.png";
 import gloImage from "@/images/glo.png";
 import airtelImage from "@/images/airtel.png";
@@ -36,6 +35,8 @@ import { DataTransaction } from "@/components/Transactions/DataTransactions";
 import { useRouter } from "next/navigation";
 import { useGetDataPlans } from "@/hooks/queries/useGetDataPlans";
 import { getDataCategories } from "@/query/getdataCategories";
+import { useEnabledPin } from "@/hooks/useEnabledPin";
+import { promptForPin } from "@/hooks/promptForPin";
 
 type Props = {};
 
@@ -84,6 +85,7 @@ const BuyData = (props: Props) => {
       ref: "",
       number: "",
       name: "",
+      pin: undefined,
     },
     mode: "all",
     resolver: yupResolver(buyDataSchema),
@@ -110,11 +112,12 @@ const BuyData = (props: Props) => {
   const [dataCategory, setDataCategeory] = useState("");
   const [dataWallet, setDataWallet] = useState<CGwallets[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  // const [balanceError, setBalanceError] = useState<Boolean>(false);
 
   const components = {
     DropdownIndicator: null,
   };
+
+  const { isPinEnabled } = useEnabledPin();
 
   const router = useRouter();
 
@@ -171,11 +174,8 @@ const BuyData = (props: Props) => {
 
   const {
     formState: { errors, isValid },
-    handleSubmit,
     setValue,
     getValues,
-    clearErrors,
-    setError,
     register,
   } = form;
 
@@ -190,8 +190,6 @@ const BuyData = (props: Props) => {
     ...(airtelCat || [])?.map((item) => ({ ...item, network: "AIRTEL" })),
     ...(mobileCat || [])?.map((item) => ({ ...item, network: "9MOBILE" })),
   ];
-
-  console.log(allData);
 
   const renderNetworkImage = (network: string) => {
     switch (network) {
@@ -229,8 +227,37 @@ const BuyData = (props: Props) => {
     }
   };
 
+  const handleDataResponse = (payload: any) => {
+    buyData(payload, {
+      onError: (error: unknown) => {
+        if (error instanceof Error) {
+          console.log(error?.message);
+          toast.error(error?.message);
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message,
+          });
+        }
+      },
+      onSuccess: (response: any) => {
+        console.log(response?.data);
+        toast.success(response?.data?.message);
+        Swal.fire({
+          icon: "success",
+          title: "Success!",
+          text: response?.data?.message,
+          confirmButtonText: "Okay",
+        }).then(() => {
+          closeModal();
+          router.push("/user");
+        });
+      },
+    });
+  };
+
   const handleBuyData = useCallback(
-    (values: BuyDataFormValues) => {
+    async (values: BuyDataFormValues, pin?: string) => {
       let phoneNumbers;
       if (isSwitchOn) {
         phoneNumbers = value.map((option) => option.value).join(",");
@@ -248,34 +275,19 @@ const BuyData = (props: Props) => {
         number: phoneNumbers,
         amount: totalAmount.toString(),
         payment: selectedPaymentMethod || undefined,
+        ...(pin && { pin }),
       };
+      try {
+        if (isPinEnabled) {
+          const pin = await promptForPin();
+          if (!pin) return;
+          payload.pin = pin;
+        }
 
-      buyData(payload, {
-        onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error.message,
-            });
-          }
-        },
-        onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success!",
-            text: response?.data?.message,
-            confirmButtonText: "Okay",
-          }).then(() => {
-            closeModal();
-            router.push("/user");
-          });
-        },
-      });
+        handleDataResponse(payload);
+      } catch (error) {
+        console.error("Error handling airtime purchase:", error);
+      }
     },
     [
       buyData,
@@ -656,8 +668,7 @@ const BuyData = (props: Props) => {
                           category.name.includes("AIRTEL DG") ||
                           category.name.includes("wallet")
                         );
-                      }
-                      else {
+                      } else {
                         return category.name.includes("wallet");
                       }
                     }
