@@ -202,11 +202,13 @@ export const upgradeToResellerSchema = yup.object().shape({
       }
       return false;
     }),
+    pin: yup.string(),
 });
 
 export const bizVeificationSchema = yup.object().shape({
   biz: yup.string().required("Kindly Enter Your Business Name"),
   ref: yup.string(),
+  pin: yup.string(),
 });
 
 export const buyAirtimeSchema = yup.object().shape({
@@ -278,6 +280,7 @@ export const convertAirtimeSchema = yup.object().shape({
   revNumber: yup.string(),
   code: yup.string(),
   receiver: yup.string(),
+  pin: yup.string(),
   amount: yup
     .string()
     .required("Amount is required")
@@ -331,6 +334,7 @@ export const buyDataSchema = yup.object().shape({
   payment: yup.string(),
   promo: yup.string(),
   ref: yup.string(),
+  pin: yup.string(),
   number: yup
     .string()
     .required("Phone numbers are required")
@@ -357,6 +361,7 @@ export const buyBettingSchema = yup.object().shape({
   payment: yup.string(),
   promo: yup.string(),
   ref: yup.string(),
+  pin: yup.string(),
   number: yup
     .string()
     .required("Phone number is required")
@@ -379,6 +384,7 @@ export const buyCheckerSchema = yup.object().shape({
   payment: yup.string(),
   promo: yup.string(),
   ref: yup.string(),
+  pin: yup.string(),
   cumulativeAmount: yup.string(),
   number: yup
     .string()
@@ -403,6 +409,7 @@ export const buyTvSchema = yup.object().shape({
   payment: yup.string(),
   promo: yup.string(),
   ref: yup.string(),
+  pin: yup.string(),
   number: yup
     .string()
     .required("IUC number is required")
@@ -419,6 +426,7 @@ export const buyElectricitySchema = yup.object().shape({
   payment: yup.string(),
   promo: yup.string(),
   ref: yup.string(),
+  pin: yup.string(),
   amount: yup
     .number()
     .typeError("Amount must be a number")

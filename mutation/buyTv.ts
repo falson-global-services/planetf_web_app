@@ -16,14 +16,10 @@ interface ApiResponseType {
   data: any;
 }
 
-export const buyTv = async ({
-  coded,
-  promo,
-  number,
-}: BuyTvFormValues) => {
+export const buyTv = async ({ coded, promo, number, pin }: BuyTvFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> =  await axios.post(
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
       `${BASE_URL}/tv`,
       {
         coded,
@@ -31,6 +27,7 @@ export const buyTv = async ({
         promo,
         ref: Date.now(),
         number,
+        pin,
       },
       {
         headers: {

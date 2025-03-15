@@ -5,10 +5,7 @@ import CustomButton from "@/components/Form/CustomButton";
 import { DropDown } from "@/components/Form/Dropdown";
 import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
 import { Spinner } from "@/components/Spinner";
-import {
-  BuyTvFormValues,
-  buyTvSchema,
-} from "@/models/auth";
+import { BuyTvFormValues, buyTvSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -30,6 +27,8 @@ import { formatAmount } from "@/utils/formatNumber";
 import { TvTransaction } from "@/components/Transactions/TvTransactions";
 import axios from "axios";
 import { useRouter } from "next/navigation";
+import { promptForPin } from "@/hooks/promptForPin";
+import { useEnabledPin } from "@/hooks/useEnabledPin";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -98,6 +97,7 @@ const BuyTV = (props: Props) => {
       number: "",
       type: "",
       price: "",
+      pin: undefined,
     },
     mode: "all",
     resolver: yupResolver(buyTvSchema),
@@ -120,7 +120,7 @@ const BuyTV = (props: Props) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const [formData, setFormData] = useState<BuyTvFormValues | null>(null);
-
+  const { isPinEnabled } = useEnabledPin();
   const { mutate: buyTv, isPending } = useBuyTv();
 
   const router = useRouter();
@@ -142,9 +142,11 @@ const BuyTV = (props: Props) => {
       const categoryData = await getTv(categoryName);
       console.log(categoryData, "data");
 
-      const sortedCategoryData = categoryData?.sort((a: { price: string; }, b: { price: string; }) => {
-        return parseFloat(a.price) - parseFloat(b.price);
-      });
+      const sortedCategoryData = categoryData?.sort(
+        (a: { price: string }, b: { price: string }) => {
+          return parseFloat(a.price) - parseFloat(b.price);
+        }
+      );
       setData(sortedCategoryData);
       setSelectedCategory(categoryName);
       setIsLoading(false);
@@ -211,40 +213,53 @@ const BuyTV = (props: Props) => {
 
   const handleBuyData = useCallback(
     async (values: BuyTvFormValues) => {
+      const payload: any = {
+        ...values,
+      };
+
       if (isValidated) {
-        buyTv(values, {
-          onError: (error: unknown) => {
-            if (error instanceof Error) {
-              console.log(error?.message);
-              toast.error(error?.message);
-              Swal.fire({
-                icon: "error",
-                title: "Error",
-                text: error.message,
-              });
+        try {
+          if (isPinEnabled) {
+            const pin = await promptForPin();
+            if (!pin) return;
+            payload.pin = pin;
+          }
+          buyTv(payload, {
+            onError: (error: unknown) => {
+              if (error instanceof Error) {
+                console.log(error?.message);
+                toast.error(error?.message);
+                Swal.fire({
+                  icon: "error",
+                  title: "Error",
+                  text: error.message,
+                });
+                setIsValidating(false);
+              }
+            },
+            onSuccess: (response: any) => {
+              console.log(response?.data);
+              toast.success(response?.data?.message);
               setIsValidating(false);
-            }
-          },
-          onSuccess: (response: any) => {
-            console.log(response?.data);
-            toast.success(response?.data?.message);
-            setIsValidating(false);
-            Swal.fire({
-              icon: "success",
-              title: "Success!",
-              text: response?.data?.message,
-              confirmButtonText: "Okay",
-            }).then(() => {
-              closeModal();
-              router.push("/user");
-            });
-          },
-        });
+              Swal.fire({
+                icon: "success",
+                title: "Success!",
+                text: response?.data?.message,
+                confirmButtonText: "Okay",
+              }).then(() => {
+                closeModal();
+                router.push("/user");
+              });
+            },
+          });
+        } catch (error) {
+          console.error("Error handling airtime purchase:", error);
+        }
       } else {
         await handleValidateData(values);
       }
     },
-    [buyTv, selectedCategory, isValidated]
+    [buyTv, selectedCategory, isValidated,isPinEnabled]
   );
 
   const {
@@ -412,7 +427,7 @@ const BuyTV = (props: Props) => {
                   : " border-zinc-600"
               } `}
             />
-             {balanceError && (
+            {balanceError && (
               <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
                 <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
                   !
@@ -469,9 +484,19 @@ const BuyTV = (props: Props) => {
                   "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80":
                     true,
                   "opacity-40 hover:opacity-40 cursor-not-allowed":
-                    isPending || isLoading || isValidating || !isValid || balanceError,
+                    isPending ||
+                    isLoading ||
+                    isValidating ||
+                    !isValid ||
+                    balanceError,
                 })}
-                disabled={isPending || isLoading || isValidating || !isValid || balanceError}
+                disabled={
+                  isPending ||
+                  isLoading ||
+                  isValidating ||
+                  !isValid ||
+                  balanceError
+                }
               >
                 {isPending || isValidating ? <Spinner /> : "Proceed"}
               </CustomButton>

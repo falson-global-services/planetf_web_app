@@ -28,6 +28,8 @@ import { useRouter } from "next/navigation";
 import { DataTable } from "@/components/tables/CustomTable";
 import { AirtimeTransaction } from "@/components/Transactions/AirtimeTransactions";
 import { CGwallets } from "@/types/cg";
+import { useEnabledPin } from "@/hooks/useEnabledPin";
+import { promptForPin } from "@/hooks/promptForPin";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -109,6 +111,7 @@ const BuyAirtimePin = () => {
       ref: "",
       amount: undefined,
       quantity: undefined,
+      pin: undefined,
     },
     mode: "all",
     resolver: yupResolver(buyAirtimePinSchema),
@@ -138,6 +141,7 @@ const BuyAirtimePin = () => {
   >(null);
 
   const router = useRouter();
+  const { isPinEnabled } = useEnabledPin();
 
   const openModal = () => {
     setIsOpen(true);
@@ -177,8 +181,37 @@ const BuyAirtimePin = () => {
     watch,
   } = form;
 
+  const handleAirtimeResponse = (payload: any) => {
+    buyAirtimePin(payload, {
+      onError: (error: unknown) => {
+        if (error instanceof Error) {
+          console.log(error?.message);
+          toast.error(error?.message);
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message,
+          });
+        }
+      },
+      onSuccess: (response: any) => {
+        console.log(response?.data);
+        toast.success(response?.data?.message);
+        Swal.fire({
+          icon: "success",
+          title: "Success!",
+          text: response?.data?.message,
+          confirmButtonText: "Okay",
+        }).then(() => {
+          closeModal();
+          router.push("/user");
+        });
+      },
+    });
+  };
+
   const handleBuyAirtimePin = useCallback(
-    (values: BuyAirtimePinFormValues) => {
+    async (values: BuyAirtimePinFormValues) => {
       const network = values?.network ? values?.network.toUpperCase() : "";
 
       const payload = {
@@ -186,34 +219,20 @@ const BuyAirtimePin = () => {
         network,
       };
 
-      buyAirtimePin(payload, {
-        onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error.message,
-            });
-          }
-        },
-        onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success!",
-            text: response?.data?.message,
-            confirmButtonText: "Okay",
-          }).then(() => {
-            closeModal();
-            router.push("/user");
-          });
-        },
-      });
+      try {
+        if (isPinEnabled) {
+          const pin = await promptForPin();
+          if (!pin) return;
+          payload.pin = pin;
+        }
+
+        handleAirtimeResponse(payload);
+      } catch (error) {
+        console.error("Error handling airtime purchase:", error);
+      }
     },
-    [buyAirtimePin, router]
+
+    [buyAirtimePin, router, isPinEnabled]
   );
 
   const handleSelectedData = async (selectedValue: string) => {

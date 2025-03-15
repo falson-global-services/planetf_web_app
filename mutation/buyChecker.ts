@@ -19,6 +19,7 @@ export const buyChecker = async ({
   quantity,
   promo,
   number,
+  pin
 }: BuyCheckerFormValues) => {
   const { token } = useToken();
   try {
@@ -31,6 +32,7 @@ export const buyChecker = async ({
         promo,
         ref: Date.now(),
         number,
+        pin
       },
       {
         headers: {

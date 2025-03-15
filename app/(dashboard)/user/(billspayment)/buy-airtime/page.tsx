@@ -31,6 +31,7 @@ import { useRouter } from "next/navigation";
 import { AirtimeTransaction } from "@/components/Transactions/AirtimeTransactions";
 import { toast } from "sonner";
 import { useEnabledPin } from "@/hooks/useEnabledPin";
+import { promptForPin } from "@/hooks/promptForPin";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -198,8 +199,6 @@ const BuyAirtime = () => {
     handleSubmit,
     setValue,
     getValues,
-    clearErrors,
-    setError,
     register,
     watch,
   } = form;
@@ -262,34 +261,12 @@ const BuyAirtime = () => {
       };
 
       try {
-        // If pin is enabled, wait for the pin input
         if (isPinEnabled) {
-          const result = await Swal.fire({
-            title: "Enter Transaction Pin",
-            input: "password",
-            inputAttributes: {
-              autocapitalize: "off",
-              autocorrect: "off",
-            },
-            showCancelButton: true,
-            confirmButtonText: "Submit",
-            showLoaderOnConfirm: true,
-            preConfirm: (pin) => {
-              if (!pin) {
-                Swal.showValidationMessage("Transaction Pin is required");
-                return false;
-              }
-              return pin;
-            },
-            allowOutsideClick: () => !Swal.isLoading(),
-          });
-
-          if (!result.isConfirmed || !result.value) return;
-
-          payload.pin = result.value;
+          const pin = await promptForPin();
+          if (!pin) return;
+          payload.pin = pin;
         }
 
-        // Proceed with the airtime purchase
         handleAirtimeResponse(payload);
       } catch (error) {
         console.error("Error handling airtime purchase:", error);

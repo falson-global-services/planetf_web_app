@@ -4,27 +4,25 @@ import CustomButton from "@/components/Form/CustomButton";
 import { TextInput } from "@/components/Form/TextInput";
 import { Spinner } from "@/components/Spinner";
 import { useUser } from "@/hooks/auth/useUser";
-import { useUpgradeToReseller, useVerifyBiz } from "@/hooks/billsPayments/useUpgradeToReseller";
-import {
-    BizFormValues,
-    bizVeificationSchema,
-  UpgradeToResellerFormValues,
-  upgradeToResellerSchema,
-} from "@/models/auth";
+import { useVerifyBiz } from "@/hooks/billsPayments/useUpgradeToReseller";
+import { BizFormValues, bizVeificationSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import { formatAmount } from "@/utils/formatNumber";
+import { useEnabledPin } from "@/hooks/useEnabledPin";
+import { promptForPin } from "@/hooks/promptForPin";
 
 type Props = {};
 
 const BizVerification = (props: Props) => {
   const form = useForm<BizFormValues>({
     defaultValues: {
-        biz: "",
-        ref: "",
+      biz: "",
+      ref: "",
+      pin: undefined,
     },
     mode: "all",
     resolver: yupResolver(bizVeificationSchema),
@@ -32,37 +30,53 @@ const BizVerification = (props: Props) => {
 
   const { data: user, refetch } = useUser();
 
+  const { isPinEnabled } = useEnabledPin();
+
   const { mutate: upgrade, isPending } = useVerifyBiz();
 
+  const handleBizResponse = (payload: any) => {
+    upgrade(payload, {
+      onError: (error: unknown) => {
+        if (error instanceof Error) {
+          console.log(error?.message);
+          toast.error(error?.message);
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message,
+          });
+        }
+      },
+      onSuccess: (response: any) => {
+        console.log(response?.data);
+        toast.success(response?.data?.message);
+        Swal.fire({
+          icon: "success",
+          title: "Success",
+          text: response?.data?.message,
+        });
+        refetch();
+      },
+    });
+  };
+
   const handleUpgrade = useCallback(
-    (values: BizFormValues) => {
+    async(values: BizFormValues) => {
       const payload = {
         ...values,
       };
 
-      upgrade(payload, {
-        onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error.message,
-            });
-          }
-        },
-        onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success",
-            text: response?.data?.message,
-          });
-          refetch();
-        },
-      });
+      try {
+        if (isPinEnabled) {
+          const pin = await promptForPin();
+          if (!pin) return;
+          payload.pin = pin;
+        }
+
+        handleBizResponse(payload);
+      } catch (error) {
+        console.error("Error handling airtime purchase:", error);
+      }
     },
     [refetch, upgrade]
   );
@@ -70,31 +84,27 @@ const BizVerification = (props: Props) => {
   const {
     formState: { errors },
     handleSubmit,
-    setValue,
-    getValues,
-    clearErrors,
-    setError,
     register,
     watch,
   } = form;
 
-//   useEffect(() => {
-//     Swal.fire({
-//       title: "Upgrade?",
-//       html: `
-//         <div>
-//           <p>Upgrade to reseller to enjoy a lot of packages</p>
-//         </div>
-//       `,
-//       imageUrl: "/Animation.gif",
-//       imageWidth: 200,
-//       imageHeight: 200,
-//       confirmButtonText: "Continue",
-//       customClass: {
-//         confirmButton: "!swal-confirm-button",
-//       },
-//     });
-//   }, []);
+  //   useEffect(() => {
+  //     Swal.fire({
+  //       title: "Upgrade?",
+  //       html: `
+  //         <div>
+  //           <p>Upgrade to reseller to enjoy a lot of packages</p>
+  //         </div>
+  //       `,
+  //       imageUrl: "/Animation.gif",
+  //       imageWidth: 200,
+  //       imageHeight: 200,
+  //       confirmButtonText: "Continue",
+  //       customClass: {
+  //         confirmButton: "!swal-confirm-button",
+  //       },
+  //     });
+  //   }, []);
 
   const formatResellerAmount = (amount: number | string) => {
     return `₦${Number(amount).toLocaleString()}`;

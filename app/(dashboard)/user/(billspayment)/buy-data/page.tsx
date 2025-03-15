@@ -2,7 +2,7 @@
 
 import CustomButton from "@/components/Form/CustomButton";
 import { DropDown } from "@/components/Form/Dropdown";
-import { ReadOnlyTextInput, TextInput } from "@/components/Form/TextInput";
+import { ReadOnlyTextInput } from "@/components/Form/TextInput";
 import { Spinner } from "@/components/Spinner";
 import { BuyDataFormValues, buyDataSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -16,7 +16,6 @@ import { useForm } from "react-hook-form";
 import clsx from "clsx";
 import { toast } from "react-toastify";
 import { useBuyData } from "@/hooks/billsPayments/useBuyData";
-import { getData } from "@/query/getdata";
 import mtnImage from "@/images/mtn.png";
 import gloImage from "@/images/glo.png";
 import airtelImage from "@/images/airtel.png";
@@ -36,8 +35,8 @@ import { DataTransaction } from "@/components/Transactions/DataTransactions";
 import { useRouter } from "next/navigation";
 import { useGetDataPlans } from "@/hooks/queries/useGetDataPlans";
 import { getDataCategories } from "@/query/getdataCategories";
-import PinModal from "@/components/ui/PinModal";
 import { useEnabledPin } from "@/hooks/useEnabledPin";
+import { promptForPin } from "@/hooks/promptForPin";
 
 type Props = {};
 
@@ -86,6 +85,7 @@ const BuyData = (props: Props) => {
       ref: "",
       number: "",
       name: "",
+      pin: undefined,
     },
     mode: "all",
     resolver: yupResolver(buyDataSchema),
@@ -112,8 +112,6 @@ const BuyData = (props: Props) => {
   const [dataCategory, setDataCategeory] = useState("");
   const [dataWallet, setDataWallet] = useState<CGwallets[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [isPinModalOpen, setIsPinModalOpen] = useState(false);
-  const [pendingPayload, setPendingPayload] = useState<BuyDataFormValues | null>(null);
 
   const components = {
     DropdownIndicator: null,
@@ -193,7 +191,6 @@ const BuyData = (props: Props) => {
     ...(mobileCat || [])?.map((item) => ({ ...item, network: "9MOBILE" })),
   ];
 
-
   const renderNetworkImage = (network: string) => {
     switch (network) {
       case "MTN":
@@ -230,8 +227,37 @@ const BuyData = (props: Props) => {
     }
   };
 
+  const handleDataResponse = (payload: any) => {
+    buyData(payload, {
+      onError: (error: unknown) => {
+        if (error instanceof Error) {
+          console.log(error?.message);
+          toast.error(error?.message);
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message,
+          });
+        }
+      },
+      onSuccess: (response: any) => {
+        console.log(response?.data);
+        toast.success(response?.data?.message);
+        Swal.fire({
+          icon: "success",
+          title: "Success!",
+          text: response?.data?.message,
+          confirmButtonText: "Okay",
+        }).then(() => {
+          closeModal();
+          router.push("/user");
+        });
+      },
+    });
+  };
+
   const handleBuyData = useCallback(
-    (values: BuyDataFormValues, pin?: string) => {
+    async (values: BuyDataFormValues, pin?: string) => {
       let phoneNumbers;
       if (isSwitchOn) {
         phoneNumbers = value.map((option) => option.value).join(",");
@@ -244,46 +270,24 @@ const BuyData = (props: Props) => {
         : 0;
       const totalAmount = amountPerNumber * phoneNumbers.length;
 
-      if (isPinEnabled) {
-        setIsPinModalOpen(true);
-        return;
-      }
-
       const payload = {
         ...values,
         number: phoneNumbers,
         amount: totalAmount.toString(),
         payment: selectedPaymentMethod || undefined,
         ...(pin && { pin }),
-        
       };
+      try {
+        if (isPinEnabled) {
+          const pin = await promptForPin();
+          if (!pin) return;
+          payload.pin = pin;
+        }
 
-      buyData(payload, {
-        onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error.message,
-            });
-          }
-        },
-        onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success!",
-            text: response?.data?.message,
-            confirmButtonText: "Okay",
-          }).then(() => {
-            closeModal();
-            router.push("/user");
-          });
-        },
-      });
+        handleDataResponse(payload);
+      } catch (error) {
+        console.error("Error handling airtime purchase:", error);
+      }
     },
     [
       buyData,
@@ -294,23 +298,6 @@ const BuyData = (props: Props) => {
       value,
     ]
   );
-
-  const handleOpenPinOrSubmit = (values: BuyDataFormValues) => {
-    if (isPinEnabled) {
-      setPendingPayload(values); // Store the payload
-      setIsPinModalOpen(true); // Open the PIN modal
-    } else {
-      handleBuyData(values); // Directly call if no PIN required
-    }
-  };
-
-  const handlePinSubmit = (pin: string) => {
-    if (pendingPayload) {
-      handleBuyData(pendingPayload, pin);
-      setIsPinModalOpen(false); // Close PIN modal
-      setPendingPayload(null); // Reset payload
-    }
-  };
 
   const handleSelectedData = (selectedValue: string) => {
     const selectedCategory = data?.find(
@@ -843,7 +830,7 @@ const BuyData = (props: Props) => {
               <CustomButton
                 onClick={() => {
                   if (formData) {
-                    handleOpenPinOrSubmit(formData);
+                    handleBuyData(formData);
                   }
                 }}
                 className={clsx({
@@ -855,11 +842,6 @@ const BuyData = (props: Props) => {
               >
                 {isPending ? <Spinner /> : "Buy Data"}
               </CustomButton>
-              <PinModal
-                isOpen={isPinModalOpen}
-                onClose={() => setIsPinModalOpen(false)}
-                onSubmit={handlePinSubmit}
-              />
             </div>
           </div>
         </Modal>

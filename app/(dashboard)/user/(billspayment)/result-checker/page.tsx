@@ -16,10 +16,6 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import clsx from "clsx";
 import { toast } from "react-toastify";
-import { useBuyAirtime } from "@/hooks/billsPayments/useBuyAirtime";
-import { useBuyData } from "@/hooks/billsPayments/useBuyData";
-import { ScreenLoader } from "@/components/ScreenLoader";
-import { getData } from "@/query/getdata";
 import { useCheckResult } from "@/hooks/billsPayments/useCheckResult";
 import Modal from "react-modal";
 import { useModal } from "@/context/useModal";
@@ -29,6 +25,8 @@ import { getEducation } from "@/query/getEducation";
 import { formatAmount } from "@/utils/formatNumber";
 import { EducationTransaction } from "@/components/Transactions/EducationTransactions";
 import { useRouter } from "next/navigation";
+import { promptForPin } from "@/hooks/promptForPin";
+import { useEnabledPin } from "@/hooks/useEnabledPin";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -70,6 +68,7 @@ const ResultChecker = (props: Props) => {
       number: "",
       amount: "",
       cumulativeAmount: "",
+      pin: undefined,
     },
     mode: "all",
     resolver: yupResolver(buyCheckerSchema),
@@ -83,21 +82,19 @@ const ResultChecker = (props: Props) => {
   const { mutate: buyChecker, isPending } = useCheckResult();
   const { openModal, closeModal, isOpen } = useModal();
   const { data: user } = useUser();
-  const [totalAmount, setTotalAmount] = useState();
   const [data, setData] = useState<BuyDataProps[]>([]);
 
   const router = useRouter();
 
   const walletBalance = user?.balances?.wallet;
 
-  console.log(walletBalance, "wal");
+  const { isPinEnabled } = useEnabledPin();
 
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
         const data = await getEducation();
-        console.log(data);
 
         setData(data);
 
@@ -110,8 +107,37 @@ const ResultChecker = (props: Props) => {
     fetchData();
   }, []);
 
+  const handleResultResponse = (payload: any) => {
+    buyChecker(payload, {
+      onError: (error: unknown) => {
+        if (error instanceof Error) {
+          console.log(error?.message);
+          toast.error(error?.message);
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message,
+          });
+        }
+      },
+      onSuccess: (response: any) => {
+        console.log(response?.data);
+        toast.success(response?.data?.message);
+        Swal.fire({
+          icon: "success",
+          title: "Success!",
+          text: response?.data?.message,
+          confirmButtonText: "Okay",
+        }).then(() => {
+          closeModal();
+          router.push("/user");
+        });
+      },
+    });
+  };
+
   const handleBuyChecker = useCallback(
-    (values: BuyCheckerFormValues) => {
+    async(values: BuyCheckerFormValues) => {
       const inputedAmount = values.amount;
       const quantity = values.quantity;
 
@@ -125,33 +151,17 @@ const ResultChecker = (props: Props) => {
         ...values,
         amount: values.cumulativeAmount,
       };
+      try {
+        if (isPinEnabled) {
+          const pin = await promptForPin();
+          if (!pin) return;
+          payload.pin = pin;
+        }
 
-      buyChecker(payload, {
-        onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error.message,
-            });
-          }
-        },
-        onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success!",
-            text: response?.data?.message,
-            confirmButtonText: "Okay",
-          }).then(() => {
-            closeModal();
-            router.push("/user");
-          });
-        },
-      });
+        handleResultResponse(payload);
+      } catch (error) {
+        console.error("Error handling airtime purchase:", error);
+      }
     },
     [buyChecker]
   );
@@ -233,7 +243,6 @@ const ResultChecker = (props: Props) => {
     selectedCategoryData?.price
   );
 
-
   return (
     <div className="  rounded-md  w-full ">
       <div className="w-full lg:w-11/12 mx-auto">
@@ -284,7 +293,7 @@ const ResultChecker = (props: Props) => {
                   : " border-zinc-600"
               } `}
             />
-             {balanceError && (
+            {balanceError && (
               <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
                 <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
                   !
@@ -349,7 +358,10 @@ const ResultChecker = (props: Props) => {
               }}
               className={clsx(
                 "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
-                { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid || balanceError }
+                {
+                  "opacity-40 hover:opacity-40 cursor-not-allowed":
+                    !isValid || balanceError,
+                }
               )}
               disabled={!isValid || balanceError}
             >

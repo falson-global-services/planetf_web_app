@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
-import {  BizFormValues, UpgradeToResellerFormValues } from "@/models/auth";
+import { BizFormValues, UpgradeToResellerFormValues } from "@/models/auth";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
 
@@ -19,7 +19,7 @@ export const upgradeToReseller = async ({
 }: UpgradeToResellerFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> =  await axios.post(
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
       `${BASE_URL}/requestReseller`,
       {
         full_name,
@@ -52,17 +52,15 @@ export const upgradeToReseller = async ({
   }
 };
 
-export const verifyBiz = async ({
-  biz,
- 
-}: BizFormValues) => {
+export const verifyBiz = async ({ biz, pin }: BizFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> =  await axios.post(
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
       `${BASE_URL}/bizverification`,
       {
         biz,
-        ref: Date.now()
+        ref: Date.now(),
+        pin,
       },
       {
         headers: {
