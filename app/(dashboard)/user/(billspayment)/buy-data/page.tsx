@@ -37,6 +37,7 @@ import { useGetDataPlans } from "@/hooks/queries/useGetDataPlans";
 import { getDataCategories } from "@/query/getdataCategories";
 import { useEnabledPin } from "@/hooks/useEnabledPin";
 import { promptForPin } from "@/hooks/promptForPin";
+import ProtectedRoutes from "@/components/ProtectedRoutes";
 
 type Props = {};
 
@@ -435,418 +436,422 @@ const BuyData = (props: Props) => {
   }
 
   return (
-    <div className=" rounded-md w-full h-full ">
-      <div className="w-full lg:w-11/12 mx-auto  ">
-        <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
-          Data TopUp
-        </h2>
+    <ProtectedRoutes>
+      <div className=" rounded-md w-full h-full ">
+        <div className="w-full lg:w-11/12 mx-auto  ">
+          <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
+            Data TopUp
+          </h2>
 
-        <form className="mt-8 flex flex-col gap-4 lg:w-1/2 ">
-          <div className="w-full ">
-            <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-              Network Provider
-            </label>
-
-            <div className="flex items-center gap-10 flex-wrap">
-              <div className="w-full grid grid-cols-4 items-center gap-10 my-3 ">
-                {allData?.map((category, index: number) => (
-                  <div
-                    key={index}
-                    className="flex flex-col justify-center items-center  gap-2"
-                  >
-                    <button
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleImageClick(
-                          category?.network,
-                          category?.product_code
-                        );
-                        setDataCategeory(category?.product_code);
-                      }}
-                      className={clsx("focus:outline-none", {
-                        "bg-[#164e63]/20 p-2 rounded-full":
-                          activeCategory ===
-                          `${category.network}-${category.product_code}`,
-                      })}
-                    >
-                      <Image
-                        src={renderNetworkImage(category?.network) || mtnImage}
-                        alt={`${category.network} Logo`}
-                        className="cursor-pointer "
-                        width={42}
-                        height={42}
-                      />
-                    </button>
-                    <span className="text-sm font-medium whitespace-nowrap mx-auto">
-                      {category?.product_code}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {isLoading ? (
-            <div>
-              <Spinner />
-            </div>
-          ) : (
-            data?.length > 0 && (
-              <DropDown
-                options={
-                  data?.map((category) => ({
-                    key: category?.coded,
-                    label: `${category?.network} - ${
-                      category?.name
-                    } - ₦${formatAmount(category?.price)} `,
-                  })) || []
-                }
-                placeholder={"----Choose---"}
-                onSelect={handleSelectedData}
-                buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
-              />
-            )
-          )}
-
-          <div className="w-full">
-            <ReadOnlyTextInput
-              label="Amount"
-              placeholder=""
-              value={
-                selectedCategoryData
-                  ? `₦ ${formatAmount(selectedCategoryData?.price)}`
-                  : ""
-              }
-              className={`bg-gray-100 rounded-sm border  ${
-                balanceError
-                  ? "border-red-500 text-red-500"
-                  : " border-zinc-600"
-              } `}
-            />
-            {balanceError && (
-              <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                  !
-                </div>
-                <p>Amount exceeds wallet balance</p>
-              </div>
-            )}
-          </div>
-          {isSwitchOn ? (
-            <div className="w-full relative">
+          <form className="mt-8 flex flex-col gap-4 lg:w-1/2 ">
+            <div className="w-full ">
               <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-                Phone Numbers
+                Network Provider
               </label>
-              <CreatableSelect
-                components={components}
-                inputValue={inputValue}
-                isClearable
-                isMulti
-                menuIsOpen={false}
-                onChange={(newValue) => setValues(newValue)}
-                onInputChange={(newValue) => onInputChange(newValue)}
-                onKeyDown={handleKeyDown}
-                placeholder="Enter phone number"
-                value={value}
-                styles={inputStyles}
+
+              <div className="flex items-center gap-10 flex-wrap">
+                <div className="w-full grid grid-cols-4 items-center gap-10 my-3 ">
+                  {allData?.map((category, index: number) => (
+                    <div
+                      key={index}
+                      className="flex flex-col justify-center items-center  gap-2"
+                    >
+                      <button
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleImageClick(
+                            category?.network,
+                            category?.product_code
+                          );
+                          setDataCategeory(category?.product_code);
+                        }}
+                        className={clsx("focus:outline-none", {
+                          "bg-[#164e63]/20 p-2 rounded-full":
+                            activeCategory ===
+                            `${category.network}-${category.product_code}`,
+                        })}
+                      >
+                        <Image
+                          src={
+                            renderNetworkImage(category?.network) || mtnImage
+                          }
+                          alt={`${category.network} Logo`}
+                          className="cursor-pointer "
+                          width={42}
+                          height={42}
+                        />
+                      </button>
+                      <span className="text-sm font-medium whitespace-nowrap mx-auto">
+                        {category?.product_code}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {isLoading ? (
+              <div>
+                <Spinner />
+              </div>
+            ) : (
+              data?.length > 0 && (
+                <DropDown
+                  options={
+                    data?.map((category) => ({
+                      key: category?.coded,
+                      label: `${category?.network} - ${
+                        category?.name
+                      } - ₦${formatAmount(category?.price)} `,
+                    })) || []
+                  }
+                  placeholder={"----Choose---"}
+                  onSelect={handleSelectedData}
+                  buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
+                />
+              )
+            )}
+
+            <div className="w-full">
+              <ReadOnlyTextInput
+                label="Amount"
+                placeholder=""
+                value={
+                  selectedCategoryData
+                    ? `₦ ${formatAmount(selectedCategoryData?.price)}`
+                    : ""
+                }
+                className={`bg-gray-100 rounded-sm border  ${
+                  balanceError
+                    ? "border-red-500 text-red-500"
+                    : " border-zinc-600"
+                } `}
               />
-              {numberErr && (
-                <p className="text-red-500 text-base font-medium mt-5">
-                  Kindly Enter your phone number and press Enter
-                </p>
-              )}
-              {!isNumberValid && (
-                <p className="text-red-500 text-base font-medium mt-3">
-                  Phone number must contain only digits
-                </p>
-              )}
-              {numberValidation && (
-                <p className="text-red-500 text-base font-medium mt-3">
-                  Phone number must not be less than 11 digits
-                </p>
+              {balanceError && (
+                <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+                  <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+                    !
+                  </div>
+                  <p>Amount exceeds wallet balance</p>
+                </div>
               )}
             </div>
-          ) : (
-            <div className="w-full">
-              <div className="w-full">
+            {isSwitchOn ? (
+              <div className="w-full relative">
                 <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
                   Phone Numbers
                 </label>
-                <input
-                  type="text"
-                  placeholder="Phone Number"
-                  {...register("number")}
-                  className="w-full bg-gray-100 h-14 rounded-lg py-2 pl-6 pr-16 placeholder:text-gray-400 outline-none text-sm sm:leading-6 border border-zinc-600"
-                  onKeyPress={(event) => {
-                    const isValidInput = /^\d+$/.test(event.key);
-                    if (!isValidInput) {
-                      event.preventDefault();
-                    }
-                  }}
-                  onKeyUp={(event) => {
-                    const target = event.target as HTMLInputElement;
-                    const phoneNumber = target.value;
-
-                    if (phoneNumber.length === 11) {
-                      target.blur();
-                    }
-                  }}
+                <CreatableSelect
+                  components={components}
+                  inputValue={inputValue}
+                  isClearable
+                  isMulti
+                  menuIsOpen={false}
+                  onChange={(newValue) => setValues(newValue)}
+                  onInputChange={(newValue) => onInputChange(newValue)}
+                  onKeyDown={handleKeyDown}
+                  placeholder="Enter phone number"
+                  value={value}
+                  styles={inputStyles}
                 />
-                {errors?.number && (
-                  <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                    <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                      !
-                    </div>
-                    <p>{errors?.number?.message}</p>
-                  </div>
+                {numberErr && (
+                  <p className="text-red-500 text-base font-medium mt-5">
+                    Kindly Enter your phone number and press Enter
+                  </p>
+                )}
+                {!isNumberValid && (
+                  <p className="text-red-500 text-base font-medium mt-3">
+                    Phone number must contain only digits
+                  </p>
+                )}
+                {numberValidation && (
+                  <p className="text-red-500 text-base font-medium mt-3">
+                    Phone number must not be less than 11 digits
+                  </p>
                 )}
               </div>
-            </div>
-          )}
-          <div className="flex items-center gap-3">
-            <p className="text-base font-medium">Add multiple numbers</p>
-            <Switch onClick={toggleSwitch} checked={isSwitchOn} />
-          </div>
+            ) : (
+              <div className="w-full">
+                <div className="w-full">
+                  <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+                    Phone Numbers
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Phone Number"
+                    {...register("number")}
+                    className="w-full bg-gray-100 h-14 rounded-lg py-2 pl-6 pr-16 placeholder:text-gray-400 outline-none text-sm sm:leading-6 border border-zinc-600"
+                    onKeyPress={(event) => {
+                      const isValidInput = /^\d+$/.test(event.key);
+                      if (!isValidInput) {
+                        event.preventDefault();
+                      }
+                    }}
+                    onKeyUp={(event) => {
+                      const target = event.target as HTMLInputElement;
+                      const phoneNumber = target.value;
 
-          <p className="text-red-500/80 text-sm font-medium mt-2">
-            Dear Customer always be certain that you have entered the correct
-            number as PLANETF will not be responsible for any number entered
-            incorrectly. Thank You.{" "}
-          </p>
-
-          <div className="w-full mb-3">
-            <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-              Payment Method
-            </label>
-            <DropDown
-              options={
-                dataWallet
-                  ?.filter((category) => {
-                    if (selectedCategoryData?.network === "MTN") {
-                      if (selectedCategoryData?.name?.includes("SME")) {
-                        return (
-                          category.name.includes("MTN SME") ||
-                          category.name.includes("wallet")
-                        );
+                      if (phoneNumber.length === 11) {
+                        target.blur();
                       }
-                      if (selectedCategoryData?.name?.includes("SME2")) {
-                        return (
-                          category.name.includes("MTN SME2") ||
-                          category.name.includes("wallet")
-                        );
-                      }
-                      if (selectedCategoryData?.name?.includes("CG")) {
-                        return (
-                          category.name.includes("MTN CG") ||
-                          category.name.includes("wallet")
-                        );
-                      }
-                      if (selectedCategoryData?.name?.includes("DG")) {
-                        return (
-                          category.name.includes("MTN DG") ||
-                          category.name.includes("wallet")
-                        );
-                      }
-                      if (selectedCategoryData?.name?.includes("AWOOF")) {
-                        return (
-                          category.name.includes("MTN AWOOF") ||
-                          category.name.includes("wallet")
-                        );
-                      } else {
-                        return category.name.includes("wallet");
-                      }
-                    }
-                    if (selectedCategoryData?.network === "AIRTEL") {
-                      if (selectedCategoryData?.name?.includes("CG")) {
-                        return (
-                          category.name.includes("AIRTEL CG") ||
-                          category.name.includes("wallet")
-                        );
-                      }
-                      if (selectedCategoryData?.name?.includes("DG")) {
-                        return (
-                          category.name.includes("AIRTEL DG") ||
-                          category.name.includes("wallet")
-                        );
-                      } else {
-                        return category.name.includes("wallet");
-                      }
-                    }
-
-                    if (selectedCategoryData?.network === "GLO") {
-                      return (
-                        category.name.includes("GLO") ||
-                        category.name.includes("wallet")
-                      );
-                    }
-                    if (selectedCategoryData?.network === "GLO CG") {
-                      return (
-                        category.name.includes("GLO CG") ||
-                        category.name.includes("wallet")
-                      );
-                    }
-
-                    if (selectedCategoryData?.network === "9MOBILE") {
-                      return (
-                        category.name.includes("9MOBILE") ||
-                        category.name.includes("wallet")
-                      );
-                    }
-                    if (selectedCategoryData?.network === "9MOBILE SME") {
-                      return (
-                        category.name.includes("9MOBILE SME") ||
-                        category.name.includes("wallet")
-                      );
-                    }
-                  })
-                  ?.map((category: { name: string; balance: string }) => ({
-                    key: category.name,
-                    label: `${category.name} - ${category?.balance}`,
-                    value: category.name,
-                  })) || []
-              }
-              placeholder={"Select Payment Method "}
-              onSelect={(selectedValue) => selectPaymentMethod(selectedValue)}
-              buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
-            />
-          </div>
-
-          <CustomButton
-            onClick={(e) => {
-              e.preventDefault();
-              handleClick();
-            }}
-            className={clsx(
-              "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
-              {
-                "opacity-40 hover:opacity-40 cursor-not-allowed":
-                  !isValid || balanceError,
-              }
+                    }}
+                  />
+                  {errors?.number && (
+                    <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+                      <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+                        !
+                      </div>
+                      <p>{errors?.number?.message}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
             )}
-            disabled={!isValid || balanceError}
+            <div className="flex items-center gap-3">
+              <p className="text-base font-medium">Add multiple numbers</p>
+              <Switch onClick={toggleSwitch} checked={isSwitchOn} />
+            </div>
+
+            <p className="text-red-500/80 text-sm font-medium mt-2">
+              Dear Customer always be certain that you have entered the correct
+              number as PLANETF will not be responsible for any number entered
+              incorrectly. Thank You.{" "}
+            </p>
+
+            <div className="w-full mb-3">
+              <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+                Payment Method
+              </label>
+              <DropDown
+                options={
+                  dataWallet
+                    ?.filter((category) => {
+                      if (selectedCategoryData?.network === "MTN") {
+                        if (selectedCategoryData?.name?.includes("SME")) {
+                          return (
+                            category.name.includes("MTN SME") ||
+                            category.name.includes("wallet")
+                          );
+                        }
+                        if (selectedCategoryData?.name?.includes("SME2")) {
+                          return (
+                            category.name.includes("MTN SME2") ||
+                            category.name.includes("wallet")
+                          );
+                        }
+                        if (selectedCategoryData?.name?.includes("CG")) {
+                          return (
+                            category.name.includes("MTN CG") ||
+                            category.name.includes("wallet")
+                          );
+                        }
+                        if (selectedCategoryData?.name?.includes("DG")) {
+                          return (
+                            category.name.includes("MTN DG") ||
+                            category.name.includes("wallet")
+                          );
+                        }
+                        if (selectedCategoryData?.name?.includes("AWOOF")) {
+                          return (
+                            category.name.includes("MTN AWOOF") ||
+                            category.name.includes("wallet")
+                          );
+                        } else {
+                          return category.name.includes("wallet");
+                        }
+                      }
+                      if (selectedCategoryData?.network === "AIRTEL") {
+                        if (selectedCategoryData?.name?.includes("CG")) {
+                          return (
+                            category.name.includes("AIRTEL CG") ||
+                            category.name.includes("wallet")
+                          );
+                        }
+                        if (selectedCategoryData?.name?.includes("DG")) {
+                          return (
+                            category.name.includes("AIRTEL DG") ||
+                            category.name.includes("wallet")
+                          );
+                        } else {
+                          return category.name.includes("wallet");
+                        }
+                      }
+
+                      if (selectedCategoryData?.network === "GLO") {
+                        return (
+                          category.name.includes("GLO") ||
+                          category.name.includes("wallet")
+                        );
+                      }
+                      if (selectedCategoryData?.network === "GLO CG") {
+                        return (
+                          category.name.includes("GLO CG") ||
+                          category.name.includes("wallet")
+                        );
+                      }
+
+                      if (selectedCategoryData?.network === "9MOBILE") {
+                        return (
+                          category.name.includes("9MOBILE") ||
+                          category.name.includes("wallet")
+                        );
+                      }
+                      if (selectedCategoryData?.network === "9MOBILE SME") {
+                        return (
+                          category.name.includes("9MOBILE SME") ||
+                          category.name.includes("wallet")
+                        );
+                      }
+                    })
+                    ?.map((category: { name: string; balance: string }) => ({
+                      key: category.name,
+                      label: `${category.name} - ${category?.balance}`,
+                      value: category.name,
+                    })) || []
+                }
+                placeholder={"Select Payment Method "}
+                onSelect={(selectedValue) => selectPaymentMethod(selectedValue)}
+                buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
+              />
+            </div>
+
+            <CustomButton
+              onClick={(e) => {
+                e.preventDefault();
+                handleClick();
+              }}
+              className={clsx(
+                "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
+                {
+                  "opacity-40 hover:opacity-40 cursor-not-allowed":
+                    !isValid || balanceError,
+                }
+              )}
+              disabled={!isValid || balanceError}
+            >
+              Proceed
+            </CustomButton>
+          </form>
+        </div>
+
+        <div className="mt-16">
+          <DataTransaction />
+        </div>
+
+        {isOpen && (
+          <Modal
+            isOpen={isOpen}
+            onRequestClose={closeModal}
+            style={customStyles}
+            ariaHideApp={false}
+            shouldCloseOnOverlayClick={true}
+            shouldCloseOnEsc={true}
+            contentLabel="Start Project Modal"
+            overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
+            className="w-full h-full flex items-center justify-center"
           >
-            Proceed
-          </CustomButton>
-        </form>
+            <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[50%]">
+              <div className="flex justify-between">
+                <h1 className="text-2xl font-bold">Data Top-Up</h1>
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className=" text-lg text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full"
+                >
+                  X
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between pb-2 border-b-2">
+                <p>Network Provider: </p>
+                {/* <span className="text-[#164e63] uppercase">{`${formData?.provider} `}</span> */}
+                {formData?.network == "MTN" ? (
+                  <Image
+                    src={mtnImage}
+                    alt={formData?.network}
+                    width={42}
+                    height={42}
+                  />
+                ) : formData?.network == "GLO" ? (
+                  <Image
+                    src={gloImage}
+                    alt={formData?.network}
+                    width={42}
+                    height={42}
+                  />
+                ) : formData?.network == "AIRTEL" ? (
+                  <Image
+                    src={airtelImage}
+                    alt={formData?.network}
+                    width={42}
+                    height={42}
+                  />
+                ) : (
+                  <Image
+                    src={mobileImage}
+                    alt={`${formData?.network}`}
+                    width={42}
+                    height={42}
+                  />
+                )}
+              </div>
+
+              <div className="flex items-center justify-between pb-2 border-b-2">
+                <p>Plan: </p>
+                <span className="text-[#164e63]">{` ${formData?.name}`}</span>
+              </div>
+              <div className="flex items-center justify-between pb-2 border-b-2">
+                <p>Total Amount: </p>
+                {isSwitchOn ? (
+                  <span className="text-[#164e63]">
+                    ₦
+                    {(selectedCategoryData
+                      ? parseFloat(formatAmount(selectedCategoryData?.price))
+                      : 0) * value.length}
+                  </span>
+                ) : (
+                  <span className="text-[#164e63]">
+                    ₦
+                    {selectedCategoryData
+                      ? formatAmount(selectedCategoryData.price || 0)
+                      : 0}
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center justify-between pb-2 border-b-2">
+                <p>Recipient Numbers: </p>
+                {isSwitchOn ? (
+                  <span className="text-[#164e63]">
+                    {value?.map((option) => option.value).join(", ")}
+                  </span>
+                ) : (
+                  <span className="text-[#164e63]">{formData?.number}</span>
+                )}
+              </div>
+
+              <div className="w-1/2 mx-auto">
+                <CustomButton
+                  onClick={() => {
+                    if (formData) {
+                      handleBuyData(formData);
+                    }
+                  }}
+                  className={clsx({
+                    "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80":
+                      true,
+                    "opacity-70 cursor-not-allowed": isPending,
+                  })}
+                  disabled={isPending || isLoading}
+                >
+                  {isPending ? <Spinner /> : "Buy Data"}
+                </CustomButton>
+              </div>
+            </div>
+          </Modal>
+        )}
       </div>
-
-      <div className="mt-16">
-        <DataTransaction />
-      </div>
-
-      {isOpen && (
-        <Modal
-          isOpen={isOpen}
-          onRequestClose={closeModal}
-          style={customStyles}
-          ariaHideApp={false}
-          shouldCloseOnOverlayClick={true}
-          shouldCloseOnEsc={true}
-          contentLabel="Start Project Modal"
-          overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
-          className="w-full h-full flex items-center justify-center"
-        >
-          <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[50%]">
-            <div className="flex justify-between">
-              <h1 className="text-2xl font-bold">Data Top-Up</h1>
-              <button
-                type="button"
-                onClick={closeModal}
-                className=" text-lg text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full"
-              >
-                X
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Network Provider: </p>
-              {/* <span className="text-[#164e63] uppercase">{`${formData?.provider} `}</span> */}
-              {formData?.network == "MTN" ? (
-                <Image
-                  src={mtnImage}
-                  alt={formData?.network}
-                  width={42}
-                  height={42}
-                />
-              ) : formData?.network == "GLO" ? (
-                <Image
-                  src={gloImage}
-                  alt={formData?.network}
-                  width={42}
-                  height={42}
-                />
-              ) : formData?.network == "AIRTEL" ? (
-                <Image
-                  src={airtelImage}
-                  alt={formData?.network}
-                  width={42}
-                  height={42}
-                />
-              ) : (
-                <Image
-                  src={mobileImage}
-                  alt={`${formData?.network}`}
-                  width={42}
-                  height={42}
-                />
-              )}
-            </div>
-
-            <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Plan: </p>
-              <span className="text-[#164e63]">{` ${formData?.name}`}</span>
-            </div>
-            <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Total Amount: </p>
-              {isSwitchOn ? (
-                <span className="text-[#164e63]">
-                  ₦
-                  {(selectedCategoryData
-                    ? parseFloat(formatAmount(selectedCategoryData?.price))
-                    : 0) * value.length}
-                </span>
-              ) : (
-                <span className="text-[#164e63]">
-                  ₦
-                  {selectedCategoryData
-                    ? formatAmount(selectedCategoryData.price || 0)
-                    : 0}
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Recipient Numbers: </p>
-              {isSwitchOn ? (
-                <span className="text-[#164e63]">
-                  {value?.map((option) => option.value).join(", ")}
-                </span>
-              ) : (
-                <span className="text-[#164e63]">{formData?.number}</span>
-              )}
-            </div>
-
-            <div className="w-1/2 mx-auto">
-              <CustomButton
-                onClick={() => {
-                  if (formData) {
-                    handleBuyData(formData);
-                  }
-                }}
-                className={clsx({
-                  "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80":
-                    true,
-                  "opacity-70 cursor-not-allowed": isPending,
-                })}
-                disabled={isPending || isLoading}
-              >
-                {isPending ? <Spinner /> : "Buy Data"}
-              </CustomButton>
-            </div>
-          </div>
-        </Modal>
-      )}
-    </div>
+    </ProtectedRoutes>
   );
 };
 

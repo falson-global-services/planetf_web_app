@@ -30,6 +30,7 @@ import { AirtimeTransaction } from "@/components/Transactions/AirtimeTransaction
 import { CGwallets } from "@/types/cg";
 import { useEnabledPin } from "@/hooks/useEnabledPin";
 import { promptForPin } from "@/hooks/promptForPin";
+import ProtectedRoutes from "@/components/ProtectedRoutes";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -133,9 +134,6 @@ const BuyAirtimePin = () => {
   const [isSwitchOn, setIsSwitchOn] = useState(false);
   const [cashbackAmount, setCashbackAmount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedCategoryData, setSelectedCategoryData] =
-    useState<BuyDataProps | null>(null);
-  const [dataWallet, setDataWallet] = useState<CGwallets[]>([]);
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<
     string | null
   >(null);
@@ -175,8 +173,6 @@ const BuyAirtimePin = () => {
     handleSubmit,
     setValue,
     getValues,
-    clearErrors,
-    setError,
     register,
     watch,
   } = form;
@@ -201,7 +197,7 @@ const BuyAirtimePin = () => {
           icon: "success",
           title: "Success!",
           text: response?.data?.message,
-          confirmButtonText: "Okay",
+          confirmButtonText: "Print",
         }).then(() => {
           closeModal();
           router.push("/user");
@@ -322,173 +318,174 @@ const BuyAirtimePin = () => {
   };
 
   return (
-    <div className=" min-h-screen rounded-md  w-full ">
-      <div className="w-full lg:w-11/12 mx-auto">
-        <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
-          Airtime Pin
-        </h2>
+    <ProtectedRoutes>
+      <div className=" min-h-screen rounded-md  w-full ">
+        <div className="w-full lg:w-11/12 mx-auto">
+          <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
+            Airtime Pin
+          </h2>
 
-        <form
-          className="mt-8 flex flex-col gap-4 md:w-1/2 "
-          onSubmit={handleSubmit(handleBuyAirtimePin)}
-        >
-          <div className="w-full ">
-            <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-              Network Provider
-            </label>
-
-            {isLoading ? (
-              <Spinner />
-            ) : (
-              <div className="flex items-center justify-between my-5">
-                {data?.map((category) => (
-                  <div key={category?.id} className="cursor-pointer">
-                    <button
-                      onClick={() => {
-                        handleSelectedData(category?.network);
-                        setActiveNetwork(category?.network);
-                      }}
-                      className={clsx("focus:outline-none", {
-                        "bg-[#164e63]/20 p-2 rounded-full":
-                          activeNetwork === category?.network,
-                      })}
-                    >
-                      <Image
-                        src={providerImages[category?.network]}
-                        alt={category.network}
-                        width={42}
-                        height={42}
-                      />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-          <div className="w-full relative">
-            <div className="w-full mb-3">
+          <form
+            className="mt-8 flex flex-col gap-4 md:w-1/2 "
+            onSubmit={handleSubmit(handleBuyAirtimePin)}
+          >
+            <div className="w-full ">
               <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-                Amount
+                Network Provider
               </label>
-              <DropDown
-                options={
-                  amountData?.map((category) => ({
-                    key: category?.label,
-                    label: `₦${formatAmount(category?.amount)} `,
-                  })) || []
-                }
-                onSelect={handleSelectedAmount}
-                placeholder={"Select Amount"}
-                buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
+
+              {isLoading ? (
+                <Spinner />
+              ) : (
+                <div className="flex items-center justify-between my-5">
+                  {data?.map((category) => (
+                    <div key={category?.id} className="cursor-pointer">
+                      <button
+                        onClick={() => {
+                          handleSelectedData(category?.network);
+                          setActiveNetwork(category?.network);
+                        }}
+                        className={clsx("focus:outline-none", {
+                          "bg-[#164e63]/20 p-2 rounded-full":
+                            activeNetwork === category?.network,
+                        })}
+                      >
+                        <Image
+                          src={providerImages[category?.network]}
+                          alt={category.network}
+                          width={42}
+                          height={42}
+                        />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="w-full relative">
+              <div className="w-full mb-3">
+                <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+                  Select denomination
+                </label>
+                <DropDown
+                  options={
+                    amountData?.map((category) => ({
+                      key: category?.label,
+                      label: `₦${formatAmount(category?.amount)} `,
+                    })) || []
+                  }
+                  onSelect={handleSelectedAmount}
+                  placeholder={"Select denomination"}
+                  buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
+                />
+              </div>
+              <TextInput
+                label="Quantity"
+                placeholder="100"
+                register={register}
+                fieldName={"quantity"}
+                error={errors.quantity}
+                className="bg-gray-100 rounded-sm border border-zinc-600 "
               />
             </div>
-            <TextInput
-              label="Quantity"
-              placeholder="Enter your Quantity"
-              register={register}
-              fieldName={"quantity"}
-              error={errors.quantity}
-              className="bg-gray-100 rounded-sm border border-zinc-600 "
-            />
-          </div>
 
-          <CustomButton
-            onClick={(e) => {
-              e.preventDefault();
-              handleClick();
-            }}
-            className={clsx(
-              "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
-              { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid }
-            )}
-            disabled={!isValid}
+            <CustomButton
+              onClick={(e) => {
+                e.preventDefault();
+                handleClick();
+              }}
+              className={clsx(
+                "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
+                { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid }
+              )}
+              disabled={!isValid}
+            >
+              Proceed
+            </CustomButton>
+          </form>
+        </div>
+        <div className="mt-16">
+          <AirtimeTransaction />
+        </div>
+
+        {isOpen && (
+          <Modal
+            isOpen={isOpen}
+            onRequestClose={closeModal}
+            style={customStyles}
+            ariaHideApp={false}
+            shouldCloseOnOverlayClick={true}
+            shouldCloseOnEsc={true}
+            contentLabel="Start Project Modal"
+            overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
+            className="w-full h-full flex items-center justify-center"
           >
-            Proceed
-          </CustomButton>
-        </form>
-      </div>
-      <div className="mt-16">
-        <AirtimeTransaction />
-      </div>
+            <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[50%]">
+              <div className="flex justify-between">
+                <h1 className="text-2xl font-bold">Airtime Pin</h1>
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className=" text-lg text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full"
+                >
+                  X
+                </button>
+              </div>
 
-      {isOpen && (
-        <Modal
-          isOpen={isOpen}
-          onRequestClose={closeModal}
-          style={customStyles}
-          ariaHideApp={false}
-          shouldCloseOnOverlayClick={true}
-          shouldCloseOnEsc={true}
-          contentLabel="Start Project Modal"
-          overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
-          className="w-full h-full flex items-center justify-center"
-        >
-          <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[50%]">
-            <div className="flex justify-between">
-              <h1 className="text-2xl font-bold">Airtime Pin</h1>
-              <button
-                type="button"
-                onClick={closeModal}
-                className=" text-lg text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full"
-              >
-                X
-              </button>
-            </div>
+              <div className="flex items-center justify-between pb-2 border-b-2">
+                <p>Network Provider: </p>
+                {/* <span className="text-[#164e63] uppercase">{`${formData?.provider} `}</span> */}
+                {formData?.network == "mtn" ? (
+                  <Image
+                    src={mtnImage}
+                    alt={formData?.network}
+                    width={42}
+                    height={42}
+                  />
+                ) : formData?.network == "glo" ? (
+                  <Image
+                    src={gloImage}
+                    alt={formData?.network}
+                    width={42}
+                    height={42}
+                  />
+                ) : formData?.network == "airtel" ? (
+                  <Image
+                    src={airtelImage}
+                    alt={formData?.network}
+                    width={42}
+                    height={42}
+                  />
+                ) : (
+                  <Image
+                    src={mobileImage}
+                    alt={`${formData?.network}`}
+                    width={42}
+                    height={42}
+                  />
+                )}
+              </div>
 
-            <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Network Provider: </p>
-              {/* <span className="text-[#164e63] uppercase">{`${formData?.provider} `}</span> */}
-              {formData?.network == "mtn" ? (
-                <Image
-                  src={mtnImage}
-                  alt={formData?.network}
-                  width={42}
-                  height={42}
-                />
-              ) : formData?.network == "glo" ? (
-                <Image
-                  src={gloImage}
-                  alt={formData?.network}
-                  width={42}
-                  height={42}
-                />
-              ) : formData?.network == "airtel" ? (
-                <Image
-                  src={airtelImage}
-                  alt={formData?.network}
-                  width={42}
-                  height={42}
-                />
-              ) : (
-                <Image
-                  src={mobileImage}
-                  alt={`${formData?.network}`}
-                  width={42}
-                  height={42}
-                />
-              )}
-            </div>
+              <div className="flex items-center justify-between pb-2 border-b-2">
+                <p>Amount: </p>
+                {isSwitchOn ? (
+                  <span className="text-[#164e63]">
+                    ₦{formatAmount(totalAmount)}
+                  </span>
+                ) : (
+                  <span className="text-[#164e63]">
+                    ₦{formatAmount(formData?.amount || 0)}
+                  </span>
+                )}
+              </div>
 
-            <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Amount: </p>
-              {isSwitchOn ? (
+              <div className="flex items-center justify-between pb-2 border-b-2">
+                <p>Quantity: </p>
                 <span className="text-[#164e63]">
-                  ₦{formatAmount(totalAmount)}
+                  <span className="text-[#164e63]">{formData?.quantity}</span>
                 </span>
-              ) : (
-                <span className="text-[#164e63]">
-                  ₦{formatAmount(formData?.amount || 0)}
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Quantity: </p>
-              <span className="text-[#164e63]">
-                <span className="text-[#164e63]">{formData?.quantity}</span>
-              </span>
-            </div>
-            {/* <div className="flex items-center justify-between pb-2 border-b-2">
+              </div>
+              {/* <div className="flex items-center justify-between pb-2 border-b-2">
               <p>Recipient Numbers: </p>
               {isSwitchOn ? (
                 <span className="text-[#164e63]">
@@ -499,27 +496,28 @@ const BuyAirtimePin = () => {
               )}
             </div> */}
 
-            <div className="w-1/2 mx-auto">
-              <CustomButton
-                onClick={() => {
-                  if (formData) {
-                    handleBuyAirtimePin(formData);
-                  }
-                }}
-                className={clsx({
-                  "bg-[#164e63] border border-[#164e63] mx-auto text-white hover:opacity-80":
-                    true,
-                  "opacity-70 cursor-not-allowed": isPending,
-                })}
-                disabled={isPending || isLoading}
-              >
-                {isPending ? <Spinner /> : "Buy Airtime Pin"}
-              </CustomButton>
+              <div className="w-1/2 mx-auto">
+                <CustomButton
+                  onClick={() => {
+                    if (formData) {
+                      handleBuyAirtimePin(formData);
+                    }
+                  }}
+                  className={clsx({
+                    "bg-[#164e63] border border-[#164e63] mx-auto text-white hover:opacity-80":
+                      true,
+                    "opacity-70 cursor-not-allowed": isPending,
+                  })}
+                  disabled={isPending || isLoading}
+                >
+                  {isPending ? <Spinner /> : "Buy Airtime Pin"}
+                </CustomButton>
+              </div>
             </div>
-          </div>
-        </Modal>
-      )}
-    </div>
+          </Modal>
+        )}
+      </div>
+    </ProtectedRoutes>
   );
 };
 

@@ -27,6 +27,7 @@ import { EducationTransaction } from "@/components/Transactions/EducationTransac
 import { useRouter } from "next/navigation";
 import { promptForPin } from "@/hooks/promptForPin";
 import { useEnabledPin } from "@/hooks/useEnabledPin";
+import ProtectedRoutes from "@/components/ProtectedRoutes";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -137,7 +138,7 @@ const ResultChecker = (props: Props) => {
   };
 
   const handleBuyChecker = useCallback(
-    async(values: BuyCheckerFormValues) => {
+    async (values: BuyCheckerFormValues) => {
       const inputedAmount = values.amount;
       const quantity = values.quantity;
 
@@ -244,205 +245,207 @@ const ResultChecker = (props: Props) => {
   );
 
   return (
-    <div className="  rounded-md  w-full ">
-      <div className="w-full lg:w-11/12 mx-auto">
-        <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
-          Buy Education
-        </h2>
+    <ProtectedRoutes>
+      <div className="  rounded-md  w-full ">
+        <div className="w-full lg:w-11/12 mx-auto">
+          <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
+            Buy Education
+          </h2>
 
-        <form
-          className="mt-8 flex flex-col gap-4 lg:w-1/2 "
-          onSubmit={handleSubmit(handleBuyChecker)}
-        >
-          <div className="w-full ">
-            <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-              Education Type
-            </label>
-            {isLoading ? (
-              <div>
-                <Spinner />
-              </div>
-            ) : (
-              <DropDown
-                options={
-                  data?.map((category) => ({
-                    key: category.name,
-                    label: category.name,
-                    value: category.name,
-                  })) || []
-                }
-                placeholder={"Select Type"}
-                onSelect={selectEducationCategory}
-                buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
-              />
-            )}
-          </div>
-
-          <div className="w-full">
-            <ReadOnlyTextInput
-              label="Price"
-              placeholder=""
-              value={
-                selectedCategoryData
-                  ? `₦ ${formatAmount(selectedCategoryData.price)}`
-                  : ""
-              }
-              className={`bg-gray-100 rounded-sm border  ${
-                balanceError
-                  ? "border-red-500 text-red-500"
-                  : " border-zinc-600"
-              } `}
-            />
-            {balanceError && (
-              <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                  !
-                </div>
-                <p>Amount exceeds wallet balance</p>
-              </div>
-            )}
-          </div>
-
-          <div className="w-full">
-            <TextInput
-              label="Quantity"
-              placeholder="e.g 2"
-              register={register}
-              fieldName={"quantity"}
-              error={errors.quantity}
-              className="bg-gray-100 rounded-sm border border-zinc-600"
-            />
-          </div>
-
-          <div className="w-full">
-            <div className="w-full">
+          <form
+            className="mt-8 flex flex-col gap-4 lg:w-1/2 "
+            onSubmit={handleSubmit(handleBuyChecker)}
+          >
+            <div className="w-full ">
               <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-                Phone Numbers
+                Education Type
               </label>
-              <input
-                type="text"
-                placeholder="Phone Number"
-                {...register("number")}
-                className="w-full bg-gray-100 h-14 rounded-lg py-2 pl-6 pr-16 placeholder:text-gray-400 outline-none text-sm sm:leading-6 border border-zinc-600"
-                onKeyPress={(event) => {
-                  const isValidInput = /^\d+$/.test(event.key);
-                  if (!isValidInput) {
-                    event.preventDefault();
+              {isLoading ? (
+                <div>
+                  <Spinner />
+                </div>
+              ) : (
+                <DropDown
+                  options={
+                    data?.map((category) => ({
+                      key: category.name,
+                      label: category.name,
+                      value: category.name,
+                    })) || []
                   }
-                }}
-                onKeyUp={(event) => {
-                  const target = event.target as HTMLInputElement;
-                  const phoneNumber = target.value;
+                  placeholder={"Select Type"}
+                  onSelect={selectEducationCategory}
+                  buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
+                />
+              )}
+            </div>
 
-                  if (phoneNumber.length === 11) {
-                    target.blur();
-                  }
-                }}
+            <div className="w-full">
+              <ReadOnlyTextInput
+                label="Price"
+                placeholder=""
+                value={
+                  selectedCategoryData
+                    ? `₦ ${formatAmount(selectedCategoryData.price)}`
+                    : ""
+                }
+                className={`bg-gray-100 rounded-sm border  ${
+                  balanceError
+                    ? "border-red-500 text-red-500"
+                    : " border-zinc-600"
+                } `}
               />
-              {errors?.number && (
+              {balanceError && (
                 <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
                   <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
                     !
                   </div>
-                  <p>{errors?.number?.message}</p>
+                  <p>Amount exceeds wallet balance</p>
                 </div>
               )}
             </div>
-          </div>
 
-          <div className="w-full mx-auto h-9 my-10">
-            <CustomButton
-              onClick={(e) => {
-                e.preventDefault();
-                handleClick();
-              }}
-              className={clsx(
-                "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
-                {
-                  "opacity-40 hover:opacity-40 cursor-not-allowed":
-                    !isValid || balanceError,
-                }
-              )}
-              disabled={!isValid || balanceError}
-            >
-              Pay
-            </CustomButton>
-          </div>
-        </form>
-      </div>
-
-      <div className="mt-16">
-        <EducationTransaction />
-      </div>
-
-      {isOpen && (
-        <Modal
-          isOpen={isOpen}
-          onRequestClose={closeModal}
-          style={customStyles}
-          ariaHideApp={false}
-          shouldCloseOnOverlayClick={true}
-          shouldCloseOnEsc={true}
-          contentLabel="Start Project Modal"
-          overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
-          className="w-full h-full flex items-center justify-center"
-        >
-          <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[50%]">
-            <div className="flex justify-between">
-              <h1 className="text-2xl font-bold">Buy-Education</h1>
-              <button
-                type="button"
-                onClick={closeModal}
-                className=" text-lg text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full"
-              >
-                X
-              </button>
-            </div>
-            <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Type: </p>
-              <span className="text-[#164e63] uppercase">
-                {formData?.coded}
-              </span>
-            </div>
-            <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Number Of Pin: </p>
-              <span className="text-[#164e63]">{` ${formData?.quantity}`}</span>
+            <div className="w-full">
+              <TextInput
+                label="Quantity"
+                placeholder="e.g 2"
+                register={register}
+                fieldName={"quantity"}
+                error={errors.quantity}
+                className="bg-gray-100 rounded-sm border border-zinc-600"
+              />
             </div>
 
-            <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Amount: </p>
-              <span className="text-[#164e63]">
-                ₦{formatAmount(formData?.amount || "1000")}
-              </span>
-            </div>
-            <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Cummulative Amount: </p>
-              <span className="text-[#164e63]">
-                ₦{formatAmount(formData?.cumulativeAmount || 0)}
-              </span>
+            <div className="w-full">
+              <div className="w-full">
+                <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
+                  Phone Numbers
+                </label>
+                <input
+                  type="text"
+                  placeholder="Phone Number"
+                  {...register("number")}
+                  className="w-full bg-gray-100 h-14 rounded-lg py-2 pl-6 pr-16 placeholder:text-gray-400 outline-none text-sm sm:leading-6 border border-zinc-600"
+                  onKeyPress={(event) => {
+                    const isValidInput = /^\d+$/.test(event.key);
+                    if (!isValidInput) {
+                      event.preventDefault();
+                    }
+                  }}
+                  onKeyUp={(event) => {
+                    const target = event.target as HTMLInputElement;
+                    const phoneNumber = target.value;
+
+                    if (phoneNumber.length === 11) {
+                      target.blur();
+                    }
+                  }}
+                />
+                {errors?.number && (
+                  <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
+                    <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
+                      !
+                    </div>
+                    <p>{errors?.number?.message}</p>
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div className="w-1/2 mx-auto">
+            <div className="w-full mx-auto h-9 my-10">
               <CustomButton
-                onClick={() => {
-                  if (formData) {
-                    handleBuyChecker(formData);
-                  }
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleClick();
                 }}
-                className={clsx({
-                  "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80":
-                    true,
-                  "opacity-70 cursor-not-allowed": isPending,
-                })}
-                disabled={isPending || isLoading}
+                className={clsx(
+                  "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
+                  {
+                    "opacity-40 hover:opacity-40 cursor-not-allowed":
+                      !isValid || balanceError,
+                  }
+                )}
+                disabled={!isValid || balanceError}
               >
-                {isPending ? <Spinner /> : "Buy"}
+                Pay
               </CustomButton>
             </div>
-          </div>
-        </Modal>
-      )}
-    </div>
+          </form>
+        </div>
+
+        <div className="mt-16">
+          <EducationTransaction />
+        </div>
+
+        {isOpen && (
+          <Modal
+            isOpen={isOpen}
+            onRequestClose={closeModal}
+            style={customStyles}
+            ariaHideApp={false}
+            shouldCloseOnOverlayClick={true}
+            shouldCloseOnEsc={true}
+            contentLabel="Start Project Modal"
+            overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
+            className="w-full h-full flex items-center justify-center"
+          >
+            <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[50%]">
+              <div className="flex justify-between">
+                <h1 className="text-2xl font-bold">Buy-Education</h1>
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className=" text-lg text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full"
+                >
+                  X
+                </button>
+              </div>
+              <div className="flex items-center justify-between pb-2 border-b-2">
+                <p>Type: </p>
+                <span className="text-[#164e63] uppercase">
+                  {formData?.coded}
+                </span>
+              </div>
+              <div className="flex items-center justify-between pb-2 border-b-2">
+                <p>Number Of Pin: </p>
+                <span className="text-[#164e63]">{` ${formData?.quantity}`}</span>
+              </div>
+
+              <div className="flex items-center justify-between pb-2 border-b-2">
+                <p>Amount: </p>
+                <span className="text-[#164e63]">
+                  ₦{formatAmount(formData?.amount || "1000")}
+                </span>
+              </div>
+              <div className="flex items-center justify-between pb-2 border-b-2">
+                <p>Cummulative Amount: </p>
+                <span className="text-[#164e63]">
+                  ₦{formatAmount(formData?.cumulativeAmount || 0)}
+                </span>
+              </div>
+
+              <div className="w-1/2 mx-auto">
+                <CustomButton
+                  onClick={() => {
+                    if (formData) {
+                      handleBuyChecker(formData);
+                    }
+                  }}
+                  className={clsx({
+                    "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80":
+                      true,
+                    "opacity-70 cursor-not-allowed": isPending,
+                  })}
+                  disabled={isPending || isLoading}
+                >
+                  {isPending ? <Spinner /> : "Buy"}
+                </CustomButton>
+              </div>
+            </div>
+          </Modal>
+        )}
+      </div>
+    </ProtectedRoutes>
   );
 };
 

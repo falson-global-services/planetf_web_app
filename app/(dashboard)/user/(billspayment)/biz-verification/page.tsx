@@ -14,6 +14,7 @@ import Swal from "sweetalert2";
 import { formatAmount } from "@/utils/formatNumber";
 import { useEnabledPin } from "@/hooks/useEnabledPin";
 import { promptForPin } from "@/hooks/promptForPin";
+import ProtectedRoutes from "@/components/ProtectedRoutes";
 
 type Props = {};
 
@@ -61,7 +62,7 @@ const BizVerification = (props: Props) => {
   };
 
   const handleUpgrade = useCallback(
-    async(values: BizFormValues) => {
+    async (values: BizFormValues) => {
       const payload = {
         ...values,
       };
@@ -118,49 +119,51 @@ const BizVerification = (props: Props) => {
   console.log(user);
 
   return (
-    <main className=" min-h-screen rounded-md  w-full ">
-      <div className="w-full lg:w-11/12 mx-auto flex flex-col gap-8">
-        <div className="flex flex-col gap-3 md:w-1/2">
-          <h2 className=" text-2xl font-bold  xl:text-3xl mb-5">
-            BIZ VERIFICATION
-          </h2>
-          <p className="font-bold text-base ">
-            Confirm people&apos;s business before having deal with them.
-            <br /> <br />
-            Fill out the form below with the Business Name and you will get
-            response instantly
-          </p>
-        </div>
-
-        <form
-          onSubmit={handleSubmit(handleUpgrade)}
-          className=" flex flex-col gap-4 md:w-1/2 "
-        >
-          <div className="w-full relative">
-            <TextInput
-              label="Enter Business name"
-              placeholder="e.g 5star inn company"
-              register={register}
-              fieldName={"biz"}
-              error={errors.biz}
-              className="bg-gray-100 rounded-sm border border-zinc-600 "
-            />
+    <ProtectedRoutes>
+      <main className=" min-h-screen rounded-md  w-full ">
+        <div className="w-full lg:w-11/12 mx-auto flex flex-col gap-8">
+          <div className="flex flex-col gap-3 md:w-1/2">
+            <h2 className=" text-2xl font-bold  xl:text-3xl mb-5">
+              BIZ VERIFICATION
+            </h2>
+            <p className="font-bold text-base ">
+              Confirm people&apos;s business before having deal with them.
+              <br /> <br />
+              Fill out the form below with the Business Name and you will get
+              response instantly
+            </p>
           </div>
 
-          <CustomButton
-            type="submit"
-            className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80 my-5"
+          <form
+            onSubmit={handleSubmit(handleUpgrade)}
+            className=" flex flex-col gap-4 md:w-1/2 "
           >
-            {isPending ? <Spinner /> : "Submit"}
-          </CustomButton>
-          {/* <p className="text-red-500 font-semibold text sm">
+            <div className="w-full relative">
+              <TextInput
+                label="Enter Business name"
+                placeholder="e.g 5star inn company"
+                register={register}
+                fieldName={"biz"}
+                error={errors.biz}
+                className="bg-gray-100 rounded-sm border border-zinc-600 "
+              />
+            </div>
+
+            <CustomButton
+              type="submit"
+              className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80 my-5"
+            >
+              {isPending ? <Spinner /> : "Submit"}
+            </CustomButton>
+            {/* <p className="text-red-500 font-semibold text sm">
             Note! A PAYMENT of ₦{formatAmount(user?.others?.reseller_fee ?? 0)}{" "}
             will be debited from your wallet
     
           </p> */}
-        </form>
-      </div>
-    </main>
+          </form>
+        </div>
+      </main>
+    </ProtectedRoutes>
   );
 };
 
