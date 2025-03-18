@@ -57,8 +57,6 @@ const Settings = (props: Props) => {
         }
       );
 
-      console.log(response.data, "udhuhdfu_");
-
       if (response?.data?.success === 1) {
         toast.success(response?.data?.message);
         Swal.fire({
@@ -85,7 +83,8 @@ const Settings = (props: Props) => {
   };
 
   const handleEnablePin = async () => {
-    setIsTransactionPinEnabled((prev) => !prev);
+    const newPinStatus = !isTransactionPinEnabled;
+    setIsTransactionPinEnabled(newPinStatus);
 
     try {
       const response: AxiosResponse<ApiResponseType> = await axios.get(
@@ -97,16 +96,27 @@ const Settings = (props: Props) => {
         }
       );
 
-      console.log(response.data, "udhuhdfu_");
-
       if (response?.data?.success === 1) {
         toast.success(response?.data?.message);
-        Swal.fire({
-          icon: "success",
-          title: "Success",
-          text: response?.data?.message,
-        });
         refetch();
+
+        if (newPinStatus) {
+          Swal.fire({
+            icon: "info",
+            title: "Default Transaction PIN",
+            html: `
+              <p>Your default transaction PIN is:</p>
+              <strong class="text-lg">${user.user?.pin}</strong>
+              <p>Please change it for better security.</p>
+            `,
+            confirmButtonText: "OK",
+          });
+        }
+        // Swal.fire({
+        //   icon: "success",
+        //   title: "Success",
+        //   text: response?.data?.message,
+        // });
       } else {
         toast.error(response?.data?.message);
         Swal.fire({
@@ -153,6 +163,19 @@ const Settings = (props: Props) => {
             </p>
             <Link
               href={"/user/settings/change-password"}
+              className="text-base sm:text-2xl font-bold sm:text-right"
+            >
+              <TbEdit size={30} />
+            </Link>
+          </div>
+        </CustomCard>
+        <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
+          <div className=" flex gap-3 sm:gap-0  sm:items-center justify-between">
+            <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
+            Forget Transaction Pin?
+            </p>
+            <Link
+              href={"/user/settings/reset-transaction-pin"}
               className="text-base sm:text-2xl font-bold sm:text-right"
             >
               <TbEdit size={30} />

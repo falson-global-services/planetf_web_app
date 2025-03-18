@@ -18,6 +18,7 @@ export type UserProfile = {
     api_key: string;
     twofa: number
     pin_enabled: number
+    pin: string
   };
   balances: {
     wallet: string;
@@ -33,6 +34,7 @@ export type UserProfile = {
     budpay_funding_message: string;
     paylony_funding_message: string;
     monnify_funding_message: string;
+    force_kyc_update: string;
   };
   payment: {
     fund_rave_key: string;

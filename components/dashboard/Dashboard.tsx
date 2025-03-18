@@ -33,7 +33,7 @@ export const billPayment = [
   },
   {
     id: 2,
-    title: "Buy Airtime Pin",
+    title: "E-Pin",
     subIcon: <AirtimeIcon className=" " />,
     url: "/user/buy-airtimepin",
   },
