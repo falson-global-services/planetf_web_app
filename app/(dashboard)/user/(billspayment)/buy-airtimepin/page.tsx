@@ -25,9 +25,8 @@ import Swal from "sweetalert2";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { useRouter } from "next/navigation";
-import { DataTable } from "@/components/tables/CustomTable";
+import html2pdf from "html2pdf.js";
 import { AirtimeTransaction } from "@/components/Transactions/AirtimeTransactions";
-import { CGwallets } from "@/types/cg";
 import { useEnabledPin } from "@/hooks/useEnabledPin";
 import { promptForPin } from "@/hooks/promptForPin";
 import ProtectedRoutes from "@/components/ProtectedRoutes";
@@ -177,6 +176,20 @@ const BuyAirtimePin = () => {
     watch,
   } = form;
 
+  const generatePDF = (htmlContent: string) => {
+    const pdfOptions = {
+      margin: 10,
+      filename: "voucher.pdf",
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2 },
+      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+    };
+
+    html2pdf().from(htmlContent).set(pdfOptions).save();
+    closeModal();
+    router.push("/user");
+  };
+
   const handleAirtimeResponse = (payload: any) => {
     buyAirtimePin(payload, {
       onError: (error: unknown) => {
@@ -193,14 +206,58 @@ const BuyAirtimePin = () => {
       onSuccess: (response: any) => {
         console.log(response?.data);
         toast.success(response?.data?.message);
+
+        // Extracting data from the response
+        const { data, message } = response?.data;
+
+        const copyToClipboard = (text: string) => {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => alert("PIN copied to clipboard!"))
+            .catch((err) => console.error("Failed to copy: ", err));
+        };
+
+        // Building the content dynamically
+        const detailsHtml = data
+          .map(
+            (item: any) => `
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 20px;">
+        <div style="width: 80%; max-width: 400px;">
+          <p style="display: flex; justify-content: space-between;">
+            <span><strong>Product:</strong></span> <span>${item.network} EPIN</span>
+          </p>
+          <p style="display: flex; justify-content: space-between;">
+            <span><strong>Network:</strong></span> <span>${item.network}</span>
+          </p>
+          <p style="display: flex; justify-content: space-between; cursor: pointer;">
+            <span><strong>PIN:</strong></span> <span><strong>${item.pin}</strong></span>
+          </p>
+          <p style="display: flex; justify-content: space-between;">
+            <span><strong>Serial:</strong></span> <span>${item.serial}</span>
+          </p>
+          <p style="display: flex; justify-content: space-between;">
+            <span><strong>Amount:</strong></span> <span>${item.amount}</span>
+          </p>
+          <p style="display: flex; justify-content: space-between;">
+            <span><strong>Expiry:</strong></span> <span>${item.expiry}</span>
+          </p>
+        </div>
+      </div>
+    `
+          )
+          .join("");
+
+        // Displaying the SweetAlert modal
         Swal.fire({
           icon: "success",
           title: "Success!",
-          text: response?.data?.message,
+          html: `
+            <p>${message}</p>
+            ${detailsHtml}
+          `,
           confirmButtonText: "Print",
         }).then(() => {
-          closeModal();
-          router.push("/user");
+          generatePDF(detailsHtml);
         });
       },
     });
@@ -235,8 +292,6 @@ const BuyAirtimePin = () => {
     const category = data?.find(
       (category) => category?.network === selectedValue
     );
-
-    console.log(category, "net");
 
     if (category) {
       setSelectedCategory(category);
@@ -299,22 +354,7 @@ const BuyAirtimePin = () => {
   };
 
   const handleClick = () => {
-    if (user?.user?.bvn === true) {
-      proceedWithPurchase();
-    } else {
-      Swal.fire({
-        title: "Account Restricted",
-        html: "Your account was restricted based on CBN requirement. Kindly update your info to continue enjoying PlanetF services.",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Update Info",
-        allowOutsideClick: false,
-      }).then((result) => {
-        if (result.isConfirmed) {
-          router.push("/kyc");
-        }
-      });
-    }
+    proceedWithPurchase();
   };
 
   return (
@@ -485,16 +525,6 @@ const BuyAirtimePin = () => {
                   <span className="text-[#164e63]">{formData?.quantity}</span>
                 </span>
               </div>
-              {/* <div className="flex items-center justify-between pb-2 border-b-2">
-              <p>Recipient Numbers: </p>
-              {isSwitchOn ? (
-                <span className="text-[#164e63]">
-                  {value?.map((option) => option.value).join(", ")}
-                </span>
-              ) : (
-                <span className="text-[#164e63]">{formData?.number}</span>
-              )}
-            </div> */}
 
               <div className="w-1/2 mx-auto">
                 <CustomButton
