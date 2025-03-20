@@ -185,9 +185,16 @@ const BuyAirtimePin = () => {
       jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
     };
 
-    html2pdf().from(htmlContent).set(pdfOptions).save();
-    closeModal();
-    router.push("/user");
+    html2pdf()
+      .from(htmlContent)
+      .set(pdfOptions)
+      .save()
+      .then(() => {
+        setTimeout(() => {
+          closeModal();
+          router.push("/user");
+        }, 3000);
+      });
   };
 
   const handleAirtimeResponse = (payload: any) => {
