@@ -45,6 +45,13 @@ export const AllTables = ({
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [filteredTrans, setFilteredTrans] = useState<Transactions[]>([]);
+  const [selectedTrans, setSelectedTrans] = useState<Transactions | null>(null);
+  const [open, setOpen] = useState(false);
+
+  const handleRowClick = (transaction: Transactions) => {
+    setSelectedTrans(transaction);
+    setOpen(true);
+  };
 
   console.log(data, "fdrahghgd");
 
@@ -55,11 +62,11 @@ export const AllTables = ({
   useEffect(() => {
     const results = data?.filter(
       (trans: any) =>
-        trans?.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        trans?.amount?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        trans?.status?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        trans?.ref?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        trans?.name?.toLowerCase().includes(searchTerm.toLowerCase())
+        trans?.description?.toLowerCase()?.includes(searchTerm.toLowerCase()) ||
+        trans?.amount?.toLowerCase()?.includes(searchTerm.toLowerCase()) ||
+        trans?.status?.toLowerCase()?.includes(searchTerm.toLowerCase()) ||
+        trans?.ref?.toLowerCase()?.includes(searchTerm.toLowerCase()) ||
+        trans?.name?.toLowerCase()?.includes(searchTerm.toLowerCase())
     );
 
     setFilteredTrans(results);
@@ -106,49 +113,6 @@ export const AllTables = ({
             onRangeSelect={() => handleRangeSelect(date.from, date.to)}
           />
         </div>
-        {/* <div className="flex items-center gap-3 w-full  justify-end">
-          <Label className=" whitespace-nowrap">Filter by:</Label>
-          <div className={cn("grid gap-2 ")}>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  id="date"
-                  variant={"outline"}
-                  className={cn(
-                    "w-full justify-start text-left font-normal",
-                    !date && "text-muted-foreground"
-                  )}
-                >
-                  <CalendarIcon className="mr-2 h-4 w-4" />
-                  {startDate ? (
-                    endDate ? (
-                      <>
-                        {format(startDate, "LLL dd, y")} -{" "}
-                        {format(endDate, "LLL dd, y")}
-                      </>
-                    ) : (
-                      format(startDate, "LLL dd, y")
-                    )
-                  ) : (
-                    <span>Pick a date</span>
-                  )}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
-                <Calendar
-                  initialFocus
-                  mode="range"
-                  defaultMonth={startDate}
-                  selected={date}
-                  onSelect={setDate}
-                  numberOfMonths={2}
-                />
-              </PopoverContent>
-            </Popover>
-          </div>
-
-         
-        </div> */}
       </div>
       {filteredTrans?.length > 0 ? (
         <div>
@@ -187,7 +151,7 @@ export const AllTables = ({
               </thead>
               <tbody>
                 {paginatedTransaction?.map((userItem: any, key: number) => (
-                  <tr key={key}>
+                  <tr key={key} onClick={() => handleRowClick(userItem)} className="cursor-pointer">
                     <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
                       <h5 className="text-[#163e63]">{userItem?.id}</h5>
                     </td>
@@ -241,18 +205,24 @@ export const AllTables = ({
                     </td>
 
                     <td className="border-b border-[#eee] py-5 px-4 ">
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Button variant="outline">View</Button>
-                        </DialogTrigger>
-                        <Receipt action={userItem} noCashback={noCashback} />
-                      </Dialog>
+                      <Button
+                        variant="outline"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleRowClick(userItem);
+                        }}
+                      >
+                        View
+                      </Button>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <Dialog open={open} onOpenChange={setOpen}>
+            <Receipt action={selectedTrans} noCashback={noCashback} />
+          </Dialog>
           <Pagination
             totalPages={Math.ceil(filteredTrans?.length / pageSize)}
             currentPage={currentPage}
