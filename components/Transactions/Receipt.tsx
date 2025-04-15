@@ -105,22 +105,22 @@ export const Receipt = ({ action, noCashback }: Props) => {
           <h1 className="font-medium text-base">Receipt</h1>
         </div>
         <div className="bg-[#fdfdfd] rounded-[10px] w-full flex items-center justify-center py-4">
-          {action.status === "successful" && (
+          {action?.status === "successful" && (
             <span className="text-green-400 text-xs">
               Your Transaction was successful
             </span>
           )}
-          {action.status === "delivered" && (
+          {action?.status === "delivered" && (
             <span className="text-green-600 text-xs">
               Your Transaction has been Delivered
             </span>
           )}
-          {action.status === "reversed" && (
+          {action?.status === "reversed" && (
             <span className="text-red-500 text-xs">
               Your Transaction has been Reversed
             </span>
           )}
-          {action.status === "pending" && (
+          {action?.status === "pending" && (
             <span className="text-orange-500 text-xs">
               Your Transaction is Still pending
             </span>
@@ -152,9 +152,9 @@ export const Receipt = ({ action, noCashback }: Props) => {
               className={`text-xs max-w-[400px] text-right font-medium capitalize ${
                 action?.status === "delivered"
                   ? "text-green-600"
-                  : action.status === "reversed"
+                  : action?.status === "reversed"
                   ? "text-red-500"
-                  : action.status === "successful"
+                  : action?.status === "successful"
                   ? "text-green-400"
                   : "text-orange-500"
               }`}
@@ -190,9 +190,15 @@ export const Receipt = ({ action, noCashback }: Props) => {
           )}
           <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
             <h2 className="block text-sm  text-[#7F7F7F]">Order date:</h2>
-            <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
-              {format(new Date(action?.created_at), "MMM dd, yyyy HH:mm:ss")}{" "}
-            </span>
+            {action?.created_at ? (
+              <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+                {format(new Date(action.created_at), "MMM dd, yyyy HH:mm:ss")}
+              </span>
+            ) : (
+              <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
+                N/A
+              </span>
+            )}
           </div>
           {action?.serverlog?.payment_method && (
             <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
@@ -227,7 +233,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
           )}
           {action?.commission && (
             <div className="w-full flex items-center justify-between leading-6   py-3 px-2">
-              <h2 className=" block text-sm  text-[#7F7F7F]">Cashback:</h2>
+              <h2 className=" block text-sm  text-[#7F7F7F]"> Cashback:</h2>
               <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
                 ₦{formatAmount(action?.commission)}
               </span>
@@ -259,7 +265,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
         </div>
       )}
 
-      <DialogFooter className="grid sm:grid-cols-3">
+      <DialogFooter className="grid gap-3 sm:grid-cols-3">
         <Button onClick={downloadAsPDF} className="bg-[#163e63]">
           {isPdfLoading ? <Spinner /> : "Download as PDF"}
         </Button>
