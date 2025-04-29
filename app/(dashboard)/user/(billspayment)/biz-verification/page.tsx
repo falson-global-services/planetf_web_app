@@ -7,11 +7,10 @@ import { useUser } from "@/hooks/auth/useUser";
 import { useVerifyBiz } from "@/hooks/billsPayments/useUpgradeToReseller";
 import { BizFormValues, bizVeificationSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
-import { formatAmount } from "@/utils/formatNumber";
 import { useEnabledPin } from "@/hooks/useEnabledPin";
 import { promptForPin } from "@/hooks/promptForPin";
 import ProtectedRoutes from "@/components/ProtectedRoutes";
@@ -79,14 +78,13 @@ const BizVerification = (props: Props) => {
         console.error("Error handling airtime purchase:", error);
       }
     },
-    [refetch, upgrade]
+    [ isPinEnabled, handleBizResponse]
   );
 
   const {
     formState: { errors },
     handleSubmit,
     register,
-    watch,
   } = form;
 
   //   useEffect(() => {

@@ -8,7 +8,7 @@ import mobileImage from "@/images/9mobile.png";
 import Image from "next/image";
 import { CheckIcon } from "@/icons/CheckIcon";
 import { ClipboardCopy } from "lucide-react";
-import { toast } from "sonner";
+
 
 interface AirtimePin {
   network: string;
@@ -25,7 +25,7 @@ interface Props {
   onClose: () => void;
   data: AirtimePin[];
   message: string;
-  onPrint: () => void;
+  // onPrint: () => void;
 }
 
 const getNetworkImage = (network: string) => {
@@ -48,7 +48,6 @@ export function AirtimePinModal({
   onClose,
   data,
   message,
-  onPrint,
 }: Props) {
   if (!open) return null;
 
@@ -116,7 +115,7 @@ export function AirtimePinModal({
 
       <div className="flex justify-end gap-2 mt-4">
         <button
-          onClick={onPrint}
+          // onClick={onPrint}
           className="bg-[#164e63] text-white px-4 py-2 rounded-md"
         >
           Print
