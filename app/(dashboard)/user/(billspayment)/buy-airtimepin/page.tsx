@@ -1,50 +1,31 @@
 "use client";
-
-import CustomButton from "@/components/Form/CustomButton";
-import { DropDown } from "@/components/Form/Dropdown";
-import { TextInput } from "@/components/Form/TextInput";
+import { amountData, providerImages } from "@/components/pin/data";
+import ProtectedRoutes from "@/components/ProtectedRoutes";
 import { Spinner } from "@/components/Spinner";
 import { BuyAirtimePinFormValues, buyAirtimePinSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
+import Image from "next/image";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useUser } from "@/hooks/auth/useUser";
+import { useEnabledPin } from "@/hooks/useEnabledPin";
+import { useRouter } from "next/navigation";
+import { promptForPin } from "@/hooks/promptForPin";
 import clsx from "clsx";
-import { toast } from "react-toastify";
+import { DropDown } from "@/components/Form/Dropdown";
+import { formatAmount } from "@/utils/formatNumber";
+import { TextInput } from "@/components/Form/TextInput";
+import CustomButton from "@/components/Form/CustomButton";
+import { toast } from "sonner";
+import Swal from "sweetalert2";
 import { useBuyAirtimePin } from "@/hooks/billsPayments/useBuyAirtime";
 import { getAirtime } from "@/query/getAirtime";
-import mtnImage from "@/images/mtn.png";
-import gloImage from "@/images/glo.png";
-import airtelImage from "@/images/airtel.png";
-import mobileImage from "@/images/9mobile.png";
-import Image, { StaticImageData } from "next/image";
-import Swal from "sweetalert2";
-import { useUser } from "@/hooks/auth/useUser";
-import { formatAmount } from "@/utils/formatNumber";
-import { useRouter } from "next/navigation";
-import html2pdf from "html2pdf.js";
-import { AirtimeTransaction } from "@/components/Transactions/AirtimeTransactions";
-import { useEnabledPin } from "@/hooks/useEnabledPin";
-import { promptForPin } from "@/hooks/promptForPin";
-import ProtectedRoutes from "@/components/ProtectedRoutes";
-import EpinModal from "@/components/EpinModal";
 import { Dialog } from "@/components/ui/dialog";
 import { AirtimePinModal } from "@/modal/AirtimePinModal";
+import EpinModal from "@/components/EpinModal";
+import { useAirtimePinStore } from "@/store/useAirtimeStore";
 
-interface ProviderImages {
-  mtn: StaticImageData;
-  glo: StaticImageData;
-  airtel: StaticImageData;
-  "9mobile": StaticImageData;
-  [key: string]: StaticImageData;
-}
-
-const providerImages: ProviderImages = {
-  mtn: mtnImage,
-  glo: gloImage,
-  airtel: airtelImage,
-  "9mobile": mobileImage,
-};
-
+type Props = {};
 interface BuyDataProps {
   id: string;
   name: string;
@@ -52,35 +33,7 @@ interface BuyDataProps {
   discount: number;
 }
 
-interface Option {
-  readonly label: string;
-  readonly value: string;
-}
-
-const amountData = [
-  {
-    id: 1,
-    label: "100",
-    amount: "100",
-  },
-  {
-    id: 2,
-    label: "200",
-    amount: "200",
-  },
-  {
-    id: 3,
-    label: "500",
-    amount: "500",
-  },
-  {
-    id: 4,
-    label: "1000",
-    amount: "1000",
-  },
-];
-
-const BuyAirtimePin = () => {
+const BuyAirtimePin = (props: Props) => {
   const { data: user } = useUser();
 
   const form = useForm<BuyAirtimePinFormValues>({
@@ -98,30 +51,26 @@ const BuyAirtimePin = () => {
     context: { wallet: user?.balances?.wallet },
   });
 
+  const {
+    formState: { errors, isValid },
+    handleSubmit,
+    setValue,
+    getValues,
+    register,
+  } = form;
+
   const [data, setData] = useState<BuyDataProps[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState<BuyAirtimePinFormValues | null>(
     null
   );
   const [activeNetwork, setActiveNetwork] = useState<string | null>(null);
-  const [modalData, setModalData] = useState();
-  const [modalDataMessage, setModalDataMessage] = useState("");
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [isOpen, setIsOpen] = useState(false);
+  const { setResponse } = useAirtimePinStore();
 
   const router = useRouter();
   const { isPinEnabled } = useEnabledPin();
-
-  const openModal = () => {
-    setIsOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsOpen(false);
-    setIsModalOpen(false);
-    setModalDataMessage("");
-  };
 
   const { mutate: buyAirtimePin, isPending } = useBuyAirtimePin();
 
@@ -142,33 +91,12 @@ const BuyAirtimePin = () => {
     fetchData();
   }, []);
 
-  const {
-    formState: { errors, isValid },
-    handleSubmit,
-    setValue,
-    getValues,
-    register,
-  } = form;
+  const openModal = () => {
+    setIsOpen(true);
+  };
 
-  const generatePDF = (htmlContent: string) => {
-    const pdfOptions = {
-      margin: 10,
-      filename: "voucher.pdf",
-      image: { type: "jpeg", quality: 0.98 },
-      html2canvas: { scale: 2 },
-      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-    };
-
-    html2pdf()
-      .from(htmlContent)
-      .set(pdfOptions)
-      .save()
-      .then(() => {
-        setTimeout(() => {
-          closeModal();
-          router.push("/user");
-        }, 6000);
-      });
+  const closeModal = () => {
+    setIsOpen(false);
   };
 
   const handleAirtimeResponse = (payload: any) => {
@@ -188,9 +116,8 @@ const BuyAirtimePin = () => {
         console.log(response?.data);
         toast.success(response?.data?.message);
 
-        setModalDataMessage(response?.data?.message);
-        setModalData(response?.data?.data);
-        setIsModalOpen(true);
+        setResponse(response?.data); // Save to Zustand
+        router.push("/user/buy-airtimepin/success");
       },
     });
   };
@@ -199,9 +126,12 @@ const BuyAirtimePin = () => {
     async (values: BuyAirtimePinFormValues) => {
       const network = values?.network ? values?.network.toUpperCase() : "";
 
+      const { quantity, amount, ...rest } = values;
       const payload = {
-        ...values,
+        ...rest,
         network,
+        quantity,
+        amount,
       };
 
       try {
@@ -217,7 +147,7 @@ const BuyAirtimePin = () => {
       }
     },
 
-    [buyAirtimePin, router, isPinEnabled]
+    [handleAirtimeResponse, isPinEnabled]
   );
 
   const handleSelectedData = async (selectedValue: string) => {
@@ -334,9 +264,6 @@ const BuyAirtimePin = () => {
             </CustomButton>
           </form>
         </div>
-        <div className="mt-16">
-          <AirtimeTransaction />
-        </div>
         <EpinModal
           isOpen={isOpen}
           closeModal={closeModal}
@@ -345,15 +272,6 @@ const BuyAirtimePin = () => {
           isLoading={isLoading}
           handleBuyAirtimePin={handleBuyAirtimePin}
         />
-        <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-          <AirtimePinModal
-            open={isModalOpen}
-            onClose={() => closeModal()}
-            data={modalData}
-            message={modalDataMessage}
-            onPrint={() => generatePDF(modalData)}
-          />
-        </Dialog>
       </div>
     </ProtectedRoutes>
   );

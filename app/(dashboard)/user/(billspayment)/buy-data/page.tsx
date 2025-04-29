@@ -291,9 +291,9 @@ const BuyData = (props: Props) => {
       }
     },
     [
-      buyData,
+      handleDataResponse,
+      isPinEnabled,
       isSwitchOn,
-      router,
       selectedCategoryData,
       selectedPaymentMethod,
       value,

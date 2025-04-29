@@ -273,7 +273,7 @@ const BuyAirtime = () => {
         console.error("Error handling airtime purchase:", error);
       }
     },
-    [buyAirtime, isSwitchOn, router, value, isPinEnabled]
+    [handleAirtimeResponse, isSwitchOn, value, isPinEnabled]
   );
 
   const handleSelectedData = async (selectedValue: string) => {
