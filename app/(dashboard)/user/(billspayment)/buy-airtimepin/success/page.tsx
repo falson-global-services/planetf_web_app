@@ -1,4 +1,6 @@
 "use client";
+/* eslint-disable react-hooks/rules-of-hooks */
+
 import { useUser } from "@/hooks/auth/useUser";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";

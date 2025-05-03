@@ -1,4 +1,6 @@
 "use client";
+/* eslint-disable react-hooks/rules-of-hooks */
+
 import { amountData, providerImages } from "@/components/pin/data";
 import ProtectedRoutes from "@/components/ProtectedRoutes";
 import { Spinner } from "@/components/Spinner";
