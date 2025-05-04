@@ -1,6 +1,6 @@
 import { DropDownArrow } from "@/icons/DropDownArrow";
 import clsx from "clsx";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FieldError } from "react-hook-form";
 
 interface DropDownProps {
@@ -13,6 +13,7 @@ interface DropDownProps {
   buttonstyle?: string;
   optionsStyle?: string;
   searchable?: boolean;
+  disabled?: boolean;
 }
 
 export const DropDown = ({
@@ -24,6 +25,7 @@ export const DropDown = ({
   buttonstyle,
   error,
   searchable,
+  disabled,
 }: DropDownProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -33,8 +35,19 @@ export const DropDown = ({
       : ""
   );
 
+  useEffect(() => {
+    if (!currentValue) {
+      setSelectedValue("");
+      return;
+    }
+
+    const newLabel = options.find((op) => op.key === currentValue)?.label ?? "";
+    setSelectedValue(newLabel);
+  }, [currentValue, options]);
+
   const closeDropDown = () => {
     setIsOpen(false);
+    setSearchTerm("");
   };
 
   const toggleDropDown = () => {
@@ -68,6 +81,7 @@ export const DropDown = ({
       type="button"
       className="relative w-full flex flex-col"
       // onBlur={closeDropDown}
+      disabled={disabled}
     >
       {label && <p className="w-full text-sm mb-3 text-start">{label}</p>}
       <div

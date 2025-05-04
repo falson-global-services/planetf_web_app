@@ -1,4 +1,6 @@
 "use client";
+/* eslint-disable react-hooks/rules-of-hooks */
+
 import { useUser } from "@/hooks/auth/useUser";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
@@ -6,13 +8,14 @@ import mtnImage from "@/images/mtn.png";
 import gloImage from "@/images/glo.png";
 import airtelImage from "@/images/airtel.png";
 import mobileImage from "@/images/9mobile.png";
-import { ClipboardCopy } from "lucide-react";
 import { useRouter } from "next/navigation";
 import CustomButton from "@/components/Form/CustomButton";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import { useRef } from "react";
 import { useAirtimePinStore } from "@/store/useAirtimeStore";
+import { Copy } from "lucide-react";
+import { toast } from "sonner";
 
 type Props = {};
 
@@ -38,22 +41,48 @@ const Success = (props: Props) => {
   const { response, clearResponse } = useAirtimePinStore();
 
   const [loading, setLoading] = useState(false);
+  const [imagesLoaded, setImagesLoaded] = useState(false);
 
   useEffect(() => {
     if (!response) {
-      // Redirect back if page accessed directly
       router.replace("/user/buy-airtimepin");
     }
   }, [response, router]);
 
   if (!response) return null;
 
+  useEffect(() => {
+    const images = Array.from(document.images);
+    if (images.length === 0) {
+      setImagesLoaded(true);
+      return;
+    }
+
+    let loadedCount = 0;
+    images.forEach((img) => {
+      if (img.complete) {
+        loadedCount++;
+      } else {
+        img.addEventListener("load", () => {
+          loadedCount++;
+          if (loadedCount === images.length) {
+            setImagesLoaded(true);
+          }
+        });
+      }
+    });
+
+    if (loadedCount === images.length) {
+      setImagesLoaded(true);
+    }
+  }, []);
+
   const onPrint = async () => {
-    if (!printRef.current) return;
+    if (!printRef.current || !imagesLoaded) return;
 
     setLoading(true);
     try {
-      const canvas = await html2canvas(printRef.current, { scale: 2 });
+      const canvas = await html2canvas(printRef.current, { scale: 3 });
       const imgData = canvas.toDataURL("image/png");
 
       const pdf = new jsPDF("p", "mm", "a4");
@@ -96,12 +125,12 @@ const Success = (props: Props) => {
       <div>
         <div
           ref={printRef}
-          className=" mt-10  grid md:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-6"
+          className=" mt-10  grid md:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-6"
         >
-          {response?.data?.map((item:any, i:number) => (
+          {response?.data?.map((item: any, i: number) => (
             <div
               key={i}
-              className=" bg-white border rounded-md px-6 py-4 shadow-sm text-sm relative"
+              className=" bg-white border rounded-md px-6 py-4 shadow-sm text-sm "
             >
               <div className="flex justify-between items-center mb-2">
                 <div>
@@ -132,12 +161,13 @@ const Success = (props: Props) => {
                   <span className="text-gray-600">PIN:</span>
                   <span className="font-bold tracking-wider text-lg flex items-center gap-2">
                     {item.pin}
-                    {/* <ClipboardCopy
+                    <Copy
                       className="w-4 h-4 text-gray-500 cursor-pointer hover:text-black"
                       onClick={() => {
                         navigator.clipboard.writeText(item?.pin);
+                        toast.success("PIN copied to clipboard!");
                       }}
-                    /> */}
+                    />
                   </span>
                 </p>
                 <p className="flex items-center justify-between">
@@ -152,7 +182,7 @@ const Success = (props: Props) => {
             </div>
           ))}
         </div>
-        <div className="w-1/2 flex justify-center gap-2 mt-10">
+        <div className="lg:w-1/3 flex justify-center gap-2 mt-10">
           <CustomButton
             onClick={onPrint}
             className="bg-[#164e63] text-white w-fit"

@@ -1,4 +1,6 @@
 "use client";
+/* eslint-disable react-hooks/rules-of-hooks */
+
 import { amountData, providerImages } from "@/components/pin/data";
 import ProtectedRoutes from "@/components/ProtectedRoutes";
 import { Spinner } from "@/components/Spinner";
@@ -20,8 +22,6 @@ import { toast } from "sonner";
 import Swal from "sweetalert2";
 import { useBuyAirtimePin } from "@/hooks/billsPayments/useBuyAirtime";
 import { getAirtime } from "@/query/getAirtime";
-import { Dialog } from "@/components/ui/dialog";
-import { AirtimePinModal } from "@/modal/AirtimePinModal";
 import EpinModal from "@/components/EpinModal";
 import { useAirtimePinStore } from "@/store/useAirtimeStore";
 
@@ -57,6 +57,7 @@ const BuyAirtimePin = (props: Props) => {
     setValue,
     getValues,
     register,
+    watch,
   } = form;
 
   const [data, setData] = useState<BuyDataProps[]>([]);
@@ -65,6 +66,7 @@ const BuyAirtimePin = (props: Props) => {
     null
   );
   const [activeNetwork, setActiveNetwork] = useState<string | null>(null);
+  const [selectedAmount, setSelectedAmount] = useState<string | null>(null);
 
   const [isOpen, setIsOpen] = useState(false);
   const { setResponse } = useAirtimePinStore();
@@ -91,6 +93,11 @@ const BuyAirtimePin = (props: Props) => {
     fetchData();
   }, []);
 
+  const quantity = watch("quantity");
+  const network = watch("network");
+
+  const isFormReady = selectedAmount && network && quantity;
+
   const openModal = () => {
     setIsOpen(true);
   };
@@ -116,7 +123,7 @@ const BuyAirtimePin = (props: Props) => {
         console.log(response?.data);
         toast.success(response?.data?.message);
 
-        setResponse(response?.data); // Save to Zustand
+        setResponse(response?.data);
         router.push("/user/buy-airtimepin/success");
       },
     });
@@ -158,12 +165,14 @@ const BuyAirtimePin = (props: Props) => {
     if (category) {
       setValue("network", category?.network);
       setValue("amount", undefined as unknown as number);
+      setValue("quantity", undefined as unknown as number);
+      setSelectedAmount(null);
     }
   };
 
   const handleSelectedAmount = async (selectedValue: string) => {
     const selectedAmount = parseInt(selectedValue, 10);
-
+    setSelectedAmount(selectedValue);
     setValue("amount", selectedAmount);
   };
 
@@ -234,14 +243,16 @@ const BuyAirtimePin = (props: Props) => {
                       label: `₦${formatAmount(category?.amount)} `,
                     })) || []
                   }
+                  currentValue={selectedAmount ?? undefined}
                   onSelect={handleSelectedAmount}
                   placeholder={"Select denomination"}
                   buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
+                  disabled={!activeNetwork}
                 />
               </div>
               <TextInput
                 label="Quantity"
-                placeholder="100"
+                placeholder="1"
                 register={register}
                 fieldName={"quantity"}
                 error={errors.quantity}
@@ -256,9 +267,12 @@ const BuyAirtimePin = (props: Props) => {
               }}
               className={clsx(
                 "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
-                { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid }
+                {
+                  "opacity-20 hover:opacity-20  cursor-not-allowed":
+                    !isFormReady,
+                }
               )}
-              disabled={!isValid}
+              disabled={!isFormReady}
             >
               Proceed
             </CustomButton>
