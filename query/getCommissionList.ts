@@ -3,8 +3,6 @@ import { useToken } from "@/hooks/auth/useToken";
 import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 
-
-
 export const getCommissionList = async () => {
   const { token } = useToken();
 
@@ -14,9 +12,7 @@ export const getCommissionList = async () => {
         Authorization: `Bearer ${token}`,
       },
     });
-    
-    console.log(response, 'res');
-    
+
     if (response?.data?.success === 1) {
       return response?.data;
     } else {

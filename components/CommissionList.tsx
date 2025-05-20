@@ -5,11 +5,6 @@ import { useCommissionList } from "@/hooks/queries/useCommissionList";
 import { ScreenLoader } from "./ScreenLoader";
 
 type Props = {};
-type CommissionCategory =
-  | "airtime"
-  | "airtime2cash"
-  | "cabletv"
-  | "electricity";
 
 interface Commission {
   network?: string;
@@ -19,15 +14,8 @@ interface Commission {
   reseller?: string;
 }
 
-interface Commissions {
-  [category: string]: Commission[] | undefined;
-}
-
 export const CommissionList: FC<{}> = () => {
   const { data: commissionData, isPending } = useCommissionList();
-
-  console.log(commissionData, "commi");
-  
 
   if (isPending || !commissionData) {
     return <ScreenLoader />;
@@ -47,7 +35,6 @@ export const CommissionList: FC<{}> = () => {
                   Provider
                 </th>
                 <th className="text-left p-2 border border-gray-500">User</th>
-                
               </tr>
             </thead>
             <tbody>
@@ -65,11 +52,10 @@ export const CommissionList: FC<{}> = () => {
                         : commission?.name}
                     </td>
                     <td className="text-left p-2 border border-gray-500">
-                      {category === "airtime2cash" 
+                      {category === "airtime2cash"
                         ? commission?.discount + "%"
                         : commission?.discount}
                     </td>
-                    
                   </tr>
                 )
               )}

@@ -1,7 +1,6 @@
 
 import { getCommissionList } from "@/query/getCommissionList";
 import { useToken } from "../auth/useToken";
-import { UserTransaction } from "@/types/generated";
 import { useQuery } from "@tanstack/react-query";
 import { Commissions } from "@/types/transaction";
 
