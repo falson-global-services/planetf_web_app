@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import axios from "axios";
 import { useToken } from "@/hooks/auth/useToken";
 import { BASE_URL } from "@/utils/baseUrl";
+import { Spinner } from "../Spinner";
 
 type Props = {};
 
@@ -126,9 +127,11 @@ const ResellerPrinting = (props: Props) => {
                 loadingId === plan?.id ? "opacity-60 cursor-not-allowed" : ""
               }`}
             >
-              {loadingId === plan?.id
-                ? "Subscribing..."
-                : `Subscribe for ₦${plan?.amount}`}
+              {loadingId === plan?.id ? (
+                <Spinner />
+              ) : (
+                `Purchase for ₦${plan?.amount}`
+              )}
             </button>
 
             <p className="text-xs text-center text-gray-600 mt-1">
