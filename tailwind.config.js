@@ -2,10 +2,10 @@
 module.exports = {
   darkMode: ["class"],
   content: [
-    './pages/**/*.{ts,tsx}',
-    './components/**/*.{ts,tsx}',
-    './app/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
   ],
   prefix: "",
   theme: {
@@ -14,18 +14,28 @@ module.exports = {
       padding: "2rem",
       screens: {
         "2xl": "1400px",
-        "xs": "420px"
+        xs: "420px",
       },
     },
     extend: {
+      boxShadow: {
+        customShadow: "0px 4px 16.3px 0px #0000000D",
+      },
+      backgroundImage: {
+        gradientMain: "linear-gradient(90deg, #FFFFFF -11.43%, #375762 100%)",
+        gradientSecondary:
+          "linear-gradient(1.31deg, #164E63 -487%, #FFFFFF 113.81%)",
+        hero: "url('/hero.png')",
+      },
       colors: {
+        primary: "#164E63",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
-          DEFAULT: "hsl(var(--primary))",
+          DEFAULT: "#164E63",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
@@ -80,4 +90,4 @@ module.exports = {
     },
   },
   plugins: [require("tailwindcss-animate")],
-}
+};

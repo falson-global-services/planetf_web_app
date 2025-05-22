@@ -3,36 +3,40 @@ import type { NextRequest } from "next/server";
 
 export const middleware = async (request: NextRequest) => {
   try {
-    const loggedin = request.cookies.get("token");
+    const token = request.cookies.get("token");
     const pathname = request.nextUrl.pathname;
 
-    if (
-      !loggedin &&
-      pathname !== "/login" &&
-      pathname !== "/register" &&
-      pathname !== "/forgotpassword" &&
-      pathname !== "/resetpassword" &&
-      pathname !== "/terms" &&
-      pathname !== "/email-verify"&&
-      pathname !== "/user/documentation"&&
-      pathname !== "/identity-verify"&&
-      pathname !== "/2fa-login"&&
-      pathname !== "/code-verify"
-    ) {
-      // If not logged in and not on the allowed pages, redirect to the login page
+    const publicPaths = [
+      "/",
+      "/login",
+      "/register",
+      "/forgotpassword",
+      "/resetpassword",
+      "/terms",
+      "/email-verify",
+      "/user/documentation",
+      "/identity-verify",
+      "/2fa-login",
+      "/code-verify",
+    ];
+
+    const isPublicPath = publicPaths.includes(pathname);
+
+    if (!token && !isPublicPath) {
+      // Not logged in and trying to access a protected route
       return NextResponse.redirect(new URL("/login", request.url));
     }
 
-    if (loggedin && (pathname === "/login" || pathname === "/")) {
+    if (token && pathname === "/login") {
+      // Logged in but trying to go to login page
       return NextResponse.redirect(new URL("/user", request.url));
     }
 
-    // Allow the user to continue to the requested page
+    // Allow everything else
     return NextResponse.next();
   } catch (error: any) {
-    console.error("Error:", error.message);
-    // Handle other errors if needed
-    // return NextResponse({ status: 500, statusText: "Internal Server Error" });
+    console.error("Middleware error:", error.message);
+    return NextResponse.next(); // fail-safe
   }
 };
 
