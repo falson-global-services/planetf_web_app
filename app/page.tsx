@@ -2,6 +2,7 @@ import { Features } from "@/components/landingpage/Features";
 import { Footer } from "@/components/landingpage/Footer";
 import { Header } from "@/components/landingpage/Header";
 import { HeroSection } from "@/components/landingpage/HeroSection";
+import { OurServices } from "@/components/landingpage/OurServices";
 
 export default function Home() {
   return (
@@ -9,6 +10,7 @@ export default function Home() {
       <Header />
       <HeroSection />
       <Features />
+      <OurServices />
       <Footer />
     </main>
   );
