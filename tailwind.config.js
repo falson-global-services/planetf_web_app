@@ -19,8 +19,10 @@ module.exports = {
     },
     extend: {
       boxShadow: {
-        customShadow: "0px 4px 16.3px 0px #0000000D",
+        customShadow: "0px 10px 26px -2.5px #00000020",
+        customShadow2: "0px 4px 16.3px 0px #0000000D",
       },
+
       backgroundImage: {
         gradientMain: "linear-gradient(90deg, #FFFFFF -11.43%, #375762 100%)",
         gradientSecondary:

@@ -58,10 +58,10 @@ export const OurServices = (props: Props) => {
   return (
     <section className="bg-gradient-to-b from-[#000000] to-[#164E63] text-white py-28 my-5 mx-5 rounded-[24px]">
       <div className="text-center mb-8">
-        <h1 className="text-white text-4xl mb-4">Our Awesome Services</h1>
-        <p className="text-xl text-[#F9F9F9]">Your needs all in one place</p>
+        <h1 className="text-white text-2xl lg:text-4xl lg:mb-4">Our Awesome Services</h1>
+        <p className="text-base lg:text-xl text-[#F9F9F9]">Your needs all in one place</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-10 lg:gap-x-8 lg:gap-y-16 max-w-[1200px] mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-10 lg:gap-x-8 lg:gap-y-16 max-w-[1200px] mx-auto px-5 lg:px-0">
         {servicesData?.map((ser) => {
           const Icon = ser?.icon;
           return (
