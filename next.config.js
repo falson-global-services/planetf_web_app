@@ -6,7 +6,8 @@ const nextConfig = {
         "images.pexels.com",
         "avatars.githubusercontent.com",
         "e7.pngegg.com",
-        "softconnet.com.ng"
+        "softconnet.com.ng",
+        "i.pravatar.cc"
       ],
     },
   };

@@ -1,7 +1,6 @@
 "use client";
 
 import { CommissionList } from "@/components/CommissionList";
-import MovingBanner from "@/components/MovingBanner";
 import { ResellerCommissionList } from "@/components/ResellerCommissionList";
 
 import React, { useState } from "react";

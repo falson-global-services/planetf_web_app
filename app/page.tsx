@@ -1,14 +1,24 @@
-
-import Link from "next/link";
+import { BecomeReseller } from "@/components/landingpage/BecomeReseller";
+import { FAQ } from "@/components/landingpage/FAQ";
+import { Features } from "@/components/landingpage/Features";
+import { HeroSection } from "@/components/landingpage/HeroSection";
+import Layout from "@/components/landingpage/Layout";
+import { OurServices } from "@/components/landingpage/OurServices";
+import { WallofLove } from "@/components/landingpage/WallofLove";
+import { WhoWeAre } from "@/components/landingpage/WhoWeAre";
+import { WhyChooseUs } from "@/components/landingpage/WhyChooseUs";
 
 export default function Home() {
   return (
-    <main className="flex flex-col gap-3 h-screen justify-center items-center">
-      <p className=" text-2xl">Welcome</p>
-      <Link href="/login
-      " className="bg-[#2d5f72] text-white p-3">
-        Click here{" "}
-      </Link>
-    </main>
+    <Layout>
+      <HeroSection />
+      <Features />
+      <OurServices />
+      <WhyChooseUs />
+      <WhoWeAre />
+      <BecomeReseller />
+      <WallofLove />
+      <FAQ />
+    </Layout>
   );
 }

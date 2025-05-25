@@ -30,7 +30,6 @@ const Login = (props: Props) => {
 
   const { data: support, isPending: supportPending  } = useGetSupport();
 
-  console.log(support);
 
   const togglePassword = () => {
     setShowText((showText) => !showText);
@@ -96,10 +95,10 @@ const Login = (props: Props) => {
     <div className="bg-[#164e63] lg:bg-transparent min-h-screen flex justify-center items-center ">
       <div className="bg-[url(/eeee.svg)] bg-no-repeat bg-contain overflow-x-hidden hidden lg:block h-screen flex-1 relative ">
         <div className="h-[50%] my-4 flex w-1/2 flex-col justify-between items-center ">
-          <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <Image src={logo} alt="" width={50} height={50} />
             <span className="text-white text-lg">PlanetF</span>
-          </div>
+          </Link>
           <div className="max-w-[350px] h-[205px]  ml-20">
             <Image
               src={authImg}

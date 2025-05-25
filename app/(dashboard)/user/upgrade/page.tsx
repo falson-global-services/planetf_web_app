@@ -33,8 +33,6 @@ const Upgrade = (props: Props) => {
 
   const { data: user, refetch } = useUser();
 
-  
-
   const { mutate: upgrade, isPending } = useUpgradeToReseller();
 
   const handleUpgrade = useCallback(

@@ -16,8 +16,8 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
     toast.error("Session expired due to inactivity.");
     Cookies.remove("token");
     setTimeout(() => {
-      router.push("/login");
-    }, 0); // Delay navigation slightly
+      router.push("/");
+    }, 0); 
   }, [router]);
 
   const shouldAutoLogout = [
@@ -37,7 +37,7 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
     if (timerRef.current) {
       clearTimeout(timerRef.current);
     }
-    timerRef.current = setTimeout(logout, 600000); // 10 minutes
+    timerRef.current = setTimeout(logout, 600000);
   }, [logout]);
 
   useEffect(() => {

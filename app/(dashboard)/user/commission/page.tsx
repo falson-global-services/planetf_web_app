@@ -1,5 +1,4 @@
 import { CommissionList } from "@/components/CommissionList";
-import MovingBanner from "@/components/MovingBanner";
 
 import React from "react";
 
