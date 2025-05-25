@@ -64,12 +64,12 @@ const servicesData = [
 
 export const BecomeReseller = (props: Props) => {
   return (
-    <section className="bg-white border border-[#E8E8E8B2] py-24 my-5 mx-5 rounded-[30px]">
+    <section className="bg-white lg:border border-[#E8E8E8B2] py-12 lg:py-24 my-5 mx-5 rounded-[30px]">
       <div className="text-center mb-8 max-w-4xl mx-auto">
-        <h1 className="text-[#222222] text-4xl mb-4">
+        <h1 className="text-[#222222] text-2xl md:text-4xl mb-4">
           Become a Reseller and Connect to Our API.
         </h1>
-        <p className="text-xl text-[#A4A4A4]">
+        <p className="text-sm md:text-xl text-[#A4A4A4]">
           Join our reseller program and connect to our API for seamless
           integration. This step-by-step guide will walk you through the
           process.
@@ -89,7 +89,7 @@ export const BecomeReseller = (props: Props) => {
           );
         })}
       </div>
-      <div className="flex items-center justify-center mt-12">
+      <div className="flex items-center justify-center mt-4 lg:mt-12">
         <button className="bg-[#F9D206] py-4 px-7 rounded-[50px] text-[#222222] ">
           Our API Doucumentation
         </button>

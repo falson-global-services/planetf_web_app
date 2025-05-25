@@ -28,7 +28,7 @@ export const Header = (props: Props) => {
               </Link>
               <Link
                 href="/register"
-                className="bg-[#F9D206] w-fit rounded-[50px] py-1.5 px-2.5 md:py-4 md:px-6 text-[#222222] text-sm md:text-xl"
+                className="bg-[#F9D206] w-fit whitespace-nowrap rounded-[50px] py-1.5 px-2.5 md:py-4 md:px-6 text-[#222222] text-sm md:text-xl"
               >
                 Sign Up
               </Link>

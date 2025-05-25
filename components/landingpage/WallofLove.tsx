@@ -55,7 +55,7 @@ const testimonials: Testimonial[] = [
 
 export const WallofLove = () => {
   return (
-    <section className="bg-[#F7F7F7] py-24 my-10">
+    <section className="bg-[#F7F7F7] py-10 lg:py-24 my-10">
       <div className="max-w-6xl mx-auto px-4 text-center">
         <div className="mb-10">
           <div className="text-sm font-medium text-gray-500">

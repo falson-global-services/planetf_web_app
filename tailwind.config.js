@@ -21,6 +21,8 @@ module.exports = {
       boxShadow: {
         customShadow: "0px 10px 26px -2.5px #00000020",
         customShadow2: "0px 4px 16.3px 0px #0000000D",
+        faqShadow: "0px 1px 4px 0px #0000001A"
+
       },
 
       backgroundImage: {

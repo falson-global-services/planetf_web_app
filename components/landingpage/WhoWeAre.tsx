@@ -9,7 +9,7 @@ type Props = {};
 
 export const WhoWeAre = (props: Props) => {
   return (
-    <section className="max-w-7xl mx-auto bg-gradient-to-r from-[#164E63] to-[#1D202326] text-white  my-5 rounded-[24px] shadow-customShadow2 flex flex-col lg:flex-row justify-between items-center min-h-[600px]">
+    <section className="max-w-7xl mx-auto bg-gradient-to-r from-[#164E63] to-[#1D202326] text-white  my-5  rounded-t-[32px] lg:rounded-[24px] shadow-customShadow2 flex flex-col lg:flex-row justify-between items-center min-h-[600px]">
       <div className="lg:px-10 px-5 flex-1 flex flex-col gap-6 py-12 lg:py-0">
         <h2 className="text-base text-[#F9D206]">Who we are</h2>
         <h1 className="text-2xl lg:text-5xl lg:leading-[66px]">
@@ -28,7 +28,7 @@ export const WhoWeAre = (props: Props) => {
           </div>
         </div>
         <p className="text-base lg:text-xl text-[#F9F9F9]">
-          At PlanetF, we're dedicated to simplifying your life by
+          At PlanetF, we&apos;re dedicated to simplifying your life by
           revolutionizing the way you manage your utility bills. <br />
           <span className="text-[#8D9BF1]">Read more</span>
         </p>

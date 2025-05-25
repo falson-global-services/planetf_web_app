@@ -37,7 +37,7 @@ const socials = [
 
 export const Footer = (props: Props) => {
   return (
-    <footer className="bg-[#083141] text-white py-20 ">
+    <footer className="bg-[#083141] text-white py-10 lg:py-20 rounded-t-[32px] lg:rounded-[1px] ">
       <div className="w-11/12 mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
         <Link href="/">
           <Image src={logo} alt="logo" />

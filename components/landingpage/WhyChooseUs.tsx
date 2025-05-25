@@ -41,8 +41,8 @@ const featuresData = [
 
 export const WhyChooseUs = (props: Props) => {
   return (
-    <section className="border border-[#E8E8E8B2]  bg-gradient-to-b from-[#ffffff] to-[#edf1f3] text-[#222222] py-28 my-5 mx-5 rounded-[24px]">
-      <h1 className="text-center text-4xl mb-6"> Why choose us!</h1>
+    <section className="border border-[#E8E8E8B2]  bg-gradient-to-b from-[#ffffff] to-[#edf1f3] text-[#222222] py-12 lg:py-28 my-5 rounded-[24px]">
+      <h1 className="text-center text-2xl lg:text-4xl mb-6"> Why choose us!</h1>
       <div className="bg-white rounded-[32px] p-5 grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1200px] mx-auto">
         {featuresData.map((feat) => (
           <div
