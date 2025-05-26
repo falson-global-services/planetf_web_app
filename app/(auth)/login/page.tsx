@@ -119,10 +119,10 @@ const Login = (props: Props) => {
         </div>
       </div>
       <div className="flex flex-col gap-10 w-[90%] sm:w-[60%]">
-        <div className="flex items-center gap-2 mx-auto lg:hidden">
+        <Link href="/" className="flex items-center gap-2 mx-auto lg:hidden">
           <Image src={logo} alt="" width={50} height={50} />
           <span className="text-white text-2xl font-bold">PlanetF</span>
-        </div>
+        </Link>
         <div className="bg-white shadow-lg rounded-md mx-auto my-auto  sm:px-8 lg:flex-1 lg:ml-20 lg:w-auto lg:bg-transparent lg:p-0 lg:shadow-none px-5 py-8">
           <div className="lg:max-w-md">
             <h2 className="text-center text-2xl font-bold xl:text-left xl:text-3xl">

@@ -10,7 +10,7 @@ export const Header = (props: Props) => {
   const user = false;
 
   return (
-    <nav className="w-11/12 mx-auto h-20 rounded-[200px] lg:shadow-customShadow px-3 lg:px-5 sticky top-0 bg-white z-10">
+    <nav className="w-11/12 mx-auto h-20 rounded-[200px] lg:shadow-customShadow px-3 lg:px-5 sticky top-0 bg-white z-50">
       <div className="flex justify-between items-center h-full">
         <Link href="/" className="w-[68px] md:w-full">
           <Image src={logo} alt="logo" />
