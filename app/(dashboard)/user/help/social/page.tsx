@@ -43,7 +43,6 @@ const SocialHandles = (props: Props) => {
     fetchSuport();
   }, []);
 
-  console.log(support, "syud");
 
   if (loading) {
     return <ScreenLoader />;

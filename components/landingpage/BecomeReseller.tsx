@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 
 import {
@@ -9,6 +10,7 @@ import {
   SupportIcon,
   TestingIcon,
 } from "@/icons/ResellerIcon";
+import Link from "next/link";
 
 type Props = {};
 
@@ -90,9 +92,13 @@ export const BecomeReseller = (props: Props) => {
         })}
       </div>
       <div className="flex items-center justify-center mt-4 lg:mt-12">
-        <button className="bg-[#F9D206] py-4 px-7 rounded-[50px] text-[#222222] ">
+        <Link
+          href="https://documenter.getpostman.com/view/9781740/UzXKWymx"
+          target="_blank"
+          className="bg-[#F9D206] py-4 px-7 rounded-[50px] text-[#222222] "
+        >
           Our API Doucumentation
-        </button>
+        </Link>
       </div>
     </section>
   );

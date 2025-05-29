@@ -1,15 +1,25 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import logo from "@/images/planetf_logo.svg";
 import facebook from "@/images/facebook.svg";
 import insta from "@/images/insta.svg";
 import tiktok from "@/images/tiktok.svg";
+import whatsapp from "@/images/whatsapp.png";
+import call from "@/images/call.png";
+import mail from "@/images/mail.png";
 import x from "@/images/x.svg";
 import youtube from "@/images/youtube.svg";
+import axios from "axios";
 
 type Props = {};
+
+export interface Support {
+  value: string;
+  name: string;
+  id: string;
+}
 
 const services = [
   "Airtime",
@@ -28,7 +38,7 @@ const services = [
 const companyLinks = ["Our team", "About us"];
 
 const socials = [
-  { name: "Facebook", icon: facebook },
+  { name: "Facebook", icon: facebook, url: "" },
   { name: "Tiktok", icon: tiktok },
   { name: "Instagram", icon: insta },
   { name: "X", icon: x },
@@ -36,6 +46,27 @@ const socials = [
 ];
 
 export const Footer = (props: Props) => {
+  const [support, setSupport] = useState<Support[]>();
+  const [loading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const fetchSuport = async () => {
+      setIsLoading(true);
+      const response = await axios.get(
+        `https://softconnet.com.ng/api/v3/support`
+      );
+
+      if (response?.data?.success === 1) {
+        setSupport(response?.data?.data);
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        throw new Error(response?.data?.message);
+      }
+    };
+    fetchSuport();
+  }, []);
+
   return (
     <footer className="bg-[#083141] text-white py-10 lg:py-20 rounded-t-[32px] lg:rounded-[1px] ">
       <div className="w-11/12 mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
@@ -71,13 +102,63 @@ export const Footer = (props: Props) => {
         <div>
           <h3 className="font-semibold mb-6">Socials</h3>
           <ul className=" text-sm text-gray-300">
-            {socials.map((social, idx) => (
-              <li
-                key={idx}
+            {support?.map((sup: Support) => (
+              <a
+                key={sup?.id}
+                href={`${
+                  sup?.name === "support_whatsapp"
+                    ? `https://wa.me/${sup?.value}`
+                    : sup?.name === "support_email"
+                    ? `mailto:${sup?.value}`
+                    : sup?.name === "support_call"
+                    ? `tel:${sup?.value}`
+                    : `${sup?.value}`
+                } `}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-white cursor-pointer mb-5"
               >
-                <Image src={social?.icon} alt="icon" /> {social.name}
-              </li>
+                <Image
+                  src={
+                    sup?.name === "support_fb"
+                      ? facebook
+                      : sup?.name === "support_tiktok"
+                      ? tiktok
+                      : sup?.name === "support_twitter"
+                      ? x
+                      : sup?.name === "support_whatsapp"
+                      ? whatsapp
+                      : sup?.name === "support_whatsapp_channel"
+                      ? whatsapp
+                      : sup?.name === "support_call"
+                      ? call
+                      : sup?.name === "support_email"
+                      ? mail
+                      : ""
+                  }
+                  alt="icon"
+                  width={24}
+                  height={24}
+                  className="w-6 h-6 object-cover rounded-full"
+                />
+                <span className="text-sm text-[#FDFDFD]">
+                  {sup?.name === "support_fb"
+                    ? "Facebook"
+                    : sup?.name === "support_tiktok"
+                    ? "Tiktok"
+                    : sup?.name === "support_whatsapp"
+                    ? "WhatsApp"
+                    : sup?.name === "support_twitter"
+                    ? "Twitter"
+                    : sup?.name === "support_email"
+                    ? "Email"
+                    : sup?.name === "support_whatsapp_channel"
+                    ? "Whatsapp Channel"
+                    : sup?.name === "support_call"
+                    ? "Call"
+                    : sup?.name}
+                </span>
+              </a>
             ))}
           </ul>
         </div>
