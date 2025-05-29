@@ -37,14 +37,6 @@ const services = [
 
 const companyLinks = ["Our team", "About us"];
 
-const socials = [
-  { name: "Facebook", icon: facebook, url: "" },
-  { name: "Tiktok", icon: tiktok },
-  { name: "Instagram", icon: insta },
-  { name: "X", icon: x },
-  { name: "Youtube", icon: youtube },
-];
-
 export const Footer = (props: Props) => {
   const [support, setSupport] = useState<Support[]>();
   const [loading, setIsLoading] = useState(false);
@@ -186,8 +178,8 @@ export const Footer = (props: Props) => {
       <div className="mt-10 text-center text-xs text-gray-400">
         <p className="mb-2">
           © 2025 Falson Global Services(PlanetF). All rights reserved.
-          <span className="text-yellow-400 ml-2">Privacy Policy</span> ·
-          <span className="text-yellow-400 ml-1">Terms of Conditions</span>
+          <Link href="/terms" className="text-yellow-400 ml-2">Privacy Policy</Link> ·
+          <Link href="/terms" className="text-yellow-400 ml-1">Terms of Conditions</Link>
         </p>
         <p>
           All content on this website is the copyrighted work of Falson Global

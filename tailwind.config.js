@@ -31,6 +31,7 @@ module.exports = {
           "linear-gradient(1.31deg, #164E63 -487%, #FFFFFF 113.81%)",
         hero: "url('/hero.png')",
         feature: "url('/featimg.png')",
+        auth: "url('/auth.png')",
       },
       colors: {
         primary: "#164E63",
