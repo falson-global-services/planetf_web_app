@@ -4,6 +4,7 @@ import Image from "next/image";
 import google from "@/images/google.svg";
 import app from "@/images/appstore.svg";
 import { CustomerIcons, RatingIcon } from "@/icons/Rating";
+import Link from "next/link";
 
 type Props = {};
 
@@ -15,11 +16,13 @@ export const WhoWeAre = (props: Props) => {
         <h1 className="text-2xl lg:text-5xl lg:leading-[66px]">
           Architected for speed and reliability
         </h1>
-        
+
         <div className=" flex">
           <div className="w-1/2 flex flex-col gap-2 border border-[#F5F5FF1A] p-5">
             <h1 className="text-xl lg:text-4xl text-[#F9D206]">+ 20k</h1>
-            <p className="text-base text-[#F9F9F9] whitespace-nowrap">Happy Customers</p>
+            <p className="text-base text-[#F9F9F9] whitespace-nowrap">
+              Happy Customers
+            </p>
           </div>
           <div className="w-1/2 flex flex-col gap-2 border border-[#F5F5FF1A] p-5">
             <h1 className="text-sm text-[#F9F9F9]">Rated</h1>
@@ -33,7 +36,9 @@ export const WhoWeAre = (props: Props) => {
           <span className="text-[#8D9BF1]">Read more</span>
         </p>
         <div className="flex items-center gap-2">
-          <Image src={google} alt="google" className="cursor-pointer" />
+          <Link href="https://play.google.com/store/apps/details?id=com.platnetef">
+            <Image src={google} alt="google" className="cursor-pointer" />
+          </Link>
           <Image src={app} alt="appstore" className="cursor-pointer" />
         </div>
       </div>

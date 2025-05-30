@@ -1,20 +1,10 @@
 "use client";
 
 import CustomCard from "@/components/CustomCard";
-import { BASE_URL } from "@/utils/baseUrl";
-import axios from "axios";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { MdOutlineArrowRight } from "react-icons/md";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { ScreenLoader } from "@/components/ScreenLoader";
+
 import { FaqIcon, SociahHandlesIcon } from "@/icons/SocialIcons";
 
 type Props = {};
