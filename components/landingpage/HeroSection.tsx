@@ -10,7 +10,7 @@ type Props = {};
 
 export const HeroSection = (props: Props) => {
   return (
-    <section className="mt-12 lg:mt-28 max-w-sm lg:max-w-5xl mx-auto px-8 lg:px-0">
+    <section id="home" className="mt-12 lg:mt-28 max-w-sm lg:max-w-5xl mx-auto px-8 lg:px-0 ">
       <div className="max-w-[800px] mx-auto text-center ">
         <div className="flex items-center justify-center gap-5">
           <div className="border-2 w-[105px] bg-gradientMain" />
@@ -38,7 +38,7 @@ export const HeroSection = (props: Props) => {
           </div>
         </div>
       </div>
-      <div className="relative w-full lg:h-[625px] mt-5 lg:mt-0">
+      <div className="relative w-full lg:h-[600px] mt-5 lg:mt-20">
         <Image src={hero} alt="hero" className="w-full h-full object-cover" />
       </div>
     </section>

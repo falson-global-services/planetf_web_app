@@ -8,12 +8,12 @@ type Props = {
 
 const Layout = ({ children }: Props) => {
   return (
-    <div className="relative min-h-screen w-full">
+    <div className="bg-hero bg-cover bg-top bg-no-repeat h-screen w-full">
       {/* Background layer */}
-      <div className="fixed inset-0 -z-10 bg-hero bg-cover bg-top bg-no-repeat" />
+      {/* <div className="fixed inset-0 -z-10 bg-hero bg-cover bg-top bg-no-repeat" /> */}
 
       {/* Content */}
-      <div className="flex flex-col min-h-screen my-7">
+      <div className="flex flex-col my-7">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -4,13 +4,11 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import logo from "@/images/planetf_logo.svg";
 import facebook from "@/images/facebook.svg";
-import insta from "@/images/insta.svg";
 import tiktok from "@/images/tiktok.svg";
-import whatsapp from "@/images/whatsapp.png";
+import whatsapp from "@/images/whatsap.svg";
 import call from "@/images/call.png";
-import mail from "@/images/mail.png";
+import mail from "@/images/gmail.svg";
 import x from "@/images/x.svg";
-import youtube from "@/images/youtube.svg";
 import axios from "axios";
 
 type Props = {};

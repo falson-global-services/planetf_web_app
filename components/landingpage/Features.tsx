@@ -36,7 +36,7 @@ const featuresData = [
 
 export const Features = (props: Props) => {
   return (
-    <section className="bg-gradientSecondary py-10 lg:py-20 rounded-b-[24px] px-5 lg:px-0">
+    <section className="bg-gradientSecondary py-10 lg:py-20 rounded-b-[24px] px-5 lg:px-0 -mt-20 z-10 sticky">
       <h1 className="text-center text-2xl md:text-4xl font-semibold mb-4 d:mmb-6"> Features</h1>
       <div className="bg-white rounded-[32px] p-5 grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1200px] mx-auto ">
         {featuresData.map((feat) => (
