@@ -4,13 +4,11 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import logo from "@/images/planetf_logo.svg";
 import facebook from "@/images/facebook.svg";
-import insta from "@/images/insta.svg";
 import tiktok from "@/images/tiktok.svg";
-import whatsapp from "@/images/whatsapp.png";
+import whatsapp from "@/images/whatsap.svg";
 import call from "@/images/call.png";
-import mail from "@/images/mail.png";
+import mail from "@/images/gmail.svg";
 import x from "@/images/x.svg";
-import youtube from "@/images/youtube.svg";
 import axios from "axios";
 
 type Props = {};
@@ -91,7 +89,7 @@ export const Footer = (props: Props) => {
         </div>
 
         {/* Socials */}
-        <div>
+        <section id="contact">
           <h3 className="font-semibold mb-6">Socials</h3>
           <ul className=" text-sm text-gray-300">
             {support?.map((sup: Support) => (
@@ -104,6 +102,8 @@ export const Footer = (props: Props) => {
                     ? `mailto:${sup?.value}`
                     : sup?.name === "support_call"
                     ? `tel:${sup?.value}`
+                    : sup?.name === "support_twitter"
+                    ? `https://x.com/planetf_ng1?s=11&t=3ZNS95UUIBAkS5ZKl-NLGQ`
                     : `${sup?.value}`
                 } `}
                 target="_blank"
@@ -153,7 +153,7 @@ export const Footer = (props: Props) => {
               </a>
             ))}
           </ul>
-        </div>
+        </section>
       </div>
 
       {/* Newsletter */}
@@ -178,8 +178,13 @@ export const Footer = (props: Props) => {
       <div className="mt-10 text-center text-xs text-gray-400">
         <p className="mb-2">
           © 2025 Falson Global Services(PlanetF). All rights reserved.
-          <Link href="/terms" className="text-yellow-400 ml-2">Privacy Policy</Link> ·
-          <Link href="/terms" className="text-yellow-400 ml-1">Terms of Conditions</Link>
+          <Link href="/terms" className="text-yellow-400 ml-2">
+            Privacy Policy
+          </Link>{" "}
+          ·
+          <Link href="/terms" className="text-yellow-400 ml-1">
+            Terms of Conditions
+          </Link>
         </p>
         <p>
           All content on this website is the copyrighted work of Falson Global

@@ -18,6 +18,7 @@ import axios from "axios";
 import { BASE_URL } from "@/utils/baseUrl";
 import Swal from "sweetalert2";
 import AuthLayout from "@/components/AuthLayout";
+import { SupportIcon } from "@/icons/BackIcon";
 
 export interface Support {
   email: string;
@@ -92,15 +93,18 @@ const Register = () => {
           }
         },
         onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success",
-            text: response?.data?.message,
-          }).then(() => {
-            router.push("/email-verify");
-          });
+          if (response?.data?.success === 1) {
+            // toast.success(response?.data?.message);
+            Swal.fire({
+              icon: "success",
+              title: "Success",
+              text: response?.data?.message,
+            }).then(() => {
+              router.push("/email-verify");
+            });
+          } else {
+            toast.error(response?.data?.message);
+          }
         },
       });
     },
@@ -113,8 +117,6 @@ const Register = () => {
     register,
     setValue,
   } = form;
-
-
 
   useEffect(() => {
     const referralCode = searchParams.get("referral") || "";
@@ -230,7 +232,7 @@ const Register = () => {
             <p>{errors?.password?.message}</p>
           </div>
         )}
-        
+
         <div className="relative">
           <input
             type={!showConfirmText ? "password" : "text"}
@@ -264,7 +266,6 @@ const Register = () => {
           className="w-full text-sm border border-slate-200 px-4 py-3 rounded-md"
         />
 
-        
         {/* {errors?.agreeTerms && (
           <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
             <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
@@ -286,6 +287,10 @@ const Register = () => {
           </button>
         </div>
       </form>
+      <a href={`mailto:${support?.email}`} className="flex flex-col gap-3 items-end my-12">
+        <h1 className="text-lg">You need help?</h1>
+        <SupportIcon />
+      </a>
     </AuthLayout>
   );
 };

@@ -56,7 +56,7 @@ const servicesData = [
 
 export const OurServices = (props: Props) => {
   return (
-    <section className="bg-gradient-to-b from-[#000000] to-[#164E63] text-white py-28 my-5 rounded-tl-[34px] rounded-tr-[34px]  lg:rounded-[24px]">
+    <section id="services" className="bg-gradient-to-b from-[#000000] to-[#164E63] text-white py-28 my-5 rounded-tl-[34px] rounded-tr-[34px]  lg:rounded-[24px]">
       <div className="text-center mb-8">
         <h1 className="text-white text-2xl lg:text-4xl lg:mb-4">Our Awesome Services</h1>
         <p className="text-base lg:text-xl text-[#F9F9F9]">Your needs all in one place</p>

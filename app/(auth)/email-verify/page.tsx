@@ -35,8 +35,8 @@ const EmailVerify = (props: Props) => {
     (values: VerifyEmailFormValues) => {
       verifyEmail(values, {
         onError: (error: any) => {
-          console.log(error.message);
-          toast.error(error?.message);
+          console.log(error, "why_error");
+          toast.success(error?.message);
           Swal.fire({
             icon: "error",
             title: "Error",
@@ -44,17 +44,21 @@ const EmailVerify = (props: Props) => {
           });
         },
         onSuccess: (response: any) => {
-          console.log(response);
-          toast.success(response?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success",
-            text: response?.message,
-          }).then((result) => {
-            if (result.isConfirmed) {
-              router.push(`/code-verify?email=${getValues("email")}`);
-            }
-          });
+          console.log(response, "verify_res");
+          if (response?.success === 1) {
+            toast.success(response?.message);
+            Swal.fire({
+              icon: "success",
+              title: "Success",
+              text: response?.message,
+            }).then((result) => {
+              if (result.isConfirmed) {
+                router.push(`/code-verify?email=${getValues("email")}`);
+              }
+            });
+          } else {
+            toast.error(response?.message);
+          }
         },
       });
     },
