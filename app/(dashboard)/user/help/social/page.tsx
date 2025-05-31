@@ -11,7 +11,7 @@ import { FaFacebook } from "react-icons/fa";
 import { FaTiktok, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
 import { MdOutlineArrowRight, MdOutlineEmail } from "react-icons/md";
 import { FcCallback } from "react-icons/fc";
-import  axios  from "axios";
+import axios from "axios";
 
 type Props = {};
 
@@ -43,7 +43,6 @@ const SocialHandles = (props: Props) => {
     fetchSuport();
   }, []);
 
-
   if (loading) {
     return <ScreenLoader />;
   }
@@ -61,6 +60,8 @@ const SocialHandles = (props: Props) => {
                 ? `mailto:${sup?.value}`
                 : sup?.name === "support_call"
                 ? `tel:${sup?.value}`
+                : sup?.name === "support_twitter"
+                ? `https://x.com/planetf_ng1?s=11&t=3ZNS95UUIBAkS5ZKl-NLGQ`
                 : `${sup?.value}`
             } `}
             target="_blank"
@@ -72,7 +73,7 @@ const SocialHandles = (props: Props) => {
             >
               <div className="flex items-center gap-5">
                 {sup?.name === "support_fb" ? (
-                  <FaFacebook size={32} color="#1877F2"/>
+                  <FaFacebook size={32} color="#1877F2" />
                 ) : sup?.name === "support_email" ? (
                   <MdOutlineEmail size={32} color="#1877F2" />
                 ) : sup?.name === "support_whatsapp" ? (
@@ -80,11 +81,11 @@ const SocialHandles = (props: Props) => {
                 ) : sup?.name === "support_twitter" ? (
                   <FaXTwitter size={32} />
                 ) : sup?.name === "support_tiktok" ? (
-                  <FaTiktok size={32}/>
+                  <FaTiktok size={32} />
                 ) : sup?.name === "support_whatsapp_channel" ? (
                   <FaWhatsapp size={32} color="#1FAF38" />
                 ) : sup?.name === "support_call" ? (
-                  <FcCallback size={32}/>
+                  <FcCallback size={32} />
                 ) : (
                   <TiktokIcon />
                 )}
