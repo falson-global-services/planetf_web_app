@@ -108,7 +108,7 @@ export const Header = () => {
 
       {/* Mobile Nav Menu */}
       {isMenuOpen && (
-        <div className="md:hidden mt-3 flex flex-col items-start gap-4 bg-white px-4 py-2 rounded-lg shadow-md">
+        <div className="md:hidden mt-3 flex flex-col items-start gap-4 bg-white px-4 py-8 rounded-lg shadow-md">
           {navLinks.map((link) => (
             <button
               key={link.id}
