@@ -14,15 +14,8 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { OpenEyeIcon } from "@/icons/CloseEye";
-import axios from "axios";
-import { BASE_URL } from "@/utils/baseUrl";
 import Swal from "sweetalert2";
 import AuthLayout from "@/components/AuthLayout";
-import { SupportIcon } from "@/icons/BackIcon";
-
-export interface Support {
-  email: string;
-}
 
 const Register = () => {
   const router = useRouter();
@@ -30,21 +23,6 @@ const Register = () => {
 
   const [showText, setShowText] = useState(false);
   const [showConfirmText, setShowConfirmText] = useState(false);
-
-  const [support, setSupport] = useState<Support>({ email: "" });
-
-  useEffect(() => {
-    const fetchSuport = async () => {
-      const response = await axios.get(`${BASE_URL}/support`);
-
-      if (response?.data?.success === 1) {
-        setSupport(response?.data?.data);
-      } else {
-        throw new Error(response?.data?.message);
-      }
-    };
-    fetchSuport();
-  }, []);
 
   const togglePassword = () => {
     setShowText((showText) => !showText);
@@ -279,7 +257,7 @@ const Register = () => {
           <button
             type="submit"
             disabled={isPending || !isValid}
-            className={`transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#164e63] hover:opacity-80  text-white w-full px-4 py-3 ${
+            className={`transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#164e63] h-[68px] hover:opacity-80  text-white w-full px-4 py-3 ${
               isPending || (!isValid && "opacity-70 !cursor-not-allowed ")
             }`}
           >
@@ -287,10 +265,6 @@ const Register = () => {
           </button>
         </div>
       </form>
-      <a href={`mailto:${support?.email}`} className="flex flex-col gap-3 items-end my-12">
-        <h1 className="text-lg">You need help?</h1>
-        <SupportIcon />
-      </a>
     </AuthLayout>
   );
 };

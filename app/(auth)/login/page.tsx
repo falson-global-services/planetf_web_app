@@ -139,7 +139,7 @@ const Login = (props: Props) => {
             <button
               type="submit"
               disabled={isPending}
-              className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#f6d10a] hover:opacity-80  text-white w-full px-4 py-3"
+              className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] h-[68px] border border-[#f6d10a] hover:opacity-80  text-white w-full px-4 py-3"
             >
               {isPending ? <Spinner /> : "Sign In"}
             </button>
