@@ -18,6 +18,7 @@ export const middleware = async (request: NextRequest) => {
       "/identity-verify",
       "/2fa-login",
       "/code-verify",
+      "/onboarding",
     ];
 
     const isPublicPath = publicPaths.includes(pathname);

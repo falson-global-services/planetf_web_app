@@ -96,7 +96,7 @@ export const Header = () => {
                 Login
               </Link>
               <Link
-                href="/register"
+                href="/onboarding"
                 className="bg-[#F9D206] w-fit whitespace-nowrap rounded-[50px] py-1.5 px-2.5 md:py-4 md:px-6 text-[#222222] text-sm md:text-xl"
               >
                 Sign Up
@@ -108,7 +108,7 @@ export const Header = () => {
 
       {/* Mobile Nav Menu */}
       {isMenuOpen && (
-        <div className="md:hidden mt-3 flex flex-col items-start gap-4 bg-white px-4 py-2 rounded-lg shadow-md">
+        <div className="md:hidden mt-3 flex flex-col items-start gap-4 bg-white px-4 py-8 rounded-lg shadow-md">
           {navLinks.map((link) => (
             <button
               key={link.id}
@@ -129,7 +129,7 @@ export const Header = () => {
                 Login
               </Link>
               <Link
-                href="/register"
+                href="/onboarding"
                 className="bg-[#F9D206] rounded-[50px] py-2 px-4 text-[#222222] text-sm text-center"
               >
                 Sign Up

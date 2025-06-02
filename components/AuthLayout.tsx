@@ -12,11 +12,12 @@ type Props = {
   children: ReactNode;
   title: string;
   desc: string;
+  center?: boolean;
 };
 
 const images = [authbg, authbg2];
 
-const AuthLayout = ({ children, title, desc }: Props) => {
+const AuthLayout = ({ children, title, desc, center }: Props) => {
   const router = useRouter();
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -52,7 +53,7 @@ const AuthLayout = ({ children, title, desc }: Props) => {
             />
           </Link>
           <div className="flex flex-col gap-8">
-            <div>
+            <div className={`${center && "text-center"}`}>
               <h1 className="text-2xl font-bold mb-2.5">{title}</h1>
               <p className="text-xl text-[#565656]">{desc}</p>
             </div>
