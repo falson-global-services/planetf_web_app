@@ -45,7 +45,7 @@ const EmailVerify = (props: Props) => {
         },
         onSuccess: (response: any) => {
           console.log(response, "verify_res");
-          if (response?.success === 1) {
+          if (response?.success === true) {
             toast.success(response?.message);
             Swal.fire({
               icon: "success",
