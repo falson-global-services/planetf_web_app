@@ -7,14 +7,13 @@ import "react-toastify/dist/ReactToastify.css";
 import QueryProviders from "@/context/query-provider";
 import { ModalProvider } from "@/context/useModal";
 import { AutoLogout } from "@/context/AutoLogout";
-import ErrorBoundary from "@/components/ErrorBoundary";
 import { Toaster } from "sonner";
 
 const font = Poppins({ subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   title: "PlanetF",
-  description: "moving forward",
+  description: "Your World Your Covenience",
 };
 
 export default function RootLayout({
@@ -25,6 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Favicon and icons */}
         <link
           rel="apple-touch-icon"
           sizes="180x180"
@@ -45,11 +45,24 @@ export default function RootLayout({
         <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
         <meta name="msapplication-TileColor" content="#da532c" />
         <meta name="theme-color" content="#ffffff" />
-        {/* <script
-          type="text/javascript"
-          src="https://sdk.monnify.com/plugin/monnify.js"
-        ></script> */}
+
+        {/* OG Tags */}
+        <meta property="og:title" content="PlanetF" />
+        <meta property="og:description" content="Your World Your Convenience" />
+        <meta property="og:image" content="https://yourdomain.com/logo.png" />
+        <meta property="og:url" content="https://yourdomain.com" />
+        <meta property="og:type" content="website" />
+
+        {/* Twitter Card Tags (optional but recommended) */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="PlanetF" />
+        <meta
+          name="twitter:description"
+          content="Your World Your Convenience"
+        />
+        <meta name="twitter:image" content="https://yourdomain.com/logo.png" />
       </head>
+
       <body className={font.className} suppressHydrationWarning={true}>
         <ModalProvider>
           <QueryProviders>

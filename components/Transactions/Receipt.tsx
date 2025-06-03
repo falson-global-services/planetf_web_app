@@ -9,7 +9,6 @@ import { Switch } from "../ui/switch";
 import { formatAmount } from "@/utils/formatNumber";
 import axios from "axios";
 import { BASE_URL } from "@/utils/baseUrl";
-import { Support } from "@/app/(auth)/register/page";
 import { Spinner } from "../Spinner";
 import { toast } from "react-toastify";
 import { CopyToClipboard } from "react-copy-to-clipboard";
@@ -26,7 +25,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
   const [isProductSwitchOn, setIsProductSwitchOn] = useState(false);
   const [isPdfLoading, setIsPdfLoading] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(false);
-  const [support, setSupport] = useState<Support>({ email: "" });
+  const [support, setSupport] = useState({ email: "" });
 
   useEffect(() => {
     const fetchSuport = async () => {

@@ -8,7 +8,6 @@ import html2canvas from "html2canvas";
 import { Switch } from "../ui/switch";
 import { formatAmount } from "@/utils/formatNumber";
 import { BASE_URL } from "@/utils/baseUrl";
-import { Support } from "@/app/(auth)/register/page";
 import { Spinner } from "../Spinner";
 import { toast } from "react-toastify";
 import axios from "axios";
@@ -20,7 +19,7 @@ type Props = {
 export const WalletReceipt = ({ action }: Props) => {
   const [isPdfLoading, setIsPdfLoading] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(false);
-  const [support, setSupport] = useState<Support>({ email: "" });
+  const [support, setSupport] = useState({ email: "" });
 
   useEffect(() => {
     const fetchSuport = async () => {
