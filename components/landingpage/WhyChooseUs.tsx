@@ -1,10 +1,10 @@
 import Image from "next/image";
 import React from "react";
 
-import service from "@/images/service.svg";
-import customer from "@/images/customer.svg";
-import design from "@/images/design.svg";
-import cloud from "@/images/cloud.svg";
+import service from "@/images/realibilty.gif";
+import customer from "@/images/customer.gif";
+import design from "@/images/design.gif";
+import cloud from "@/images/cloud.gif";
 
 type Props = {};
 
@@ -41,13 +41,23 @@ const featuresData = [
 
 export const WhyChooseUs = (props: Props) => {
   return (
-    <section className="border border-[#E8E8E8B2]  bg-gradient-to-b from-[#ffffff] to-[#edf1f3] text-[#222222] py-12 lg:py-28 my-5 rounded-[24px]">
-      <h1 className="text-center text-2xl lg:text-4xl mb-6"> Why choose us!</h1>
+    <section
+      className="border border-[#E8E8E8B2] bg-gradient-to-b from-[#ffffff] to-[#edf1f3] text-[#222222] py-12 lg:py-28 my-5 rounded-[24px]"
+    >
+      <h1
+        className="text-center text-2xl lg:text-4xl mb-6"
+        data-aos="fade-down"
+      >
+        Why choose us!
+      </h1>
       <div className="bg-white rounded-[32px] p-5 grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1200px] mx-auto">
-        {featuresData.map((feat) => (
+        {featuresData.map((feat, index) => (
           <div
             key={feat?.id}
             className="bg-[#f2f0ff] bg-feature bg-center bg-cover bg-no-repeat h-[300px] pb-2 rounded-[12px] flex flex-col items-center justify-between"
+            data-aos="fade-up"
+            data-aos-delay={index * 150}
+            data-aos-duration="800"
           >
             <div className="bg-white relative p-1 rounded-lg w-[200px] h-[124px] flex items-center justify-center mt-7">
               <Image

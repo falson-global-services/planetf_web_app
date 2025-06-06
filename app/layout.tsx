@@ -8,6 +8,7 @@ import QueryProviders from "@/context/query-provider";
 import { ModalProvider } from "@/context/useModal";
 import { AutoLogout } from "@/context/AutoLogout";
 import { Toaster } from "sonner";
+import AOSInitializer from "@/context/AOSInitializer";
 
 const font = Poppins({ subsets: ["latin"], weight: "400" });
 
@@ -49,8 +50,8 @@ export default function RootLayout({
         {/* OG Tags */}
         <meta property="og:title" content="PlanetF" />
         <meta property="og:description" content="Your World Your Convenience" />
-        <meta property="og:image" content="https://yourdomain.com/logo.png" />
-        <meta property="og:url" content="https://yourdomain.com" />
+        <meta property="og:image" content="planetf.ng/logo.png" />
+        <meta property="og:url" content="planetf.ng" />
         <meta property="og:type" content="website" />
 
         {/* Twitter Card Tags (optional but recommended) */}
@@ -60,7 +61,7 @@ export default function RootLayout({
           name="twitter:description"
           content="Your World Your Convenience"
         />
-        <meta name="twitter:image" content="https://yourdomain.com/logo.png" />
+        <meta name="twitter:image" content="planetf.ng/logo.png" />
       </head>
 
       <body className={font.className} suppressHydrationWarning={true}>
@@ -69,6 +70,7 @@ export default function RootLayout({
             <AutoLogout>
               <>
                 <Toaster position="top-center" theme="system" richColors />
+                <AOSInitializer />
 
                 <ToastContainer
                   position="top-center"

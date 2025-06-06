@@ -32,6 +32,7 @@ module.exports = {
         hero: "url('/hero.png')",
         feature: "url('/featimg.png')",
         auth: "url('/auth.png')",
+        love: "url('/love.png')",
       },
       colors: {
         primary: "#164E63",
