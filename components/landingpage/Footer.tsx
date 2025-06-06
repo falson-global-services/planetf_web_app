@@ -40,34 +40,42 @@ export const Footer = (props: Props) => {
   const [loading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    const fetchSuport = async () => {
-      setIsLoading(true);
-      const response = await axios.get(
-        `https://softconnet.com.ng/api/v3/support`
-      );
+    const fetchSupport = async () => {
+      try {
+        setIsLoading(true);
+        const response = await axios.get(
+          `https://softconnet.com.ng/api/v3/support`
+        );
 
-      if (response?.data?.success === 1) {
-        setSupport(response?.data?.data);
+        if (response?.data?.success === 1) {
+          setSupport(response?.data?.data);
+        } else {
+          throw new Error(response?.data?.message);
+        }
+      } catch (error) {
+        console.error("Error fetching support data:", error);
+      } finally {
         setIsLoading(false);
-      } else {
-        setIsLoading(false);
-        throw new Error(response?.data?.message);
       }
     };
-    fetchSuport();
+
+    fetchSupport();
   }, []);
 
   return (
-    <footer className="bg-[#083141] text-white py-10 lg:py-20 rounded-t-[32px] lg:rounded-[1px] ">
+    <footer className="bg-[#083141] text-white py-10 lg:py-20 rounded-t-[32px] lg:rounded-[1px]">
       <div className="w-11/12 mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
-        <Link href="/">
-          <Image src={logo} alt="logo" />
-        </Link>
+        {/* Logo */}
+        <div data-aos="fade-up" data-aos-delay="100">
+          <Link href="/">
+            <Image src={logo} alt="logo" />
+          </Link>
+        </div>
 
         {/* Services */}
-        <div>
+        <div data-aos="fade-up" data-aos-delay="200">
           <h3 className="font-semibold mb-6">Services</h3>
-          <ul className="grid grid-cols-2  text-sm text-gray-300">
+          <ul className="grid grid-cols-2 text-sm text-gray-300">
             {services.map((item, idx) => (
               <li key={idx} className="hover:text-white cursor-pointer mb-5">
                 {item}
@@ -77,9 +85,9 @@ export const Footer = (props: Props) => {
         </div>
 
         {/* Company */}
-        <div>
+        <div data-aos="fade-up" data-aos-delay="300">
           <h3 className="font-semibold mb-6">Company</h3>
-          <ul className=" text-sm text-gray-300">
+          <ul className="text-sm text-gray-300">
             {companyLinks.map((link, idx) => (
               <li key={idx} className="hover:text-white cursor-pointer mb-5">
                 {link}
@@ -89,13 +97,13 @@ export const Footer = (props: Props) => {
         </div>
 
         {/* Socials */}
-        <section id="contact">
+        <section id="contact" data-aos="fade-up" data-aos-delay="400">
           <h3 className="font-semibold mb-6">Socials</h3>
-          <ul className=" text-sm text-gray-300">
+          <ul className="text-sm text-gray-300">
             {support?.map((sup: Support) => (
               <a
                 key={sup?.id}
-                href={`${
+                href={
                   sup?.name === "support_whatsapp"
                     ? `https://wa.me/${sup?.value}`
                     : sup?.name === "support_email"
@@ -105,7 +113,7 @@ export const Footer = (props: Props) => {
                     : sup?.name === "support_twitter"
                     ? `https://x.com/planetf_ng1?s=11&t=3ZNS95UUIBAkS5ZKl-NLGQ`
                     : `${sup?.value}`
-                } `}
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-white cursor-pointer mb-5"
@@ -157,7 +165,11 @@ export const Footer = (props: Props) => {
       </div>
 
       {/* Newsletter */}
-      <div className="mt-10 text-center">
+      <div
+        className="mt-10 text-center"
+        data-aos="fade-up"
+        data-aos-delay="500"
+      >
         <h4 className="text-2xl font-semibold mb-1">Join our newsletter</h4>
         <p className="text-sm text-gray-400 mb-4">
           Keep up to date with everything Reflect
@@ -166,18 +178,22 @@ export const Footer = (props: Props) => {
           <input
             type="email"
             placeholder="Enter your email"
-            className="w-full px-4 py-2  border border-[#F3EEFF1A] rounded-[8px] bg-transparent text-white focus:outline-none"
+            className="w-full px-4 py-2 border border-[#F3EEFF1A] rounded-[8px] bg-transparent text-white focus:outline-none"
           />
-          <button className="px-4 py-2 border border-[#F3EEFF1A] rounded-[8px]  text-white hover:bg-opacity-90">
+          <button className="px-4 py-2 border border-[#F3EEFF1A] rounded-[8px] text-white hover:bg-opacity-90">
             Subscribe
           </button>
         </div>
       </div>
 
       {/* Footer bottom */}
-      <div className="mt-10 text-center text-xs text-gray-400">
+      <div
+        className="mt-10 text-center text-xs text-gray-400"
+        data-aos="fade-up"
+        data-aos-delay="600"
+      >
         <p className="mb-2">
-          © 2025 Falson Global Services(PlanetF). All rights reserved.
+          © 2025 Falson Global Services (PlanetF). All rights reserved.
           <Link href="/terms" className="text-yellow-400 ml-2">
             Privacy Policy
           </Link>{" "}

@@ -30,7 +30,6 @@ const MovingBanner = ({ user }: Prop) => {
 
   const { data: slider, isPending } = useSliders();
 
-  console.log(slider, "slider");
 
   return (
     <section className="my-20">

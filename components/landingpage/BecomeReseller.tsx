@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 
 import {
   AccessIcon,
@@ -10,7 +11,6 @@ import {
   SupportIcon,
   TestingIcon,
 } from "@/icons/ResellerIcon";
-import Link from "next/link";
 
 type Props = {};
 
@@ -20,14 +20,14 @@ const servicesData = [
     icon: RegistrationIcon,
     title: "Registration",
     description:
-      "Visit our website, fill out the registration form, and our team will be in touch with you. ",
+      "Visit our website, fill out the registration form, and our team will be in touch with you.",
   },
   {
     id: 2,
     icon: EvaluateIcon,
     title: "Evaluation & Approval",
     description:
-      "Our team will assess your application to ensure compatibility with our program. ",
+      "Our team will assess your application to ensure compatibility with our program.",
   },
   {
     id: 3,
@@ -53,7 +53,7 @@ const servicesData = [
     icon: LunchIcon,
     title: "Lunch",
     description:
-      "perform testing to validate the API integration. Ensure that payment transactions are processed accurately.",
+      "Perform testing to validate the API integration. Ensure that payment transactions are processed accurately.",
   },
   {
     id: 7,
@@ -66,8 +66,12 @@ const servicesData = [
 
 export const BecomeReseller = (props: Props) => {
   return (
-    <section className="bg-white lg:border border-[#E8E8E8B2] py-12 lg:py-24 my-5 mx-5 rounded-[30px]">
-      <div className="text-center mb-8 max-w-4xl mx-auto">
+    <section className="bg-white lg:border border-[#E8E8E8B2] py-12 lg:py-24 my-10 mx-5 rounded-[30px]">
+      <div
+        className="text-center mb-8 max-w-4xl mx-auto"
+        data-aos="fade-up"
+        data-aos-delay="100"
+      >
         <h1 className="text-[#222222] text-2xl md:text-4xl mb-4">
           Become a Reseller and Connect to Our API.
         </h1>
@@ -77,27 +81,38 @@ export const BecomeReseller = (props: Props) => {
           process.
         </p>
       </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-10 lg:gap-x-8 lg:gap-y-16 max-w-6xl mx-auto">
-        {servicesData?.map((ser) => {
-          const Icon = ser?.icon;
+        {servicesData.map((ser, index) => {
+          const Icon = ser.icon;
           return (
-            <div key={ser?.id} className="flex flex-col justify-between gap-3 ">
+            <div
+              key={ser.id}
+              className="flex flex-col justify-between gap-3"
+              data-aos="fade-up"
+              data-aos-delay={`${index * 100 + 100}`}
+            >
               <Icon />
               <h1 className="text-base font-medium text-[#222222]">
-                {ser?.title}
+                {ser.title}
               </h1>
-              <p className="text-base text-[#7F7F7F]">{ser?.description}</p>
+              <p className="text-base text-[#7F7F7F]">{ser.description}</p>
             </div>
           );
         })}
       </div>
-      <div className="flex items-center justify-center mt-4 lg:mt-12">
+
+      <div
+        className="flex items-center justify-center mt-4 lg:mt-12"
+        data-aos="zoom-in"
+        data-aos-delay="200"
+      >
         <Link
           href="https://documenter.getpostman.com/view/9781740/UzXKWymx"
           target="_blank"
-          className="bg-[#F9D206] py-4 px-7 rounded-[50px] text-[#222222] "
+          className="bg-[#F9D206] py-4 px-7 rounded-[50px] text-[#222222]"
         >
-          Our API Doucumentation
+          Our API Documentation
         </Link>
       </div>
     </section>
