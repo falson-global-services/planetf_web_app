@@ -4,6 +4,8 @@ import React from "react";
 import "aos/dist/aos.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+import "swiper/css/pagination";
+import { Autoplay,Pagination } from "swiper/modules";
 
 type Testimonial = {
   name: string;
@@ -105,9 +107,16 @@ export const WallofLove = () => {
 
         {/* Mobile Carousel */}
         <div className="block md:hidden mt-14">
-          <Swiper spaceBetween={16} slidesPerView={1} navigation>
+          <Swiper
+            spaceBetween={16}
+            slidesPerView={1}
+            pagination={{ clickable: true }} 
+            autoplay={{ delay: 3000, disableOnInteraction: false }}
+             modules={[Autoplay,Pagination]}
+             loop={true}
+          >
             {testimonials.map((t, i) => (
-              <SwiperSlide key={i}>{TestimonialCard(t, i)}</SwiperSlide>
+              <SwiperSlide key={i} className="mb-9">{TestimonialCard(t, i)}</SwiperSlide>
             ))}
           </Swiper>
         </div>
