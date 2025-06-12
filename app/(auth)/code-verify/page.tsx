@@ -3,7 +3,7 @@ import { Spinner } from "@/components/Spinner";
 import { VerifyOtpFormValues, VerifyOtpSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useRouter, useSearchParams } from "next/navigation";
-import React, { useCallback, useState } from "react";
+import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
@@ -76,7 +76,7 @@ const CodeVerify = (props: Props) => {
   return (
     <AuthLayout
       title="Verify your Account"
-      desc="A 6 digit code has been sent to your email"
+      desc="A 8 digit code has been sent to your email"
     >
       <form
         className="mt-8 flex flex-col gap-4 "
@@ -89,16 +89,16 @@ const CodeVerify = (props: Props) => {
               setValue("code", val, { shouldValidate: true });
 
               // Auto-submit when 6 digits are entered
-              if (val.length === 6) {
+              if (val.length === 8) {
                 handleSubmit(handleCodeVerification)();
               }
             }}
-            numInputs={6}
+            numInputs={8}
             shouldAutoFocus
             renderSeparator={<span></span>}
             inputStyle={`border-[#164E63] text-[#164E63] font-semibold text-[0.8rem] rounded-[6px] border  outline-none sm:!h-[80px] !h-[34px] !w-[34px] sm:!w-[71px]`}
             renderInput={(props) => <input {...props} />}
-            containerStyle="flex justify-between w-full  flex-wrap sm:flex-nowrap"
+            containerStyle="flex justify-between w-full gap-y-3  flex-wrap md:flex-nowrap"
           />
 
           <div className="flex items-center justify-end">

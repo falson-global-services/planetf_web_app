@@ -21,7 +21,6 @@ export const verifyEmail = async ({ email }: VerifyEmailFormValues) => {
         },
       }
     );
-    console.log(response, "verufu");
 
     if (response?.data?.success === 1) {
       return {

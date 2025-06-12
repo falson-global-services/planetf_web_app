@@ -3,8 +3,10 @@
 import React, { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import faq from "@/images/faq.svg"
+import faq from "@/images/faq.svg";
 import Image from "next/image";
+import { toast } from "sonner";
+import emailjs from "emailjs-com";
 
 const faqs = [
   {
@@ -51,9 +53,43 @@ const faqs = [
 
 export const FAQ = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const toggleFAQ = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
+  };
+
+  const handleSubmit = async () => {
+    if (!message.trim()) {
+      toast.error("Please enter a message.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const res = await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        {
+          message,
+          email: "falsonglobe@gmail.com",
+        },
+        process.env.NEXT_PUBLIC_EMAILJS_USER_ID!
+      );
+
+      console.log(res, "res_posp");
+      
+
+      setMessage("");
+      toast.success("Message sent successfully!");
+    } catch (error:any) {
+      console.error("Emailsendingerror:", error);
+      toast.error(error?.text);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -112,9 +148,7 @@ export const FAQ = () => {
               alt="FAQ Illustration"
               className="w-[300px] h-auto mb-4"
             />
-            <h3 className="text-2xl  text-center mb-2.5">
-              Other Question?
-            </h3>
+            <h3 className="text-2xl  text-center mb-2.5">Other Question?</h3>
             <p className="text-base text-center text-[#7F7F7F] mb-4">
               Not satisfied with the FAQ, send us a message.
             </p>
@@ -122,10 +156,16 @@ export const FAQ = () => {
               <input
                 type="text"
                 placeholder="Type here"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
                 className="flex-1  rounded-l-lg py-2 px-3 focus:outline-none"
               />
-              <button className="bg-[#E4F7FF] text-[#7F7F7F] px-4 py-2 rounded-r-lg">
-                →
+              <button
+                onClick={handleSubmit}
+                disabled={loading}
+                className="bg-[#E4F7FF] text-[#7F7F7F] px-4 py-2 rounded-r-lg"
+              >
+                {loading ? "..." : "→"}
               </button>
             </div>
           </div>
