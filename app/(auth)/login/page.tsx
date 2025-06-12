@@ -14,6 +14,7 @@ import { useGetSupport } from "@/hooks/queries/useGetSupport";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import { toast } from "sonner";
 import AuthLayout from "@/components/AuthLayout";
+import { SupportIcon } from "@/icons/BackIcon";
 
 type Props = {};
 
@@ -151,6 +152,15 @@ const Login = (props: Props) => {
             Create an Account
           </Link>
         </p>
+      </div>
+      <div>
+        <a
+          href={`mailto:${support?.email}`}
+          className="flex flex-col gap-3 items-end my-12"
+        >
+          <h1 className="text-lg">You need help?</h1>
+          <SupportIcon />
+        </a>
       </div>
     </AuthLayout>
   );

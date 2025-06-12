@@ -74,16 +74,19 @@ export const FAQ = () => {
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
         {
           message,
-          to_email: "Support@planetf.ng",
+          email: "falsonglobe@gmail.com",
         },
         process.env.NEXT_PUBLIC_EMAILJS_USER_ID!
       );
 
+      console.log(res, "res_posp");
+      
+
       setMessage("");
       toast.success("Message sent successfully!");
-    } catch (error) {
-      console.error("Email sending error:", error);
-      toast.error("Failed to send message.");
+    } catch (error:any) {
+      console.error("Emailsendingerror:", error);
+      toast.error(error?.text);
     } finally {
       setLoading(false);
     }
