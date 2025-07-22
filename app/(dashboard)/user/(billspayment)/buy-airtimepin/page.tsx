@@ -2,6 +2,8 @@
 import Regular from "@/components/pin/Regular";
 import ResellerPrinting from "@/components/pin/ResellerPrinting";
 import ProtectedRoutes from "@/components/ProtectedRoutes";
+import { AirtimePinTransaction } from "@/components/Transactions/AirtimePinTransactions";
+import { AirtimeTransaction } from "@/components/Transactions/AirtimeTransactions";
 import React, { useState } from "react";
 
 type Props = {};
@@ -42,9 +44,13 @@ const EPin = (props: Props) => {
         </div>
       </div>
 
+
       <div className="mt-8">
         {selectedTab === "user" && <Regular />}
         {selectedTab === "reseller" && <ResellerPrinting />}
+      </div>
+      <div className="">
+        <AirtimePinTransaction />
       </div>
     </ProtectedRoutes>
   );

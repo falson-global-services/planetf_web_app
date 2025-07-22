@@ -364,26 +364,10 @@ const BuyAirtime = () => {
   };
 
   const handleClick = () => {
-    // if (user?.user?.bvn === true) {
-    //   proceedWithPurchase();
-    // } else {
-    //   Swal.fire({
-    //     title: "Account Restricted",
-    //     html: "Your account was restricted based on CBN requirement. Kindly update your info to continue enjoying PlanetF services.",
-    //     icon: "warning",
-    //     showCancelButton: true,
-    //     confirmButtonText: "Update Info",
-    //     allowOutsideClick: false,
-    //   }).then((result) => {
-    //     if (result.isConfirmed) {
-    //       router.push("/kyc");
-    //     }
-    //   });
-    // }
     proceedWithPurchase();
   };
 
-  console.log(cashbackAmount, "cashhh");
+
 
   return (
     <ProtectedRoutes>
