@@ -4,16 +4,19 @@ import { useQuery } from "@tanstack/react-query";
 import { getPlanList } from "@/query/getPlanList";
 
 export interface PlanList {
-  id: string;
-  plan: string;
-  amount: string;
-  discount: number;
+  data: {
+    id: string;
+    plan: string;
+    amount: string;
+    discount: number;
+  }[];
+  current: number
 }
 
 export const useGetPlans = () => {
   const { token } = useToken();
 
-  return useQuery<unknown, Error, PlanList[]>({
+  return useQuery<unknown, Error, PlanList>({
     enabled: !!token,
     queryFn: () => getPlanList(),
     queryKey: ["plans"],
