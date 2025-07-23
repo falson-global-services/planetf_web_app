@@ -101,11 +101,9 @@ const ResellerPrinting = (props: Props) => {
               </span>
             )}
 
-            {/* Plan name */}
             <h2 className="text-xl font-semibold capitalize">{plan?.plan}</h2>
             <p className="text-gray-500 text-sm">Get more from your purchase</p>
 
-            {/* Network prices */}
             <div className="my-4 text-center space-y-1">
               <p className="text-sm">
                 MTN{" "}
@@ -189,7 +187,9 @@ const ResellerPrinting = (props: Props) => {
           <DialogHeader>
             <DialogTitle>Confirm Subscription</DialogTitle>
           </DialogHeader>
-          <p className="text-center">Are you sure you want to subscribe to this plan?</p>
+          <p className="text-center">
+            Are you sure you want to subscribe to this plan?
+          </p>
           <DialogFooter className="flex justify-end gap-2">
             <DialogClose asChild>
               <button className="px-4 py-2 border rounded">Cancel</button>
