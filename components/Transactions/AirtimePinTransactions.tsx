@@ -4,9 +4,9 @@ import { FiFileText } from "react-icons/fi";
 import { ScreenLoader } from "../ScreenLoader";
 import { toast } from "react-toastify";
 import { CSVLink } from "react-csv";
-import { getAirtimeTransaction } from "@/query/getAirtimeTransactions";
 import { AllTables } from "../tables/AllTables";
 import { DateRange } from "react-day-picker";
+import { getEpinTransaction } from "@/query/getEpinTransactions";
 
 type Props = {};
 
@@ -31,7 +31,7 @@ export const AirtimePinTransaction = (props: Props) => {
           ? new Date(date?.to).toISOString().split("T")[0]
           : "";
 
-        const data = await getAirtimeTransaction(`${dateFrom}`, `${dateTo}`);
+        const data = await getEpinTransaction(`${dateFrom}`, `${dateTo}`);
 
         setTransactionData(data?.data);
         setIsLoading(false);
