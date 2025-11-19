@@ -53,7 +53,6 @@ export const AllTables = ({
     setOpen(true);
   };
 
-  console.log(data, "fdrahghgd");
 
   useEffect(() => {
     setFilteredTrans(data);

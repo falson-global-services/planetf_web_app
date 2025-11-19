@@ -3,12 +3,9 @@ import Regular from "@/components/pin/Regular";
 import ResellerPrinting from "@/components/pin/ResellerPrinting";
 import ProtectedRoutes from "@/components/ProtectedRoutes";
 import { AirtimePinTransaction } from "@/components/Transactions/AirtimePinTransactions";
-import { AirtimeTransaction } from "@/components/Transactions/AirtimeTransactions";
 import React, { useState } from "react";
 
-type Props = {};
-
-const EPin = (props: Props) => {
+const EPin = () => {
   const [selectedTab, setSelectedTab] = useState("user");
 
   const handleTabClick = (tabName: string) => {
@@ -43,7 +40,6 @@ const EPin = (props: Props) => {
           </button>
         </div>
       </div>
-
 
       <div className="mt-8">
         {selectedTab === "user" && <Regular />}
