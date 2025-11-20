@@ -99,7 +99,9 @@ export const Receipt = ({ action, noCashback }: Props) => {
     ? JSON.parse(action.server_response)
     : null;
 
-  const epin = serverResponse?.data?.epins?.[0];
+  console.log(serverResponse, "serverResponse");
+
+  const epins = serverResponse?.data?.epins || [];
 
   return (
     <DialogContent className=" sm:max-w-[600px] overflow-y-scroll h-[90vh] scrol my-auto bg-[#f7f7f7] ">
@@ -171,47 +173,52 @@ export const Receipt = ({ action, noCashback }: Props) => {
               {action?.description}
             </span>
           </div>
-          {epin && (
-            <div>
-              <CopyToClipboard
-                text={epin.pin}
-                onCopy={() =>
-                  Swal.fire({
-                    icon: "success",
-                    title: `${epin.pin} Copied!`,
-                    showConfirmButton: false,
-                    timer: 1500,
-                  })
-                }
-              >
-                <div className="w-full flex items-center justify-between py-3 px-2 cursor-pointer">
-                  <h2 className="text-sm text-[#7F7F7F]">E-PIN:</h2>
-                  <span className="text-xs max-w-[400px] text-right font-bold text-[#222] flex items-center gap-2">
-                    {epin.pin} <CopyIcon />
-                  </span>
+          {epins.length > 0 && (
+            <div className="mt-2">
+              {epins.map((item, index) => (
+                <div
+                  key={item.id}
+                  className="border-b border-[#E5E5E5] py-3 last:border-none"
+                >
+                  {/* PIN */}
+                  <CopyToClipboard
+                    text={item?.pin}
+                    onCopy={() =>
+                      Swal.fire({
+                        icon: "success",
+                        title: `${item?.pin} Copied!`,
+                        showConfirmButton: false,
+                        timer: 1500,
+                      })
+                    }
+                  >
+                    <div className="w-full flex items-center justify-between cursor-pointer px-2">
+                      <h2 className="text-sm text-[#7F7F7F]">
+                        E-PIN {epins.length > 1 ? `(${index + 1})` : ""}:
+                      </h2>
+                      <span className="text-xs text-right font-bold text-[#222] flex items-center gap-2">
+                        {item?.pin} <CopyIcon />
+                      </span>
+                    </div>
+                  </CopyToClipboard>
+
+                  {/* SERIAL */}
+                  <div className="w-full flex items-center justify-between px-2 mt-2">
+                    <h2 className="text-sm text-[#7F7F7F]">Serial:</h2>
+                    <span className="text-xs text-right font-medium text-[#222]">
+                      {item.serial}
+                    </span>
+                  </div>
+
+                  {/* NETWORK */}
+                  <div className="w-full flex items-center justify-between px-2 mt-2">
+                    <h2 className="text-sm text-[#7F7F7F]">Network:</h2>
+                    <span className="text-xs text-right font-medium text-[#222]">
+                      {item.network}
+                    </span>
+                  </div>
                 </div>
-              </CopyToClipboard>
-
-              <div className="w-full flex items-center justify-between py-3 px-2">
-                <h2 className="text-sm text-[#7F7F7F]">Serial:</h2>
-                <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
-                  {epin.serial}
-                </span>
-              </div>
-
-              <div className="w-full flex items-center justify-between py-3 px-2">
-                <h2 className="text-sm text-[#7F7F7F]">Network:</h2>
-                <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
-                  {epin.network}
-                </span>
-              </div>
-
-              <div className="w-full flex items-center justify-between py-3 px-2">
-                <h2 className="text-sm text-[#7F7F7F]">Expiry:</h2>
-                <span className="text-xs max-w-[400px] text-right font-medium text-[#222]">
-                  {epin.expiry}
-                </span>
-              </div>
+              ))}
             </div>
           )}
 
