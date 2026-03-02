@@ -16,11 +16,6 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import clsx from "clsx";
 import { toast } from "react-toastify";
-import { useBuyAirtime } from "@/hooks/billsPayments/useBuyAirtime";
-import { useBuyData } from "@/hooks/billsPayments/useBuyData";
-import { ScreenLoader } from "@/components/ScreenLoader";
-import { getData } from "@/query/getdata";
-import { buyElectricity } from "@/mutation/buyElectricity";
 import { useBuyElectricity } from "@/hooks/billsPayments/useBuyElectricity";
 import { getElectricity } from "@/query/getElectricity";
 import axios from "axios";
@@ -70,7 +65,7 @@ const types = [
   },
 ];
 
-interface BuyDataProps {
+interface ElectricityProviderProps {
   code: string;
   name: string;
   network: string;
@@ -103,19 +98,19 @@ const BuyElectricity = (props: Props) => {
   });
 
   const { token } = useToken();
-  const [data, setData] = useState<BuyDataProps[]>([]);
+  const [providers, setProviders] = useState<ElectricityProviderProps[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedType, setSelectedType] = useState<string | null>(null);
   const [validatedData, setValidatedData] = useState<ValidatedData | null>(
-    null
+    null,
   );
-  const [selectedCategoryData, setSelectedCategoryData] =
-    useState<BuyDataProps | null>(null);
+  const [selectedProviderData, setSelectedProviderData] =
+    useState<ElectricityProviderProps | null>(null);
   const [isValidated, setIsValidated] = useState(false);
   const [isValidating, setIsValidating] = useState(false);
   const [buttonType, setButtonType] = useState<"validate" | "buy">("validate");
   const [formData, setFormData] = useState<BuyElectricityFormValues | null>(
-    null
+    null,
   );
   const [isOpen, setIsOpen] = useState(false);
 
@@ -139,7 +134,7 @@ const BuyElectricity = (props: Props) => {
       setIsLoading(true);
       try {
         const data = await getElectricity();
-        setData(data);
+        setProviders(data);
 
         setIsLoading(false);
       } catch (error: any) {
@@ -159,7 +154,7 @@ const BuyElectricity = (props: Props) => {
         provider: getValues("provider"),
         number: getValues("number"),
         service: "electricity",
-        type: "PREPAID",
+        type: getValues("payment") || "PREPAID",
       };
 
       const validationResponse = await axios.post(
@@ -169,7 +164,7 @@ const BuyElectricity = (props: Props) => {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       console.log(validationResponse, "res");
@@ -244,7 +239,7 @@ const BuyElectricity = (props: Props) => {
         console.error("Error handling airtime purchase:", error);
       }
     },
-    [buyElectricity, selectedCategory, isValidated, isPinEnabled]
+    [buyElectricity, selectedType, isValidated, isPinEnabled],
   );
 
   const {
@@ -258,26 +253,28 @@ const BuyElectricity = (props: Props) => {
     watch,
   } = form;
 
-  const selectDataCategory = (selectedValue: string) => {
-    setSelectedCategory(selectedValue);
+  const handleTypeSelect = (selectedValue: string) => {
+    setSelectedType(selectedValue);
+    setValue("payment", selectedValue);
   };
 
-  const handleSelectedData = (selectedValue: string) => {
-    const category = data?.find((category) => category?.code === selectedValue);
-    console.log(category, "net");
-    if (category) {
-      setValue("provider", category?.code);
+  const handleProviderSelect = (selectedValue: string) => {
+    const provider = providers?.find(
+      (provider) => provider?.code === selectedValue,
+    );
+    if (provider) {
+      setValue("provider", provider?.code);
       setValue("amount", undefined as unknown as number);
-      setSelectedCategoryData(category);
+      setSelectedProviderData(provider);
     }
   };
 
   const amount = watch("amount");
 
   useEffect(() => {
-    if (amount !== undefined && selectedCategoryData) {
+    if (amount !== undefined && selectedProviderData) {
       const amountValue = amount;
-      const discount = parseFloat(selectedCategoryData.discount);
+      const discount = parseFloat(selectedProviderData.discount);
 
       if (!isNaN(amountValue) && isFinite(amountValue)) {
         const cashback = (discount / 100) * amountValue;
@@ -287,7 +284,7 @@ const BuyElectricity = (props: Props) => {
         setCashbackAmount(0);
       }
     }
-  }, [amount, selectedCategoryData, setValue]);
+  }, [amount, selectedProviderData, setValue]);
 
   const proceedWithPurchase = () => {
     setFormData(getValues());
@@ -332,14 +329,15 @@ const BuyElectricity = (props: Props) => {
               </label>
               <DropDown
                 options={
-                  types?.map((category) => ({
-                    key: category.name,
-                    label: category.name,
-                    value: category.name,
+                  types?.map((type) => ({
+                    key: type.name,
+                    label: type.name,
+                    value: type.name,
                   })) || []
                 }
-                placeholder={"Select bill platform "}
-                onSelect={(selectedValue) => selectDataCategory(selectedValue)}
+                currentValue={selectedType || undefined}
+                placeholder={"Select Type"}
+                onSelect={(selectedValue) => handleTypeSelect(selectedValue)}
                 buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
               />
             </div>
@@ -353,16 +351,17 @@ const BuyElectricity = (props: Props) => {
                   <Spinner />
                 </div>
               ) : (
-                data?.length > 0 && (
+                providers?.length > 0 && (
                   <DropDown
                     options={
-                      data?.map((category) => ({
-                        key: category?.code,
-                        label: `${category?.name} `,
+                      providers?.map((provider) => ({
+                        key: provider?.code,
+                        label: `${provider?.name} `,
                       })) || []
                     }
-                    placeholder={"----Choose---"}
-                    onSelect={handleSelectedData}
+                    currentValue={watch("provider") || undefined}
+                    placeholder={"Select Platform"}
+                    onSelect={handleProviderSelect}
                     buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
                   />
                 )
@@ -489,8 +488,7 @@ const BuyElectricity = (props: Props) => {
                   <CustomButton
                     type="submit"
                     className={clsx({
-                      "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80":
-                        true,
+                      "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80": true,
                       "opacity-40 hover:opacity-40 cursor-not-allowed":
                         isPending || isLoading || isValidating || !isValid,
                     })}
@@ -547,11 +545,11 @@ const BuyElectricity = (props: Props) => {
               </div>
               <div className="flex items-center justify-between pb-2 border-b-2">
                 <p>Type: </p>
-                <span className="text-[#164e63] uppercase">{`PREPAID `}</span>
+                <span className="text-[#164e63] uppercase">{`${formData?.payment} `}</span>
               </div>
               <div className="flex items-center justify-between pb-2 border-b-2">
                 <p>Disco: </p>
-                <span className="text-[#164e63]">{` ${formData?.provider}`}</span>
+                <span className="text-[#164e63] font-bold">{` ${selectedProviderData?.name}`}</span>
               </div>
               <div className="flex items-center justify-between pb-2 border-b-2">
                 <p>Meter Number: </p>
@@ -593,8 +591,7 @@ const BuyElectricity = (props: Props) => {
                     }
                   }}
                   className={clsx({
-                    "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80":
-                      true,
+                    "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80": true,
                     "opacity-70 cursor-not-allowed": isPending,
                   })}
                   disabled={isPending || isLoading}
