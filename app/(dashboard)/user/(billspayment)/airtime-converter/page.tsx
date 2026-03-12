@@ -425,6 +425,7 @@ const AirtimeConverter = (props: Props) => {
                     value: category.name,
                   })) || []
                 }
+                currentValue={selectedMode || undefined}
                 placeholder={"Select Credit Mode "}
                 onSelect={(selectedValue) => {
                   // selectDataCategory(selectedValue);
@@ -501,6 +502,7 @@ const AirtimeConverter = (props: Props) => {
                           value: category.name,
                         })) || []
                       }
+                      currentValue={watch("code") || undefined}
                       placeholder={"Select Bank "}
                       onSelect={(selectedValue) =>
                         handleBankSelect(selectedValue)

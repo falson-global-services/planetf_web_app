@@ -1,7 +1,6 @@
 "use client";
 /* eslint-disable react-hooks/rules-of-hooks */
 
-
 import CustomButton from "@/components/Form/CustomButton";
 import { DropDown } from "@/components/Form/Dropdown";
 import { ReadOnlyTextInput } from "@/components/Form/TextInput";
@@ -217,7 +216,7 @@ const BuyData = (props: Props) => {
       const sortedCategoryData = categoryData?.sort(
         (a: { price: string }, b: { price: string }) => {
           return parseFloat(a.price) - parseFloat(b.price);
-        }
+        },
       );
 
       setData(sortedCategoryData);
@@ -299,12 +298,12 @@ const BuyData = (props: Props) => {
       selectedCategoryData,
       selectedPaymentMethod,
       value,
-    ]
+    ],
   );
 
   const handleSelectedData = (selectedValue: string) => {
     const selectedCategory = data?.find(
-      (category) => category?.coded === selectedValue
+      (category) => category?.coded === selectedValue,
     );
 
     if (selectedCategory) {
@@ -411,7 +410,7 @@ const BuyData = (props: Props) => {
 
   const amountBalance = (
     walletBalance: any,
-    selectedCategoryPrice: string | undefined
+    selectedCategoryPrice: string | undefined,
   ) => {
     const price = selectedCategoryPrice
       ? parseFloat(selectedCategoryPrice)
@@ -428,7 +427,7 @@ const BuyData = (props: Props) => {
 
   const balanceError = amountBalance(
     walletBalance,
-    selectedCategoryData?.price
+    selectedCategoryData?.price,
   );
 
   console.log(selectedCategoryData, "datata");
@@ -463,7 +462,7 @@ const BuyData = (props: Props) => {
                           e.preventDefault();
                           handleImageClick(
                             category?.network,
-                            category?.product_code
+                            category?.product_code,
                           );
                           setDataCategeory(category?.product_code);
                         }}
@@ -507,6 +506,7 @@ const BuyData = (props: Props) => {
                       } - ₦${formatAmount(category?.price)} `,
                     })) || []
                   }
+                  currentValue={selectedCategoryData?.coded || undefined}
                   placeholder={"----Choose---"}
                   onSelect={handleSelectedData}
                   buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
@@ -711,6 +711,7 @@ const BuyData = (props: Props) => {
                       value: category.name,
                     })) || []
                 }
+                currentValue={selectedPaymentMethod || undefined}
                 placeholder={"Select Payment Method "}
                 onSelect={(selectedValue) => selectPaymentMethod(selectedValue)}
                 buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
@@ -727,7 +728,7 @@ const BuyData = (props: Props) => {
                 {
                   "opacity-40 hover:opacity-40 cursor-not-allowed":
                     !isValid || balanceError,
-                }
+                },
               )}
               disabled={!isValid || balanceError}
             >
@@ -840,8 +841,7 @@ const BuyData = (props: Props) => {
                     }
                   }}
                   className={clsx({
-                    "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80":
-                      true,
+                    "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80": true,
                     "opacity-70 cursor-not-allowed": isPending,
                   })}
                   disabled={isPending || isLoading}

@@ -273,6 +273,7 @@ const ResultChecker = (props: Props) => {
                       value: category.name,
                     })) || []
                   }
+                  currentValue={selectedCategoryData?.name || undefined}
                   placeholder={"Select Type"}
                   onSelect={selectEducationCategory}
                   buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
