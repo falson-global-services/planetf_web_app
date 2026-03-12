@@ -242,6 +242,7 @@ const KycVerify = (props: Props) => {
                     label: `${category?.name}`,
                   })) || []
                 }
+                currentValue={verificationMethod?.name || undefined}
                 placeholder={"Select an ID type"}
                 onSelect={handleSelectedData}
                 buttonstyle="w-full border   !h-14 text-sm"

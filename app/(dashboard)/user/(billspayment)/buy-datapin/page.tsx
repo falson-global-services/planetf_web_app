@@ -247,6 +247,7 @@ const BuyDataPin = (props: Props) => {
                     label: `${category?.network} - ${category?.name} `,
                   })) || []
                 }
+                currentValue={selectedCategoryData?.coded || undefined}
                 placeholder={"----Choose---"}
                 onSelect={handleSelectedData}
                 buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"

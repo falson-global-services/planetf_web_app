@@ -210,6 +210,7 @@ const VerifyIdentity = (props: Props) => {
                     label: `${category?.name}`,
                   })) || []
                 }
+                currentValue={selectedState || undefined}
                 placeholder="Select a State"
                 onSelect={handleStateChange}
               />
@@ -222,6 +223,7 @@ const VerifyIdentity = (props: Props) => {
                       label: `${category?.name}`,
                     })) || []
                   }
+                  currentValue={selectedCity || undefined}
                   placeholder="Select a City"
                   onSelect={handleCityChange}
                 />
