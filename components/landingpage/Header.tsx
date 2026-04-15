@@ -3,7 +3,7 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import logo from "@/images/planetf_logo.svg";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { X } from "lucide-react";
 import { MenuIcon } from "@/icons/CloseIcon";
 
 type NavLink = {
@@ -28,7 +28,7 @@ export const Header = () => {
     if (section) {
       section.scrollIntoView({ behavior: "smooth" });
     }
-    setIsMenuOpen(false); // close mobile menu
+    setIsMenuOpen(false);
   };
 
   useEffect(() => {
@@ -51,11 +51,12 @@ export const Header = () => {
   }, []);
 
   return (
-    <nav className="w-full lg:w-11/12 mx-auto h-20 lg:rounded-[200px] lg:shadow-customShadow px-3 lg:px-5 sticky top-0 bg-white z-50">
-      <div className="flex justify-between items-center h-full">
+    <div className="w-full lg:w-11/12 mx-auto sticky top-0 z-50">
+      {/* Main navbar bar */}
+      <nav className="h-20 lg:rounded-[200px] lg:shadow-customShadow px-3 lg:px-5 bg-white flex items-center justify-between">
         <div>
-          <Link href="/" className="w-[68px] md:w-full">
-            <Image src={logo} alt="logo" />
+          <Link href="/" className="w-[68px] md:w-full block">
+            <Image src={logo} alt="PlanetF logo" />
           </Link>
         </div>
 
@@ -76,14 +77,7 @@ export const Header = () => {
           ))}
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <div className="md:hidden">
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? <X size={24} /> : <MenuIcon/>}
-          </button>
-        </div>
-
-        {/* Auth Buttons */}
+        {/* Desktop Auth Buttons */}
         <div className="hidden md:flex items-center gap-6">
           {user ? (
             <div>My Profile</div>
@@ -104,40 +98,64 @@ export const Header = () => {
             </>
           )}
         </div>
-      </div>
 
-      {/* Mobile Nav Menu */}
+        {/* Mobile Menu Toggle — min 44×44px touch target */}
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMenuOpen}
+          className="md:hidden flex items-center justify-center w-11 h-11 rounded-full hover:bg-gray-100 transition-colors"
+        >
+          {isMenuOpen ? <X size={24} /> : <MenuIcon />}
+        </button>
+      </nav>
+
+      {/* Mobile dropdown — absolutely positioned so it escapes the 80px nav height */}
       {isMenuOpen && (
-        <div className="md:hidden mt-3 flex flex-col items-start gap-4 bg-white px-4 py-8 rounded-lg shadow-md">
-          {navLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => handleScrollTo(link.id)}
-              className={`text-sm font-medium ${
-                activeSection === link.id
-                  ? "text-[#2C3E50] font-semibold"
-                  : "text-gray-600"
-              }`}
-            >
-              {link.label}
-            </button>
-          ))}
+        <>
+          {/* Backdrop */}
+          <div
+            className="md:hidden fixed inset-0 top-20 bg-black/20 z-40"
+            onClick={() => setIsMenuOpen(false)}
+          />
 
-          {!user && (
-            <div className="flex flex-col gap-2 mt-2 w-full">
-              <Link href="/login" className="text-sm text-[#222222]">
-                Login
-              </Link>
-              <Link
-                href="/onboarding"
-                className="bg-[#F9D206] rounded-[50px] py-2 px-4 text-[#222222] text-sm text-center"
+          {/* Menu panel */}
+          <div className="md:hidden absolute left-0 right-0 top-full z-50 bg-white shadow-lg rounded-b-2xl px-4 pt-2 pb-6 flex flex-col">
+            {navLinks.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => handleScrollTo(link.id)}
+                className={`w-full text-left px-3 py-3.5 rounded-xl text-base font-medium transition-colors min-h-[44px] ${
+                  activeSection === link.id
+                    ? "text-[#164E63] bg-cyan-50 font-semibold"
+                    : "text-gray-600 hover:text-[#164E63] hover:bg-gray-50 active:bg-gray-100"
+                }`}
               >
-                Sign Up
-              </Link>
-            </div>
-          )}
-        </div>
+                {link.label}
+              </button>
+            ))}
+
+            {!user && (
+              <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-gray-100">
+                <Link
+                  href="/login"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center justify-center w-full min-h-[48px] rounded-full border-2 border-[#164E63] text-[#164E63] text-base font-semibold transition-colors hover:bg-cyan-50 active:bg-cyan-100"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/onboarding"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center justify-center w-full min-h-[48px] rounded-full bg-[#F9D206] text-[#222222] text-base font-semibold transition-colors hover:bg-yellow-400 active:bg-yellow-500"
+                >
+                  Sign Up
+                </Link>
+              </div>
+            )}
+          </div>
+        </>
       )}
-    </nav>
+    </div>
   );
 };

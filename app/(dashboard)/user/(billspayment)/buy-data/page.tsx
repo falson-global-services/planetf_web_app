@@ -270,12 +270,11 @@ const BuyData = (props: Props) => {
       const amountPerNumber = selectedCategoryData
         ? parseFloat(selectedCategoryData.price)
         : 0;
-      const totalAmount = amountPerNumber * phoneNumbers.length;
 
       const payload = {
         ...values,
         number: phoneNumbers,
-        amount: totalAmount.toString(),
+        amount: amountPerNumber.toString(), // per-number amount; API distributes to each recipient
         payment: selectedPaymentMethod || undefined,
         ...(pin && { pin }),
       };
