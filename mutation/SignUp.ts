@@ -1,7 +1,7 @@
 import { SignUpFormValues } from "@/models/auth";
 import axios, { AxiosError, AxiosResponse } from "axios";
 
-const BASE_URL = "https://softconnet.com.ng/api/v3";
+const BASE_URL = process.env.NEXT_PUBLIC_PLANETF_API_V3;
 
 interface ApiResponseType {
   token: string;

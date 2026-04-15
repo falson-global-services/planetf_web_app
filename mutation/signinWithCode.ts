@@ -4,7 +4,7 @@ import { CodeSigninFormValues, SigninFormValues } from "@/models/auth";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import Cookies from "js-cookie";
 
-const BASE_URL = "https://softconnet.com.ng/api/v3";
+const BASE_URL = process.env.NEXT_PUBLIC_PLANETF_API_V3;
 
 interface ApiResponseType {
   token: string;

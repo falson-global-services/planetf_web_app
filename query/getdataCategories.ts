@@ -2,7 +2,7 @@
 import { useToken } from "@/hooks/auth/useToken";
 import axios, { AxiosError } from "axios";
 
-const BASE_URL = "https://softconnet.com.ng/api/v3"
+const BASE_URL = process.env.NEXT_PUBLIC_PLANETF_API_V3;
 
 export const getDataCategories = async (network: string, cat:string) => {
   const { token } = useToken();

@@ -3,7 +3,6 @@ import axios from "axios";
 import routes from "./routes";
 
 const AxiosInstance = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_USER_REWARD_API,
   headers: {
     Accept: "application/json",
     "Content-Type": "application/json",
@@ -17,7 +16,7 @@ class BaseApis {
   httpLoginUser = async (data: LoginUser) => {
     try {
       const response = await axios.post(
-        `https://user-reward-api.onrender.com/api/v1/auth/login`,
+        `${process.env.NEXT_PUBLIC_PLANETF_API_V3}/auth/login`,
         data
       );
       const token = response.data.data.token;

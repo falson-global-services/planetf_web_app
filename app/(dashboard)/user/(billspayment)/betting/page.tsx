@@ -210,13 +210,9 @@ const BuyBetting = () => {
 
       const selectedPhoneNumbers = value.map((option) => option.value);
 
-      const totalAmount = isSwitchOn
-        ? values?.amount * selectedPhoneNumbers?.length
-        : values?.amount;
-
       if (isSwitchOn) {
         phoneNumbers = selectedPhoneNumbers.join(",");
-        amountToSend = totalAmount;
+        amountToSend = values.amount; // per-number amount; API distributes to each recipient
       } else {
         phoneNumbers = values.number;
         amountToSend = values.amount;

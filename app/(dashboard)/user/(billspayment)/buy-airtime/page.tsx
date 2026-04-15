@@ -135,8 +135,10 @@ const BuyAirtime = () => {
     switch (event.key) {
       case "Enter":
       case "Tab":
+      case ",":
         if (!/^\d+$/.test(inputValue)) {
           setNumberValidation(true);
+          event.preventDefault();
           return;
         }
         // Check if phone number has reached desired length (11 digits)
@@ -159,9 +161,13 @@ const BuyAirtime = () => {
   };
 
   const onInputChange = (newValue: string) => {
-    const newValueString = newValue.toString();
-    if (newValueString !== "" && !isNaN(parseFloat(newValueString))) {
-      setInputValue(newValueString);
+    // Strip commas so typing or pasting a comma triggers selection, not input
+    const sanitized = newValue.replace(/,/g, "");
+    if (sanitized === "") {
+      setInputValue("");
+      setIsNumberValid(false);
+    } else if (!isNaN(parseFloat(sanitized))) {
+      setInputValue(sanitized);
       setIsNumberValid(false);
     } else {
       setIsNumberValid(true);
@@ -172,9 +178,9 @@ const BuyAirtime = () => {
     setIsOpen(true);
   };
 
-  const closeModal = () => {
+  const closeModal = useCallback(() => {
     setIsOpen(false);
-  };
+  }, []);
 
   const { mutate: buyAirtime, isPending } = useBuyAirtime();
 
@@ -204,48 +210,16 @@ const BuyAirtime = () => {
     watch,
   } = form;
 
-  const handleAirtimeResponse = (payload: any) => {
-    buyAirtime(payload, {
-      onError: (error: unknown) => {
-        if (error instanceof Error) {
-          console.error(error.message);
-          toast.error(error.message);
-          Swal.fire({
-            icon: "error",
-            title: "Error",
-            text: error.message,
-          });
-        }
-      },
-      onSuccess: (response: any) => {
-        console.log(response?.data);
-        toast.success(response?.data?.message);
-        Swal.fire({
-          icon: "success",
-          title: "Success!",
-          text: response?.data?.message,
-          confirmButtonText: "Okay",
-        }).then(() => {
-          closeModal();
-          router.push("/user");
-        });
-      },
-    });
-  };
-
   const handleBuyAirtime = useCallback(
     async (values: BuyAirtimeFormValues) => {
       let phoneNumbers;
       let amountToSend: number;
 
       const selectedPhoneNumbers = value.map((option) => option.value);
-      const totalAmount = isSwitchOn
-        ? values.amount * selectedPhoneNumbers.length
-        : values.amount;
 
       if (isSwitchOn) {
         phoneNumbers = selectedPhoneNumbers.join(",");
-        amountToSend = totalAmount;
+        amountToSend = values.amount; // per-number amount; API distributes to each recipient
       } else {
         phoneNumbers = values.number;
         amountToSend = values.amount;
@@ -253,7 +227,6 @@ const BuyAirtime = () => {
 
       const provider = values?.provider?.toUpperCase() || "";
 
-      // Create the base payload
       const payload: any = {
         ...values,
         amount: amountToSend,
@@ -268,12 +241,31 @@ const BuyAirtime = () => {
           payload.pin = pin;
         }
 
-        handleAirtimeResponse(payload);
+        buyAirtime(payload, {
+          onError: (error: unknown) => {
+            if (error instanceof Error) {
+              toast.error(error.message);
+              Swal.fire({ icon: "error", title: "Error", text: error.message });
+            }
+          },
+          onSuccess: (response: any) => {
+            toast.success(response?.data?.message);
+            Swal.fire({
+              icon: "success",
+              title: "Success!",
+              text: response?.data?.message,
+              confirmButtonText: "Okay",
+            }).then(() => {
+              closeModal();
+              router.push("/user");
+            });
+          },
+        });
       } catch (error) {
         console.error("Error handling airtime purchase:", error);
       }
     },
-    [handleAirtimeResponse, isSwitchOn, value, isPinEnabled]
+    [buyAirtime, closeModal, isSwitchOn, value, isPinEnabled, router]
   );
 
   const handleSelectedData = async (selectedValue: string) => {
@@ -345,7 +337,6 @@ const BuyAirtime = () => {
   const proceedWithPurchase = () => {
     setFormData(getValues());
     const phoneNumbers = value.map((option) => option.value);
-    console.log("Phone numbers:", phoneNumbers);
 
     if (isSwitchOn) {
       if (!phoneNumbers || phoneNumbers.length === 0) {
@@ -448,7 +439,7 @@ const BuyAirtime = () => {
             {isSwitchOn ? (
               <div className="w-full relative ">
                 <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-                  Phone Numbers (kindly press enter after inputing numbers)
+                  Phone Numbers (press Enter or , after each number)
                 </label>
                 <CreatableSelect
                   components={components}
@@ -538,9 +529,17 @@ const BuyAirtime = () => {
               }}
               className={clsx(
                 "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
-                { "opacity-40 hover:opacity-40 cursor-not-allowed": !isValid }
+                {
+                  "opacity-40 hover:opacity-40 cursor-not-allowed": isSwitchOn
+                    ? value.length === 0 || !!errors.amount || !amountInputed
+                    : !isValid,
+                }
               )}
-              disabled={!isValid}
+              disabled={
+                isSwitchOn
+                  ? value.length === 0 || !!errors.amount || !amountInputed
+                  : !isValid
+              }
             >
               Proceed
             </CustomButton>

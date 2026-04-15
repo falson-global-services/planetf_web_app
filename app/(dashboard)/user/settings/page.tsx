@@ -45,7 +45,7 @@ const Settings = (props: Props) => {
 
     try {
       const response: AxiosResponse<ApiResponseType> = await axios.post(
-        "https://softconnet.com.ng/api/v3/securitySettings",
+        `${process.env.NEXT_PUBLIC_PLANETF_API_V3}/securitySettings`,
         {
           twofa: isTwoFaEnabled ? 0 : 1,
           new_device_otp: 0,

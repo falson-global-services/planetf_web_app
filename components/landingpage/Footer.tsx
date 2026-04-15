@@ -44,7 +44,7 @@ export const Footer = (props: Props) => {
       try {
         setIsLoading(true);
         const response = await axios.get(
-          `https://softconnet.com.ng/api/v3/support`
+          `${process.env.NEXT_PUBLIC_PLANETF_API_V3}/support`
         );
 
         if (response?.data?.success === 1) {
