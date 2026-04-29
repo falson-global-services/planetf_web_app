@@ -6,8 +6,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useRouter } from "next/navigation";
 import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
-import Swal from "sweetalert2";
+import { toast } from "sonner";
 import AuthLayout from "@/components/AuthLayout";
 
 type Props = {};
@@ -36,26 +35,13 @@ const EmailVerify = (props: Props) => {
       verifyEmail(values, {
         onError: (error: any) => {
           console.log(error, "why_error");
-          toast.success(error?.message);
-          Swal.fire({
-            icon: "error",
-            title: "Error",
-            text: error.message,
-          });
+          toast.error(error?.message);
         },
         onSuccess: (response: any) => {
           console.log(response, "verify_res");
           if (response?.success === true) {
             toast.success(response?.message);
-            Swal.fire({
-              icon: "success",
-              title: "Success",
-              text: response?.message,
-            }).then((result) => {
-              if (result.isConfirmed) {
-                router.push(`/code-verify?email=${getValues("email")}`);
-              }
-            });
+            router.push(`/code-verify?email=${getValues("email")}`);
           } else {
             toast.error(response?.message);
           }

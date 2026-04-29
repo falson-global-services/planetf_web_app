@@ -20,7 +20,6 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import logo from "@/images/planetf-.png";
 import authImg from "@/images/planet.jpeg";
-import Swal from "sweetalert2";
 import { OpenEyeIcon } from "@/icons/CloseEye";
 import { useChangePassword } from "@/hooks/auth/useChangePassword";
 

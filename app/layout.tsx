@@ -69,7 +69,21 @@ export default function RootLayout({
           <QueryProviders>
             <AutoLogout>
               <>
-                <Toaster position="top-center" theme="system" richColors />
+                <Toaster
+                  position="top-center"
+                  richColors
+                  closeButton
+                  expand={false}
+                  duration={4000}
+                  toastOptions={{
+                    style: {
+                      borderRadius: "12px",
+                      fontSize: "14px",
+                      fontFamily: "inherit",
+                      boxShadow: "0 8px 30px rgba(0,0,0,0.12)",
+                    },
+                  }}
+                />
                 <AOSInitializer />
 
                 <ToastContainer

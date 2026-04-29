@@ -15,12 +15,11 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import logo from "@/images/planetf-.png";
 import authImg from "@/images/planet.jpeg";
 import axios from "axios";
 import { BASE_URL } from "@/utils/baseUrl";
-import Swal from "sweetalert2";
 import axiosInstance from "@/lib/axios";
 import { useCodeSignin } from "@/hooks/auth/useCodeSignin";
 
@@ -73,24 +72,11 @@ const TwoFALogin = (props: Props) => {
           onError: (error: any) => {
             console.log(error.message);
             toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error.message,
-            });
           },
           onSuccess: (response: any) => {
             console.log(response?.data);
             toast.success(response?.data?.message);
-            Swal.fire({
-              icon: "success",
-              title: "Success",
-              text: response?.message,
-            }).then((result) => {
-              if (result.isConfirmed) {
-                window.location.href = "/user";
-              }
-            });
+            window.location.href = "/user";
           },
         }
       );

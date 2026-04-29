@@ -12,9 +12,8 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { OpenEyeIcon } from "@/icons/CloseEye";
-import Swal from "sweetalert2";
 import AuthLayout from "@/components/AuthLayout";
 
 const Register = () => {
@@ -63,23 +62,12 @@ const Register = () => {
           if (error instanceof Error) {
             console.log(error?.message);
             toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error.message,
-            });
           }
         },
         onSuccess: (response: any) => {
           if (response?.data?.success === 1) {
-            // toast.success(response?.data?.message);
-            Swal.fire({
-              icon: "success",
-              title: "Success",
-              text: response?.data?.message,
-            }).then(() => {
-              router.push("/email-verify");
-            });
+            toast.success(response?.data?.message);
+            router.push("/email-verify");
           } else {
             toast.error(response?.data?.message);
           }

@@ -5,8 +5,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
-import Swal from "sweetalert2";
+import { toast } from "sonner";
 import { useCodeVerification } from "@/hooks/auth/useCodeVerification";
 import { useUser } from "@/hooks/auth/useUser";
 import AuthLayout from "@/components/AuthLayout";
@@ -43,22 +42,11 @@ const CodeVerify = (props: Props) => {
         onError: (error: any) => {
           console.log(error.message);
           toast.error(error?.message);
-          Swal.fire({
-            icon: "error",
-            title: "Error",
-            text: error.message,
-          });
         },
         onSuccess: (response: any) => {
           console.log(response);
           toast.success(response?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success",
-            text: response?.message,
-          }).then(() => {
-            router.push("/login");
-          });
+          router.push("/login");
         },
       });
     },
