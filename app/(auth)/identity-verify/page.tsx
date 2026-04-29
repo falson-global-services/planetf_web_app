@@ -15,8 +15,7 @@ import { ICountry, IState, ICity } from "country-state-city";
 import { TextInput } from "@/components/Form/TextInput";
 import { useVerifyIdentity } from "@/hooks/auth/useVerifyIdentity";
 import { VerifyIdentityFormValues, VerifyIdentitySchema } from "@/models/auth";
-import { toast } from "react-toastify";
-import Swal from "sweetalert2";
+import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 
@@ -86,24 +85,11 @@ const VerifyIdentity = (props: Props) => {
         onError: (error: any) => {
           console.log(error.message);
           toast.error(error?.message);
-          Swal.fire({
-            icon: "error",
-            title: "Error",
-            text: error.message,
-          });
         },
         onSuccess: (response: any) => {
           console.log(response);
           toast.success(response?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success",
-            text: response?.message,
-          }).then((result) => {
-            if (result.isConfirmed) {
-              router.push(`/user`);
-            }
-          });
+          router.push("/user");
         },
       });
     },

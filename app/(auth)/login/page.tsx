@@ -9,7 +9,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import Swal from "sweetalert2";
 import { useGetSupport } from "@/hooks/queries/useGetSupport";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import { toast } from "sonner";
@@ -63,15 +62,7 @@ const Login = (props: Props) => {
             router.push("/user");
           } else {
             toast.success(response?.message);
-            Swal.fire({
-              icon: "success",
-              title: "Success",
-              text: response?.message,
-            }).then((result) => {
-              if (result.isConfirmed) {
-                router.push(`/2fa-login?username=${getValues("user_name")}`);
-              }
-            });
+            router.push(`/2fa-login?username=${getValues("user_name")}`);
           }
         },
       });
