@@ -1,7 +1,6 @@
 import { SignUpFormValues } from "@/models/auth";
+import { BASE_URL_V3 } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
-
-const BASE_URL = process.env.NEXT_PUBLIC_PLANETF_API_V3;
 
 interface ApiResponseType {
   token: string;
@@ -16,19 +15,19 @@ export const signUp = async ({
   email,
   password,
   referral,
-  full_name
+  full_name,
 }: SignUpFormValues) => {
   try {
-    const response: AxiosResponse<ApiResponseType> =  await axios.post(
-      `${BASE_URL}/signup`,
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
+      `${BASE_URL_V3}/signup`,
       {
         user_name,
         email,
         password,
         phoneno,
         referral,
-        full_name
-      }
+        full_name,
+      },
     );
     console.log(response, "ressssss");
 

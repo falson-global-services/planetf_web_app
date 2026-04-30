@@ -12,6 +12,7 @@ export const middleware = async (request: NextRequest) => {
       "/register",
       "/forgotpassword",
       "/resetpassword",
+      "/confirm-reset",
       "/terms",
       "/email-verify",
       "/user/documentation",

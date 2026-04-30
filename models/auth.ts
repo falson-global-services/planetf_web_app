@@ -95,6 +95,20 @@ export const changePasswordSchema = yup.object().shape({
   email: yup.string(),
 });
 
+export const setNewPasswordSchema = yup.object().shape({
+  email: yup.string().required("Email is required"),
+  code: yup.string().required("Reset code is required"),
+  password: yup
+    .string()
+    .required("New password is required")
+    .min(8, "Password must be at least 8 characters"),
+  confirmPassword: yup
+    .string()
+    .oneOf([yup.ref("password"), undefined], "Passwords must match"),
+});
+
+export type SetNewPasswordFormValues = yup.InferType<typeof setNewPasswordSchema>;
+
 export const changePinSchema = yup.object().shape({
   o_pin: yup
     .string()
@@ -128,7 +142,7 @@ export const transferCGBundleSchema = yup.object().shape({
 });
 
 export const forgotPasswordSchemaOne = yup.object().shape({
-  user_name: yup.string().required("Select a Provider"),
+  email: yup.string().required("Select a Provider"),
 });
 
 export const VerifyEmailSchema = yup.object().shape({

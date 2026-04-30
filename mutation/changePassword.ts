@@ -2,10 +2,9 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useToken } from "@/hooks/auth/useToken";
 import { ChangePasswordFormValues } from "@/models/auth";
-// import { BASE_URL } from "@/utils/baseUrl";
+import { BASE_URL_V3 } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
 
-const BASE_URL = process.env.NEXT_PUBLIC_PLANETF_API_V3;
 
 interface ApiResponseType {
   token: string;
@@ -17,17 +16,16 @@ interface ApiResponseType {
 export const changePassword = async ({
   o_password,
   n_password,
-  email
-  
+  email,
 }: ChangePasswordFormValues) => {
   const { token } = useToken();
   try {
-    const response: AxiosResponse<ApiResponseType> =  await axios.post(
-      `${BASE_URL}/changepassword`,
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
+      `${BASE_URL_V3}/changepassword`,
       {
         o_password,
         n_password,
-        email
+        email,
       },
       // {
       //   headers: {

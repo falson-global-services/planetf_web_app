@@ -1,9 +1,7 @@
-import axiosInstance from "@/lib/axios";
 import { SigninFormValues } from "@/models/auth";
+import { BASE_URL_V3 } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import Cookies from "js-cookie";
-
-const BASE_URL = process.env.NEXT_PUBLIC_PLANETF_API_V3;
 
 interface ApiResponseType {
   token: string;
@@ -18,20 +16,20 @@ export const signinWithEmail = async ({
 }: SigninFormValues) => {
   try {
     const response: AxiosResponse<ApiResponseType> = await axios.post(
-      `${BASE_URL}/login`,
+      `${BASE_URL_V3}/login`,
       {
         user_name,
         password,
-      }
+      },
     );
 
     console.log(response, "loginshus");
 
-    if (response?.data?.success === 1 ) {
+    if (response?.data?.success === 1) {
       Cookies.set("token", response?.data?.token);
       return { success: true, data: response?.data };
     } else if (response?.data?.success === 3) {
-      return response?.data
+      return response?.data;
     } else {
       throw new Error(response?.data?.message);
     }
