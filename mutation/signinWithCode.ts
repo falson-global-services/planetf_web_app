@@ -1,10 +1,8 @@
-
 import axiosInstance from "@/lib/axios";
 import { CodeSigninFormValues, SigninFormValues } from "@/models/auth";
+import { BASE_URL_V3 } from "@/utils/baseUrl";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import Cookies from "js-cookie";
-
-const BASE_URL = process.env.NEXT_PUBLIC_PLANETF_API_V3;
 
 interface ApiResponseType {
   token: string;
@@ -13,22 +11,20 @@ interface ApiResponseType {
   data: any;
 }
 
-export const 
-signinWithCode = async ({
+export const signinWithCode = async ({
   user_name,
   code,
 }: CodeSigninFormValues) => {
   try {
-    const response: AxiosResponse<ApiResponseType> =  await axios.post(
-      `${BASE_URL}/login-2fa`,
+    const response: AxiosResponse<ApiResponseType> = await axios.post(
+      `${BASE_URL_V3}/login-2fa`,
       {
         user_name,
         code,
-      }
+      },
     );
 
     console.log(response, "loginshus");
-    
 
     if (response?.data?.success === 1) {
       Cookies.set("token", response?.data?.data);

@@ -2,12 +2,7 @@
 
 import { Spinner } from "@/components/Spinner";
 import { useSignup } from "@/hooks/auth/useSignUp";
-import {
-  AddReferalFormValues,
-  SignUpFormValues,
-  addReferalSchema,
-  signUpSchema,
-} from "@/models/auth";
+import { SignUpFormValues, signUpSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
@@ -16,20 +11,23 @@ import { toast } from "sonner";
 import { OpenEyeIcon } from "@/icons/CloseEye";
 import AuthLayout from "@/components/AuthLayout";
 
+const inputClass =
+  "h-12 w-full rounded-xl border border-gray-200 bg-slate-50/80 px-4 text-sm text-gray-900 placeholder:text-gray-400 transition-all duration-200 focus:bg-white focus:outline-none focus:border-[#164e63] focus:ring-2 focus:ring-[#164e63]/10";
+
+const FieldError = ({ msg }: { msg?: string }) => (
+  <p className="text-[11px] text-red-500 flex items-center gap-1.5 mt-1">
+    <span className="w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center flex-shrink-0">
+      !
+    </span>
+    {msg}
+  </p>
+);
+
 const Register = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-
   const [showText, setShowText] = useState(false);
   const [showConfirmText, setShowConfirmText] = useState(false);
-
-  const togglePassword = () => {
-    setShowText((showText) => !showText);
-  };
-
-  const toggleConfirmPassword = () => {
-    setShowConfirmText((showConfirmText) => !showConfirmText);
-  };
 
   const form = useForm<SignUpFormValues>({
     defaultValues: {
@@ -45,24 +43,13 @@ const Register = () => {
     resolver: yupResolver(signUpSchema),
   });
 
-  const referalForm = useForm<AddReferalFormValues>({
-    defaultValues: {
-      referral: "",
-    },
-    mode: "all",
-    resolver: yupResolver(addReferalSchema),
-  });
-
   const { mutate: signUpUser, isPending } = useSignup();
 
   const handleSignUp = useCallback(
     (values: SignUpFormValues) => {
       signUpUser(values, {
         onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-          }
+          if (error instanceof Error) toast.error(error?.message);
         },
         onSuccess: (response: any) => {
           if (response?.data?.success === 1) {
@@ -77,181 +64,134 @@ const Register = () => {
     [router, signUpUser]
   );
 
-  const {
-    formState: { errors, isValid },
-    handleSubmit,
-    register,
-    setValue,
-  } = form;
+  const { formState: { errors, isValid }, handleSubmit, register, setValue } = form;
 
   useEffect(() => {
-    const referralCode = searchParams.get("referral") || "";
-    if (referralCode) {
-      setValue("referral", referralCode);
-    }
+    const code = searchParams.get("referral") || "";
+    if (code) setValue("referral", code);
   }, [searchParams, setValue]);
 
   return (
-    <AuthLayout
-      title="Register here!"
-      desc="Complete form to create your account"
-    >
-      <form
-        className="mt-8 flex flex-col gap-4 "
-        onSubmit={handleSubmit(handleSignUp)}
-      >
-        <input
-          type="text"
-          placeholder="FullName"
-          {...register("full_name")}
-          onBlur={(e) => {
-            const trimmedValue = e.target.value.trim();
-            setValue("full_name", trimmedValue);
-          }}
-          className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
-        />
-        {errors?.full_name && (
-          <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-            <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-              !
-            </div>
-            <p>{errors?.full_name?.message}</p>
-          </div>
-        )}
-        <input
-          type="text"
-          placeholder="UserName"
-          {...register("user_name")}
-          className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
-        />
-        {errors?.user_name && (
-          <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-            <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-              !
-            </div>
-            <p>{errors?.user_name?.message}</p>
-          </div>
-        )}
-        <input
-          type="email"
-          placeholder="Email"
-          {...register("email")}
-          className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
-        />
-        {errors?.email && (
-          <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-            <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-              !
-            </div>
-            <p>{errors?.email?.message}</p>
-          </div>
-        )}
-        <input
-          type="text"
-          placeholder="Phone Number"
-          {...register("phoneno")}
-          className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
-          onKeyPress={(event) => {
-            const isValidInput = /^\d+$/.test(event.key);
-            if (!isValidInput) {
-              event.preventDefault();
-            }
-          }}
-          onKeyUp={(event) => {
-            const target = event.target as HTMLInputElement; // Cast event target to HTMLInputElement
-            const phoneNumber = target.value; // Access the value property
-            // Check if phone number has reached desired length (11 digits)
-            if (phoneNumber.length === 11) {
-              // Blur the input field to make it lose focus
-              target.blur();
-            }
-          }}
-        />
-
-        {errors?.phoneno && (
-          <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-            <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-              !
-            </div>
-            <p>{errors?.phoneno?.message}</p>
-          </div>
-        )}
-        <div className="relative">
+    <AuthLayout title="Create Account" desc="Fill in the details below to get started">
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit(handleSignUp)}>
+        {/* Full name */}
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-gray-600">Full Name</label>
           <input
-            type={!showText ? "password" : "text"}
-            placeholder="Password"
-            {...register("password")}
-            className="w-full text-sm border border-slate-200 px-4 py-3 rounded-md"
+            type="text"
+            placeholder="Enter your full name"
+            {...register("full_name")}
+            onBlur={(e) => setValue("full_name", e.target.value.trim())}
+            className={inputClass}
           />
-          <div className="absolute top-0 right-0 h-full w-14 flex items-center justify-center bg-transparent">
-            <button type="button" className="button" onClick={togglePassword}>
-              <OpenEyeIcon />
-            </button>
-          </div>
+          {errors?.full_name && <FieldError msg={errors.full_name.message} />}
         </div>
 
-        {errors?.password && (
-          <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-            <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-              !
-            </div>
-            <p>{errors?.password?.message}</p>
-          </div>
-        )}
-
-        <div className="relative">
+        {/* Username */}
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-gray-600">Username</label>
           <input
-            type={!showConfirmText ? "password" : "text"}
-            placeholder="Password Confirmation"
-            {...register("confirmPassword")}
-            className="w-full text-sm border border-slate-200 px-4 py-3 rounded-md"
+            type="text"
+            placeholder="Choose a username"
+            {...register("user_name")}
+            className={inputClass}
           />
-          <div className="absolute top-0 right-0 h-full w-14 flex items-center justify-center bg-transparent">
+          {errors?.user_name && <FieldError msg={errors.user_name.message} />}
+        </div>
+
+        {/* Email */}
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-gray-600">Email Address</label>
+          <input
+            type="email"
+            placeholder="you@example.com"
+            {...register("email")}
+            className={inputClass}
+          />
+          {errors?.email && <FieldError msg={errors.email.message} />}
+        </div>
+
+        {/* Phone */}
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-gray-600">Phone Number</label>
+          <input
+            type="text"
+            placeholder="08012345678"
+            {...register("phoneno")}
+            className={inputClass}
+            onKeyPress={(e) => { if (!/^\d+$/.test(e.key)) e.preventDefault(); }}
+            onKeyUp={(e) => {
+              const t = e.target as HTMLInputElement;
+              if (t.value.length === 11) t.blur();
+            }}
+          />
+          {errors?.phoneno && <FieldError msg={errors.phoneno.message} />}
+        </div>
+
+        {/* Password */}
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-gray-600">Password</label>
+          <div className="relative">
+            <input
+              type={showText ? "text" : "password"}
+              placeholder="Create a strong password"
+              {...register("password")}
+              className={`${inputClass} pr-11`}
+            />
             <button
               type="button"
-              className="button"
-              onClick={toggleConfirmPassword}
+              onClick={() => setShowText((p) => !p)}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
             >
               <OpenEyeIcon />
             </button>
           </div>
+          {errors?.password && <FieldError msg={errors.password.message} />}
         </div>
 
-        {errors?.confirmPassword && (
-          <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-            <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-              !
-            </div>
-            <p>{errors?.confirmPassword?.message}</p>
+        {/* Confirm password */}
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-gray-600">Confirm Password</label>
+          <div className="relative">
+            <input
+              type={showConfirmText ? "text" : "password"}
+              placeholder="Re-enter your password"
+              {...register("confirmPassword")}
+              className={`${inputClass} pr-11`}
+            />
+            <button
+              type="button"
+              onClick={() => setShowConfirmText((p) => !p)}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <OpenEyeIcon />
+            </button>
           </div>
-        )}
-        <input
-          type="text"
-          placeholder="Referal (optional)"
-          {...register("referral")}
-          className="w-full text-sm border border-slate-200 px-4 py-3 rounded-md"
-        />
-
-        {/* {errors?.agreeTerms && (
-          <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-            <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-              !
-            </div>
-            <p>{errors?.agreeTerms?.message}</p>
-          </div>
-        )} */}
-
-        <div className=" mb-4 my-2">
-          <button
-            type="submit"
-            disabled={isPending || !isValid}
-            className={`transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#164e63] h-[68px] hover:opacity-80  text-white w-full px-4 py-3 ${
-              isPending || (!isValid && "opacity-70 !cursor-not-allowed ")
-            }`}
-          >
-            {isPending ? <Spinner /> : "Create Your Account"}
-          </button>
+          {errors?.confirmPassword && <FieldError msg={errors.confirmPassword.message} />}
         </div>
+
+        {/* Referral */}
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-gray-600">
+            Referral Code{" "}
+            <span className="text-gray-400 font-normal">(optional)</span>
+          </label>
+          <input
+            type="text"
+            placeholder="Enter referral code"
+            {...register("referral")}
+            className={inputClass}
+          />
+        </div>
+
+        {/* Submit */}
+        <button
+          type="submit"
+          disabled={isPending || !isValid}
+          className="h-[52px] w-full rounded-xl font-semibold text-sm text-white bg-[#164e63] hover:bg-[#0f3d52] active:scale-[0.99] transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-[#164e63]/20 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center mt-1"
+        >
+          {isPending ? <Spinner /> : "Create Your Account"}
+        </button>
       </form>
     </AuthLayout>
   );

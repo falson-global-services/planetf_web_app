@@ -1,13 +1,13 @@
 import { ForgotPasswordFormOneValues } from "@/models/auth";
-import { BASE_URL } from "@/utils/baseUrl";
+import { BASE_URL_V3 } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 
 export const requestPasswordReset = async ({
-  user_name,
+  email,
 }: ForgotPasswordFormOneValues) => {
   try {
-    const response = await axios.post(`${BASE_URL}/resetpassword`, {
-      user_name,
+    const response = await axios.post(`${BASE_URL_V3}/resetpassword`, {
+      email,
     });
 
     if (response?.data?.success === 1) {

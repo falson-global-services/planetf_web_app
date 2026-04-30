@@ -1,32 +1,33 @@
 "use client";
 
 import { Spinner } from "@/components/Spinner";
-import { useEmailSignin } from "@/hooks/auth/useEmailSignin";
 import { useRequestPasswordReset } from "@/hooks/auth/useRequestPasswordReset";
-import {
-  ForgotPasswordFormOneValues,
-  SigninFormValues,
-  forgotPasswordSchemaOne,
-  signInSchema,
-} from "@/models/auth";
+import { ForgotPasswordFormOneValues, forgotPasswordSchemaOne } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import logo from "@/images/planetf-.png";
-import authImg from "@/images/planet.jpeg";
-type Props = {};
+import AuthLayout from "@/components/AuthLayout";
 
-const ForgotPassword = (props: Props) => {
+const inputClass =
+  "h-12 w-full rounded-xl border border-gray-200 bg-slate-50/80 px-4 text-sm text-gray-900 placeholder:text-gray-400 transition-all duration-200 focus:bg-white focus:outline-none focus:border-[#164e63] focus:ring-2 focus:ring-[#164e63]/10";
+
+const FieldError = ({ msg }: { msg?: string }) => (
+  <p className="text-[11px] text-red-500 flex items-center gap-1.5 mt-1">
+    <span className="w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center flex-shrink-0">
+      !
+    </span>
+    {msg}
+  </p>
+);
+
+const ForgotPassword = () => {
   const router = useRouter();
 
   const form = useForm<ForgotPasswordFormOneValues>({
-    defaultValues: {
-      user_name: "",
-    },
+    defaultValues: { email: "" },
     mode: "all",
     resolver: yupResolver(forgotPasswordSchemaOne),
   });
@@ -37,96 +38,52 @@ const ForgotPassword = (props: Props) => {
     (values: ForgotPasswordFormOneValues) => {
       requestPasswordReset(values, {
         onError: (error: any) => {
-          console.log(error.message);
           toast.error(error?.message);
         },
         onSuccess: (response: any) => {
-          console.log(response);
           toast.success(response?.message);
-          router.push("/resetpassword");
+          router.push(`/resetpassword?email=${encodeURIComponent(values.email)}`);
         },
       });
     },
     [requestPasswordReset, router]
   );
 
-  const {
-    formState: { errors },
-    handleSubmit,
-    register,
-  } = form;
+  const { formState: { errors }, handleSubmit, register } = form;
+
   return (
-    <div className="bg-[#164e63] lg:bg-transparent h-screen flex justify-center items-center ">
-      <div className="bg-[url(/eeee.svg)] bg-no-repeat bg-contain overflow-x-hidden hidden lg:block h-screen flex-1 relative ">
-        <div className="h-[50%] my-4 flex w-1/2 flex-col justify-between items-center ">
-          <div className="flex items-center gap-2">
-            <Image src={logo} alt="" width={50} height={50} />
-            <span className="text-white text-lg">PlanetF</span>
-          </div>
-          <div className="max-w-[296px] h-[205px]  ml-20">
-            <Image
-              src={authImg}
-              alt=""
-              width={400}
-              height={400}
-              objectFit="cover"
-            />
-            <h1 className="text-4xl mt-10 font-medium text-white leading-tight whitespace-nowrap">
-              A few more clicks to
-              <br />
-              Reset Your Password
-            </h1>
-            <p className="mt-5 text-white text-lg text-opacity-70 whitespace-nowrap">
-              Conveniently settle your bills, from anywhere you are
-            </p>
-          </div>
+    <AuthLayout title="Forgot Password" desc="Enter your details and we'll send a reset code">
+      <form className="flex flex-col gap-5" onSubmit={handleSubmit(handleRequestPasswordReset)}>
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-gray-600">
+            Email
+          </label>
+          <input
+            type="text"
+            placeholder="Enter your email"
+            {...register("email")}
+            className={inputClass}
+          />
+          {errors?.email && <FieldError msg={errors.email.message} />}
         </div>
-      </div>
-      <div className="bg-white shadow-lg rounded-md mx-auto my-auto w-[90%] sm:w-[60%] sm:px-8 lg:flex-1 lg:ml-20 lg:w-auto lg:bg-transparent lg:p-0 lg:shadow-none px-5 py-8">
-        <div className="lg:max-w-md">
-          <h2 className="text-center text-2xl font-bold xl:text-left xl:text-3xl">
-            Reset Password
-          </h2>
-          <form
-            className="mt-8 flex flex-col gap-4 "
-            onSubmit={handleSubmit(handleRequestPasswordReset)}
+
+        <div className="flex items-center gap-3 mt-1">
+          <button
+            type="submit"
+            disabled={isPending}
+            className="h-[52px] flex-1 rounded-xl font-semibold text-sm text-white bg-[#164e63] hover:bg-[#0f3d52] active:scale-[0.99] transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-[#164e63]/20 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center"
           >
-            <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-              Username/Email/Phone
-            </label>
-            <input
-              type="text"
-              placeholder="Enter Your Username or email or phone"
-              {...register("user_name")}
-              className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
-            />
-            {errors?.user_name && (
-              <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                  !
-                </div>
-                <p>{errors?.user_name?.message}</p>
-              </div>
-            )}
-            <div className="flex items-center gap-3 mb-4 my-2">
-              <button
-                type="submit"
-                disabled={isPending}
-                className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#164e63] hover:opacity-80  text-white w-full px-4 py-3"
-              >
-                {isPending ? <Spinner /> : "Reset Password"}
-              </button>
-              <Link
-                href="/login"
-                className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-transparent  border border-[#e2e8f0] hover:bg-slate-100  text-slate-500 w-full px-4 py-3"
-              >
-                Back
-              </Link>
-            </div>
-          </form>
+            {isPending ? <Spinner /> : "Send Reset Code"}
+          </button>
+          <Link
+            href="/login"
+            className="h-[52px] flex-1 rounded-xl font-semibold text-sm text-gray-600 border border-gray-200 bg-slate-50 hover:bg-gray-100 active:scale-[0.99] transition-all duration-200 flex items-center justify-center"
+          >
+            Back to Login
+          </Link>
         </div>
-      </div>
-    </div>
+      </form>
+    </AuthLayout>
   );
 };
 

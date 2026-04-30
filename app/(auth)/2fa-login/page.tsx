@@ -1,63 +1,35 @@
 "use client";
 
 import { Spinner } from "@/components/Spinner";
-import { useEmailSignin } from "@/hooks/auth/useEmailSignin";
-import { OpenEyeIcon } from "@/icons/CloseEye";
-import {
-  CodeSigninFormValues,
-  SigninFormValues,
-  codeSignInSchema,
-  signInSchema,
-} from "@/models/auth";
+import { useCodeSignin } from "@/hooks/auth/useCodeSignin";
+import { CodeSigninFormValues, codeSignInSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import logo from "@/images/planetf-.png";
-import authImg from "@/images/planet.jpeg";
-import axios from "axios";
-import { BASE_URL } from "@/utils/baseUrl";
-import axiosInstance from "@/lib/axios";
-import { useCodeSignin } from "@/hooks/auth/useCodeSignin";
+import AuthLayout from "@/components/AuthLayout";
 
-type Props = {};
+const inputClass =
+  "h-12 w-full rounded-xl border border-gray-200 bg-slate-50/80 px-4 text-sm text-gray-900 placeholder:text-gray-400 transition-all duration-200 focus:bg-white focus:outline-none focus:border-[#164e63] focus:ring-2 focus:ring-[#164e63]/10";
 
-interface Support {
-  email: string;
-}
+const FieldError = ({ msg }: { msg?: string }) => (
+  <p className="text-[11px] text-red-500 flex items-center gap-1.5 mt-1">
+    <span className="w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center flex-shrink-0">
+      !
+    </span>
+    {msg}
+  </p>
+);
 
-const TwoFALogin = (props: Props) => {
+const TwoFALogin = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const username = searchParams.get("username");
-  const [showText, setShowText] = useState(false);
-  const [support, setSupport] = useState<Support>({ email: "" });
-
-  useEffect(() => {
-    const fetchSuport = async () => {
-      const response = await axios.get(`${BASE_URL}/support`);
-
-      if (response?.data?.success === 1) {
-        setSupport(response?.data?.data);
-      } else {
-        throw new Error(response?.data?.message);
-      }
-    };
-    fetchSuport();
-  }, []);
-
-  const togglePassword = () => {
-    setShowText((showText) => !showText);
-  };
 
   const form = useForm<CodeSigninFormValues>({
-    defaultValues: {
-      user_name: "",
-      code: "",
-    },
+    defaultValues: { user_name: "", code: "" },
     mode: "all",
     resolver: yupResolver(codeSignInSchema),
   });
@@ -70,11 +42,9 @@ const TwoFALogin = (props: Props) => {
         { ...values, user_name: `${username}` },
         {
           onError: (error: any) => {
-            console.log(error.message);
             toast.error(error?.message);
           },
           onSuccess: (response: any) => {
-            console.log(response?.data);
             toast.success(response?.data?.message);
             window.location.href = "/user";
           },
@@ -84,123 +54,46 @@ const TwoFALogin = (props: Props) => {
     [loginWithCode, username]
   );
 
-  const {
-    formState: { errors },
-    handleSubmit,
-    register,
-  } = form;
+  const { formState: { errors }, handleSubmit, register } = form;
 
   return (
-    <div className="bg-[#164e63] lg:bg-transparent h-screen flex justify-center items-center ">
-      <div className="bg-[url(/eeee.svg)] bg-no-repeat bg-contain overflow-x-hidden hidden lg:block h-screen flex-1 relative ">
-        <div className="h-[50%] my-4 flex w-1/2 flex-col justify-between items-center ">
-          <div className="flex items-center gap-2">
-            <Image src={logo} alt="" width={50} height={50} />
-            <span className="text-white text-lg">PlanetF</span>
-          </div>
-          <div className="max-w-[350px] h-[205px]  ml-20">
-            <Image
-              src={authImg}
-              alt=""
-              width={800}
-              height={400}
-              objectFit="cover"
-            />
-            <h1 className="text-4xl mt-10 font-medium text-white leading-tight whitespace-nowrap">
-              A few more clicks to
-              <br />
-              sign in to your account.
-            </h1>
-            <p className="mt-5 text-white text-lg text-opacity-70 whitespace-nowrap">
-              Conveniently settle your bills, from anywhere you are
-            </p>
-          </div>
+    <AuthLayout title="Two-Factor Authentication" desc="Enter the 2FA code sent to your email" center>
+      <form className="flex flex-col gap-5" onSubmit={handleSubmit(handleSignin)}>
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-gray-600">Authentication Code</label>
+          <input
+            type="text"
+            placeholder="Enter the code from your email"
+            {...register("code")}
+            className={inputClass}
+          />
+          {errors?.code && <FieldError msg={errors.code.message} />}
         </div>
-      </div>
-      <div className="flex flex-col gap-10 w-[90%] sm:w-[60%]">
-        <div className="flex items-center gap-2 mx-auto lg:hidden">
-          <Image src={logo} alt="" width={50} height={50} />
-          <span className="text-white text-2xl font-bold">PlanetF</span>
-        </div>
-        <div className="bg-white shadow-lg rounded-md mx-auto my-auto  sm:px-8 lg:flex-1 lg:ml-20 lg:w-auto lg:bg-transparent lg:p-0 lg:shadow-none px-5 py-8">
-          <div className="lg:max-w-md">
-            <div className="flex flex-col gap-2">
-              <h2 className="text-center text-2xl font-bold xl:text-left xl:text-3xl">
-                Sign In
-              </h2>
-              <h2 className="text-center  text-base font-medium xl:text-left ">
-                Enter the 2FA code sent to your email
-              </h2>
-            </div>
 
-            <form
-              className="mt-8 flex flex-col gap-4 "
-              onSubmit={handleSubmit(handleSignin)}
-            >
-              {/* <input
-                type="text"
-                placeholder="Enter your username "
-                {...register("user_name")}
-                className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
-              />
-              {errors?.user_name && (
-                <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                  <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                    !
-                  </div>
-                  <p>{errors?.user_name?.message}</p>
-                </div>
-              )} */}
-              <input
-                type="text"
-                placeholder="Enter your code"
-                {...register("code")}
-                className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
-              />
-              {errors?.code && (
-                <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                  <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                    !
-                  </div>
-                  <p>{errors?.code?.message}</p>
-                </div>
-              )}
-
-              <div className="flex items-center gap-3 mb-4 my-2">
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#f6d10a] hover:opacity-80  text-white w-full px-4 py-3"
-                >
-                  {isPending ? <Spinner /> : "Login"}
-                </button>
-                <Link
-                  href="/login"
-                  className="hidden transition duration-200 shadow-sm sm:inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-transparent  border border-[#e2e8f0] hover:bg-slate-100  text-slate-500 w-full px-4 py-3"
-                >
-                  Back
-                </Link>
-                {/* <div className="hidden md:block whitespace-nowrap text-[#164e63]">
-                  <a href={`mailto:${support?.email}`}>Need Support?</a>
-                </div> */}
-              </div>
-            </form>
-            {/* <p className="md:hidden mt-3 text-center lg:text-left lg:whitespace-nowrap text-slate-600 text-base">
-              New to PlanetF?
-              <Link href="/register" className="text-[#164e63] font-bold ml-1">
-                Create an Account
-              </Link>
-            </p> */}
-            <p className="hidden md:block mt-10 text-center lg:text-left lg:whitespace-nowrap text-slate-600 text-base">
-              By signin in, you agree to our{" "}
-              <Link href="/terms" className="text-[#164e63]">
-                Terms and Conditions & Privacy Policy
-              </Link>
-            </p>
-          </div>
+        <div className="flex items-center gap-3 mt-1">
+          <button
+            type="submit"
+            disabled={isPending}
+            className="h-[52px] flex-1 rounded-xl font-semibold text-sm text-white bg-[#164e63] hover:bg-[#0f3d52] active:scale-[0.99] transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-[#164e63]/20 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center"
+          >
+            {isPending ? <Spinner /> : "Verify & Sign In"}
+          </button>
+          <Link
+            href="/login"
+            className="h-[52px] flex-1 rounded-xl font-semibold text-sm text-gray-600 border border-gray-200 bg-slate-50 hover:bg-gray-100 active:scale-[0.99] transition-all duration-200 flex items-center justify-center"
+          >
+            Back to Login
+          </Link>
         </div>
-      </div>
-    </div>
+
+        <p className="text-center text-[13px] text-gray-400 mt-1">
+          By signing in, you agree to our{" "}
+          <Link href="/terms" className="text-[#164e63] hover:underline">
+            Terms and Conditions
+          </Link>
+        </p>
+      </form>
+    </AuthLayout>
   );
 };
 

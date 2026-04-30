@@ -1,239 +1,102 @@
 "use client";
 
 import { Spinner } from "@/components/Spinner";
-import { useEmailSignin } from "@/hooks/auth/useEmailSignin";
-import { useRequestPasswordReset } from "@/hooks/auth/useRequestPasswordReset";
-import {
-  ChangePasswordFormValues,
-  ForgotPasswordFormOneValues,
-  SigninFormValues,
-  changePasswordSchema,
-  forgotPasswordSchemaOne,
-  signInSchema,
-} from "@/models/auth";
+import { useConfirmResetPassword } from "@/hooks/auth/useConfirmResetPassword";
 import { yupResolver } from "@hookform/resolvers/yup";
-import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import React, { useCallback, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import logo from "@/images/planetf-.png";
-import authImg from "@/images/planet.jpeg";
-import { OpenEyeIcon } from "@/icons/CloseEye";
-import { useChangePassword } from "@/hooks/auth/useChangePassword";
+import AuthLayout from "@/components/AuthLayout";
+import * as yup from "yup";
 
-type Props = {};
+const schema = yup.object({
+  email: yup.string().email("Invalid email").required("Email is required"),
+  code: yup.string().required("Reset code is required"),
+});
 
-const ResetPassword = (props: Props) => {
+type FormValues = { email: string; code: string };
+
+const inputClass =
+  "h-12 w-full rounded-xl border border-gray-200 bg-slate-50/80 px-4 text-sm text-gray-900 placeholder:text-gray-400 transition-all duration-200 focus:bg-white focus:outline-none focus:border-[#164e63] focus:ring-2 focus:ring-[#164e63]/10";
+
+const FieldError = ({ msg }: { msg?: string }) => (
+  <p className="text-[11px] text-red-500 flex items-center gap-1.5 mt-1">
+    <span className="w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center flex-shrink-0">
+      !
+    </span>
+    {msg}
+  </p>
+);
+
+const ResetPassword = () => {
   const router = useRouter();
-  const [showText, setShowText] = useState(false);
-  const [showConfirmText, setShowConfirmText] = useState(false);
+  const searchParams = useSearchParams();
 
-  const togglePassword = () => {
-    setShowText((showText) => !showText);
-  };
-
-  const toggleConfirmPassword = () => {
-    setShowConfirmText((showConfirmText) => !showConfirmText);
-  };
-
-  const form = useForm<ChangePasswordFormValues>({
-    defaultValues: {
-      o_password: "",
-      n_password: "",
-      confirmPassword: "",
-      email: "",
-    },
+  const { register, handleSubmit, setValue, formState: { errors } } = useForm<FormValues>({
+    defaultValues: { email: "", code: "" },
     mode: "all",
-    resolver: yupResolver(changePasswordSchema),
+    resolver: yupResolver(schema) as any,
   });
 
-  const { mutate: changePassword, isPending } = useChangePassword();
+  const { mutate: confirmReset, isPending } = useConfirmResetPassword();
 
-  const handleChangePassword = useCallback(
-    (values: ChangePasswordFormValues) => {
-      changePassword(values, {
+  useEffect(() => {
+    const email = searchParams.get("email") || "";
+    if (email) setValue("email", email);
+  }, [searchParams, setValue]);
+
+  const handleVerify = useCallback(
+    (values: FormValues) => {
+      confirmReset(values, {
         onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-          }
+          if (error instanceof Error) toast.error(error?.message);
         },
         onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          router.push("/login");
+          toast.success(response?.message || "Code verified successfully");
+          router.push(
+            `/confirm-reset?email=${encodeURIComponent(values.email)}&code=${encodeURIComponent(values.code)}`
+          );
         },
       });
     },
-    [changePassword, router]
+    [confirmReset, router]
   );
 
-  const {
-    formState: { errors },
-    handleSubmit,
-    register,
-  } = form;
   return (
-    <div className="bg-[#164e63] lg:bg-transparent h-screen flex justify-center items-center ">
-      <div className="bg-[url(/eeee.svg)] bg-no-repeat bg-contain overflow-x-hidden hidden lg:block h-screen flex-1 relative ">
-        <div className="h-[50%] my-4 flex w-1/2 flex-col justify-between items-center ">
-          <div className="flex items-center gap-2">
-            <Image src={logo} alt="" width={50} height={50} />
-            <span className="text-white text-lg">PlanetF</span>
-          </div>
-          <div className="max-w-[296px] h-[205px]  ml-20">
-            <Image
-              src={authImg}
-              alt=""
-              width={400}
-              height={400}
-              objectFit="cover"
-            />
-            <h1 className="text-4xl mt-10 font-medium text-white leading-tight whitespace-nowrap">
-              A few more clicks to
-              <br />
-              Reset Your Password
-            </h1>
-            <p className="mt-5 text-white text-lg text-opacity-70 whitespace-nowrap">
-              Conveniently settle your bills, from anywhere you are
-            </p>
-          </div>
+    <AuthLayout title="Enter Reset Code" desc="Enter the code sent to your email to continue">
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit(handleVerify)}>
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-gray-600">Email Address</label>
+          <input
+            type="email"
+            placeholder="you@example.com"
+            {...register("email")}
+            className={inputClass}
+          />
+          {errors?.email && <FieldError msg={errors.email.message} />}
         </div>
-      </div>
-      <div className="bg-white shadow-lg rounded-md mx-auto my-auto w-[90%] sm:w-[60%] sm:px-8 lg:flex-1 lg:ml-20 lg:w-auto lg:bg-transparent lg:p-0 lg:shadow-none px-5 py-8">
-        <div className="lg:max-w-md">
-          <h2 className="text-center text-2xl font-bold xl:text-left xl:text-3xl">
-            Reset Password
-          </h2>
-          <form
-            onSubmit={handleSubmit(handleChangePassword)}
-            className="mt-8 flex flex-col gap-4 "
-          >
-            <div className="flex flex-col">
-              <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-                Email
-              </label>
-              <input
-                type="email"
-                placeholder="Email"
-                {...register("email")}
-                className="w-full text-sm border-slate-200 px-4 py-3 rounded-md border"
-              />
-              {errors?.email && (
-                <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                  <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                    !
-                  </div>
-                  <p>{errors?.email?.message}</p>
-                </div>
-              )}
-            </div>
-            <div className="flex flex-col">
-              <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-                Enter Password sent to your email
-              </label>
-              <div className="relative">
-                <input
-                  type={!showText ? "password" : "text"}
-                  placeholder="Password sent to your email"
-                  {...register("o_password")}
-                  className="w-full text-sm border border-slate-200 px-4 py-3 rounded-md"
-                />
-                <div className="absolute top-0 right-0 h-full w-14 flex items-center justify-center bg-transparent">
-                  <button
-                    type="button"
-                    className="button"
-                    onClick={togglePassword}
-                  >
-                    <OpenEyeIcon />
-                  </button>
-                </div>
-              </div>
 
-              {errors?.o_password && (
-                <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                  <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                    !
-                  </div>
-                  <p>{errors?.o_password?.message}</p>
-                </div>
-              )}
-            </div>
-            <div className="flex flex-col">
-              <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-                Enter New Password
-              </label>
-              <div className="relative">
-                <input
-                  type={!showText ? "password" : "text"}
-                  placeholder="New Password"
-                  {...register("n_password")}
-                  className="w-full text-sm border border-slate-200 px-4 py-3 rounded-md"
-                />
-                <div className="absolute top-0 right-0 h-full w-14 flex items-center justify-center bg-transparent">
-                  <button
-                    type="button"
-                    className="button"
-                    onClick={togglePassword}
-                  >
-                    <OpenEyeIcon />
-                  </button>
-                </div>
-              </div>
-
-              {errors?.n_password && (
-                <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                  <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                    !
-                  </div>
-                  <p>{errors?.n_password?.message}</p>
-                </div>
-              )}
-            </div>
-            <div className="flex flex-col">
-              <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-                Confirm Password
-              </label>
-              <div className="relative">
-                <input
-                  type={!showText ? "password" : "text"}
-                  placeholder="Confirm Password"
-                  {...register("confirmPassword")}
-                  className="w-full text-sm border border-slate-200 px-4 py-3 rounded-md"
-                />
-                <div className="absolute top-0 right-0 h-full w-14 flex items-center justify-center bg-transparent">
-                  <button
-                    type="button"
-                    className="button"
-                    onClick={togglePassword}
-                  >
-                    <OpenEyeIcon />
-                  </button>
-                </div>
-              </div>
-
-              {errors?.confirmPassword && (
-                <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                  <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                    !
-                  </div>
-                  <p>{errors?.confirmPassword?.message}</p>
-                </div>
-              )}
-            </div>
-            <button
-              type="submit"
-              disabled={isPending}
-              className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#164e63] hover:opacity-80  text-white w-full px-4 py-3"
-            >
-              {isPending ? <Spinner /> : "Change"}
-            </button>
-          </form>
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-gray-600">Reset Code</label>
+          <input
+            type="text"
+            placeholder="Enter the code from your email"
+            {...register("code")}
+            className={inputClass}
+          />
+          {errors?.code && <FieldError msg={errors.code.message} />}
         </div>
-      </div>
-    </div>
+
+        <button
+          type="submit"
+          disabled={isPending}
+          className="h-[52px] w-full rounded-xl font-semibold text-sm text-white bg-[#164e63] hover:bg-[#0f3d52] active:scale-[0.99] transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-[#164e63]/20 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center mt-1"
+        >
+          {isPending ? <Spinner /> : "Verify Code"}
+        </button>
+      </form>
+    </AuthLayout>
   );
 };
 
