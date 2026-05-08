@@ -5,7 +5,6 @@ import app from "@/images/appstore.svg";
 import Image from "next/image";
 import hero from "@/images/heroimg.png";
 import Link from "next/link";
-import clsx from "clsx";
 
 type Props = {};
 
@@ -81,9 +80,16 @@ export const HeroSection = (props: Props) => {
       <div
         data-aos="fade-up"
         data-aos-delay="500"
-        className="relative w-full lg:h-[600px] mt-5 lg:mt-20"
+        className="relative w-full h-[300px] lg:h-[600px] mt-5 lg:mt-20"
       >
-        <Image src={hero} alt="hero" className="w-full h-full object-cover" />
+        <Image
+          src={hero}
+          alt="hero"
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 1024px"
+          className="object-cover"
+        />
       </div>
     </section>
   );

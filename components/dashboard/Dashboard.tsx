@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import CustomCard from "../CustomCard";
 import Link from "next/link";
-import Swal from "sweetalert2";
+import { BannerModal } from "./BannerModal";
 
 import Marquee from "react-fast-marquee";
 import {
@@ -115,51 +115,6 @@ const Dashboard = ({ user }: Prop) => {
   });
   const [isLoading, setIsLoading] = useState(false);
 
-  const banner = user?.others?.banner;
-
-  useEffect(() => {
-    Swal.fire({
-      title: `Hi, ${user?.user?.user_name}`,
-      html: `
-        <img src="https://softconnet.com.ng/banners/${banner}" alt="Banner Image" width="500" height="200" style="display:block; margin:auto;">
-      `,
-      confirmButtonColor: "#164e63",
-      confirmButtonText: "Join Our Whatsapp Channel",
-      showCancelButton: true,
-      cancelButtonText: "OK",
-      preConfirm: () => {
-        window.location.href =
-          "https://whatsapp.com/channel/0029VaFQ40b6BIEk0xhylQ0I";
-      },
-      allowOutsideClick: true,
-    });
-
-    // <ul style="list-style-type:none; margin:10; ">
-    //       ${user?.news
-    //         .split("\r\n")
-    //         .map(
-    //           (item: any) =>
-    //             `<li style="text-align:left; margin:3 0;">${item}</li>`
-    //         )
-    //         .join("")}
-    //     </ul>
-
-    if (user && user?.user?.email_valid == 0) {
-      Swal.fire({
-        title: "Email Verification Required",
-        text: "Please verify your email to access all features.",
-        icon: "warning",
-        confirmButtonText: "Verify Email",
-        showCancelButton: true,
-        cancelButtonText: "Later",
-      }).then((result) => {
-        if (result.isConfirmed) {
-          window.location.href = "/email-verify";
-        }
-      });
-    }
-  }, [banner, user]);
-
   useEffect(() => {
     const fetchTransactionData = async () => {
       setIsLoading(true);
@@ -184,6 +139,11 @@ const Dashboard = ({ user }: Prop) => {
 
   return (
     <>
+      <BannerModal
+        banner={user?.others?.banner}
+        userName={user?.user?.user_name}
+        emailValid={user?.user?.email_valid}
+      />
       <div className="bg-red-500 py-5 px-3 flex items-center gap-5 text-white rounded-[10px]">
         <h1 className="text-2xl font-bold whitespace-nowrap "> 🌟NEW</h1>
         <Marquee play pauseOnHover className="cursor-pointer text-2xl ">
