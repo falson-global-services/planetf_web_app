@@ -24,8 +24,6 @@ export const signinWithCode = async ({
       },
     );
 
-    console.log(response, "loginshus");
-
     if (response?.data?.success === 1) {
       Cookies.set("token", response?.data?.data);
       return { success: true, data: response?.data };

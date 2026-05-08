@@ -7,17 +7,16 @@ import { useUser } from "@/hooks/auth/useUser";
 import Image from "next/image";
 
 export default function Home() {
-
   const { data: user, isLoading } = useUser();
 
   if (isLoading) {
     return <ScreenLoader />;
   }
-  
+
   return (
     <main>
-      <Dashboard user={user}  />
-      <MovingBanner user = {user}  />
+      <Dashboard user={user} />
+      <MovingBanner />
       <Transactions />
     </main>
   );
