@@ -29,6 +29,7 @@ const MovingBanner = () => {
           spaceBetween={0}
           slidesPerView={1}
           centeredSlides
+          autoHeight
           loop={sliders.length > 1}
           autoplay={{ delay: 4000, disableOnInteraction: false }}
           pagination={{ clickable: true, dynamicBullets: true }}
@@ -42,30 +43,27 @@ const MovingBanner = () => {
                 href={slide.action || "#"}
                 target={slide.action ? "_blank" : undefined}
                 rel="noreferrer"
-                className="block relative w-full aspect-[16/7] sm:aspect-[16/6] lg:aspect-[16/5] bg-gradient-to-br from-[#164e63] to-[#279baa]"
+                className="block  w-full bg-gradient-to-br from-[#164e63] to-[#279baa]"
               >
-                {!failedIds.has(slide.id) && (
+                {!failedIds.has(slide.id) ? (
                   <Image
                     src={`${SLIDER_BASE_URL}${slide.image}`}
                     alt={slide.name || "Banner"}
-                    fill
+                    width={1000}
+                    height={1000}
                     unoptimized
-                    className="object-cover"
+                    className="w-full h-auto block"
                     onError={() =>
                       setFailedIds((prev) => new Set(prev).add(slide.id))
                     }
                   />
-                )}
-
-                {failedIds.has(slide.id) && (
-                  <div className="absolute inset-0 flex items-center justify-center px-6">
+                ) : (
+                  <div className="flex items-center justify-center px-6 py-16">
                     <p className="text-white font-semibold text-lg text-center drop-shadow">
                       {slide.name}
                     </p>
                   </div>
                 )}
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
               </a>
             </SwiperSlide>
           ))}
@@ -91,7 +89,7 @@ const MovingBanner = () => {
 
 const BannerSkeleton = () => (
   <section className="my-8 lg:my-14">
-    <div className="w-full rounded-2xl overflow-hidden aspect-[16/7] sm:aspect-[16/6] lg:aspect-[16/5] bg-slate-200 animate-pulse" />
+    <div className="w-full rounded-2xl overflow-hidden aspect-square bg-slate-200 animate-pulse" />
   </section>
 );
 

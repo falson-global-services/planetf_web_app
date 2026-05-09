@@ -69,7 +69,7 @@ export const BannerModal = ({ banner, userName, emailValid }: BannerModalProps) 
           initial="hidden"
           animate="visible"
           exit="exit"
-          className="fixed inset-0 z-50 flex items-end justify-center sm:items-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           onClick={closeBanner}
         >
           <motion.div
@@ -79,13 +79,8 @@ export const BannerModal = ({ banner, userName, emailValid }: BannerModalProps) 
             animate="visible"
             exit="exit"
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full sm:max-w-xl bg-white sm:rounded-2xl rounded-t-2xl shadow-2xl overflow-hidden"
+            className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90dvh] overflow-y-auto"
           >
-            {/* Drag handle (mobile only) */}
-            <div className="sm:hidden flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 rounded-full bg-slate-200" />
-            </div>
-
             {/* Header */}
             <div className="bg-[#164e63] px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -105,18 +100,16 @@ export const BannerModal = ({ banner, userName, emailValid }: BannerModalProps) 
               </button>
             </div>
 
-            {/* Banner image */}
+            {/* Banner image — natural aspect ratio, never cropped */}
             {!imgError && banner && (
-              <div className="relative w-full h-[240px] sm:h-[320px] bg-slate-100">
-                <Image
-                  src={`${BANNER_BASE_URL}${banner}`}
-                  alt="Promotional Banner"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 640px) 100vw, 576px"
-                  onError={() => setImgError(true)}
-                />
-              </div>
+              <Image
+                src={`${BANNER_BASE_URL}${banner}`}
+                alt="Promotional Banner"
+                width={576}
+                height={576}
+                className="w-full h-auto block"
+                onError={() => setImgError(true)}
+              />
             )}
 
             {/* Body */}
@@ -151,7 +144,7 @@ export const BannerModal = ({ banner, userName, emailValid }: BannerModalProps) 
           initial="hidden"
           animate="visible"
           exit="exit"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           onClick={() => setView(null)}
         >
           <motion.div
