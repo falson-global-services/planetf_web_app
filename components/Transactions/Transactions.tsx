@@ -83,31 +83,30 @@ const Transactions = (props: Props) => {
   }
 
   return (
-    <section className=" px-5">
+    <section className="pb-10">
       <div>
-        <div className="flex flex-col sm:flex-row gap-4 sm:gap-0 sm:items-center justify-between">
-          <h1 className="bg-[#164e63] w-fit text-white px-5 py-2 text-lg font-medium rounded-sm">
-            Transactions
-          </h1>
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 bg-white shadow-sm transition duration-200 py-2 px-3 rounded-md cursor-pointer text-[#475569]">
-              <FiFileText />
-              <CSVLink
-                data={transactionData}
-                className=" font-medium whitespace-nowrap"
-              >
-                Export to Excel
-              </CSVLink>
-            </div>
-            <div className="flex items-center gap-2 bg-white shadow-sm transition duration-200 py-2 px-3 rounded-md cursor-pointer text-[#475569]">
-              <FiFileText />
-              <p
-                onClick={downloadAsPDF}
-                className="font-medium whitespace-nowrap"
-              >
-                {isPdfLoading ? <Spinner /> : "Export to PDF"}
-              </p>
-            </div>
+        <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between mb-1">
+          <div>
+            <h1 className="text-xl font-bold text-slate-800">Transactions</h1>
+            <p className="text-sm text-slate-400 mt-0.5">
+              View and export your full transaction history
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <CSVLink
+              data={transactionData}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300 shadow-sm transition-all duration-150 whitespace-nowrap"
+            >
+              <FiFileText size={14} />
+              Export CSV
+            </CSVLink>
+            <button
+              onClick={downloadAsPDF}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-[#164e63] text-white hover:bg-[#0f3d4f] shadow-sm transition-all duration-150 whitespace-nowrap cursor-pointer"
+            >
+              <FiFileText size={14} />
+              {isPdfLoading ? <Spinner /> : "Export PDF"}
+            </button>
           </div>
         </div>
         <AllTables
