@@ -1,27 +1,21 @@
+"use client";
 import React, { useEffect, useState } from "react";
-import { Label } from "../ui/label";
 import { Input } from "../ui/input";
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
-import { Pagination } from "../Form/Pagination";
-import { Dialog, DialogTrigger } from "../ui/dialog";
+import { Dialog } from "../ui/dialog";
 import { Receipt } from "../Transactions/Receipt";
 import { Transactions } from "@/types/transaction";
 import { formatAmount } from "@/utils/formatNumber";
-import nodata from "@/images/empty.png";
 import Image from "next/image";
-import { addDays, format } from "date-fns";
-import { Calendar as CalendarIcon } from "lucide-react";
-import { DateRange } from "react-day-picker";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import nodata from "@/images/empty.png";
+import { format } from "date-fns";
 import DynamicDateRangePicker from "../Form/DynamicDateRangePicker";
+import {
+  Search,
+  Receipt as ReceiptIcon,
+  ChevronLeft,
+  ChevronRight,
+  ArrowUpDown,
+} from "lucide-react";
 
 type Props = {
   setDate: any;
@@ -33,14 +27,141 @@ type Props = {
   receipt?: string;
 };
 
+const statusConfig: Record<
+  string,
+  { label: string; className: string; dot: string }
+> = {
+  delivered: {
+    label: "Delivered",
+    className: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70",
+    dot: "bg-emerald-500",
+  },
+  success: {
+    label: "Success",
+    className: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70",
+    dot: "bg-emerald-500",
+  },
+  pending: {
+    label: "Pending",
+    className: "bg-amber-50 text-amber-700 ring-1 ring-amber-200/70",
+    dot: "bg-amber-400",
+  },
+  reversed: {
+    label: "Reversed",
+    className: "bg-red-50 text-red-700 ring-1 ring-red-200/70",
+    dot: "bg-red-500",
+  },
+};
+
+const StatusBadge = ({ status }: { status: string }) => {
+  const key = status?.toLowerCase();
+  const config = statusConfig[key] ?? {
+    label: status,
+    className: "bg-slate-100 text-slate-600 ring-1 ring-slate-200",
+    dot: "bg-slate-400",
+  };
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold capitalize ${config.className}`}
+    >
+      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${config.dot}`} />
+      {config.label}
+    </span>
+  );
+};
+
+const TablePagination = ({
+  totalItems,
+  pageSize,
+  currentPage,
+  onPageChange,
+}: {
+  totalItems: number;
+  pageSize: number;
+  currentPage: number;
+  onPageChange: (page: number) => void;
+}) => {
+  const totalPages = Math.ceil(totalItems / pageSize);
+  const startItem = totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1;
+  const endItem = Math.min(currentPage * pageSize, totalItems);
+
+  const getPages = (): (number | "...")[] => {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    const result: (number | "...")[] = [1];
+    if (currentPage > 3) result.push("...");
+    for (
+      let i = Math.max(2, currentPage - 1);
+      i <= Math.min(totalPages - 1, currentPage + 1);
+      i++
+    ) {
+      result.push(i);
+    }
+    if (currentPage < totalPages - 2) result.push("...");
+    result.push(totalPages);
+    return result;
+  };
+
+  return (
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-100">
+      <p className="text-xs text-slate-500">
+        Showing{" "}
+        <span className="font-semibold text-slate-700">{startItem}</span>–
+        <span className="font-semibold text-slate-700">{endItem}</span> of{" "}
+        <span className="font-semibold text-slate-700">{totalItems}</span>{" "}
+        transactions
+      </p>
+      <div className="flex items-center gap-1">
+        <button
+          onClick={() => onPageChange(currentPage - 1)}
+          disabled={currentPage === 1}
+          className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-150"
+        >
+          <ChevronLeft size={14} />
+        </button>
+        {getPages().map((page, i) =>
+          page === "..." ? (
+            <span
+              key={`ellipsis-${i}`}
+              className="w-8 h-8 flex items-center justify-center text-slate-400 text-xs"
+            >
+              ···
+            </span>
+          ) : (
+            <button
+              key={page}
+              onClick={() => onPageChange(page as number)}
+              className={`w-8 h-8 flex items-center justify-center rounded-lg text-xs font-medium transition-all duration-150 ${
+                currentPage === page
+                  ? "bg-[#164e63] text-white shadow-sm"
+                  : "border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-800"
+              }`}
+            >
+              {page}
+            </button>
+          )
+        )}
+        <button
+          onClick={() => onPageChange(currentPage + 1)}
+          disabled={currentPage === totalPages || totalPages === 0}
+          className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-150"
+        >
+          <ChevronRight size={14} />
+        </button>
+      </div>
+    </div>
+  );
+};
+
 export const AllTables = ({
-  setDate,
-  startDate,
-  endDate,
+  setDate: _setDate,
+  startDate: _startDate,
+  endDate: _endDate,
   data,
   noCashback,
   receipt,
-  date,
+  date: _date,
 }: Props) => {
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -52,7 +173,6 @@ export const AllTables = ({
     setSelectedTrans(transaction);
     setOpen(true);
   };
-
 
   useEffect(() => {
     setFilteredTrans(data);
@@ -67,184 +187,197 @@ export const AllTables = ({
         trans?.ref?.toLowerCase()?.includes(searchTerm.toLowerCase()) ||
         trans?.name?.toLowerCase()?.includes(searchTerm.toLowerCase())
     );
-
     setFilteredTrans(results);
+    setCurrentPage(1);
   }, [searchTerm, data]);
 
-  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(e.target.value);
-  };
-
   const pageSize = 10;
-
   const startIndex = (currentPage - 1) * pageSize;
-
   const paginatedTransaction = filteredTrans?.slice(
     startIndex,
     startIndex + pageSize
   );
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
-  const handleRangeSelect = (start: Date, end: Date) => {
-    console.log("Selected range:", start, end);
-    setDate();
-  };
-
   return (
-    <div className="my-3" id={receipt}>
-      <div className="flex flex-col gap-4 lg:flex-row items-center py-4 lg:justify-between w-full">
-        <div className="flex items-center gap-3 w-full">
-          <Label>Search:</Label>
+    <div className="mt-5" id={receipt}>
+      {/* Toolbar */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5">
+        <div className="relative w-full sm:max-w-[280px]">
+          <Search
+            size={14}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+          />
           <Input
-            placeholder="by service, description, amount,status, ref"
+            placeholder="Search service, amount, status…"
             value={searchTerm}
-            onChange={handleSearch}
-            className="max-w-sm"
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="pl-9 h-9 text-sm bg-white border-slate-200 rounded-lg shadow-none focus-visible:ring-[#164e63]/30 focus-visible:border-[#164e63]/50 placeholder:text-slate-400"
           />
         </div>
-        <div className="flex items-center gap-3 w-full  justify-end">
-          <Label className=" whitespace-nowrap">Filter by:</Label>
-          <DynamicDateRangePicker
-            placeholder="Date"
-            onRangeSelect={() => handleRangeSelect(date.from, date.to)}
-          />
-        </div>
+        <DynamicDateRangePicker
+          placeholder="Filter by date"
+          onRangeSelect={() => {}}
+        />
       </div>
-      {filteredTrans?.length > 0 ? (
-        <div>
-          <div className="max-w-full overflow-x-auto no-scrollbar">
-            <table className="w-full table-auto">
-              <thead className="bg-[#164e63] ">
-                <tr className=" text-left border-2 ">
-                  <th className="min-w-[100px] py-4 px-4 text-white font-bold text-lg capitalize">
-                    ID
-                  </th>
-                  <th className="min-w-[150px] py-4 px-4 text-white font-bold text-lg capitalize">
-                    Service
-                  </th>
-                  <th className="min-w-[150px] py-4 px-4 text-white font-bold text-lg capitalize">
-                    Description
-                  </th>
-                  <th className="min-w-[100px] py-4 px-4 text-white font-bold text-lg capitalize">
-                    amount
-                  </th>
-                  <th className="min-w-[100px] py-4 px-4 text-white font-bold text-lg capitalize">
-                    B.bef
-                  </th>
-                  <th className="min-w-[100px] py-4 px-4 text-white font-bold text-lg capitalize">
-                    B.aft
-                  </th>
-                  <th className="min-w-[100px] py-4 px-4 text-white font-bold text-lg capitalize">
-                    Status
-                  </th>
-                  <th className="min-w-[100px] py-4 px-4 text-white font-bold text-lg capitalize">
-                    Date/Time
-                  </th>
-                  <th className="min-w-[120px] py-4 px-4 text-center text-white font-bold text-lg capitalize">
-                    Action
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {paginatedTransaction?.map((userItem: any, key: number) => (
-                  <tr key={key} onClick={() => handleRowClick(userItem)} className="cursor-pointer">
-                    <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
-                      <h5 className="text-[#163e63]">{userItem?.id}</h5>
-                    </td>
-                    <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
-                      <h5 className=" text-[#163e63] capitalize">
-                        {userItem?.name}
-                      </h5>
-                    </td>
-                    <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
-                      <h5 className="text-[#163e63]">
-                        {userItem?.description}
-                      </h5>
-                    </td>
-                    <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
-                      <p className="text-[#163e63]">
-                        ₦{formatAmount(userItem?.amount)}
-                      </p>
-                    </td>
-                    <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
-                      <p className="text-[#163e63]">
-                        ₦{formatAmount(userItem?.i_wallet)}
-                      </p>
-                    </td>
-                    <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
-                      <p className="text-[#163e63]">
-                        ₦{formatAmount(userItem?.f_wallet)}
-                      </p>
-                    </td>
-                    <td className="border-b border-[#eee] py-5 px-4 dark:border-strokedark">
-                      <div
-                        className={`bg-white shadow px-4 py-2 rounded-md ${
-                          userItem?.status == "pending"
-                            ? "text-orange-500"
-                            : userItem?.status == "reversed"
-                            ? "text-red-500"
-                            : userItem?.status == "delivered"
-                            ? " text-green-600 capitalize font-semibold"
-                            : "text-green-400"
-                        }`}
-                      >
-                        {userItem?.status}
-                      </div>
-                    </td>
-                    <td className="text-[#163e63]">
-                      <div>
-                        {format(
-                          new Date(userItem?.created_at),
-                          "MMM dd, yyyy HH:mm:ss"
-                        )}{" "}
-                      </div>
-                    </td>
 
-                    <td className="border-b border-[#eee] py-5 px-4 ">
-                      <Button
-                        variant="outline"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleRowClick(userItem);
-                        }}
-                      >
-                        View
-                      </Button>
-                    </td>
+      {filteredTrans?.length > 0 ? (
+        <>
+          <div
+            className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+          >
+            {/* Table header bar */}
+            <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <ArrowUpDown size={14} className="text-[#164e63]" />
+                <span className="text-sm font-semibold text-slate-700">
+                  Transaction History
+                </span>
+              </div>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#164e63]/10 text-[#164e63]">
+                {filteredTrans?.length}{" "}
+                {filteredTrans?.length === 1 ? "record" : "records"}
+              </span>
+            </div>
+
+            {/* Scrollable table */}
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="bg-slate-50/80 border-b border-slate-100">
+                    <th className="py-3 px-4 text-left text-[11px] font-semibold text-slate-400 uppercase tracking-wider whitespace-nowrap">
+                      ID
+                    </th>
+                    <th className="py-3 px-4 text-left text-[11px] font-semibold text-slate-400 uppercase tracking-wider whitespace-nowrap">
+                      Service
+                    </th>
+                    <th className="py-3 px-4 text-left text-[11px] font-semibold text-slate-400 uppercase tracking-wider min-w-[200px]">
+                      Description
+                    </th>
+                    <th className="py-3 px-4 text-right text-[11px] font-semibold text-slate-400 uppercase tracking-wider whitespace-nowrap">
+                      Amount
+                    </th>
+                    <th className="py-3 px-4 text-right text-[11px] font-semibold text-slate-400 uppercase tracking-wider whitespace-nowrap">
+                      Bal. Before
+                    </th>
+                    <th className="py-3 px-4 text-right text-[11px] font-semibold text-slate-400 uppercase tracking-wider whitespace-nowrap">
+                      Bal. After
+                    </th>
+                    <th className="py-3 px-4 text-left text-[11px] font-semibold text-slate-400 uppercase tracking-wider whitespace-nowrap">
+                      Status
+                    </th>
+                    <th className="py-3 px-4 text-left text-[11px] font-semibold text-slate-400 uppercase tracking-wider whitespace-nowrap">
+                      Date & Time
+                    </th>
+                    <th className="py-3 px-4 text-center text-[11px] font-semibold text-slate-400 uppercase tracking-wider whitespace-nowrap">
+                      Receipt
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-50">
+                  {paginatedTransaction?.map((userItem: any, key: number) => (
+                    <tr
+                      key={key}
+                      onClick={() => handleRowClick(userItem)}
+                      className="group bg-white hover:bg-slate-50/70 transition-colors duration-100 cursor-pointer"
+                    >
+                      <td className="py-3.5 px-4">
+                        <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[11px] font-mono">
+                          #{userItem?.id}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <span className="text-slate-800 font-semibold text-[13px] capitalize whitespace-nowrap">
+                          {userItem?.name}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 max-w-[220px]">
+                        <span className="text-slate-500 text-[13px] line-clamp-2 leading-snug block">
+                          {userItem?.description}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                        <span className="text-slate-800 font-bold text-[13px] tabular-nums">
+                          ₦{formatAmount(userItem?.amount)}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                        <span className="text-slate-500 text-[13px] tabular-nums">
+                          ₦{formatAmount(userItem?.i_wallet)}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                        <span className="text-slate-500 text-[13px] tabular-nums">
+                          ₦{formatAmount(userItem?.f_wallet)}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <StatusBadge status={userItem?.status} />
+                      </td>
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        <span className="text-slate-700 text-[13px] font-medium block">
+                          {format(
+                            new Date(userItem?.created_at),
+                            "MMM dd, yyyy"
+                          )}
+                        </span>
+                        <span className="text-slate-400 text-[11px] font-mono mt-0.5 block">
+                          {format(new Date(userItem?.created_at), "HH:mm:ss")}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-center">
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleRowClick(userItem);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium text-[#164e63] bg-[#164e63]/8 hover:bg-[#164e63]/14 border border-[#164e63]/15 hover:border-[#164e63]/30 transition-all duration-150 cursor-pointer whitespace-nowrap"
+                        >
+                          <ReceiptIcon size={11} strokeWidth={2} />
+                          View
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Pagination */}
+            <div className="px-5 py-4">
+              <TablePagination
+                totalItems={filteredTrans?.length}
+                pageSize={pageSize}
+                currentPage={currentPage}
+                onPageChange={setCurrentPage}
+              />
+            </div>
           </div>
+
           <Dialog open={open} onOpenChange={setOpen}>
             <Receipt action={selectedTrans} noCashback={noCashback} />
           </Dialog>
-          <Pagination
-            totalPages={Math.ceil(filteredTrans?.length / pageSize)}
-            currentPage={currentPage}
-            onPageChange={handlePageChange}
-          />
-        </div>
+        </>
       ) : (
-        <tr>
-          <td
-            className="px-6 py-4 text-[#163e63] text-xl font-semibold text-center "
-            colSpan={8}
-          >
-            <div className="flex flex-col gap-5">
-              <Image src={nodata} alt="" />
-              <div className="flex flex-col gap-3">
-                <p className="font-bold text-2xl uppercase">Nothing</p>
-                <span className="text-sm">
-                  Transaction History list is empty
-                </span>
-              </div>
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <div className="flex flex-col items-center justify-center py-20 text-center px-6">
+            <div className="w-20 h-20 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-5">
+              <Image
+                src={nodata}
+                alt="No transactions"
+                width={48}
+                height={48}
+                className="object-contain opacity-50"
+              />
             </div>
-          </td>
-        </tr>
+            <p className="text-base font-semibold text-slate-700 mb-1.5">
+              No transactions found
+            </p>
+            <p className="text-sm text-slate-400 max-w-[260px] leading-relaxed">
+              Try adjusting your search term or date range filter to find what
+              you&apos;re looking for.
+            </p>
+          </div>
+        </div>
       )}
     </div>
   );
