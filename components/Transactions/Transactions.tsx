@@ -83,7 +83,7 @@ const Transactions = (props: Props) => {
   }
 
   return (
-    <section className=" px-5 ">
+    <section className=" px-5">
       <div>
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-0 sm:items-center justify-between">
           <h1 className="bg-[#164e63] w-fit text-white px-5 py-2 text-lg font-medium rounded-sm">
