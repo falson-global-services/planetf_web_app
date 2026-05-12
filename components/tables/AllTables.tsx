@@ -94,7 +94,7 @@ export const AllTables = ({
   };
 
   return (
-    <div className="my-16" id={receipt}>
+    <div className="my-3" id={receipt}>
       <div className="flex flex-col gap-4 lg:flex-row items-center py-4 lg:justify-between w-full">
         <div className="flex items-center gap-3 w-full">
           <Label>Search:</Label>

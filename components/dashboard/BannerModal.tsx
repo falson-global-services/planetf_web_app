@@ -42,6 +42,18 @@ export const BannerModal = ({ banner, userName, emailValid }: BannerModalProps) 
   const hasShown = useRef(false);
   const router = useRouter();
 
+  // Lock body scroll whenever any modal view is open
+  useEffect(() => {
+    if (view) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [view]);
+
   useEffect(() => {
     if (!banner || hasShown.current) return;
     hasShown.current = true;
@@ -79,7 +91,7 @@ export const BannerModal = ({ banner, userName, emailValid }: BannerModalProps) 
             animate="visible"
             exit="exit"
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90dvh] overflow-y-auto"
+            className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden"
           >
             {/* Header */}
             <div className="bg-[#164e63] px-5 py-4 flex items-center justify-between">
@@ -100,14 +112,15 @@ export const BannerModal = ({ banner, userName, emailValid }: BannerModalProps) 
               </button>
             </div>
 
-            {/* Banner image — natural aspect ratio, never cropped */}
+            {/* Banner image */}
             {!imgError && banner && (
               <Image
                 src={`${BANNER_BASE_URL}${banner}`}
                 alt="Promotional Banner"
                 width={576}
                 height={576}
-                className="w-full h-auto block"
+                className="w-full block bg-slate-50"
+                style={{ height: "auto", maxHeight: "55vh", objectFit: "contain" }}
                 onError={() => setImgError(true)}
               />
             )}
