@@ -7,10 +7,9 @@ import { SigninFormValues, signInSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useGetSupport } from "@/hooks/queries/useGetSupport";
-import { ScreenLoader } from "@/components/ScreenLoader";
 import { toast } from "sonner";
 import AuthLayout from "@/components/AuthLayout";
 import { SupportIcon } from "@/icons/BackIcon";
@@ -31,7 +30,7 @@ const Login = () => {
   const router = useRouter();
   const [showText, setShowText] = useState(false);
 
-  const { data: support, isPending: supportPending } = useGetSupport();
+  const { data: support } = useGetSupport();
 
   const form = useForm<SigninFormValues>({
     defaultValues: { user_name: "", password: "" },
@@ -61,10 +60,6 @@ const Login = () => {
     },
     [getValues, loginWithEmail, router]
   );
-
-  useEffect(() => { router.refresh(); }, [router]);
-
-  if (supportPending) return <ScreenLoader />;
 
   return (
     <AuthLayout title="Sign In" desc="Welcome back — sign in to your account">

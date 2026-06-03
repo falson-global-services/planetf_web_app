@@ -529,61 +529,59 @@ const BuyElectricity = (props: Props) => {
             shouldCloseOnOverlayClick={true}
             shouldCloseOnEsc={true}
             contentLabel="Start Project Modal"
-            overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
-            className="w-full h-full flex items-center justify-center"
+            overlayClassName={`fixed inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
+            className="w-full h-full flex items-center justify-center px-4"
           >
-            <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[50%]">
-              <div className="flex justify-between">
-                <h1 className="text-2xl font-bold">Buy-Electricity</h1>
+            <div className="bg-white rounded-2xl px-5 py-6 sm:px-8 sm:py-8 flex flex-col gap-4 sm:gap-6 w-full sm:w-11/12 lg:w-[50%] max-h-[90dvh] overflow-y-auto">
+              <div className="flex items-center justify-between">
+                <h1 className="text-xl sm:text-2xl font-bold">Buy Electricity</h1>
                 <button
                   type="button"
                   onClick={closeModal}
-                  className=" text-lg text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full"
+                  className="text-sm font-bold text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full shrink-0"
                 >
                   X
                 </button>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b-2">
-                <p>Type: </p>
-                <span className="text-[#164e63] uppercase">{`${formData?.payment} `}</span>
+
+              <div className="flex items-center justify-between py-3 border-b border-gray-200">
+                <p className="text-sm text-gray-500">Type</p>
+                <span className="text-[#164e63] uppercase font-medium text-sm">{formData?.payment}</span>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b-2">
-                <p>Disco: </p>
-                <span className="text-[#164e63] font-bold">{` ${selectedProviderData?.name}`}</span>
+              <div className="flex items-center justify-between py-3 border-b border-gray-200">
+                <p className="text-sm text-gray-500">Disco</p>
+                <span className="text-[#164e63] font-semibold text-sm">{selectedProviderData?.name}</span>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b-2">
-                <p>Meter Number: </p>
-                <span className="text-[#164e63]">{formData?.number}</span>
+              <div className="flex items-center justify-between py-3 border-b border-gray-200">
+                <p className="text-sm text-gray-500">Meter Number</p>
+                <span className="text-[#164e63] text-sm font-medium">{formData?.number}</span>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b-2">
-                <p>Amount: </p>
-                <span className="text-[#164e63]">
+              <div className="flex items-center justify-between py-3 border-b border-gray-200">
+                <p className="text-sm text-gray-500">Amount</p>
+                <span className="text-[#164e63] font-semibold text-sm">
                   ₦{formatAmount(formData?.amount || 0)}
                 </span>
               </div>
-
-              <div className="flex items-center justify-between pb-2 border-b-2">
-                <p>Cashback: </p>
-                <span className="text-[#164e63]">
+              <div className="flex items-center justify-between py-3 border-b border-gray-200">
+                <p className="text-sm text-gray-500">Cashback</p>
+                <span className="text-[#164e63] font-semibold text-sm">
                   ₦{formatAmount(cashbackAmount.toFixed(2))}
                 </span>
               </div>
-
-              <div className="flex items-center justify-between pb-2 border-b-2">
-                <p>Customer Name: </p>
-                <span className="text-[#164e63]">
+              <div className="flex items-center justify-between py-3 border-b border-gray-200">
+                <p className="text-sm text-gray-500">Customer Name</p>
+                <span className="text-[#164e63] text-sm font-medium text-right max-w-[60%]">
                   {validatedData?.customerName}
                 </span>
               </div>
-
-              <div className="flex items-center justify-between pb-2 border-b-2">
-                <p>Customer Address: </p>
-                <span className="text-[#164e63]">
+              <div className="flex items-center justify-between py-3 border-b border-gray-200">
+                <p className="text-sm text-gray-500 shrink-0">Customer Address</p>
+                <span className="text-[#164e63] text-sm font-medium text-right max-w-[60%] ml-4">
                   {validatedData?.customerAddress}
                 </span>
               </div>
 
-              <div className="w-1/2 mx-auto">
+              <div className="w-full sm:w-1/2 sm:mx-auto mt-2">
                 <CustomButton
                   onClick={() => {
                     if (formData) {

@@ -749,16 +749,16 @@ const BuyData = (props: Props) => {
             shouldCloseOnOverlayClick={true}
             shouldCloseOnEsc={true}
             contentLabel="Start Project Modal"
-            overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
-            className="w-full h-full flex items-center justify-center"
+            overlayClassName={`fixed inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
+            className="w-full h-full flex items-center justify-center px-4"
           >
-            <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[50%]">
-              <div className="flex justify-between">
-                <h1 className="text-2xl font-bold">Data Top-Up</h1>
+            <div className="bg-white rounded-2xl px-5 py-6 sm:px-8 sm:py-8 flex flex-col gap-4 sm:gap-6 w-full sm:w-11/12 lg:w-[50%] max-h-[90dvh] overflow-y-auto">
+              <div className="flex items-center justify-between">
+                <h1 className="text-xl sm:text-2xl font-bold">Data Top-Up</h1>
                 <button
                   type="button"
                   onClick={closeModal}
-                  className=" text-lg text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full"
+                  className="text-sm font-bold text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full shrink-0"
                 >
                   X
                 </button>
@@ -832,7 +832,7 @@ const BuyData = (props: Props) => {
                 )}
               </div>
 
-              <div className="w-1/2 mx-auto">
+              <div className="w-full sm:w-1/2 sm:mx-auto mt-2">
                 <CustomButton
                   onClick={() => {
                     if (formData) {
