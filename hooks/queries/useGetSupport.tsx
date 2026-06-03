@@ -5,6 +5,6 @@ export const useGetSupport = () => {
   return useQuery<unknown, Error, any>({
     queryFn: () => getSupport(),
     queryKey: ["support"],
-    // staleTime: 1000 * 60 * 5,
+    staleTime: 1000 * 60 * 5,
   });
 };
