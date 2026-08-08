@@ -5,10 +5,13 @@ import logo from "@/images/planetf_logo.svg";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { MenuIcon } from "@/icons/CloseIcon";
+import { BULK_SMS_URL } from "@/utils/constants";
 
 type NavLink = {
   id: string;
   label: string;
+  href?: string;
+  external?: boolean;
 };
 
 const navLinks: NavLink[] = [
@@ -16,6 +19,7 @@ const navLinks: NavLink[] = [
   { id: "services", label: "Services" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact us" },
+  { id: "bulk-sms", label: "Bulk SMS", href: BULK_SMS_URL, external: true },
 ];
 
 export const Header = () => {
@@ -35,6 +39,7 @@ export const Header = () => {
     const handleScroll = () => {
       let currentSection = "home";
       navLinks.forEach((link) => {
+        if (link.external) return;
         const section = document.getElementById(link.id);
         if (section) {
           const { top } = section.getBoundingClientRect();
@@ -62,19 +67,32 @@ export const Header = () => {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex gap-8 text-sm md:text-base font-medium text-gray-500">
-          {navLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => handleScrollTo(link.id)}
-              className={`transition text-xl ${
-                activeSection === link.id
-                  ? "text-[#164E63]"
-                  : "hover:text-[#164E63] text-[#A4A4A4]"
-              }`}
-            >
-              {link.label}
-            </button>
-          ))}
+          {navLinks.map((link) =>
+            link.external ? (
+              <a
+                key={link.id}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition text-xl text-[#A4A4A4] hover:text-[#164E63]"
+              >
+                {link.label}
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            ) : (
+              <button
+                key={link.id}
+                onClick={() => handleScrollTo(link.id)}
+                className={`transition text-xl ${
+                  activeSection === link.id
+                    ? "text-[#164E63]"
+                    : "hover:text-[#164E63] text-[#A4A4A4]"
+                }`}
+              >
+                {link.label}
+              </button>
+            )
+          )}
         </div>
 
         {/* Desktop Auth Buttons */}
@@ -121,19 +139,33 @@ export const Header = () => {
 
           {/* Menu panel */}
           <div className="md:hidden absolute left-0 right-0 top-full z-50 bg-white shadow-lg rounded-b-2xl px-4 pt-2 pb-6 flex flex-col">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => handleScrollTo(link.id)}
-                className={`w-full text-left px-3 py-3.5 rounded-xl text-base font-medium transition-colors min-h-[44px] ${
-                  activeSection === link.id
-                    ? "text-[#164E63] bg-cyan-50 font-semibold"
-                    : "text-gray-600 hover:text-[#164E63] hover:bg-gray-50 active:bg-gray-100"
-                }`}
-              >
-                {link.label}
-              </button>
-            ))}
+            {navLinks.map((link) =>
+              link.external ? (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="w-full text-left px-3 py-3.5 rounded-xl text-base font-medium transition-colors min-h-[44px] text-gray-600 hover:text-[#164E63] hover:bg-gray-50 active:bg-gray-100"
+                >
+                  {link.label}
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              ) : (
+                <button
+                  key={link.id}
+                  onClick={() => handleScrollTo(link.id)}
+                  className={`w-full text-left px-3 py-3.5 rounded-xl text-base font-medium transition-colors min-h-[44px] ${
+                    activeSection === link.id
+                      ? "text-[#164E63] bg-cyan-50 font-semibold"
+                      : "text-gray-600 hover:text-[#164E63] hover:bg-gray-50 active:bg-gray-100"
+                  }`}
+                >
+                  {link.label}
+                </button>
+              )
+            )}
 
             {!user && (
               <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-gray-100">
