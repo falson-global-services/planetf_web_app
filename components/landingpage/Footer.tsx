@@ -10,6 +10,7 @@ import call from "@/images/call.png";
 import mail from "@/images/gmail.svg";
 import x from "@/images/x.svg";
 import axios from "axios";
+import { BULK_DATA_URL } from "@/utils/constants";
 
 type Props = {};
 
@@ -81,6 +82,17 @@ export const Footer = (props: Props) => {
                 {item}
               </li>
             ))}
+            <li className="mb-5">
+              <a
+                href={BULK_DATA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white cursor-pointer"
+              >
+                Bulk Data
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
           </ul>
         </div>
 

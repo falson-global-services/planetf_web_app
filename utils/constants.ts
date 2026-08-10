@@ -4,3 +4,5 @@ export const WHATSAPP_CHANNEL_URL =
 export const BANNER_BASE_URL = "https://softconnet.com.ng/banners/";
 
 export const SLIDER_BASE_URL = "https://softconnet.com.ng/sliders/";
+
+export const BULK_DATA_URL = "https://bulk.planetf.ng";
