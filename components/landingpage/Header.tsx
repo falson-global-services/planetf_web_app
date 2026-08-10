@@ -5,7 +5,7 @@ import logo from "@/images/planetf_logo.svg";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { MenuIcon } from "@/icons/CloseIcon";
-import { BULK_SMS_URL } from "@/utils/constants";
+import { BULK_DATA_URL } from "@/utils/constants";
 
 type NavLink = {
   id: string;
@@ -19,7 +19,7 @@ const navLinks: NavLink[] = [
   { id: "services", label: "Services" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact us" },
-  { id: "bulk-sms", label: "Bulk SMS", href: BULK_SMS_URL, external: true },
+  { id: "bulk-sms", label: "Bulk Data", href: BULK_DATA_URL, external: true },
 ];
 
 export const Header = () => {

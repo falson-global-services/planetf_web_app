@@ -10,7 +10,7 @@ import call from "@/images/call.png";
 import mail from "@/images/gmail.svg";
 import x from "@/images/x.svg";
 import axios from "axios";
-import { BULK_SMS_URL } from "@/utils/constants";
+import { BULK_DATA_URL } from "@/utils/constants";
 
 type Props = {};
 
@@ -84,12 +84,12 @@ export const Footer = (props: Props) => {
             ))}
             <li className="mb-5">
               <a
-                href={BULK_SMS_URL}
+                href={BULK_DATA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-white cursor-pointer"
               >
-                Bulk SMS
+                Bulk Data
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             </li>

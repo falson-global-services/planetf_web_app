@@ -20,7 +20,7 @@ import { ArrowRight } from "@/icons/Arrows";
 import { DateRange } from "react-day-picker";
 import { getTransaction } from "@/query/getTransactions";
 import { ExternalLink } from "lucide-react";
-import { BULK_SMS_URL } from "@/utils/constants";
+import { BULK_DATA_URL } from "@/utils/constants";
 
 type Prop = {
   user: any;
@@ -255,18 +255,18 @@ const Dashboard = ({ user }: Prop) => {
         </Link>
       </div>
 
-      {/* Bulk SMS promo banner */}
+      {/* Bulk Data promo banner */}
       <a
-        href={BULK_SMS_URL}
+        href={BULK_DATA_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Bulk SMS — visit bulk.planetf.ng (opens in a new tab)"
+        aria-label="Bulk Data — visit bulk.planetf.ng (opens in a new tab)"
         className="flex items-center justify-between gap-4 bg-gradient-to-br from-[#2d5f72] to-[#279baa] rounded-[10px] border border-white py-4 px-7 relative overflow-hidden cursor-pointer  mt-5"
       >
         <div className="flex items-center gap-4 relative z-10">
           <div>
             <h2 className="text-white text-base md:text-lg font-semibold">
-              Send Bulk SMS to your customers
+              Send Bulk Data to your customers
             </h2>
             <p className="text-zinc-100 text-xs md:text-sm">
               Reach thousands instantly with bulk.planetf.ng
