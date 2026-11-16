@@ -1,4 +1,3 @@
-import { BuyDataProps } from "@/app/(dashboard)/user/(billspayment)/buy-data/page";
 import { useQuery } from "@tanstack/react-query";
 import { useToken } from "../auth/useToken";
 import { getData } from "@/query/getdata";
