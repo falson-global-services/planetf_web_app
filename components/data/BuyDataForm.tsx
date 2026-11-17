@@ -1,22 +1,24 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
+import Link from "next/link";
 import Swal from "sweetalert2";
 import { toast } from "sonner";
+import { Info, Wallet } from "lucide-react";
 
-import CustomButton from "@/components/Form/CustomButton";
-import { DropDown } from "@/components/Form/Dropdown";
-import { ReadOnlyTextInput } from "@/components/Form/TextInput";
-import { Spinner } from "@/components/Spinner";
 import { DataTransaction } from "@/components/Transactions/DataTransactions";
+import { StepCard } from "@/components/data/StepCard";
 import { NetworkPicker } from "@/components/data/NetworkPicker";
-import { DataTabs } from "@/components/data/DataTabs";
+import { PlanGrid } from "@/components/data/PlanGrid";
 import { RecipientInput } from "@/components/data/RecipientInput";
+import { PaymentSelect } from "@/components/data/PaymentSelect";
+import { OrderSummary } from "@/components/data/OrderSummary";
 import { ConfirmDataModal } from "@/components/data/ConfirmDataModal";
+import { dataFont } from "@/components/data/font";
 
 import { BuyDataFormValues, buyDataSchema } from "@/models/auth";
 import { useUser } from "@/hooks/auth/useUser";
@@ -28,7 +30,11 @@ import { useCGWallets } from "@/hooks/queries/useCGWallets";
 import { getDataCategories } from "@/query/getdataCategories";
 import { formatAmount } from "@/utils/formatNumber";
 import { getPaymentWallets } from "@/utils/data/paymentOptions";
-import type { DataPlan, PaymentWallet } from "@/types/data";
+import type { DataPlan, DataPlanGroup, PaymentWallet } from "@/types/data";
+
+const MAIN_WALLET = "wallet";
+const walletLabel = (name: string | null) =>
+  name === null ? null : name === MAIN_WALLET ? "Main wallet" : name;
 
 export const BuyDataForm = () => {
   const router = useRouter();
@@ -58,67 +64,109 @@ export const BuyDataForm = () => {
     register,
   } = form;
 
+  const [network, setNetwork] = useState<string | null>(null);
+  const [category, setCategory] = useState<string | null>(null);
   const [plans, setPlans] = useState<DataPlan[]>([]);
   const [plansLoading, setPlansLoading] = useState(false);
-  const [activeGroup, setActiveGroup] = useState<string | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<DataPlan | null>(null);
   const [selectedPayment, setSelectedPayment] = useState<string | null>(null);
   const [isMulti, setIsMulti] = useState(false);
   const [numbers, setNumbers] = useState<string[]>([]);
-  const [recipientRequired, setRecipientRequired] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [confirmedNumber, setConfirmedNumber] = useState("");
+  const planRequest = useRef(0); // ignore plan responses that arrive out of order
 
   const walletBalance = user?.balances?.wallet;
 
   // ----- payment wallets ---------------------------------------------------
   const wallets: PaymentWallet[] = useMemo(
     () => [
+      { name: MAIN_WALLET, balance: `₦${formatAmount(Number(walletBalance))}` },
       ...(cgWallets ?? []).map(({ name, balance }) => ({ name, balance })),
-      { name: "wallet", balance: `₦${formatAmount(Number(walletBalance))}` },
     ],
     [cgWallets, walletBalance],
   );
 
   const paymentOptions = useMemo(
-    () =>
-      getPaymentWallets(wallets, selectedPlan).map((w) => ({
-        key: w.name,
-        label: `${w.name} - ${w.balance}`,
-      })),
+    () => getPaymentWallets(wallets, selectedPlan),
     [wallets, selectedPlan],
   );
 
   // A payment method chosen for a previous plan must not leak into this one.
-  const payment = paymentOptions.some((o) => o.key === selectedPayment)
+  // With no valid choice, default to the main wallet when it is available.
+  const payment = paymentOptions.some((o) => o.name === selectedPayment)
     ? selectedPayment
-    : null;
+    : paymentOptions.some((o) => o.name === MAIN_WALLET)
+      ? MAIN_WALLET
+      : null;
 
-  // ----- balance check -----------------------------------------------------
+  // ----- validation --------------------------------------------------------
   const price = selectedPlan ? parseFloat(selectedPlan.price) : undefined;
   const balanceError =
     walletBalance !== undefined &&
     price !== undefined &&
     Number(walletBalance) < price;
 
+  // In multi-number mode the single-number field is hidden, so its validity
+  // must not gate the button.
+  const recipientsReady = isMulti ? numbers.length > 0 : isValid;
+  const recipientCount = isMulti ? numbers.length : isValid ? 1 : 0;
+
+  const blockedReason = !selectedPlan
+    ? "Choose a plan to continue"
+    : !recipientsReady
+      ? isMulti
+        ? "Add at least one phone number"
+        : "Enter a valid phone number"
+      : balanceError
+        ? "Fund your wallet to continue"
+        : null;
+
   // ----- handlers ----------------------------------------------------------
-  const handleSelectGroup = async (group: { network: string; product_code: string }) => {
-    setActiveGroup(`${group.network}-${group.product_code}`);
+  const clearPlan = () => {
+    setSelectedPlan(null);
+    setValue("coded", "");
+    setValue("name", "");
+    setValue("network", "");
+    setValue("amount", "");
+  };
+
+  const loadCategory = async (group: DataPlanGroup) => {
+    const request = ++planRequest.current;
+    setCategory(group.product_code);
+    clearPlan();
     setPlansLoading(true);
     try {
       const result: DataPlan[] = await getDataCategories(
         group.network,
         group.product_code,
       );
+      if (request !== planRequest.current) return;
       setPlans(
         [...(result ?? [])].sort(
           (a, b) => parseFloat(a.price) - parseFloat(b.price),
         ),
       );
     } catch (error) {
+      if (request !== planRequest.current) return;
+      setPlans([]);
       toast.error(error instanceof Error ? error.message : "Could not load plans");
     } finally {
+      if (request === planRequest.current) setPlansLoading(false);
+    }
+  };
+
+  const handleSelectNetwork = (name: string) => {
+    setNetwork(name);
+    setPlans([]);
+    const first = planGroups.find((g) => g.network === name);
+    if (first) {
+      loadCategory(first);
+    } else {
+      planRequest.current++;
+      setCategory(null);
       setPlansLoading(false);
+      clearPlan();
     }
   };
 
@@ -135,13 +183,8 @@ export const BuyDataForm = () => {
   const recipients = isMulti ? numbers : confirmedNumber ? [confirmedNumber] : [];
 
   const handleProceed = () => {
-    const values = getValues();
-    if (isMulti ? numbers.length === 0 : !values.number) {
-      setRecipientRequired(true);
-      return;
-    }
-    setRecipientRequired(false);
-    setConfirmedNumber(values.number);
+    if (blockedReason) return;
+    setConfirmedNumber(getValues().number);
     setConfirmOpen(true);
   };
 
@@ -187,109 +230,125 @@ export const BuyDataForm = () => {
     });
   };
 
-  if (userLoading) return <div>Loading...</div>;
-
-  const proceedDisabled = !isValid || balanceError;
+  if (userLoading) {
+    return (
+      <div className={clsx(dataFont.className, "mx-auto w-full max-w-6xl")} aria-busy="true">
+        <div className="mb-6 h-11 w-72 rounded-full bg-white motion-safe:animate-pulse" />
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <div className="h-96 rounded-2xl bg-white motion-safe:animate-pulse" />
+          <div className="h-96 rounded-2xl bg-white motion-safe:animate-pulse" />
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="rounded-md w-full h-full">
-      <div className="w-full lg:w-11/12 mx-auto">
-        <DataTabs />
-        <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
-          Data TopUp
-        </h2>
-
-        <form className="mt-8 flex flex-col gap-4 lg:w-1/2" onSubmit={(e) => e.preventDefault()}>
-          <NetworkPicker
-            groups={planGroups}
-            active={activeGroup}
-            onSelect={handleSelectGroup}
-          />
-
-          {plansLoading ? (
-            <Spinner />
-          ) : (
-            plans.length > 0 && (
-              <DropDown
-                options={plans.map((plan) => ({
-                  key: plan.coded,
-                  label: `${plan.network} - ${plan.name} - ₦${formatAmount(plan.price)} `,
-                }))}
-                currentValue={selectedPlan?.coded || undefined}
-                placeholder="----Choose---"
-                onSelect={handleSelectPlan}
-                buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
-              />
-            )
-          )}
-
-          <div className="w-full">
-            <ReadOnlyTextInput
-              label="Amount"
-              placeholder=""
-              value={selectedPlan ? `₦ ${formatAmount(selectedPlan.price)}` : ""}
-              className={clsx(
-                "bg-gray-100 rounded-sm border",
-                balanceError ? "border-red-500 text-red-500" : "border-zinc-600",
-              )}
-            />
-            {balanceError && (
-              <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                  !
-                </div>
-                <p>Amount exceeds wallet balance</p>
-              </div>
-            )}
+    <div className={clsx(dataFont.className, "w-full")}>
+      <div className="mx-auto w-full max-w-6xl">
+        <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Buy data</h1>
+            <p className="mt-1 text-sm text-slate-500">
+              Instant top-up on MTN, GLO, Airtel and 9mobile.
+            </p>
           </div>
-
-          <RecipientInput
-            isMulti={isMulti}
-            onToggleMulti={() => setIsMulti((prev) => !prev)}
-            register={register("number")}
-            singleError={errors.number}
-            numbers={numbers}
-            onNumbersChange={setNumbers}
-            showRequiredError={recipientRequired}
-          />
-
-          <p className="text-red-500/80 text-sm font-medium mt-2">
-            Dear Customer always be certain that you have entered the correct
-            number as PLANETF will not be responsible for any number entered
-            incorrectly. Thank You.{" "}
-          </p>
-
-          <div className="w-full mb-3">
-            <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-              Payment Method
-            </label>
-            <DropDown
-              options={paymentOptions}
-              currentValue={payment || undefined}
-              placeholder="Select Payment Method "
-              onSelect={setSelectedPayment}
-              buttonstyle="w-full border border-gray-700 rounded bg-gray-100 h-12 text-sm"
-            />
-          </div>
-
-          <CustomButton
-            onClick={(e) => {
-              e.preventDefault();
-              handleProceed();
-            }}
-            className={clsx(
-              "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
-              { "opacity-40 hover:opacity-40 cursor-not-allowed": proceedDisabled },
-            )}
-            disabled={proceedDisabled}
+          <Link
+            href="/user/fundwallet"
+            className="flex min-h-[44px] items-center gap-2 rounded-full bg-white px-4 text-sm ring-1 ring-slate-200 transition hover:ring-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            Proceed
-          </CustomButton>
-        </form>
-      </div>
+            <Wallet size={16} className="text-primary" aria-hidden="true" />
+            <span className="text-slate-500">Wallet</span>
+            <span className="font-semibold tabular-nums text-slate-900">
+              ₦{formatAmount(Number(walletBalance))}
+            </span>
+          </Link>
+        </header>
 
-      <div className="mt-16">
-        <DataTransaction />
+        <form
+          className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start"
+          onSubmit={(e) => e.preventDefault()}
+          noValidate
+        >
+          <div className="flex flex-col gap-5">
+            <StepCard
+              step={1}
+              title="Choose a network"
+              hint="Select who you're buying for."
+              done={!!network && !!category}
+            >
+              <NetworkPicker
+                groups={planGroups}
+                network={network}
+                category={category}
+                onSelectNetwork={handleSelectNetwork}
+                onSelectCategory={loadCategory}
+              />
+            </StepCard>
+
+            <StepCard
+              step={2}
+              title="Pick a plan"
+              hint="Cheapest first."
+              done={!!selectedPlan}
+            >
+              <PlanGrid
+                plans={plans}
+                loading={plansLoading}
+                hasNetwork={!!network}
+                selectedCode={selectedPlan?.coded ?? null}
+                onSelect={handleSelectPlan}
+              />
+            </StepCard>
+
+            <StepCard
+              step={3}
+              title="Who is it for?"
+              hint="Send to one number or many at once."
+              done={recipientsReady}
+            >
+              <RecipientInput
+                isMulti={isMulti}
+                onModeChange={setIsMulti}
+                register={register("number")}
+                singleError={errors.number}
+                numbers={numbers}
+                onNumbersChange={setNumbers}
+              />
+              <p className="mt-4 flex items-start gap-2 rounded-xl bg-amber-50 px-3.5 py-3 text-sm text-amber-900">
+                <Info size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                Dear Customer always be certain that you have entered the correct
+                number as PLANETF will not be responsible for any number entered
+                incorrectly. Thank You.
+              </p>
+            </StepCard>
+
+            <StepCard
+              step={4}
+              title="Pay with"
+              hint="Choose which wallet to use."
+              done={!!selectedPlan && !!payment}
+            >
+              <PaymentSelect
+                options={paymentOptions}
+                value={payment}
+                onChange={setSelectedPayment}
+              />
+            </StepCard>
+          </div>
+
+          <OrderSummary
+            plan={selectedPlan}
+            recipientCount={recipientCount}
+            paymentLabel={selectedPlan ? walletLabel(payment) : null}
+            blockedReason={blockedReason}
+            insufficientBalance={balanceError}
+            onProceed={handleProceed}
+          />
+        </form>
+
+        <section className="mt-12" aria-label="Recent data purchases">
+          <DataTransaction />
+        </section>
       </div>
 
       <ConfirmDataModal
@@ -297,7 +356,8 @@ export const BuyDataForm = () => {
         onClose={() => setConfirmOpen(false)}
         plan={selectedPlan}
         recipients={recipients}
-        isSubmitting={isPending || plansLoading}
+        paymentLabel={walletLabel(payment)}
+        isSubmitting={isPending}
         onConfirm={handleConfirm}
       />
     </div>

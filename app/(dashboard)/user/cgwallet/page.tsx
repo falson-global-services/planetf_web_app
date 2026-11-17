@@ -1,7 +1,6 @@
 "use client";
 
 import CustomCard from "@/components/CustomCard";
-import { DataTabs } from "@/components/data/DataTabs";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import { UsageHistory } from "@/components/Transactions/UsageHistory";
 import { getCGs } from "@/query/getCGs";
@@ -56,7 +55,6 @@ const CGWallet = (props: Props) => {
 
   return (
     <main>
-      <DataTabs />
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-medium text-[#1e293b]">CG Wallet</h2>
       </div>

@@ -8,7 +8,6 @@ import { CGFormTransferValues, transferCGBundleSchema } from "@/models/auth";
 import { useTransferBundles } from "@/mutation/useTransferBundles";
 import { getCGs } from "@/query/getCGs";
 import { CGbundles, CGwallets } from "@/types/cg";
-import { DataTabs } from "@/components/data/DataTabs";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { FiRefreshCcw } from "react-icons/fi";
@@ -147,7 +146,6 @@ const CGTransfer = (props: Props) => {
 
   return (
     <main>
-      <DataTabs />
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-medium text-[#1e293b]">CG Transfer</h2>
       </div>

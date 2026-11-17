@@ -1,16 +1,17 @@
 import Image from "next/image";
 import Modal from "react-modal";
+import { X } from "lucide-react";
 import clsx from "clsx";
-import CustomButton from "@/components/Form/CustomButton";
 import { Spinner } from "@/components/Spinner";
+import { dataFont } from "@/components/data/font";
 import { formatAmount } from "@/utils/formatNumber";
 import { getNetworkImage } from "@/utils/data/networks";
 import type { DataPlan } from "@/types/data";
 
 const Row = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div className="flex items-center justify-between gap-4 pb-2 border-b-2">
-    <p>{label}</p>
-    <span className="text-[#164e63] text-right break-all">{children}</span>
+  <div className="flex items-start justify-between gap-4 py-3 text-sm">
+    <dt className="text-slate-500">{label}</dt>
+    <dd className="min-w-0 break-words text-right font-medium text-slate-900">{children}</dd>
   </div>
 );
 
@@ -19,6 +20,7 @@ type Props = {
   onClose: () => void;
   plan: DataPlan | null;
   recipients: string[];
+  paymentLabel: string | null;
   isSubmitting: boolean;
   onConfirm: () => void;
 };
@@ -28,6 +30,7 @@ export const ConfirmDataModal = ({
   onClose,
   plan,
   recipients,
+  paymentLabel,
   isSubmitting,
   onConfirm,
 }: Props) => {
@@ -43,44 +46,68 @@ export const ConfirmDataModal = ({
       shouldCloseOnOverlayClick
       shouldCloseOnEsc
       contentLabel="Confirm data purchase"
-      overlayClassName="fixed inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]"
-      className="w-full h-full flex items-center justify-center px-4"
+      overlayClassName="fixed inset-0 z-[999] bg-slate-900/60 outline-none"
+      className="flex h-full w-full items-end justify-center outline-none sm:items-center sm:px-4"
     >
-      <div className="bg-white rounded-2xl px-5 py-6 sm:px-8 sm:py-8 flex flex-col gap-4 sm:gap-6 w-full sm:w-11/12 lg:w-[50%] max-h-[90dvh] overflow-y-auto">
-        <div className="flex items-center justify-between">
-          <h1 className="text-xl sm:text-2xl font-bold">Data Top-Up</h1>
+      <div className={clsx(dataFont.className, "flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-w-md sm:rounded-3xl motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-200")}>
+        <div className="flex items-center justify-between px-6 pb-2 pt-6">
+          <h1 className="text-lg font-semibold text-slate-900">Confirm purchase</h1>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="text-sm font-bold text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full shrink-0"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            X
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
 
-        <Row label="Network Provider:">
-          {networkImage ? (
-            <Image src={networkImage} alt={plan?.network ?? ""} width={42} height={42} />
-          ) : (
-            plan?.network
-          )}
-        </Row>
-        <Row label="Plan:">{plan?.name}</Row>
-        <Row label="Total Amount:">₦{formatAmount(total)}</Row>
-        <Row label="Recipient Numbers:">{recipients.join(", ")}</Row>
-
-        <div className="w-full sm:w-1/2 sm:mx-auto mt-2">
-          <CustomButton
-            onClick={onConfirm}
-            className={clsx(
-              "bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80",
-              { "opacity-70 cursor-not-allowed": isSubmitting },
+        <div className="overflow-y-auto px-6">
+          <div className="my-3 flex items-center gap-3 rounded-2xl bg-primary/5 p-4">
+            {networkImage && (
+              <Image src={networkImage} alt="" width={44} height={44} className="rounded-full" />
             )}
+            <div className="min-w-0">
+              <p className="text-sm text-slate-500">{plan?.network}</p>
+              <p className="truncate font-semibold text-slate-900">{plan?.name}</p>
+            </div>
+          </div>
+
+          <dl className="divide-y divide-dashed divide-slate-200">
+            <Row label="Recipients">{recipients.join(", ")}</Row>
+            <Row label="Pay with">{paymentLabel ?? "—"}</Row>
+            {recipients.length > 1 && (
+              <Row label="Price each">₦{formatAmount(unitPrice)}</Row>
+            )}
+            <Row label="Total">
+              <span className="text-xl font-bold tabular-nums text-primary">
+                ₦{formatAmount(total)}
+              </span>
+            </Row>
+          </dl>
+        </div>
+
+        <div className="flex gap-3 px-6 pb-6 pt-5">
+          <button
+            type="button"
+            onClick={onClose}
             disabled={isSubmitting}
+            className="min-h-[52px] flex-1 rounded-xl border border-slate-300 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            {isSubmitting ? <Spinner /> : "Buy Data"}
-          </CustomButton>
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            disabled={isSubmitting}
+            className={clsx(
+              "flex min-h-[52px] flex-[1.4] items-center justify-center rounded-xl bg-primary text-base font-semibold text-white transition",
+              "hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "disabled:cursor-not-allowed disabled:opacity-70",
+            )}
+          >
+            {isSubmitting ? <Spinner /> : "Buy data"}
+          </button>
         </div>
       </div>
     </Modal>
