@@ -1,40 +1,31 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import clsx from "clsx";
-import { formatAmount } from "@/utils/formatNumber";
-import { getNetworkImage } from "@/utils/data/networks";
-import type { DataPlan } from "@/types/data";
 
-const Row = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div className="flex items-start justify-between gap-4 py-2.5 text-sm">
-    <dt className="text-white/70">{label}</dt>
-    <dd className="min-w-0 text-right font-medium text-white break-words">{children}</dd>
-  </div>
-);
+export type SummaryRow = { label: string; value: React.ReactNode };
 
 type Props = {
-  plan: DataPlan | null;
-  recipientCount: number;
-  paymentLabel: string | null;
+  rows: SummaryRow[];
+  /** already formatted, e.g. "₦1,350.00" */
+  total: string;
+  totalNote?: string;
   /** why the button is disabled, shown under it; null when ready */
   blockedReason: string | null;
-  insufficientBalance: boolean;
+  insufficientBalance?: boolean;
+  ctaLabel?: string;
   onProceed: () => void;
 };
 
 /** Receipt-style summary. Sticky on large screens so the CTA is always in reach. */
 export const OrderSummary = ({
-  plan,
-  recipientCount,
-  paymentLabel,
+  rows,
+  total,
+  totalNote,
   blockedReason,
   insufficientBalance,
+  ctaLabel = "Continue",
   onProceed,
 }: Props) => {
-  const unit = Number(plan?.price ?? 0) || 0;
-  const total = unit * Math.max(recipientCount, 1);
-  const image = getNetworkImage(plan?.network);
   const disabled = blockedReason !== null;
 
   return (
@@ -45,31 +36,20 @@ export const OrderSummary = ({
       <h2 className="text-base font-semibold">Order summary</h2>
 
       <dl className="mt-3 divide-y divide-dashed divide-white/20">
-        <Row label="Network">
-          {plan ? (
-            <span className="inline-flex items-center gap-2">
-              {image && (
-                <Image src={image} alt="" width={20} height={20} className="rounded-full" />
-              )}
-              {plan.network}
-            </span>
-          ) : (
-            "—"
-          )}
-        </Row>
-        <Row label="Plan">{plan?.name ?? "—"}</Row>
-        <Row label="Recipients">{recipientCount || "—"}</Row>
-        <Row label="Pay with">{paymentLabel ?? "—"}</Row>
+        {rows.map((row) => (
+          <div key={row.label} className="flex items-start justify-between gap-4 py-2.5 text-sm">
+            <dt className="text-white/70">{row.label}</dt>
+            <dd className="min-w-0 break-words text-right font-medium text-white">
+              {row.value}
+            </dd>
+          </div>
+        ))}
       </dl>
 
       <div className="mt-2 border-t border-dashed border-white/20 pt-4">
         <p className="text-sm text-white/70">Total</p>
-        <p className="mt-1 text-3xl font-bold tabular-nums">₦{formatAmount(total)}</p>
-        {recipientCount > 1 && (
-          <p className="mt-1 text-xs text-white/70">
-            ₦{formatAmount(unit)} × {recipientCount} numbers
-          </p>
-        )}
+        <p className="mt-1 text-3xl font-bold tabular-nums">{total}</p>
+        {totalNote && <p className="mt-1 text-xs text-white/70">{totalNote}</p>}
       </div>
 
       {insufficientBalance && (
@@ -93,7 +73,7 @@ export const OrderSummary = ({
             : "bg-[#F9D206] text-[#222222] hover:brightness-95 active:scale-[0.99]",
         )}
       >
-        Continue
+        {ctaLabel}
         <ArrowRight size={18} aria-hidden="true" />
       </button>
 
