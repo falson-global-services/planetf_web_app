@@ -3,33 +3,32 @@
 import { useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useRouter } from "next/navigation";
 import clsx from "clsx";
-import Link from "next/link";
-import Swal from "sweetalert2";
+import Image from "next/image";
 import { toast } from "sonner";
-import { Info, Wallet } from "lucide-react";
 
 import { DataTransaction } from "@/components/Transactions/DataTransactions";
-import { StepCard } from "@/components/data/StepCard";
+import { StepCard } from "@/components/bills/StepCard";
 import { NetworkPicker } from "@/components/data/NetworkPicker";
 import { PlanGrid } from "@/components/data/PlanGrid";
-import { RecipientInput } from "@/components/data/RecipientInput";
+import { RecipientInput } from "@/components/bills/RecipientInput";
+import { NumberDisclaimer } from "@/components/bills/NumberDisclaimer";
+import { BillsPageHeader } from "@/components/bills/BillsPageHeader";
+import { OrderSummary } from "@/components/bills/OrderSummary";
+import { ConfirmPurchaseModal } from "@/components/bills/ConfirmPurchaseModal";
 import { PaymentSelect } from "@/components/data/PaymentSelect";
-import { OrderSummary } from "@/components/data/OrderSummary";
-import { ConfirmDataModal } from "@/components/data/ConfirmDataModal";
-import { dataFont } from "@/components/data/font";
+import { billsFont } from "@/components/bills/font";
 
 import { BuyDataFormValues, buyDataSchema } from "@/models/auth";
 import { useUser } from "@/hooks/auth/useUser";
-import { useEnabledPin } from "@/hooks/useEnabledPin";
-import { promptForPin } from "@/hooks/promptForPin";
+import { usePurchaseFlow } from "@/hooks/usePurchaseFlow";
 import { useBuyData } from "@/hooks/billsPayments/useBuyData";
 import { useAllDataPlans } from "@/hooks/queries/useAllDataPlans";
 import { useCGWallets } from "@/hooks/queries/useCGWallets";
 import { getDataCategories } from "@/query/getdataCategories";
 import { formatAmount } from "@/utils/formatNumber";
 import { getPaymentWallets } from "@/utils/data/paymentOptions";
+import { getNetworkImage } from "@/utils/data/networks";
 import type { DataPlan, DataPlanGroup, PaymentWallet } from "@/types/data";
 
 const MAIN_WALLET = "wallet";
@@ -37,10 +36,11 @@ const walletLabel = (name: string | null) =>
   name === null ? null : name === MAIN_WALLET ? "Main wallet" : name;
 
 export const BuyDataForm = () => {
-  const router = useRouter();
-  const { isPinEnabled } = useEnabledPin();
   const { data: user, isLoading: userLoading } = useUser();
   const { mutate: buyData, isPending } = useBuyData();
+  const submit = usePurchaseFlow<BuyDataFormValues>(buyData, {
+    onDone: () => setConfirmOpen(false),
+  });
   const planGroups = useAllDataPlans();
   const { data: cgWallets } = useCGWallets();
 
@@ -181,6 +181,8 @@ export const BuyDataForm = () => {
   };
 
   const recipients = isMulti ? numbers : confirmedNumber ? [confirmedNumber] : [];
+  const unitPrice = Number(selectedPlan?.price ?? 0) || 0;
+  const networkImage = getNetworkImage(selectedPlan?.network);
 
   const handleProceed = () => {
     if (blockedReason) return;
@@ -188,51 +190,19 @@ export const BuyDataForm = () => {
     setConfirmOpen(true);
   };
 
-  const handleConfirm = async () => {
+  const handleConfirm = () => {
     const values = getValues();
-    const payload: BuyDataFormValues = {
+    submit({
       ...values,
       number: isMulti ? numbers.join(",") : values.number,
       amount: (selectedPlan ? parseFloat(selectedPlan.price) : 0).toString(), // per number; the API distributes to each recipient
       payment: payment || undefined,
-    };
-
-    try {
-      if (isPinEnabled) {
-        const pin = await promptForPin();
-        if (!pin) return;
-        payload.pin = pin;
-      }
-    } catch (error) {
-      console.error("Error prompting for PIN:", error);
-      return;
-    }
-
-    buyData(payload, {
-      onError: (error: unknown) => {
-        if (error instanceof Error) {
-          toast.error(error.message);
-          Swal.fire({ icon: "error", title: "Error", text: error.message });
-        }
-      },
-      onSuccess: (response: any) => {
-        toast.success(response?.data?.message);
-        Swal.fire({
-          icon: "success",
-          title: "Success!",
-          text: response?.data?.message,
-          confirmButtonText: "Okay",
-        }).then(() => {
-          setConfirmOpen(false);
-          router.push("/user");
-        });
-      },
     });
   };
 
   if (userLoading) {
     return (
-      <div className={clsx(dataFont.className, "mx-auto w-full max-w-6xl")} aria-busy="true">
+      <div className={clsx(billsFont.className, "mx-auto w-full max-w-6xl")} aria-busy="true">
         <div className="mb-6 h-11 w-72 rounded-full bg-white motion-safe:animate-pulse" />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
           <div className="h-96 rounded-2xl bg-white motion-safe:animate-pulse" />
@@ -243,26 +213,13 @@ export const BuyDataForm = () => {
   }
 
   return (
-    <div className={clsx(dataFont.className, "w-full")}>
+    <div className={clsx(billsFont.className, "w-full")}>
       <div className="mx-auto w-full max-w-6xl">
-        <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Buy data</h1>
-            <p className="mt-1 text-sm text-slate-500">
-              Instant top-up on MTN, GLO, Airtel and 9mobile.
-            </p>
-          </div>
-          <Link
-            href="/user/fundwallet"
-            className="flex min-h-[44px] items-center gap-2 rounded-full bg-white px-4 text-sm ring-1 ring-slate-200 transition hover:ring-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            <Wallet size={16} className="text-primary" aria-hidden="true" />
-            <span className="text-slate-500">Wallet</span>
-            <span className="font-semibold tabular-nums text-slate-900">
-              ₦{formatAmount(Number(walletBalance))}
-            </span>
-          </Link>
-        </header>
+        <BillsPageHeader
+          title="Buy data"
+          subtitle="Instant top-up on MTN, GLO, Airtel and 9mobile."
+          balance={walletBalance}
+        />
 
         <form
           className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start"
@@ -314,12 +271,7 @@ export const BuyDataForm = () => {
                 numbers={numbers}
                 onNumbersChange={setNumbers}
               />
-              <p className="mt-4 flex items-start gap-2 rounded-xl bg-amber-50 px-3.5 py-3 text-sm text-amber-900">
-                <Info size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-                Dear Customer always be certain that you have entered the correct
-                number as PLANETF will not be responsible for any number entered
-                incorrectly. Thank You.
-              </p>
+              <NumberDisclaimer />
             </StepCard>
 
             <StepCard
@@ -337,9 +289,30 @@ export const BuyDataForm = () => {
           </div>
 
           <OrderSummary
-            plan={selectedPlan}
-            recipientCount={recipientCount}
-            paymentLabel={selectedPlan ? walletLabel(payment) : null}
+            rows={[
+              {
+                label: "Network",
+                value: selectedPlan ? (
+                  <span className="inline-flex items-center gap-2">
+                    {networkImage && (
+                      <Image src={networkImage} alt="" width={20} height={20} className="rounded-full" />
+                    )}
+                    {selectedPlan.network}
+                  </span>
+                ) : (
+                  "—"
+                ),
+              },
+              { label: "Plan", value: selectedPlan?.name ?? "—" },
+              { label: "Recipients", value: recipientCount || "—" },
+              { label: "Pay with", value: selectedPlan ? walletLabel(payment) ?? "—" : "—" },
+            ]}
+            total={`₦${formatAmount(unitPrice * Math.max(recipientCount, 1))}`}
+            totalNote={
+              recipientCount > 1
+                ? `₦${formatAmount(unitPrice)} × ${recipientCount} numbers`
+                : undefined
+            }
             blockedReason={blockedReason}
             insufficientBalance={balanceError}
             onProceed={handleProceed}
@@ -351,12 +324,29 @@ export const BuyDataForm = () => {
         </section>
       </div>
 
-      <ConfirmDataModal
+      <ConfirmPurchaseModal
         isOpen={confirmOpen}
         onClose={() => setConfirmOpen(false)}
-        plan={selectedPlan}
-        recipients={recipients}
-        paymentLabel={walletLabel(payment)}
+        header={
+          <>
+            {networkImage && (
+              <Image src={networkImage} alt="" width={44} height={44} className="rounded-full" />
+            )}
+            <div className="min-w-0">
+              <p className="text-sm text-slate-500">{selectedPlan?.network}</p>
+              <p className="truncate font-semibold text-slate-900">{selectedPlan?.name}</p>
+            </div>
+          </>
+        }
+        rows={[
+          { label: "Recipients", value: recipients.join(", ") },
+          { label: "Pay with", value: walletLabel(payment) ?? "—" },
+          ...(recipients.length > 1
+            ? [{ label: "Price each", value: `₦${formatAmount(unitPrice)}` }]
+            : []),
+        ]}
+        total={`₦${formatAmount(unitPrice * recipients.length)}`}
+        confirmLabel="Buy data"
         isSubmitting={isPending}
         onConfirm={handleConfirm}
       />

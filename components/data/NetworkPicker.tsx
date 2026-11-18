@@ -1,5 +1,5 @@
-import Image from "next/image";
 import clsx from "clsx";
+import { NetworkTiles } from "@/components/bills/NetworkTiles";
 import { DATA_NETWORKS } from "@/utils/data/networks";
 import type { DataPlanGroup } from "@/types/data";
 
@@ -26,39 +26,18 @@ export const NetworkPicker = ({
 
   return (
     <div className="flex flex-col gap-5">
-      <div
-        role="radiogroup"
-        aria-label="Network provider"
-        className="grid grid-cols-2 gap-3 sm:grid-cols-4"
-      >
-        {DATA_NETWORKS.map(({ name, image }) => {
-          const available = groups.some((g) => g.network === name);
-          return (
-            <label key={name} className="relative block">
-              <input
-                type="radio"
-                name="data-network"
-                className="peer sr-only"
-                checked={network === name}
-                disabled={!available}
-                onChange={() => onSelectNetwork(name)}
-              />
-              <span
-                className={clsx(
-                  "flex min-h-[88px] cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-4",
-                  "transition duration-200 hover:border-slate-300 hover:shadow-sm",
-                  "peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:ring-1 peer-checked:ring-primary",
-                  "peer-disabled:cursor-not-allowed peer-disabled:opacity-40 peer-disabled:hover:shadow-none",
-                  ring,
-                )}
-              >
-                <Image src={image} alt="" width={40} height={40} />
-                <span className="text-sm font-medium text-slate-800">{name}</span>
-              </span>
-            </label>
-          );
-        })}
-      </div>
+      <NetworkTiles
+        name="data-network"
+        ariaLabel="Network provider"
+        items={DATA_NETWORKS.map(({ name, image }) => ({
+          id: name,
+          label: name,
+          image,
+          disabled: !groups.some((g) => g.network === name),
+        }))}
+        value={network}
+        onChange={onSelectNetwork}
+      />
 
       {network && categories.length > 0 && (
         <div className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
