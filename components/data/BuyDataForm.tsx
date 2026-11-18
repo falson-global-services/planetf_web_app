@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { DataTransaction } from "@/components/Transactions/DataTransactions";
 import { StepCard } from "@/components/bills/StepCard";
 import { NetworkPicker } from "@/components/data/NetworkPicker";
-import { PlanGrid } from "@/components/data/PlanGrid";
+import { PlanGrid } from "@/components/bills/PlanGrid";
 import { RecipientInput } from "@/components/bills/RecipientInput";
 import { NumberDisclaimer } from "@/components/bills/NumberDisclaimer";
 import { BillsPageHeader } from "@/components/bills/BillsPageHeader";
