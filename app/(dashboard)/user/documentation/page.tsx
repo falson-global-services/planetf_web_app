@@ -1,5 +1,6 @@
 "use client";
 import CustomButton from "@/components/Form/CustomButton";
+import { toast } from "sonner";
 import MovingBanner from "@/components/MovingBanner";
 import { useUser } from "@/hooks/auth/useUser";
 import { CopyIcon } from "@/icons/ReferIcons";
@@ -59,12 +60,7 @@ const Documentation = (props: Props) => {
           <CopyToClipboard
             text={`${user?.user?.api_key}`}
             onCopy={() =>
-              Swal.fire({
-                icon: "success",
-                title: `${user?.user?.api_key} Copied!`,
-                showConfirmButton: false,
-                timer: 1500,
-              })
+              toast.success(`${user?.user?.api_key} Copied!`)
             }
           >
             <div className="bg-[#2d5f72] rounded-[10px] flex justify-between items-center px-2 sm:px-8 py-5  cursor-pointer">

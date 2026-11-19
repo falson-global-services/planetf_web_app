@@ -21,7 +21,7 @@ import Modal from "react-modal";
 import { CloseIcon } from "@/icons/CloseIcon";
 import CustomButton from "./Form/CustomButton";
 import axios, { AxiosError } from "axios";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import { toast } from "react-toastify";
 import { useToken } from "@/hooks/auth/useToken";
 import { Spinner } from "./Spinner";
@@ -227,11 +227,11 @@ const MobileNav = ({ setShowMobileMenu, showMobileMenu }: Props) => {
         { headers: { Authorization: `Bearer ${token}` } }
       );
       if (response?.data?.success === 1) {
-        Swal.fire({ icon: "success", title: "Success", text: response?.data?.message });
+        showAlert({ icon: "success", title: "Success", text: response?.data?.message });
         closeModal();
         setIsLoading(false);
       } else {
-        Swal.fire({ icon: "error", title: "Error", text: response?.data?.message });
+        showAlert({ icon: "error", title: "Error", text: response?.data?.message });
         setIsLoading(false);
         throw new Error(response?.data?.message);
       }

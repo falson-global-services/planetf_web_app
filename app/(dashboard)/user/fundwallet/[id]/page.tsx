@@ -15,7 +15,6 @@ import premiumbank from "@/images/premiumbank.jpg";
 import Image from "next/image";
 import { FaRegUser } from "react-icons/fa6";
 import { CopyToClipboard } from "react-copy-to-clipboard";
-import Swal from "sweetalert2";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import { useUser } from "@/hooks/auth/useUser";
 import { toast } from "sonner";
@@ -136,12 +135,7 @@ const FundWalletDetails = (props: Props) => {
           <CopyToClipboard
             text={`${selectedAccount?.account_number}`}
             onCopy={() =>
-              Swal.fire({
-                icon: "success",
-                title: `${selectedAccount?.account_number} Copied!`,
-                showConfirmButton: false,
-                timer: 1500,
-              })
+              toast.success(`${selectedAccount?.account_number} Copied!`)
             }
           >
             <p className="bg-[#164E63] flex items-center justify-center py-1.5 px-5 cursor-pointer rounded-[5px] text-white">

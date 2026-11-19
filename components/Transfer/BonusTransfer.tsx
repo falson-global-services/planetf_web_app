@@ -21,7 +21,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { BonusTransferFormValues, bonusTransferSchema } from "@/models/auth";
 import { useBonusTransfer } from "@/hooks/transfer/useWalletTransfer";
 import { toast } from "react-toastify";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import { formatAmount } from "@/utils/formatNumber";
 import { Spinner } from "../Spinner";
 import clsx from "clsx";
@@ -62,7 +62,7 @@ export const BonusTransfer = (props: Props) => {
           onError: (error: any) => {
             console.log(error.message);
             toast.error(error?.message);
-            Swal.fire({
+            showAlert({
               icon: "error",
               title: "Error",
               text: error.message,
@@ -71,7 +71,7 @@ export const BonusTransfer = (props: Props) => {
           onSuccess: (response: any) => {
             console.log(response, "resrta");
             toast.success(response?.data?.message);
-            Swal.fire({
+            showAlert({
               icon: "success",
               title: "Success",
               text: response?.data?.message,

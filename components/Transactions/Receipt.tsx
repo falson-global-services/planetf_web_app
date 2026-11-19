@@ -12,7 +12,6 @@ import { BASE_URL } from "@/utils/baseUrl";
 import { Spinner } from "../Spinner";
 import { toast } from "react-toastify";
 import { CopyToClipboard } from "react-copy-to-clipboard";
-import Swal from "sweetalert2";
 import { CopyIcon } from "@/icons/ReferIcons";
 
 type Props = {
@@ -136,12 +135,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
           <CopyToClipboard
             text={`${action?.ref}`}
             onCopy={() =>
-              Swal.fire({
-                icon: "success",
-                title: `${action?.ref} Copied!`,
-                showConfirmButton: false,
-                timer: 1500,
-              })
+              toast.success(`${action?.ref} Copied!`)
             }
           >
             <div className="w-full flex items-center justify-between leading-6 py-3 px-2">
@@ -184,12 +178,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
                   <CopyToClipboard
                     text={item?.pin}
                     onCopy={() =>
-                      Swal.fire({
-                        icon: "success",
-                        title: `${item?.pin} Copied!`,
-                        showConfirmButton: false,
-                        timer: 1500,
-                      })
+                      toast.success(`${item?.pin} Copied!`)
                     }
                   >
                     <div className="w-full flex items-center justify-between cursor-pointer px-2">
@@ -226,12 +215,7 @@ export const Receipt = ({ action, noCashback }: Props) => {
             <CopyToClipboard
               text={`${action?.token}`}
               onCopy={() =>
-                Swal.fire({
-                  icon: "success",
-                  title: `${action?.token} Copied!`,
-                  showConfirmButton: false,
-                  timer: 1500,
-                })
+                toast.success(`${action?.token} Copied!`)
               }
             >
               <div className="w-full flex items-center justify-between leading-6 py-3 px-2">

@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import { toast } from "sonner";
 import { useEnabledPin } from "@/hooks/useEnabledPin";
 import { promptForPin } from "@/hooks/promptForPin";
@@ -13,7 +13,7 @@ type MutateOptions = {
 };
 
 type Options = {
-  /** runs after the success alert is dismissed, just before redirecting */
+  /** runs as soon as the purchase succeeds (e.g. to close the confirm modal), before the success alert */
   onDone?: () => void;
   redirectTo?: string;
 };
@@ -49,18 +49,18 @@ export const usePurchaseFlow = <P extends { pin?: string }>(
         onError: (error) => {
           if (error instanceof Error) {
             toast.error(error.message);
-            Swal.fire({ icon: "error", title: "Error", text: error.message });
+            showAlert({ icon: "error", title: "Error", text: error.message });
           }
         },
         onSuccess: (response) => {
           toast.success(response?.data?.message);
-          Swal.fire({
+          onDone?.();
+          showAlert({
             icon: "success",
             title: "Success!",
             text: response?.data?.message,
             confirmButtonText: "Okay",
           }).then(() => {
-            onDone?.();
             router.push(redirectTo);
           });
         },

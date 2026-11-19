@@ -18,7 +18,7 @@ import { formatAmount } from "@/utils/formatNumber";
 import { TextInput } from "@/components/Form/TextInput";
 import CustomButton from "@/components/Form/CustomButton";
 import { toast } from "sonner";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import { useBuyAirtimePin } from "@/hooks/billsPayments/useBuyAirtime";
 import { getAirtime } from "@/query/getAirtime";
 import EpinModal from "@/components/EpinModal";
@@ -111,7 +111,7 @@ const Regular = (props: Props) => {
         if (error instanceof Error) {
           console.log(error?.message);
           toast.error(error?.message);
-          Swal.fire({
+          showAlert({
             icon: "error",
             title: "Error",
             text: error.message,

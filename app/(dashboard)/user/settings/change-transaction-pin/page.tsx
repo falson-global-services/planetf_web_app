@@ -9,7 +9,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 
 type Props = {};
 
@@ -41,7 +41,7 @@ const ChangeTransactionPin = (props: Props) => {
           if (error instanceof Error) {
             console.log(error?.message);
             toast.error(error?.message);
-            Swal.fire({
+            showAlert({
               icon: "error",
               title: "Error",
               text: error.message,
@@ -51,7 +51,7 @@ const ChangeTransactionPin = (props: Props) => {
         onSuccess: (response: any) => {
           console.log(response?.data);
           toast.success(response?.data?.message);
-          Swal.fire({
+          showAlert({
             icon: "success",
             title: "Success",
             text: response?.data?.message,

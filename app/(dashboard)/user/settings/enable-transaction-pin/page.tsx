@@ -16,7 +16,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { BuyAirtimeFormValues, buyAirtimeSchema } from "@/models/auth";
 import { useBuyAirtime } from "@/hooks/billsPayments/useBuyAirtime";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import { toast } from "react-toastify";
 
 type Props = {};
@@ -64,7 +64,7 @@ const EnableTransactionPin = (props: Props) => {
           if (error instanceof Error) {
             console.log(error?.message);
             toast.error(error?.message);
-            Swal.fire({
+            showAlert({
               icon: "error",
               title: "Error",
               text: error.message,
@@ -73,7 +73,7 @@ const EnableTransactionPin = (props: Props) => {
         },
         onSuccess: (response: any) => {
           console.log(response?.data);
-          Swal.fire({
+          showAlert({
             icon: "success",
             title: "Success",
             text: response?.data?.message,

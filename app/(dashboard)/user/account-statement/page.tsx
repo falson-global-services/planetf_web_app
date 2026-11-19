@@ -9,7 +9,7 @@ import { BASE_URL } from "@/utils/baseUrl";
 import axios, { AxiosError } from "axios";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import {
   Select,
   SelectContent,
@@ -64,14 +64,14 @@ const AccountStatement = (props: Props) => {
       );
 
       if (response?.data?.success === 1) {
-        Swal.fire({
+        showAlert({
           icon: "success",
           title: "Success",
           text: response?.data?.message,
         });
         setIsLoading(false);
       } else {
-        Swal.fire({
+        showAlert({
           icon: "error",
           title: "Error",
           text: response?.data?.message,

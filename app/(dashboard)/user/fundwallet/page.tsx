@@ -7,7 +7,6 @@ import { toast } from "react-toastify";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import { useFlutterwave, closePaymentModal } from "flutterwave-react-v3";
 import { IoWalletOutline } from "react-icons/io5";
-import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.min.css";
 import Modal from "react-modal";
 import { useModal } from "@/context/useModal";
@@ -117,12 +116,7 @@ const Fundwallet = (props: Props) => {
       setCopiedText([...newCopiedText]);
     }, 5000);
 
-    Swal.fire({
-      icon: "success",
-      title: "Copied!",
-      showConfirmButton: false,
-      timer: 1500,
-    });
+    toast.success("Copied!");
   };
 
   useEffect(() => {

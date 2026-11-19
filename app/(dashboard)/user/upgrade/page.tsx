@@ -13,6 +13,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
+import { showAlert } from "@/hooks/showAlert";
 import Swal from "sweetalert2";
 import { formatAmount } from "@/utils/formatNumber";
 
@@ -46,7 +47,7 @@ const Upgrade = (props: Props) => {
           if (error instanceof Error) {
             console.log(error?.message);
             toast.error(error?.message);
-            Swal.fire({
+            showAlert({
               icon: "error",
               title: "Error",
               text: error.message,
@@ -56,7 +57,7 @@ const Upgrade = (props: Props) => {
         onSuccess: (response: any) => {
           console.log(response?.data);
           toast.success(response?.data?.message);
-          Swal.fire({
+          showAlert({
             icon: "success",
             title: "Success",
             text: response?.data?.message,
