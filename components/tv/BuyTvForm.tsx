@@ -23,14 +23,14 @@ import { useUser } from "@/hooks/auth/useUser";
 import { useBuyTv } from "@/hooks/billsPayments/useBuyTv";
 import { usePurchaseFlow } from "@/hooks/usePurchaseFlow";
 import { TvPlan, useTvPlans } from "@/hooks/queries/useTvPlans";
-import { useValidateTvCard } from "@/hooks/useValidateTvCard";
+import { useValidateCustomer } from "@/hooks/useValidateCustomer";
 import { TV_PROVIDERS } from "@/utils/tv/providers";
 import { formatAmount } from "@/utils/formatNumber";
 
 export const BuyTvForm = () => {
   const { data: user, isLoading: userLoading } = useUser();
   const { mutate: buyTv, isPending } = useBuyTv();
-  const validateCard = useValidateTvCard();
+  const validateCard = useValidateCustomer();
 
   const form = useForm<BuyTvFormValues>({
     defaultValues: { coded: "", payment: "", promo: "0", ref: "", number: "", type: "", price: "", pin: undefined },
@@ -107,7 +107,7 @@ export const BuyTvForm = () => {
     if (!providerName || !numberValid) return;
     setVerifyError(null);
     validateCard.mutate(
-      { provider: providerName, number: numberValue },
+      { provider: providerName, number: numberValue, service: "tv" },
       {
         onSuccess: (details) => setVerified({ number: numberValue, customerName: details.customerName }),
         onError: (error) => {
