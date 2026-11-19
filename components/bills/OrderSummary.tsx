@@ -8,6 +8,8 @@ type Props = {
   rows: SummaryRow[];
   /** already formatted, e.g. "₦1,350.00" */
   total: string;
+  /** defaults to "Total" */
+  totalLabel?: string;
   totalNote?: string;
   /** why the button is disabled, shown under it; null when ready */
   blockedReason: string | null;
@@ -20,6 +22,7 @@ type Props = {
 export const OrderSummary = ({
   rows,
   total,
+  totalLabel = "Total",
   totalNote,
   blockedReason,
   insufficientBalance,
@@ -47,7 +50,7 @@ export const OrderSummary = ({
       </dl>
 
       <div className="mt-2 border-t border-dashed border-white/20 pt-4">
-        <p className="text-sm text-white/70">Total</p>
+        <p className="text-sm text-white/70">{totalLabel}</p>
         <p className="mt-1 text-3xl font-bold tabular-nums">{total}</p>
         {totalNote && <p className="mt-1 text-xs text-white/70">{totalNote}</p>}
       </div>
