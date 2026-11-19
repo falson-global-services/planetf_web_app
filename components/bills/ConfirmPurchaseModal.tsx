@@ -10,6 +10,8 @@ type Props = {
   rows: SummaryRow[];
   /** already formatted, e.g. "₦1,350.00" */
   total: string;
+  /** defaults to "Total" */
+  totalLabel?: string;
   confirmLabel: string;
   isSubmitting: boolean;
   onConfirm: () => void;
@@ -21,6 +23,7 @@ export const ConfirmPurchaseModal = ({
   header,
   rows,
   total,
+  totalLabel = "Total",
   confirmLabel,
   isSubmitting,
   onConfirm,
@@ -52,7 +55,7 @@ export const ConfirmPurchaseModal = ({
         </div>
       ))}
       <div className="flex items-start justify-between gap-4 py-3 text-sm">
-        <dt className="text-slate-500">Total</dt>
+        <dt className="text-slate-500">{totalLabel}</dt>
         <dd className="text-xl font-bold tabular-nums text-primary">{total}</dd>
       </div>
     </dl>
