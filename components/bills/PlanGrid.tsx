@@ -1,15 +1,22 @@
 import { Check } from "lucide-react";
 import clsx from "clsx";
 import { formatAmount } from "@/utils/formatNumber";
-import type { DataPlan } from "@/types/data";
+
+export type Plan = { coded: string; name: string; price: string };
 
 type Props = {
-  plans: DataPlan[];
+  plans: Plan[];
   loading: boolean;
   /** whether a network has been chosen yet */
   hasNetwork: boolean;
   selectedCode: string | null;
   onSelect: (coded: string) => void;
+  /** radiogroup label and input name; defaults suit the Data page */
+  label?: string;
+  name?: string;
+  /** shown when nothing is chosen yet / when the list is empty */
+  chooseHint?: string;
+  emptyHint?: string;
 };
 
 export const PlanGrid = ({
@@ -18,13 +25,17 @@ export const PlanGrid = ({
   hasNetwork,
   selectedCode,
   onSelect,
+  label = "Data plan",
+  name = "data-plan",
+  chooseHint = "Choose a network above to see available plans.",
+  emptyHint = "No plans available for this type right now.",
 }: Props) => {
   if (loading) {
     return (
       <div
         className="grid grid-cols-2 gap-3 lg:grid-cols-3"
         aria-busy="true"
-        aria-label="Loading plans"
+        aria-label={`Loading ${label.toLowerCase()}s`}
       >
         {Array.from({ length: 6 }, (_, i) => (
           <div
@@ -39,9 +50,7 @@ export const PlanGrid = ({
   if (plans.length === 0) {
     return (
       <div className="rounded-xl border border-dashed border-slate-300 px-4 py-8 text-center text-sm text-slate-500">
-        {hasNetwork
-          ? "No plans available for this type right now."
-          : "Choose a network above to see available plans."}
+        {hasNetwork ? emptyHint : chooseHint}
       </div>
     );
   }
@@ -49,7 +58,7 @@ export const PlanGrid = ({
   return (
     <div
       role="radiogroup"
-      aria-label="Data plan"
+      aria-label={label}
       className="grid grid-cols-2 gap-3 lg:grid-cols-3 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
     >
       {plans.map((plan) => {
@@ -58,7 +67,7 @@ export const PlanGrid = ({
           <label key={plan.coded} className="relative block">
             <input
               type="radio"
-              name="data-plan"
+              name={name}
               className="peer sr-only"
               checked={selected}
               onChange={() => onSelect(plan.coded)}
