@@ -10,7 +10,6 @@ import React from "react";
 import CopyToClipboard from "react-copy-to-clipboard";
 import { toast } from "react-toastify";
 import { RWebShare } from "react-web-share";
-import Swal from "sweetalert2";
 import nodata from "@/images/empty.png";
 import avatar from "@/images/avatar.png";
 import moment from "moment";
@@ -70,12 +69,7 @@ const ReferHistory = (props: Props) => {
         <CopyToClipboard
           text={`${user?.user?.user_name}`}
           onCopy={() =>
-            Swal.fire({
-              icon: "success",
-              title: "Copied!",
-              showConfirmButton: false,
-              timer: 1500,
-            })
+            toast.success("Copied!")
           }
         >
           <div className="bg-[#2d5f72] rounded-[10px] flex justify-between items-center px-2 sm:px-8 py-2 sm:py-3">

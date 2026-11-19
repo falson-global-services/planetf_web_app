@@ -18,7 +18,7 @@ import CopyToClipboard from "react-copy-to-clipboard";
 import { useForm } from "react-hook-form";
 import Modal from "react-modal";
 import { toast } from "react-toastify";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 
 const customStyles: Modal.Styles = {
   overlay: {
@@ -148,7 +148,7 @@ export const CgBundle = (props: Props) => {
           if (error instanceof Error) {
             console.log(error?.message);
             toast.error(error?.message);
-            Swal.fire({
+            showAlert({
               icon: "error",
               title: "Error",
               text: error.message,
@@ -158,7 +158,7 @@ export const CgBundle = (props: Props) => {
         onSuccess: (response: any) => {
           console.log(response);
           toast.success(response?.data?.message);
-          Swal.fire({
+          showAlert({
             icon: "success",
             title: "Success",
             text: response?.data?.message,
@@ -309,12 +309,7 @@ export const CgBundle = (props: Props) => {
                       <div
                         className="flex items-center mb-2 cursor-pointer"
                         onClick={() =>
-                          Swal.fire({
-                            icon: "success",
-                            title: "Copied!",
-                            showConfirmButton: false,
-                            timer: 1500,
-                          })
+                          toast.success("Copied!")
                         }
                       >
                         <h1 className="max-w-xs text-[#164e63]  mr-2">

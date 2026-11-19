@@ -10,7 +10,7 @@ import Link from "next/link";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { toast } from "react-toastify";
 import { useToken } from "@/hooks/auth/useToken";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import { BASE_URL } from "@/utils/baseUrl";
 
 type Props = {};
@@ -59,7 +59,7 @@ const Settings = (props: Props) => {
 
       if (response?.data?.success === 1) {
         toast.success(response?.data?.message);
-        Swal.fire({
+        showAlert({
           icon: "success",
           title: "Success",
           text: response?.data?.message,
@@ -67,7 +67,7 @@ const Settings = (props: Props) => {
         refetch();
       } else {
         toast.error(response?.data?.message);
-        Swal.fire({
+        showAlert({
           icon: "error",
           title: "Error",
           text: response?.data?.message,
@@ -101,25 +101,21 @@ const Settings = (props: Props) => {
         refetch();
 
         if (newPinStatus) {
-          Swal.fire({
+          showAlert({
             icon: "info",
             title: "Default Transaction PIN",
-            html: `
-              <p>Your default transaction PIN is:</p>
-              <strong class="text-lg">${user.user?.pin}</strong>
-              <p>Please change it for better security.</p>
-            `,
+            text: `Your default transaction PIN is: ${user.user?.pin}. Please change it for better security.`,
             confirmButtonText: "OK",
           });
         }
-        // Swal.fire({
+        // showAlert({
         //   icon: "success",
         //   title: "Success",
         //   text: response?.data?.message,
         // });
       } else {
         toast.error(response?.data?.message);
-        Swal.fire({
+        showAlert({
           icon: "error",
           title: "Error",
           text: response?.data?.message,

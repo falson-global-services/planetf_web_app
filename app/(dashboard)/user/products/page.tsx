@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React from "react";
 import Marquee from "react-fast-marquee";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 
 type Props = {};
 
@@ -17,7 +17,7 @@ const Products = (props: Props) => {
   const handleWalletTransferClick = (e: React.MouseEvent) => {
     if (!user?.user?.bvn && !user?.user?.nin) {
       e.preventDefault();
-      Swal.fire({
+      showAlert({
         title: "Account Restricted",
         html: "Complete your KYC to use transfer <br /> <br /> Complete your KYC to use bonus <br /> </br /> Complete your KYC to use commission",
         icon: "warning",

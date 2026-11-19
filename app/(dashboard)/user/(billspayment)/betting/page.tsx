@@ -26,7 +26,7 @@ import Image, { StaticImageData } from "next/image";
 import CreatableSelect from "react-select/creatable";
 import Styles from "react-select/creatable";
 import { Switch } from "@/components/ui/switch";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import { useUser } from "@/hooks/auth/useUser";
 import { formatAmount } from "@/utils/formatNumber";
 import { useRouter } from "next/navigation";
@@ -232,7 +232,7 @@ const BuyBetting = () => {
           if (error instanceof Error) {
             console.log(error?.message);
             toast.error(error?.message);
-            Swal.fire({
+            showAlert({
               icon: "error",
               title: "Error",
               text: error.message,
@@ -242,7 +242,7 @@ const BuyBetting = () => {
         onSuccess: (response: any) => {
           console.log(response?.data);
           toast.success(response?.data?.message);
-          Swal.fire({
+          showAlert({
             icon: "success",
             title: "Success!",
             text: response?.data?.message,
@@ -351,7 +351,7 @@ const BuyBetting = () => {
     if (user?.user?.bvn === true) {
       proceedWithPurchase();
     } else {
-      Swal.fire({
+      showAlert({
         title: "Account Restricted",
         html: "Your account was restricted based on CBN requirement. Kindly update your info to continue enjoying PlanetF services.",
         icon: "warning",

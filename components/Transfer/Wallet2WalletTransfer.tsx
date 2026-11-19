@@ -24,7 +24,7 @@ import {
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useVerifyUsername } from "@/hooks/transfer/useVerifyUsername";
 import { toast } from "react-toastify";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import { Button } from "../ui/button";
 import { CheckCircleIcon } from "lucide-react";
 import { Spinner } from "../Spinner";
@@ -91,7 +91,7 @@ export const Wallet2WalletTransfer = (props: Props) => {
         onError: (error: any) => {
           console.log(error.message);
           toast.error(error?.message);
-          Swal.fire({
+          showAlert({
             icon: "error",
             title: "Error",
             text: error.message,
@@ -101,7 +101,7 @@ export const Wallet2WalletTransfer = (props: Props) => {
         onSuccess: (response: any) => {
           console.log(response, "resrta_verifi");
           toast.success(response?.data?.message);
-          Swal.fire({
+          showAlert({
             icon: "success",
             title: "Success",
             text: response?.data?.message,
@@ -124,7 +124,7 @@ export const Wallet2WalletTransfer = (props: Props) => {
           onError: (error: any) => {
             console.log(error.message);
             toast.error(error?.message);
-            Swal.fire({
+            showAlert({
               icon: "error",
               title: "Error",
               text: error.message,
@@ -133,7 +133,7 @@ export const Wallet2WalletTransfer = (props: Props) => {
           onSuccess: (response: any) => {
             console.log(response, "resrta");
             toast.success(response?.data?.message);
-            Swal.fire({
+            showAlert({
               icon: "success",
               title: "Success",
               text: response?.data?.message,

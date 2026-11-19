@@ -6,7 +6,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { AlertCircle, BadgeCheck, Check, ChevronsUpDown, Copy, Info, Landmark, Wallet } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import clsx from "clsx";
 
 import { StepCard } from "@/components/bills/StepCard";
@@ -132,7 +132,7 @@ export const ConvertAirtimeForm = () => {
     if (blockedReason) return;
     // unchanged rule: only accounts with a verified BVN can convert
     if (user?.user?.bvn !== true) {
-      Swal.fire({
+      showAlert({
         title: "Account Restricted",
         html: "Your account was restricted based on CBN requirement. Kindly update your info to continue enjoying PlanetF services.",
         icon: "warning",

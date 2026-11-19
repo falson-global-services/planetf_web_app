@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { AlertCircle, Minus, Plus } from "lucide-react";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import clsx from "clsx";
 
 import { EducationTransaction } from "@/components/Transactions/EducationTransactions";
@@ -93,7 +93,7 @@ export const BuyResultCheckerForm = () => {
     if (blockedReason) return;
     // unchanged rule: only accounts with a verified BVN can buy
     if (user?.user?.bvn !== true) {
-      Swal.fire({
+      showAlert({
         title: "Account Restricted",
         html: "Your account was restricted based on CBN requirement. Kindly update your info to continue enjoying PlanetF services.",
         icon: "warning",

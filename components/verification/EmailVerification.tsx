@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form";
 import { VerifyEmailFormValues, VerifyEmailSchema } from "@/models/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { toast } from "react-toastify";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import { useRouter } from "next/navigation";
 import { Spinner } from "../Spinner";
 import Link from "next/link";
@@ -48,7 +48,7 @@ export const EmailVerification = (props: Props) => {
         onError: (error: any) => {
           console.log(error.message);
           toast.error(error?.message);
-          Swal.fire({
+          showAlert({
             icon: "error",
             title: "Error",
             text: error.message,
@@ -57,7 +57,7 @@ export const EmailVerification = (props: Props) => {
         onSuccess: (response: any) => {
           console.log(response);
           toast.success(response?.message);
-          Swal.fire({
+          showAlert({
             icon: "success",
             title: "Success",
             text: response?.message,

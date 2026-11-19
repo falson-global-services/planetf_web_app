@@ -14,7 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import avatar from "@/images/avatar.png";
 import { CopyIcon, NairaIcon, UploadIcon, UserIcon } from "@/icons/ReferIcons";
 import { CopyToClipboard } from "react-copy-to-clipboard";
-import Swal from "sweetalert2";
+import { showAlert } from "@/hooks/showAlert";
 import "swiper/css";
 import "swiper/css/bundle";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -51,7 +51,7 @@ const Refer = (props: Props) => {
   const handleWalletTransferClick = (e: React.MouseEvent) => {
     if (!user?.user?.bvn && !user?.user?.nin) {
       e.preventDefault();
-      Swal.fire({
+      showAlert({
         title: "Account Restricted",
         html: "Complete your KYC to use transfer <br /> <br /> Complete your KYC to use bonus <br /> </br /> Complete your KYC to use commission",
         icon: "warning",
@@ -199,12 +199,7 @@ const Refer = (props: Props) => {
         <CopyToClipboard
           text={`${user?.user?.user_name}`}
           onCopy={() =>
-            Swal.fire({
-              icon: "success",
-              title: "Copied!",
-              showConfirmButton: false,
-              timer: 1500,
-            })
+            toast.success("Copied!")
           }
         >
           <div className="bg-[#2d5f72] rounded-[10px] flex justify-between items-center px-2 sm:px-8 py-2 sm:py-3">
