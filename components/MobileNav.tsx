@@ -6,7 +6,7 @@ import { IoIosArrowDown } from "react-icons/io";
 import { BiHomeAlt, BiSolidUserAccount } from "react-icons/bi";
 import { BsGraphUpArrow, BsInbox } from "react-icons/bs";
 import { CgArrowAlignH } from "react-icons/cg";
-import { FiActivity, FiHardDrive, FiSidebar } from "react-icons/fi";
+import { FiActivity, FiGift, FiHardDrive, FiSidebar } from "react-icons/fi";
 import Link from "next/link";
 import {
   FaArrowRightArrowLeft,
@@ -68,6 +68,12 @@ const navbarLinks = [
     icon: <FaMoneyBillTransfer size={20} />,
     title: "Products",
     url: "/user/products",
+  },
+  {
+    id: 20,
+    icon: <FiGift size={20} />,
+    title: "Gift Vouchers",
+    url: "/user/gift-vouchers",
   },
   {
     id: 3,

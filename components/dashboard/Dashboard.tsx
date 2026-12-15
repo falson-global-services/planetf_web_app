@@ -16,6 +16,7 @@ import {
   WalletTransferIcon,
 } from "@/icons/ProductIcons";
 import { MdOutlineMoreHoriz } from "react-icons/md";
+import { FiGift } from "react-icons/fi";
 import { ArrowRight } from "@/icons/Arrows";
 import { DateRange } from "react-day-picker";
 import { getTransaction } from "@/query/getTransactions";
@@ -82,6 +83,12 @@ export const billPayment = [
     title: "Biz Verification",
     url: "/user/biz-verification",
     subIcon: <WalletTransferIcon />,
+  },
+  {
+    id: 14,
+    title: "Gift Vouchers",
+    url: "/user/gift-vouchers",
+    subIcon: <FiGift size={22} color="#059669" />,
   },
   // {
   //   id: 13,
