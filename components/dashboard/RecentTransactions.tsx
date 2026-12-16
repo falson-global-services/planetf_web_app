@@ -1,28 +1,59 @@
 "use client";
 
-import { PRODUCTS } from "@/components/shell/menu";
 import { Dialog } from "@/components/ui/dialog";
 import { Transactions } from "@/types/transaction";
 import { formatAmount } from "@/utils/formatNumber";
+import { providerLogo } from "@/utils/providerLogo";
+import clsx from "clsx";
 import { format } from "date-fns";
-import { Receipt as ReceiptIcon } from "lucide-react";
+import { Gift, GraduationCap, Percent, Receipt as ReceiptIcon, Undo2, Wallet, Zap } from "lucide-react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
 // It brings the PDF tools with it, so it loads only when a receipt is opened
 const Receipt = dynamic(() => import("@/components/Transactions/Receipt").then((m) => m.Receipt));
 
+const GREEN = "text-[#0B6B45]";
+const AMBER = "text-[#8A5A00]";
 const STATUS: Record<string, string> = {
-  delivered: "text-[#0B6B45]",
-  success: "text-[#0B6B45]",
-  pending: "text-[#8A5A00]",
+  delivered: GREEN,
+  success: GREEN,
+  successful: GREEN,
+  completed: GREEN,
+  pending: AMBER,
+  submitted: AMBER,
   reversed: "text-red-700",
+  failed: "text-red-700",
+  cancelled: "text-red-700",
 };
 
+/** Airtime to Cash, gift vouchers and so on have no company, so they keep a plain icon. */
 const iconFor = (name = "") => {
   const words = name.toLowerCase();
-  return PRODUCTS.find((p) => words.includes(p.title.toLowerCase()))?.icon ?? ReceiptIcon;
+  if (/fund|withdraw|transfer|charge/.test(words)) return Wallet;
+  if (/commission|bonus/.test(words)) return Percent;
+  if (/revers/.test(words)) return Undo2;
+  if (/gift|voucher|giveaway/.test(words)) return Gift;
+  if (/education|result checker/.test(words)) return GraduationCap;
+  if (/[a-z]+edc|electric/.test(words)) return Zap;
+  return ReceiptIcon;
+};
+
+const Mark = ({ name }: { name: string }) => {
+  const logo = providerLogo(name);
+  const Icon = iconFor(name);
+  return (
+    <span
+      className={clsx(
+        "grid h-11 w-[52px] shrink-0 place-items-center rounded-xl text-primary",
+        logo ? "border border-pf-line bg-white p-1" : "bg-pf-canvas"
+      )}
+    >
+      {logo ? <Image src={logo} alt="" className="h-full w-full object-contain" /> : <Icon size={20} aria-hidden="true" />}
+    </span>
+  );
 };
 
 type Props = { transactions?: Transactions[]; failed: boolean; onRetry: () => void };
@@ -52,29 +83,24 @@ export const RecentTransactions = ({ transactions, failed, onRetry }: Props) => 
         <p className="pb-4 text-pf-muted">Nothing yet. What you buy will show here.</p>
       ) : (
         <ul className="divide-y divide-pf-line">
-          {transactions.slice(0, 5).map((t) => {
-            const Icon = iconFor(t.name);
-            return (
-              <li key={t.id}>
-                <button type="button" onClick={() => setReceipt(t)} className="flex w-full items-center gap-3 py-3 text-left">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-pf-canvas text-primary">
-                    <Icon size={18} aria-hidden="true" />
+          {transactions.slice(0, 5).map((t) => (
+            <li key={t.id}>
+              <button type="button" onClick={() => setReceipt(t)} className="flex w-full items-center gap-3 py-3 text-left">
+                <Mark name={t.name} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium capitalize">{t.name}</span>
+                  <span className="block truncate text-[13px] leading-[18px] text-pf-muted">{t.description}</span>
+                  <span className="block text-[13px] leading-[18px] text-pf-muted">{format(new Date(t.created_at), "d MMM, HH:mm")}</span>
+                </span>
+                <span className="shrink-0 text-right">
+                  <span className="block font-semibold tabular-nums">₦{formatAmount(t.amount)}</span>
+                  <span className={`block text-[13px] font-medium capitalize leading-[18px] ${STATUS[t.status?.toLowerCase()] ?? "text-pf-muted"}`}>
+                    {t.status}
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium capitalize">{t.name}</span>
-                    <span className="block truncate text-[13px] leading-[18px] text-pf-muted">{t.description}</span>
-                    <span className="block text-[13px] leading-[18px] text-pf-muted">{format(new Date(t.created_at), "d MMM, HH:mm")}</span>
-                  </span>
-                  <span className="shrink-0 text-right">
-                    <span className="block font-semibold tabular-nums">₦{formatAmount(t.amount)}</span>
-                    <span className={`block text-[13px] font-medium capitalize leading-[18px] ${STATUS[t.status?.toLowerCase()] ?? "text-pf-muted"}`}>
-                      {t.status}
-                    </span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
+                </span>
+              </button>
+            </li>
+          ))}
         </ul>
       )}
 

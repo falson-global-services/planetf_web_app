@@ -10,7 +10,7 @@ export const useTransferCheck = () => {
   const router = useRouter();
 
   return (event: React.MouseEvent, url: string) => {
-    if (url !== TRANSFER_URL || user?.user?.bvn || user?.user?.nin) return;
+    if (url !== TRANSFER_URL || !user || user.user?.bvn || user.user?.nin) return;
     event.preventDefault();
     Swal.fire({
       title: "Complete your KYC first",

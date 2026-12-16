@@ -8,6 +8,8 @@ import { ArrowLeftRight, Eye, EyeOff, Plus } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+// The backend sends the latest 100 at most
+const MOST_TRANSACTIONS = 100;
 const HIDDEN_KEY = "planetf_hide_balance";
 const action = "flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold transition-colors";
 
@@ -28,7 +30,7 @@ export const WalletCard = ({ balances, transactionCount }: Props) => {
   const smaller = [
     { title: "Bonus", value: money(balances.bonus), url: "/user/refer" },
     { title: "Commission", value: money(balances.agent_commision), url: "/user/commission/commission-record" },
-    { title: "Transactions", value: transactionCount?.toLocaleString("en-NG") ?? "–", url: "/user/salesreport" },
+    { title: "Transactions", value: transactionCount === undefined ? "–" : transactionCount >= MOST_TRANSACTIONS ? `${MOST_TRANSACTIONS}+` : transactionCount, url: "/user/salesreport" },
   ];
 
   return (
