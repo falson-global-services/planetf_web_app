@@ -53,13 +53,13 @@ const servicesData = [
     id: 7,
     icon: AutoBuyIcon,
     title: "Auto buy",
-    description: "Save snippets from your browser and Kindle",
+    description: "Set your data and airtime to buy automatically",
   },
   {
     id: 8,
     icon: LotMoreIcon,
     title: "Lots more",
-    description: "Easily recall and index past notes and ideas",
+    description: "Gift vouchers, cable TV, bulk data and more",
   },
 ];
 

@@ -5,6 +5,7 @@ import app from "@/images/appstore.svg";
 import Image from "next/image";
 import hero from "@/images/heroimg.png";
 import Link from "next/link";
+import { ArrowDown } from "lucide-react";
 
 type Props = {};
 
@@ -35,6 +36,14 @@ export const HeroSection = (props: Props) => {
       className="mt-12 lg:mt-28 max-w-sm lg:max-w-5xl mx-auto px-8 lg:px-0 "
     >
       <div className="max-w-[800px] mx-auto text-center ">
+        <a
+          href="#gifts"
+          className="mb-8 inline-flex min-h-[44px] items-center gap-3 rounded-full border border-emerald-200 bg-emerald-50 py-1.5 pl-2 pr-4 text-left text-sm text-emerald-900 hover:border-emerald-600"
+        >
+          <span className="rounded-full bg-red-600 px-2.5 py-1 text-xs font-bold text-white">New</span>
+          Send light, data, airtime or TV as a gift
+          <ArrowDown size={16} aria-hidden="true" className="shrink-0" />
+        </a>
         <div
           className="flex items-center justify-center gap-5"
           data-aos="fade-down"
