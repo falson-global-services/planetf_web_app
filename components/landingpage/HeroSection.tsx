@@ -46,7 +46,6 @@ export const HeroSection = (props: Props) => {
         </a>
         <div
           className="flex items-center justify-center gap-5"
-          data-aos="fade-down"
         >
           <div className="border-2 w-[105px] bg-gradientMain" />
           <div className="border border-[#164E6380] flex items-center justify-center py-1 px-6">
@@ -59,7 +58,6 @@ export const HeroSection = (props: Props) => {
         <div className="flex flex-col gap-5">
           <div
             className="relative  mt-4 flex items-center justify-center "
-            data-aos="fade-up"
           >
             <h1 className="text-4xl lg:text-[60px] text-center leading-[3rem] lg:leading-[3.8rem] transition-opacity duration-1000 ease-in-out opacity-100">
               {headlines[currentIndex]}
@@ -68,15 +66,11 @@ export const HeroSection = (props: Props) => {
 
           <p
             className="text-sm md:text-xl text-[#7F7F7F] max-w-[545px] mx-auto text-center"
-            data-aos="fade-up"
-            data-aos-delay="200"
           >
             Together, we envision a future where everyone can manage their
             utility bills with ease and peace of mind.
           </p>
           <div
-            data-aos="zoom-in"
-            data-aos-delay="400"
             className="flex items-center justify-center gap-2"
           >
             <Link href="https://play.google.com/store/apps/details?id=com.platnetef">
@@ -87,8 +81,6 @@ export const HeroSection = (props: Props) => {
         </div>
       </div>
       <div
-        data-aos="fade-up"
-        data-aos-delay="500"
         className="relative w-full h-[300px] lg:h-[600px] mt-5 lg:mt-20"
       >
         <Image

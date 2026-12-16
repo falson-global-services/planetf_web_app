@@ -75,7 +75,8 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
     setIsClient(true);
   }, []);
 
-  if (!isClient) {
+  // The home page is public, so it is sent ready to read. Other pages wait for the browser, as they need the login.
+  if (!isClient && pathname !== "/") {
     return null;
   }
 
