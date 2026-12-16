@@ -1,234 +1,177 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
+import { billsFont } from "@/components/bills/font";
+import { Dialog } from "@/components/ui/dialog";
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useUser } from "@/hooks/auth/useUser";
+import { useNotififcations } from "@/hooks/queries/useNotifications";
+import logo from "@/images/planetf-.png";
+import { Bell, ChevronDown, Home, LogOut, Menu, MessageCircle, Receipt, Wallet } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useRef, useState } from "react";
-import { IoIosArrowForward } from "react-icons/io";
-import { AiOutlineBell, AiOutlineSearch } from "react-icons/ai";
-import { HiBars3BottomRight } from "react-icons/hi2";
-import UserModal from "./UserModal";
-import MobileNav from "./MobileNav";
 import { usePathname } from "next/navigation";
-import { useUser } from "@/hooks/auth/useUser";
-import logo from "@/images/planetf-.png";
-import Backdrop from "./Backdrop";
+import React, { useState } from "react";
 import Notification from "./notifications/Notification";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { MaleAvarter } from "@/icons/Avarters";
-import { useNotififcations } from "@/hooks/queries/useNotifications";
-import { Dialog, DialogTrigger } from "@/components/ui/dialog";
+import { ACCOUNT_LINKS, isOpen, TOP_LINKS } from "./shell/menu";
+import { PhoneMenu } from "./shell/PhoneMenu";
+import { SupportDialog } from "./shell/Support";
+import { useLogout } from "./shell/useLogout";
 
-type Props = {};
+const topLink = "flex h-11 items-center gap-1 whitespace-nowrap rounded-lg px-[9px] text-sm hover:bg-pf-canvas";
+const dropdown = `${billsFont.className} w-56 rounded-xl border-pf-line p-2 text-pf-ink`;
+const dropdownItem = "min-h-[40px] cursor-pointer rounded-lg px-3 text-sm focus:bg-pf-canvas focus:text-pf-ink";
+const tab = "flex h-12 flex-col items-center justify-center gap-0.5 text-xs";
 
-const Navbar = (props: Props) => {
+const initials = (name?: string) =>
+  (name ?? "").trim().split(/\s+/).slice(0, 2).map((n) => n[0]).join("").toUpperCase() || "P";
+
+const Avatar = ({ name }: { name?: string }) => (
+  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-white">
+    {initials(name)}
+  </span>
+);
+
+/** The top bar, and on phones the tabs at the bottom. */
+const Navbar = () => {
   const pathname = usePathname();
-  const lastPathname = pathname.split("/")[2];
-
-  const [showModal, setShowModal] = useState(false);
-  const [isNotificationOpen, setIsNotificationOpen] = useState(false);
-  const [showMobileMenu, setShowMobileMenu] = useState(false);
-  const [notificationModal, setNotificationModal] = useState(false);
-  const modalRef = useRef<HTMLDivElement>(null);
-  const popoverContentRef = useRef<HTMLDivElement>(null);
-
+  const logout = useLogout();
   const { data: user } = useUser();
-  const { data: notification } = useNotififcations();
-  console.log(user);
+  const { data: notifications } = useNotififcations();
+  const [open, setOpen] = useState<"menu" | "chat" | "notifications" | null>(null);
+  const close = () => setOpen(null);
 
-  useEffect(() => {
-    const handleOutsideClick = (event: MouseEvent) => {
-      if (
-        modalRef.current &&
-        "contains" in modalRef.current &&
-        !modalRef.current.contains(event.target as Node)
-      ) {
-        setShowModal(false);
-      }
-    };
+  const name = user?.user?.full_name || user?.user?.user_name;
+  const hasNotifications = Array.isArray(notifications) && notifications.length > 0;
 
-    document.addEventListener("mousedown", handleOutsideClick);
+  const bell = (
+    <button
+      type="button"
+      onClick={() => setOpen("notifications")}
+      aria-label={hasNotifications ? "Notifications, you have some" : "Notifications"}
+      className="relative grid h-11 w-11 place-items-center rounded-full hover:bg-pf-line"
+    >
+      <Bell size={22} aria-hidden="true" />
+      {hasNotifications && <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-white bg-red-600" />}
+    </button>
+  );
 
-    return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
-    };
-  }, []);
-
-  const handleModalClick = () => {
-    setShowModal((prev) => !prev);
-  };
-
-  const toggleMobileMenu = () => {
-    setShowMobileMenu(!showMobileMenu);
-  };
-
-  const handleClose = () => {
-    setShowModal(false);
-    setIsNotificationOpen(false);
-  };
+  const tabColour = (on: boolean) => (on ? "font-semibold text-primary" : "font-medium text-pf-muted");
 
   return (
-    <header className="relative">
-      <section className="w-full md:w-[97%] h-[70px] md:h-[65px] z-[99] border-b border-white/[0.08] mx-auto px-5 py-3 md:border-b-0  fixed inset-x-0 top-0 bg-[#164e63] rounded-xl text-white">
-        <nav className="flex items-center justify-between relative">
-          <div className="flex items-center gap-[50px] lg:gap-[150px] ">
-            <Link href="/user" className="flex items-center gap-2">
-              <Image src={logo} alt="" width={40} height={40} />
-              <span className="hidden xl:block text-white text-lg font-extrabold">
-                PlanetF
-              </span>
-            </Link>
-            <div className="hidden md:flex items-center gap-2 ">
-              <Link href="/user" className="text-sm text-white ">
-                Dashboard
-              </Link>
-              <IoIosArrowForward className="text-white/70 cursor-pointer" />
-              <Link
-                href={`/user/${lastPathname}`}
-                className="text-sm text-white/70 capitalize"
-              >
-                {lastPathname}
-              </Link>
-            </div>
-          </div>
-          <HiBars3BottomRight
-            size={32}
-            className="cursor-pointer md:hidden"
-            onClick={toggleMobileMenu}
-          />
-          <div className="hidden md:flex items-center gap-5">
-            <button
-              onClick={() => setNotificationModal(true)}
-              className="relative"
-            >
-              <Dialog>
-                <DialogTrigger>
-                  <AiOutlineBell size={24} className="text-slate-400/100 " />
-                  {Array.isArray(notification) && notification.length > 0 && (
-                    <div className="bg-red-500 absolute top-0 right-1 w-2 h-2 rounded-full" />
-                  )}
-                </DialogTrigger>
-                <Notification
-                  openModal={notificationModal}
-                  onClose={setNotificationModal}
-                />
-              </Dialog>
-            </button>
+    <>
+      {/* Computer */}
+      <header className="sticky top-0 z-40 hidden border-b border-pf-line bg-white xl:block">
+        <div className="mx-auto flex h-[72px] max-w-[1240px] items-center gap-1 px-6">
+          <Link href="/user" className="mr-2 flex items-center gap-2.5 text-lg font-semibold">
+            <Image src={logo} alt="" priority width={38} height={38} className="rounded-full" />
+            PlanetF
+          </Link>
+          <nav aria-label="Main" className="flex flex-1">
+            {TOP_LINKS.map((item) => {
+              const look = `${topLink} ${isOpen(item, pathname) ? "font-semibold text-primary" : "font-medium"}`;
+              return item.sub ? (
+                <DropdownMenu key={item.title} modal={false}>
+                  <DropdownMenuTrigger className={look}>
+                    {item.title}
+                    <ChevronDown size={16} aria-hidden="true" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className={dropdown}>
+                    {item.sub.map((s) => (
+                      <DropdownMenuItem key={s.url} asChild className={dropdownItem}>
+                        <Link href={s.url}>{s.title}</Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Link key={item.title} href={item.url} aria-current={pathname === item.url ? "page" : undefined} className={look}>
+                  {item.title}
+                </Link>
+              );
+            })}
+          </nav>
+          <button
+            type="button"
+            onClick={() => setOpen("chat")}
+            className="flex h-11 items-center gap-2 rounded-xl border border-[#C6D3D7] px-3.5 text-sm font-semibold hover:bg-pf-canvas"
+          >
+            <MessageCircle size={18} aria-hidden="true" />
+            Chat
+          </button>
+          {bell}
+          <DropdownMenu modal={false}>
+            <DropdownMenuTrigger aria-label="Your account" className="rounded-full">
+              <Avatar name={name} />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className={dropdown}>
+              <DropdownMenuLabel className="px-3">
+                <span className="block truncate font-semibold">{name ?? "Your account"}</span>
+                <span className="block truncate text-xs font-normal capitalize text-pf-muted">{user?.user?.status}</span>
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {ACCOUNT_LINKS.map((item) => (
+                <DropdownMenuItem key={item.url} asChild className={dropdownItem}>
+                  <Link href={item.url}>{item.title}</Link>
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={logout} className={`${dropdownItem} gap-2 text-red-700 focus:text-red-700`}>
+                <LogOut size={16} aria-hidden="true" />
+                Log out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </header>
 
-            <Popover>
-              <PopoverTrigger asChild>
-                <div className="w-8 h-8 rounded-full flex justify-center items-center relative cursor-pointer">
-                  <MaleAvarter />
-                </div>
-              </PopoverTrigger>
-              <PopoverContent
-                onCloseAutoFocus={() => setShowModal(false)}
-                className="bg-[#164e63] border-none w-56 absolute -right-9 "
-              >
-                <UserModal user={user} setShowModal={setShowModal} />
-              </PopoverContent>
-            </Popover>
-          </div>
-
-          {showModal && (
-            <div
-              ref={modalRef}
-              className="hidden md:block absolute right-0 top-12"
-            >
-              <UserModal user={user} setShowModal={setShowModal} />
-            </div>
-          )}
-        </nav>
-      </section>
-
-      <section className="w-full md:hidden mt-20  md:w-[97%] h-[70px] md:h-[65px] z-[51] border-b border-white/[0.08]  mx-auto px-3 py-3 md:border-b-0 relative bg-[#164e63] rounded-xl text-white">
-        <nav className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Link href="/user/fundwallet" className="text-sm text-white ">
-              Application
+      {/* Phone and tablet */}
+      <header className="flex items-center gap-2 px-4 pb-2 pt-3 xl:hidden">
+        <Link href="/user/profile" className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5">
+          <Avatar name={name} />
+          <span className="min-w-0">
+            <span className="block truncate font-semibold leading-5">{name ?? "Your account"}</span>
+            <span className="block truncate text-[13px] capitalize leading-[18px] text-pf-muted">{user?.user?.status}</span>
+          </span>
+        </Link>
+        {bell}
+        <Link href="/user" aria-label="PlanetF home" className="grid h-11 w-11 place-items-center">
+          <Image src={logo} alt="" priority width={36} height={36} className="rounded-full bg-white" />
+        </Link>
+      </header>
+      <nav
+        aria-label="Main"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-pf-line bg-white px-1 pb-[max(8px,env(safe-area-inset-bottom))] pt-1.5 xl:hidden"
+      >
+        <div className="mx-auto grid max-w-xl grid-cols-5">
+          {[
+            { title: "Home", url: "/user", icon: Home },
+            { title: "Wallets", url: "/user/fundwallet", icon: Wallet },
+            { title: "History", url: "/user/transactions", icon: Receipt },
+          ].map(({ title, url, icon: Icon }) => (
+            <Link key={title} href={url} aria-current={pathname === url ? "page" : undefined} className={`${tab} ${tabColour(pathname === url)}`}>
+              <Icon size={22} aria-hidden="true" />
+              {title}
             </Link>
-            <IoIosArrowForward className="text-white/70 cursor-pointer" />
-            <Link href="/user" className="text-sm text-white/70 ">
-              Dashboard
-            </Link>
-          </div>
-          <div className="flex items-center gap-5 ">
-            {/* <div className="hidden sm:flex items-center justify-between rounded-[50px] bg-slate-200 px-3 py-2">
-              <input
-                type="text"
-                placeholder="Search."
-                className="w-full outline-none bg-transparent text-slate-400/100  shadow-none placeholder:text-slate-400/90"
-              />
-              <AiOutlineSearch size={27} className="text-slate-400/100" />
-            </div> */}
-            {/* <AiOutlineSearch
-              size={24}
-              className="sm:hidden text-slate-400/100"
-            /> */}
-            <button
-              onClick={() => setNotificationModal(true)}
-              className="relative"
-            >
-              <Dialog>
-                <DialogTrigger>
-                  <AiOutlineBell size={24} className="text-slate-400/100 " />
-                  {Array.isArray(notification) && notification.length > 0 && (
-                    <div className="bg-red-500 absolute top-0 right-1 w-2 h-2 rounded-full" />
-                  )}
-                </DialogTrigger>
-                <Notification
-                  openModal={notificationModal}
-                  onClose={setNotificationModal}
-                />
-              </Dialog>
-            </button>
-            <Popover>
-              <PopoverTrigger asChild>
-                <div className=" bg-slate-400/100 rounded-full w-8 h-8">
-                  <MaleAvarter />
-                </div>
-              </PopoverTrigger>
-              <PopoverContent
-                ref={popoverContentRef}
-                className="bg-[#164e63] border-none w-56 absolute -right-9 "
-              >
-                <UserModal user={user} setShowModal={setShowModal} />
-              </PopoverContent>
-            </Popover>
-            {/* <div
-              className="w-8 h-8 rounded-full flex justify-center items-center relative cursor-pointer"
-              onClick={handleModalClick}
-            >
-              <Image
-                src={
-                  user?.user?.photo ||
-                  "https://e7.pngegg.com/pngimages/84/165/png-clipart-united-states-avatar-organization-information-user-avatar-service-computer-wallpaper-thumbnail.png"
-                }
-                alt=""
-                className="rounded-full"
-                fill={true}
-              />
-            </div> */}
-          </div>
-          {/* {showModal && (
-            <div className=" md:hidden absolute right-6 top-14">
-              <UserModal setShowModal={setShowModal} user={user} />
-            </div>
-          )} */}
-        </nav>
-      </section>
-      {showMobileMenu && (
-        <MobileNav
-          setShowMobileMenu={setShowMobileMenu}
-          showMobileMenu={showMobileMenu}
-        />
-      )}
-      {(showModal || isNotificationOpen) && <Backdrop close={handleClose} />}
-    </header>
+          ))}
+          <button type="button" onClick={() => setOpen("chat")} className={`${tab} ${tabColour(false)}`}>
+            <MessageCircle size={22} aria-hidden="true" />
+            Chat
+          </button>
+          <button type="button" onClick={() => setOpen("menu")} aria-haspopup="dialog" className={`${tab} ${tabColour(open === "menu")}`}>
+            <Menu size={22} aria-hidden="true" />
+            Menu
+          </button>
+        </div>
+      </nav>
+
+      <PhoneMenu open={open === "menu"} onClose={close} />
+      <SupportDialog open={open === "chat"} onClose={close} />
+      <Dialog open={open === "notifications"} onOpenChange={(next) => !next && close()}>
+        <Notification openModal={open === "notifications"} />
+      </Dialog>
+    </>
   );
 };
 

@@ -71,7 +71,7 @@ const Refer = (props: Props) => {
   }
 
   return (
-    <main className="flex flex-col gap-8 min-h-screen pb-12 -mt-7">
+    <main className="flex flex-col gap-8 min-h-screen pb-12">
       <div className="grid grid-cols-2 gap-5">
         <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
           <div className=" flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center justify-between">

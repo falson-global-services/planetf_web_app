@@ -1,68 +1,36 @@
 "use client";
-import CustomCard from "@/components/CustomCard";
 import { NewBadge } from "@/components/NewBadge";
-import { billPayment } from "@/components/dashboard/Dashboard";
+import { News } from "@/components/dashboard/News";
+import { PRODUCTS } from "@/components/shell/menu";
+import { useTransferCheck } from "@/components/shell/useTransferCheck";
 import { useUser } from "@/hooks/auth/useUser";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import React from "react";
-import Marquee from "react-fast-marquee";
-import Swal from "sweetalert2";
 
-type Props = {};
-
-const Products = (props: Props) => {
+const Products = () => {
   const { data: user } = useUser();
-  const router = useRouter();
-
-  const handleWalletTransferClick = (e: React.MouseEvent) => {
-    if (!user?.user?.bvn && !user?.user?.nin) {
-      e.preventDefault();
-      Swal.fire({
-        title: "Account Restricted",
-        html: "Complete your KYC to use transfer <br /> <br /> Complete your KYC to use bonus <br /> </br /> Complete your KYC to use commission",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Complete KYC",
-        allowOutsideClick: false,
-      }).then((result) => {
-        if (result.isConfirmed) {
-          router.push("/kyc");
-        }
-      });
-    }
-  };
+  const checkTransfer = useTransferCheck();
 
   return (
-    <div className="flex flex-col gap-10">
-      <div className="bg-red-500 py-5 px-3 flex items-center gap-5 text-white rounded-[10px]">
-        <h1 className="text-2xl font-bold whitespace-nowrap "> 🌟NEW</h1>
-        <Marquee play pauseOnHover className="cursor-pointer text-2xl ">
-          {user?.news}
-        </Marquee>
-      </div>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 ">
-        {billPayment?.map((bill) => (
-          <CustomCard key={bill?.id} className="bg-white">
-            <Link
-              href={bill?.url}
-              className="flex items-center flex-col gap-5"
-              onClick={
-                bill?.url === "/user/wallet-transfer"
-                  ? handleWalletTransferClick
-                  : undefined
-              }
-            >
-              {bill?.subIcon}
-              <span className="text-black text-center">
-                {bill?.title}
-                {bill?.isNew && <NewBadge className="ml-2 inline-block" />}
+    <main className="flex flex-col gap-3 text-[15px] lg:gap-5">
+      <h1 className="text-2xl font-semibold">All products</h1>
+      <News text={user?.news} />
+      <ul className="grid rounded-2xl bg-white px-4 py-1 max-sm:divide-y max-sm:divide-pf-line sm:grid-cols-2 sm:gap-x-8 sm:py-3 xl:grid-cols-3 xl:px-7">
+        {PRODUCTS.map(({ title, url, icon: Icon, isNew }) => (
+          <li key={url}>
+            <Link href={url} onClick={(e) => checkTransfer(e, url)} className="flex min-h-[56px] items-center gap-3 font-medium hover:text-primary sm:min-h-[64px]">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[11px] bg-pf-tint text-primary">
+                <Icon size={19} aria-hidden="true" />
               </span>
+              <span className="flex-1">{title}</span>
+              {isNew && <NewBadge />}
+              <ChevronRight size={17} className="text-pf-muted" aria-hidden="true" />
             </Link>
-          </CustomCard>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </main>
   );
 };
 

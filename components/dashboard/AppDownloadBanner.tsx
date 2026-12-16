@@ -25,33 +25,21 @@ const AppDownloadBanner = () => {
   if (!visible) return null;
 
   return (
-    <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#164e63] text-white rounded-xl pl-5 pr-14 py-4 mb-5">
-      <div>
-        <p className="font-semibold text-sm sm:text-base">
-          Get the PlanetF app
-        </p>
-        <p className="text-xs sm:text-sm text-white/70">
-          Pay bills faster on the go, right from your phone.
-        </p>
-      </div>
-
-      <a
-        href={PLAY_STORE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="shrink-0"
-      >
-        <Image src={google} alt="Get it on Google Play" className="h-10 w-auto" />
+    <section className="relative rounded-2xl bg-[#DDEEE6] p-4">
+      <h2 className="pr-10 text-[17px] font-semibold">Get the PlanetF app</h2>
+      <p className="mb-3 text-sm text-[#3D5A50]">Pay bills from your phone</p>
+      <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="-ml-1.5 inline-block">
+        <Image src={google} alt="Get it on Google Play" className="h-11 w-auto" />
       </a>
-
       <button
+        type="button"
         onClick={dismiss}
-        aria-label="Dismiss app download banner"
-        className="absolute top-2 right-2 w-11 h-11 shrink-0 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+        aria-label="Hide this"
+        className="absolute right-1.5 top-1.5 grid h-11 w-11 place-items-center rounded-full hover:bg-black/5"
       >
-        <X size={18} />
+        <X size={20} aria-hidden="true" />
       </button>
-    </div>
+    </section>
   );
 };
 
