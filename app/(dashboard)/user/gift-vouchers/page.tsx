@@ -48,7 +48,7 @@ const GiftVouchers = () => {
       <p role="alert" className="text-red-600 text-sm mt-3 empty:hidden">
         {error}
       </p>
-      {/* A plain link: /r leaves the website (see redirects in next.config.js). */}
+      {/* A plain link: /r is the backend's page (see middleware.ts). */}
       <a href="/r" className="inline-block mt-4 py-2 text-[#164e63] font-semibold underline underline-offset-4">
         Redeem a gift code
       </a>

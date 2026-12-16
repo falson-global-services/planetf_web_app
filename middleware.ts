@@ -1,8 +1,47 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+const GIFT_PAGES = process.env.GIFT_PAGES_URL || "https://planetf.com.ng";
+// /r, /r/CODE, /g/CODE, and the redeem page's own requests
+const GIFT_PATH = /^\/(r|[rg]\/[A-Za-z0-9-]+|redeem(\/(lookup|options|meter))?)$/;
+// Its pictures: card drawings, company logos and senders' photos
+const GIFT_PICTURE = /^\/(img\/(mcd_logo\.png|(gifts|discos)\/[a-z0-9]+\.(svg|png|webp))|gift-vouchers\/photo\/[A-Za-z0-9]+\.(jpg|png|webp))$/;
+
+/**
+ * Shows the backend's redeem page under this website's address. Recipients have no account, so there is no login check.
+ *
+ * GIFT_PAGES_PROXY_KEY (the same value as on the backend) lets the backend tell visitors apart. Without it, every
+ * visitor would share one rate limit there, so until it is set people are sent to the backend's address instead.
+ */
+const giftPage = (request: NextRequest, isPicture: boolean) => {
+  const { pathname, search } = request.nextUrl;
+  const target = new URL(pathname + search, GIFT_PAGES);
+  const key = process.env.GIFT_PAGES_PROXY_KEY;
+  if (!key && !isPicture) return NextResponse.redirect(target);
+
+  const headers = new Headers(request.headers);
+  headers.delete("cookie"); // never pass on a customer's login
+  headers.delete("authorization");
+  headers.delete("x-gift-client-ip");
+  if (key && !isPicture) {
+    headers.set("X-Gift-Proxy-Key", key);
+    headers.set(
+      "X-Gift-Client-IP",
+      request.ip ??
+        request.headers.get("x-real-ip") ??
+        request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+        ""
+    );
+  }
+  return NextResponse.rewrite(target, { request: { headers } });
+};
+
 export const middleware = async (request: NextRequest) => {
   try {
+    const isPicture = GIFT_PICTURE.test(request.nextUrl.pathname);
+    if (isPicture || GIFT_PATH.test(request.nextUrl.pathname)) return giftPage(request, isPicture);
+    if (/^\/(img|gift-vouchers\/photo)\//.test(request.nextUrl.pathname)) return NextResponse.next(); // not ours: a normal 404
+
     const token = request.cookies.get("token");
     const pathname = request.nextUrl.pathname;
 
@@ -43,5 +82,6 @@ export const middleware = async (request: NextRequest) => {
 };
 
 export const config = {
-  matcher: "/((?!api|static|.*\\..*|_next).*)",
+  // The first entry skips anything with a dot, so the gift pictures are listed on their own.
+  matcher: ["/((?!api|static|.*\\..*|_next).*)", "/img/:path*", "/gift-vouchers/photo/:path*"],
 };
