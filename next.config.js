@@ -10,6 +10,8 @@ const nextConfig = {
         { source: "/r", destination: `${GIFT_PAGES}/r`, permanent: false },
         { source: "/r/:code([A-Za-z0-9-]+)", destination: `${GIFT_PAGES}/r/:code`, permanent: false },
         { source: "/g/:code([A-Za-z0-9-]+)", destination: `${GIFT_PAGES}/g/:code`, permanent: false },
+        // This page was an unfinished copy of the airtime form; the PIN switch is on the settings page.
+        { source: "/user/settings/enable-transaction-pin", destination: "/user/settings", permanent: false },
       ];
     },
     images: {
