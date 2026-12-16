@@ -13,11 +13,11 @@ interface ApiResponseType {
  * Link to the customer's own "Send a gift" page on the backend.
  * It works once and expires in 10 minutes, so ask for a new one each time and never store or log it.
  */
-export const getGiftVoucherLink = async (): Promise<string> => {
+export const getGiftVoucherLink = async (personId?: number): Promise<string> => {
   try {
     const { data } = await axiosInstance.post<ApiResponseType>(
       `${BASE_URL}/vouchers/web-link`,
-      {},
+      personId ? { person_id: personId } : {}, // fills in the name and number of someone in My People
       { headers: { Accept: "application/json", Authorization: `Bearer ${Cookies.get("token")}` } }
     );
     if (data?.success === 1 && data.data?.url) {

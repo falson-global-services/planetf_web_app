@@ -6,7 +6,7 @@ import { IoIosArrowDown } from "react-icons/io";
 import { BiHomeAlt, BiSolidUserAccount } from "react-icons/bi";
 import { BsGraphUpArrow, BsInbox } from "react-icons/bs";
 import { CgArrowAlignH } from "react-icons/cg";
-import { FiActivity, FiGift, FiHardDrive, FiSidebar } from "react-icons/fi";
+import { FiActivity, FiGift, FiHardDrive, FiSidebar, FiRepeat, FiUsers } from "react-icons/fi";
 import Link from "next/link";
 import {
   FaArrowRightArrowLeft,
@@ -75,6 +75,20 @@ const navbarLinks = [
     icon: <FiGift size={20} />,
     title: "Gift Vouchers",
     url: "/user/gift-vouchers",
+    isNew: true,
+  },
+  {
+    id: 21,
+    icon: <FiUsers size={20} />,
+    title: "My People",
+    url: "/user/my-people",
+    isNew: true,
+  },
+  {
+    id: 22,
+    icon: <FiRepeat size={20} />,
+    title: "Never run out",
+    url: "/user/never-run-out",
     isNew: true,
   },
   {
