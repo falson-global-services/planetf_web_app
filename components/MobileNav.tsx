@@ -25,6 +25,7 @@ import Swal from "sweetalert2";
 import { toast } from "react-toastify";
 import { useToken } from "@/hooks/auth/useToken";
 import { Spinner } from "./Spinner";
+import { NewBadge } from "./NewBadge";
 import { SlGraph } from "react-icons/sl";
 import { useUser } from "@/hooks/auth/useUser";
 import { usePathname, useRouter } from "next/navigation";
@@ -74,6 +75,7 @@ const navbarLinks = [
     icon: <FiGift size={20} />,
     title: "Gift Vouchers",
     url: "/user/gift-vouchers",
+    isNew: true,
   },
   {
     id: 3,
@@ -498,6 +500,7 @@ const MobileNav = ({ setShowMobileMenu, showMobileMenu }: Props) => {
                           {link.icon}
                         </span>
                         <span className="text-sm font-medium">{link.title}</span>
+                        {link.isNew && <NewBadge />}
                       </div>
                       {isActive && (
                         <span

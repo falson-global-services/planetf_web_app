@@ -88,6 +88,7 @@ export const billPayment = [
     id: 14,
     title: "Gift Vouchers",
     url: "/user/gift-vouchers",
+    isNew: true,
     subIcon: <FiGift size={22} color="#059669" />,
   },
   // {

@@ -1,5 +1,6 @@
 "use client";
 import CustomCard from "@/components/CustomCard";
+import { NewBadge } from "@/components/NewBadge";
 import { billPayment } from "@/components/dashboard/Dashboard";
 import { useUser } from "@/hooks/auth/useUser";
 import Link from "next/link";
@@ -53,7 +54,10 @@ const Products = (props: Props) => {
               }
             >
               {bill?.subIcon}
-              <span className="text-black">{bill?.title}</span>
+              <span className="text-black text-center">
+                {bill?.title}
+                {bill?.isNew && <NewBadge className="ml-2 inline-block" />}
+              </span>
             </Link>
           </CustomCard>
         ))}

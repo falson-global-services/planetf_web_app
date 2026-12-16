@@ -20,6 +20,7 @@ import axios, { AxiosError } from "axios";
 import { useUser } from "@/hooks/auth/useUser";
 import { useToken } from "@/hooks/auth/useToken";
 import { Spinner } from "./Spinner";
+import { NewBadge } from "./NewBadge";
 import { SlGraph } from "react-icons/sl";
 import { usePathname, useRouter } from "next/navigation";
 import Cookies from "js-cookie";
@@ -69,6 +70,7 @@ const navbarLinks = [
     icon: <FiGift size={20} />,
     title: "Gift Vouchers",
     url: "/user/gift-vouchers",
+    isNew: true,
   },
   {
     id: 3,
@@ -381,16 +383,23 @@ const SubNavs = (_props: Props) => {
                     onClick={() => handleLinkClick(link.title)}
                   >
                     <span
-                      className="flex-shrink-0"
+                      className="relative flex-shrink-0"
                       style={{
                         color: isActive ? "#22d3ee" : "rgba(255,255,255,0.45)",
                         transition: "color 200ms",
                       }}
                     >
                       {link.icon}
+                      {/* Icons-only menu on medium screens: a dot instead of the label */}
+                      {link.isNew && (
+                        <span className="xl:hidden absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500" />
+                      )}
                     </span>
                     <span className="hidden xl:flex flex-1 items-center justify-between ml-3">
-                      <span className="text-sm font-medium">{link.title}</span>
+                      <span className="flex items-center gap-2 text-sm font-medium">
+                        {link.title}
+                        {link.isNew && <NewBadge />}
+                      </span>
                       {isActive && (
                         <span
                           className="rounded-full flex-shrink-0"
