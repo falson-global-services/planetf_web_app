@@ -50,7 +50,8 @@ const Login = () => {
         onSuccess: (response: any) => {
           if (response?.data?.success === 1) {
             toast.success(response?.data?.message);
-            router.push("/user");
+            // A full load: pages this browser looked up before the login are remembered as "go to login"
+            window.location.href = "/user";
           } else {
             toast.success(response?.message);
             router.push(`/2fa-login?username=${getValues("user_name")}`);

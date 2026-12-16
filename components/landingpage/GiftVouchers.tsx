@@ -69,6 +69,7 @@ export const GiftVouchers = () => {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/user/gift-vouchers"
+              prefetch={false} // visitors are not logged in, so it would only load the login page
               className="inline-flex min-h-[54px] items-center justify-center rounded-full bg-[#F9D206] px-8 text-lg font-bold text-[#222222] hover:bg-yellow-300"
             >
               Send a gift
