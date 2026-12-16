@@ -5,6 +5,10 @@ import { toast } from "react-toastify";
 import Cookies from "js-cookie";
 import { usePathname, useRouter } from "next/navigation";
 
+// Public pages that show nothing personal, so they are sent ready to read. The others wait for the browser, as they
+// need the login.
+const READY_TO_READ = ["/", "/login", "/onboarding"];
+
 export const AutoLogout = ({ children }: { children: ReactNode }) => {
   const [isClient, setIsClient] = useState(false);
 
@@ -75,7 +79,7 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
     setIsClient(true);
   }, []);
 
-  if (!isClient) {
+  if (!isClient && !READY_TO_READ.includes(pathname)) {
     return null;
   }
 

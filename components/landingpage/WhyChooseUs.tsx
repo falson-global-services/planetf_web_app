@@ -1,10 +1,6 @@
-import Image from "next/image";
+import { LoopClip } from "./LoopClip";
 import React from "react";
 
-import service from "@/images/realibilty.gif";
-import customer from "@/images/customer.gif";
-import design from "@/images/design.gif";
-import cloud from "@/images/cloud.gif";
 
 type Props = {};
 
@@ -14,28 +10,28 @@ const featuresData = [
     title: "Recure/Reliability",
     description:
       "Our secure payment gateway and encryption technologies guarantee that your transactions are safe and sound.",
-    image: service,
+    clip: "realibilty",
   },
   {
     id: 2,
     title: "24/7 Accessibility",
     description:
       "Utility bills don't follow a 9-to-5 schedule. With PlanetF, customers can make payments anytime, anywhere, ensuring they never miss a due date",
-    image: customer,
+    clip: "customer",
   },
   {
     id: 3,
     title: "⁠Innovation",
     description:
       "We are constantly exploring new technologies and approaches to improve your experience. ",
-    image: design,
+    clip: "design",
   },
   {
     id: 4,
     title: "Convenience",
     description:
       "No more long queues and complex payment processes. You can pay your utility bills anytime, anywhere, and from any device.",
-    image: cloud,
+    clip: "cloud",
   },
 ];
 
@@ -60,12 +56,7 @@ export const WhyChooseUs = (props: Props) => {
             data-aos-duration="800"
           >
             <div className="bg-white relative p-1 rounded-lg w-[200px] h-[124px] flex items-center justify-center mt-7">
-              <Image
-                src={feat?.image}
-                alt="solution"
-                layout="fill"
-                objectFit="cover"
-              />
+              <LoopClip name={feat.clip} />
             </div>
             <div className="text-center mt-4">
               <h2 className="text-base font-medium mb-2">{feat?.title}</h2>

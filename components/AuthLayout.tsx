@@ -1,7 +1,7 @@
 "use client";
 import React, { ReactNode, useEffect, useState } from "react";
-import authbg from "@/images/authbg.svg";
-import authbg2 from "@/images/authimg2.svg";
+import authbg from "@/images/authbg.webp";
+import authbg2 from "@/images/authimg2.webp";
 import Image from "next/image";
 import { BackIcon } from "@/icons/BackIcon";
 import { useRouter } from "next/navigation";
@@ -32,7 +32,7 @@ const AuthLayout = ({ children, title, desc, center }: Props) => {
     <main className="min-h-screen flex items-center justify-center lg:bg-[#F9D206] px-4 py-8">
       {/* Left illustration — desktop only */}
       <div className="hidden lg:flex flex-1 items-center justify-center transition-opacity duration-500 ease-in-out">
-        <Image src={images[currentIndex]} alt="bg" />
+        <Image src={images[currentIndex]} alt="" sizes="669px" className="h-auto w-full max-w-[669px]" />
       </div>
 
       {/* Auth card */}

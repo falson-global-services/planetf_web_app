@@ -1,34 +1,30 @@
 import React from "react";
-import solution from "@/images/solution.gif";
-import service from "@/images/service.gif";
-import autobuy from "@/images/auto.gif";
-import processing from "@/images/processing.gif";
-import Image from "next/image";
+import { LoopClip } from "./LoopClip";
 
 const featuresData = [
   {
     id: 1,
     title: "Auto Buy",
     description: "Set criteria like price, time, date and product specs.",
-    image: autobuy,
+    clip: "auto",
   },
   {
     id: 2,
     title: "Enhanced Tracking",
     description: "Provides clear records and easy access to payment history",
-    image: processing,
+    clip: "processing",
   },
   {
     id: 3,
     title: "User-Friendly Integration",
     description: "Prioritizes simplicity, efficiency, and user enjoyment",
-    image: solution,
+    clip: "solution",
   },
   {
     id: 4,
     title: "Extensive Service Coverage",
     description: "High service standards are maintained across all locations.",
-    image: service,
+    clip: "service",
   },
 ];
 
@@ -53,13 +49,7 @@ export const Features = () => {
             data-aos-delay={index * 100} // stagger by 100ms
           >
             <div className="bg-white relative p-1 rounded-lg w-[200px] h-[124px] flex items-center justify-center mt-7">
-              <Image
-                src={feat.image}
-                alt={feat.title}
-                layout="fill"
-                objectFit="cover"
-                unoptimized
-              />
+              <LoopClip name={feat.clip} />
             </div>
             <div className="text-center mt-4">
               <h2 className="text-base font-medium mb-2">{feat.title}</h2>

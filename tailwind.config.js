@@ -29,7 +29,7 @@ module.exports = {
         gradientMain: "linear-gradient(90deg, #FFFFFF -11.43%, #375762 100%)",
         gradientSecondary:
           "linear-gradient(1.31deg, #164E63 -487%, #FFFFFF 113.81%)",
-        hero: "url('/hero.png')",
+        hero: "url('/landing/hero.webp')",
         feature: "url('/featimg.png')",
         auth: "url('/auth.png')",
         love: "url('/love.png')",
