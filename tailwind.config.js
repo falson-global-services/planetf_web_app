@@ -36,6 +36,16 @@ module.exports = {
       },
       colors: {
         primary: "#164E63",
+        // The customer dashboard
+        pf: {
+          ink: "#10272F",
+          muted: "#556A72",
+          line: "#DFE7E9",
+          canvas: "#F1F5F6",
+          tint: "#E3F0F2",
+          deep: "#103E50",
+          gold: "#F9D206",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
