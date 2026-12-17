@@ -7,6 +7,7 @@ import { MessagingIcon } from "@/icons/MessagingIcon";
 import { CustomerCare } from "@/components/CustomerCare";
 import AppDownloadBanner from "@/components/dashboard/AppDownloadBanner";
 import { Toaster } from "sonner";
+import { ResumeClaim } from "@/components/ResumeClaim";
 
 const roboto = Roboto({ subsets: ["latin"], weight: "700" });
 
@@ -24,6 +25,7 @@ export default function RootLayout({
     <html lang="en">
       <div className={roboto.className}>
         <Toaster position="top-center" theme="system" richColors />
+        <ResumeClaim />
         <Navbar />
 
         <div className="flex">

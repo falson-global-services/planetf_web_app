@@ -61,7 +61,8 @@ export const middleware = async (request: NextRequest) => {
       "/onboarding",
     ];
 
-    const isPublicPath = publicPaths.includes(pathname);
+    // /claim/CODE asks people to log in itself, so it can bring them back to the giveaway
+    const isPublicPath = publicPaths.includes(pathname) || pathname.startsWith("/claim/");
 
     if (!token && !isPublicPath) {
       // Not logged in and trying to access a protected route
