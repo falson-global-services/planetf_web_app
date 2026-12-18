@@ -1,6 +1,7 @@
 "use client";
 
 import MovingBanner from "@/components/MovingBanner";
+import { EmailDealsNotice } from "@/components/emailDeals/EmailDealsNotice";
 import { SupportLinks } from "@/components/shell/Support";
 import { getTransaction } from "@/query/getTransactions";
 import { UserProfile } from "@/types/auth";
@@ -29,6 +30,7 @@ const Dashboard = ({ user }: { user: UserProfile }) => {
   return (
     <main className="flex flex-col gap-3 text-[15px] lg:gap-5">
       <h1 className="sr-only">Dashboard</h1>
+      <EmailDealsNotice />
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:gap-5">
         <WalletCard balances={user.balances} transactionCount={history.data?.length} />
