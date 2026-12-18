@@ -38,9 +38,9 @@ const Profile = () => {
       <Card>
         <CardHead title="Identity" />
         <KeyValues rows={[["BVN", me.bvn ? <Status key="bvn">Verified</Status> : "Not added"], ["NIN", me.nin ? <Status key="nin">Verified</Status> : "Not added"]]} />
-        {!(me.bvn && me.nin) && (
-          <ButtonLink look="line" href="/kyc-verify" className="mt-2 w-full">
-            {me.bvn || me.nin ? "Add the other one" : "Finish KYC"}
+        {!me.bvn && !me.nin && (
+          <ButtonLink look="line" href="/user/kyc" className="mt-2 w-full">
+            Finish KYC
           </ButtonLink>
         )}
       </Card>

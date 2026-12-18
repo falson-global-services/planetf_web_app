@@ -113,7 +113,7 @@ type RowProps = {
 
 /** One line of a list: picture, title, detail, and something at the end. */
 export const Row = ({ lead, title, sub, end, href, onClick, newTab, wrap, className }: RowProps) => {
-  const look = clsx("flex min-h-[64px] w-full items-center gap-3 rounded-xl py-3 text-left", (href || onClick) && focusRing, className);
+  const look = clsx("flex min-h-[64px] w-full items-center gap-3 py-3 focus-visible:rounded-xl text-left", (href || onClick) && focusRing, className);
   const inner = (
     <>
       {lead}

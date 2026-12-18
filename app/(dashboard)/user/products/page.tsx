@@ -1,3 +1,5 @@
+"use client";
+
 import { Card, Chevron, IconTile, NewAndChevron, Page, Row } from "@/components/calm/ui";
 import { PRODUCTS } from "@/components/shell/menu";
 

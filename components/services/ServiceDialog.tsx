@@ -54,7 +54,7 @@ export const Sheet = ({ title, step, steps, onBack, footer, children }: SheetPro
           </div>
         )}
       </div>
-      <div key={title} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-5 pt-4 sm:px-6">
+      <div key={title} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-5 pt-4 sm:px-6 [&>*]:shrink-0">
         {children}
       </div>
       {footer && <div className="shrink-0 border-t border-pf-line px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3.5 sm:px-6 sm:pb-5">{footer}</div>}
@@ -67,10 +67,10 @@ export type Need = "bvn" | "bvn-or-nin";
 
 const blockFor = (user: UserProfile, need?: Need) => {
   if (user.others?.force_kyc_update === "1") {
-    return { text: "The Central Bank of Nigeria (CBN) asks us to confirm your details. Update them to carry on using PlanetF.", url: "/kyc-verify", button: "Update my details" };
+    return { text: "The Central Bank of Nigeria (CBN) asks us to confirm your details. Update them to carry on using PlanetF.", url: "/user/kyc", button: "Update my details" };
   }
   const verified = need === "bvn" ? user.user?.bvn === true : user.user?.bvn || user.user?.nin;
-  if (need && !verified) return { text: "We need to confirm who you are before you can use this. It takes a few minutes.", url: "/kyc", button: "Complete KYC" };
+  if (need && !verified) return { text: "We need to confirm who you are before you can use this. It takes a few minutes.", url: "/user/kyc", button: "Complete KYC" };
   return null;
 };
 

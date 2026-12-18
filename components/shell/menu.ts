@@ -88,7 +88,7 @@ export const MENU_GROUPS: { title: string; items: MenuItem[] }[] = [
         sub: [
           { title: "Security and PIN", url: "/user/settings" },
           { title: "Profile", url: "/user/profile" },
-          { title: "KYC", url: "/kyc-verify" },
+          { title: "KYC", url: "/user/kyc" },
           { title: "API Documentation", url: "/user/documentation" },
         ],
       },
@@ -126,12 +126,7 @@ const TITLES: Record<string, string> = {
   "/user/settings/change-transaction-pin": "Change your PIN",
   "/user/settings/reset-transaction-pin": "Reset your PIN",
   "/user/buy-airtimepin/success": "Your E-Pins",
-  "/user/buy-datapin": "Data pins",
-  "/user/betting": "Betting",
-  "/user/auto-buy": "Auto buy",
   "/user/cgBundles": "Buy CG data",
-  "/user/beneficiary": "Beneficiaries",
-  "/user/promocode": "Promo code",
   "/user/help": "Help and chat",
   "/user/refer/history": "Friends who joined",
   "/user/commission/commission-list": "Commission",
@@ -141,7 +136,6 @@ const TITLES: Record<string, string> = {
 
 export const titleOf = (pathname: string) => {
   if (TITLES[pathname]) return TITLES[pathname];
-  if (pathname.startsWith("/user/fundwallet/")) return "Add money";
   const items = MENU_GROUPS.flatMap((g) => g.items);
   return [...items.flatMap((i) => i.sub ?? []), ...items, ...PRODUCTS].find((i) => i.url === pathname)?.title ?? "PlanetF";
 };

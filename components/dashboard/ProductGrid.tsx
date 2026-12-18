@@ -28,11 +28,11 @@ export const ProductGrid = () => {
       </div>
       <div className="mt-4 hidden flex-1 grid-cols-2 gap-3 lg:grid">
         {main.map(({ title, url, icon }, i) => (
-          <Link key={url} href={url} className={`flex min-w-0 items-center gap-3.5 rounded-2xl border border-pf-line p-4 transition-colors hover:border-pf-field hover:bg-pf-canvas ${focus}`}>
+          <Link key={url} href={url} className={`flex min-w-0 flex-col items-start gap-2 rounded-2xl border border-pf-line p-4 xl:flex-row xl:items-center xl:gap-3.5 transition-colors hover:border-pf-field hover:bg-pf-canvas ${focus}`}>
             <IconTile icon={icon} className="xl:!h-[54px] xl:!w-[54px] xl:!rounded-2xl" />
             <span className="min-w-0">
               <span className="block text-base font-semibold">{title}</span>
-              <span className="block text-[13px] leading-[18px] text-pf-muted">{CAPTIONS[i]}</span>
+              <span className="hidden text-[13px] leading-[18px] text-pf-muted xl:block">{CAPTIONS[i]}</span>
             </span>
           </Link>
         ))}

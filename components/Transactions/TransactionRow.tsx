@@ -11,7 +11,7 @@ export const TransactionRow = ({ transaction: t, people, onOpen }: Props) => (
   <button
     type="button"
     onClick={() => onOpen(t)}
-    className="flex min-h-[68px] w-full items-center gap-3 rounded-xl py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    className="flex min-h-[68px] w-full items-center gap-3 py-3 text-left focus-visible:rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
   >
     <Logo name={t.name} icon={iconForTransaction(t.name)} />
     <span className="min-w-0 flex-1">

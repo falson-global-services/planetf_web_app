@@ -74,7 +74,7 @@ const BulkWallet = () => {
                     key={t.id}
                     wrap
                     lead={<Logo name={t.description} size={36} />}
-                    title={t.description.replace(/_/g, " ")}
+                    title={t.description.replace(/([A-Z])_([A-Z])/g, "$1 $2")}
                     sub={shortDate(t.created_at)}
                     end={
                       <span className="shrink-0 font-semibold tabular-nums">

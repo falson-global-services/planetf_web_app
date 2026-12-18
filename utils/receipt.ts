@@ -104,7 +104,7 @@ export const readReceipt = (t: FullTransaction, savedAs?: string): ReceiptView =
     groups.push({ title: "Sent to", rows: [["Phone number", number.replace(/,/g, ", ")], ["Saved as", savedAs], ["Network", /^(mtn|glo|airtel|9mobile)$/i.test(network) && networkName(network)]] });
     if (kind === "data") {
       const plan = toPlanView({ name: split.what } as never);
-      groups.push({ title: "Plan", rows: [["Data", plan.title], ["Lasts", plan.lasts], ["Includes", plan.note]] });
+      groups.push({ title: "Plan", rows: [["Data", plan.title], ["Lasts", plan.lasts], ["Includes", plan.note?.toLowerCase() !== network.toLowerCase() && plan.note]] });
     }
   } else {
     groups.push({ title: kind === "commission" ? "Commission" : "Details", rows: [["Description", t.description]] });

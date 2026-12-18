@@ -1,11 +1,10 @@
-/* eslint-disable react-hooks/rules-of-hooks */
-import { useToken } from "@/hooks/auth/useToken";
 import {
   ForgotPasswordFormOneValues,
   VerifyEmailFormValues,
   VerifyIdentityFormValues,
 } from "@/models/auth";
 import { BASE_URL } from "@/utils/baseUrl";
+import Cookies from "js-cookie";
 import axios, { AxiosError } from "axios";
 
 export const verifyIdentity = async ({
@@ -15,7 +14,7 @@ export const verifyIdentity = async ({
   state,
   dob,
 }: VerifyIdentityFormValues) => {
-  const { token } = useToken();
+  const token = Cookies.get("token");
   try {
     const response = await axios.post(
       `https://softconnet.com.ng/api/kycUpdateInfo`,
@@ -32,7 +31,6 @@ export const verifyIdentity = async ({
         },
       }
     );
-    console.log(response, "verufu");
 
     if (response?.data?.success === 1) {
       return {
@@ -45,8 +43,6 @@ export const verifyIdentity = async ({
     }
   } catch (error: unknown) {
     if (error instanceof AxiosError) {
-      console.log(error, "err");
-
       throw new Error(error?.response?.data?.message);
     } else if (error instanceof Error) {
       throw error;

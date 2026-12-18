@@ -28,11 +28,9 @@ export const verifyBvn = async ({ email, bvn }: BvnFormValues) => {
     }
   } catch (error: unknown) {
     if (error instanceof AxiosError) {
-      console.log(error);
 
-      throw new Error(error?.response?.data?.error?.message);
+      throw new Error(error.response?.data?.message);
     } else if (error instanceof Error) {
-      console.log(error.message);
       throw new Error(error?.message);
     } else throw new Error("Error occurred while logging in");
   }
@@ -56,11 +54,9 @@ export const verifyNin = async ({ email, nin }: NinFormValues) => {
     }
   } catch (error: unknown) {
     if (error instanceof AxiosError) {
-      console.log(error);
 
-      throw new Error(error?.response?.data?.error?.message);
+      throw new Error(error.response?.data?.message);
     } else if (error instanceof Error) {
-      console.log(error.message);
       throw new Error(error?.message);
     } else throw new Error("Error occurred while logging in");
   }

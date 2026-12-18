@@ -18,6 +18,7 @@ import { shareText } from "@/utils/share";
 import { shortDate } from "@/utils/transactions";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDownLeft, AtSign, Copy, Landmark, Share2, UserRound } from "lucide-react";
+import { CardFallback } from "@/components/wallet/CardFallback";
 import dynamic from "next/dynamic";
 import Image, { StaticImageData } from "next/image";
 import { useState } from "react";
@@ -92,8 +93,8 @@ const AddMoney = () => {
                         </span>
                         <span className="block text-lg font-semibold leading-6 tabular-nums">{a.account_number}</span>
                       </span>
-                      <Button look="line" size="sm" aria-label={`Copy ${a.bank_name} account number`} onClick={() => copyText(a.account_number, "Account number copied")} className="shrink-0">
-                        <Copy size={16} aria-hidden="true" /> Copy
+                      <Button look="line" size="sm" aria-label={`Copy ${a.bank_name} account number`} onClick={() => copyText(a.account_number, "Account number copied")} className="shrink-0 max-[359px]:!px-3">
+                        <Copy size={16} aria-hidden="true" /> <span className="max-[359px]:sr-only">Copy</span>
                       </Button>
                     </div>
                   );
@@ -112,7 +113,11 @@ const AddMoney = () => {
             </>
           )}
         </Card>
-        {user && <CardPayment user={user} />}
+        {user && (
+          <CardFallback>
+            <CardPayment user={user} />
+          </CardFallback>
+        )}
       </div>
       <div className="flex min-w-0 flex-col gap-3.5 lg:gap-5">
         {userName && (

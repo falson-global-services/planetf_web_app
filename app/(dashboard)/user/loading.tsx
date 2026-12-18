@@ -1,14 +1,13 @@
-import { Loader } from "@/components/Spinner";
-import React from "react";
+import { Narrow, Skeleton } from "@/components/calm/ui";
 
-type Props = {};
-
-const Loading = (props: Props) => {
+export default function Loading() {
   return (
-    <div className="h-screen flex items-center justify-center text-emerald-500 text-2xl font-semibold">
-      Loading........
-    </div>
+    <Narrow>
+      <p role="status" className="sr-only">
+        Loading
+      </p>
+      <Skeleton className="h-40 !bg-pf-line" />
+      <Skeleton className="h-64 !bg-pf-line" />
+    </Narrow>
   );
-};
-
-export default Loading;
+}
