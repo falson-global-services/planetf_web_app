@@ -17,8 +17,8 @@ const MovingBanner = () => {
   if (!sliders?.length) return null;
 
   return (
-    <section className="my-4 lg:my-12">
-      <div className="w-full rounded-xl overflow-hidden border border-slate-100 shadow-sm">
+    <section aria-label="Offers">
+      <div className="w-full overflow-hidden rounded-[18px] border border-pf-line lg:rounded-[20px]">
         <Swiper
           slidesPerView={1}
           loop={sliders.length > 1}
@@ -46,7 +46,7 @@ const MovingBanner = () => {
                     }
                   />
                 ) : (
-                  <div className="absolute inset-0 flex items-center justify-center px-6 bg-gradient-to-r from-[#164e63] to-[#279baa]">
+                  <div className="absolute inset-0 flex items-center justify-center px-6 bg-primary">
                     <p className="text-white font-semibold text-base text-center">
                       {slide.name}
                     </p>
@@ -62,9 +62,7 @@ const MovingBanner = () => {
 };
 
 const BannerSkeleton = () => (
-  <section className="my-4 lg:my-6">
-    <div className="w-full rounded-xl h-[140px] sm:h-[180px] lg:h-[200px] bg-slate-200 animate-pulse" />
-  </section>
+  <div className="h-[140px] w-full rounded-[18px] bg-pf-soft motion-safe:animate-pulse sm:h-[180px] lg:h-[200px]" />
 );
 
 export default MovingBanner;

@@ -7,7 +7,7 @@ import React, { useEffect, useState } from "react";
 import mtnImage from "@/images/mtn.png";
 import gloImage from "@/images/glo.png";
 import airtelImage from "@/images/airtel.png";
-import mobileImage from "@/images/9mobile.png";
+import mobileImage from "@/images/t2.svg";
 import { useRouter } from "next/navigation";
 import CustomButton from "@/components/Form/CustomButton";
 import jsPDF from "jspdf";

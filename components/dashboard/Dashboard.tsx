@@ -1,88 +1,66 @@
 "use client";
 
+import { Card, Chevron, IconTile, NewAndChevron, Row } from "@/components/calm/ui";
 import MovingBanner from "@/components/MovingBanner";
-import { EmailDealsNotice } from "@/components/emailDeals/EmailDealsNotice";
-import { SupportLinks } from "@/components/shell/Support";
-import { getTransaction } from "@/query/getTransactions";
 import { UserProfile } from "@/types/auth";
-import { Transactions } from "@/types/transaction";
 import { BULK_DATA_URL } from "@/utils/constants";
-import { today } from "@/utils/refills";
-import { useQuery } from "@tanstack/react-query";
-import { Database, ExternalLink, MailWarning } from "lucide-react";
-import Link from "next/link";
-import React from "react";
+import { Database, ExternalLink, Gift, MailWarning, MessageCircle, UserPlus } from "lucide-react";
+import { useState } from "react";
 import AppDownloadBanner from "./AppDownloadBanner";
+import { BuyFor } from "./BuyFor";
+import { HomePopup, HomePopups } from "./HomePopups";
 import { News } from "./News";
-import { OfferCard } from "./OfferCard";
 import { ProductGrid } from "./ProductGrid";
 import { RecentTransactions } from "./RecentTransactions";
 import { RefillCard } from "./RefillCard";
 import { WalletCard } from "./WalletCard";
 
-const Dashboard = ({ user }: { user: UserProfile }) => {
-  const history = useQuery<Transactions[]>({
-    queryKey: ["transactions", "home"],
-    queryFn: async () => (await getTransaction("2024-01-01", today())).data ?? [],
-    refetchOnWindowFocus: false,
-  });
+const gap = "gap-3.5 lg:gap-5";
+
+/** `behindPopup` is true when a product is open over the page. */
+const Dashboard = ({ user, behindPopup = false }: { user: UserProfile; behindPopup?: boolean }) => {
+  const [popup, setPopup] = useState<HomePopup>(null);
 
   return (
-    <main className="flex flex-col gap-3 text-[15px] lg:gap-5">
-      <h1 className="sr-only">Dashboard</h1>
-      <EmailDealsNotice />
+    <main className={`flex flex-col ${gap}`}>
+      <HomePopups user={user} quiet={behindPopup} popup={popup} setPopup={setPopup} />
+      <News text={user.news} onRead={() => setPopup("news")} />
 
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:gap-5">
-        <WalletCard balances={user.balances} transactionCount={history.data?.length} />
+      <div className={`grid grid-cols-1 lg:grid-cols-[minmax(320px,0.63fr)_minmax(0,1fr)] ${gap}`}>
+        <WalletCard balances={user.balances} />
         <ProductGrid />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:items-start lg:gap-5">
-        {/* On a phone the app, news and refill cards come before the transactions */}
-        <div className="flex flex-col gap-3 lg:order-2 lg:gap-5">
-          <AppDownloadBanner />
-          <News text={user.news} />
-          <RefillCard />
-          {user.user?.email_valid == 0 && (
-            <section className="flex items-center gap-3 rounded-2xl bg-[#FFF8DB] py-1 pl-4 pr-2 text-sm">
-              <MailWarning size={20} className="shrink-0 text-[#8A5A00]" aria-hidden="true" />
-              <p className="min-w-0 flex-1">Verify your email to unlock everything</p>
-              <Link href="/email-verify" className="grid min-h-[44px] place-items-center whitespace-nowrap px-2 font-semibold text-primary">
-                Verify email
-              </Link>
-            </section>
-          )}
+      <div className={`grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start xl:grid-cols-[minmax(0,1fr)_360px] ${gap}`}>
+        <div className={`flex min-w-0 flex-col ${gap}`}>
+          <RecentTransactions />
+          <MovingBanner />
+          <Card flush className="grid grid-cols-1 xl:grid-cols-2 xl:gap-x-8 [&>*]:border-pf-line max-xl:[&>*+*]:border-t xl:[&>*:nth-child(n+3)]:border-t">
+            <Row wrap href="/user/gift-vouchers" lead={<IconTile icon={Gift} />} title="Send a gift voucher" sub="Data, airtime, electricity or TV" end={<NewAndChevron />} className="!rounded-none" />
+            <Row wrap href="/user/refer" lead={<IconTile icon={UserPlus} />} title="Refer and earn" sub="You both get a bonus" end={<Chevron />} className="!rounded-none" />
+            <Row
+              wrap
+              href={BULK_DATA_URL}
+              newTab
+              lead={<IconTile icon={Database} />}
+              title="Send bulk data"
+              sub="Open bulk.planetf.ng"
+              end={<ExternalLink size={18} className="shrink-0 text-pf-muted" aria-hidden="true" />}
+              className="!rounded-none"
+            />
+            <Row wrap onClick={() => setPopup("offer")} lead={<IconTile icon={MessageCircle} />} title="Offers and WhatsApp channel" sub="See the latest offer" end={<Chevron />} className="!rounded-none" />
+          </Card>
         </div>
-        <div className="flex min-w-0 flex-col gap-3 lg:gap-5">
-          <RecentTransactions transactions={history.data} failed={history.isError} onRetry={() => history.refetch()} />
-          <div className="empty:hidden [&>section]:my-0">
-            <MovingBanner />
-          </div>
-        </div>
-      </div>
 
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:items-start lg:gap-5">
-        <OfferCard banner={user.others?.banner} />
-        <div className="flex flex-col gap-3 lg:gap-5">
-          <a
-            href={BULK_DATA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-2xl bg-white p-4 hover:bg-white/70 lg:px-7"
-          >
-            <Database size={24} className="shrink-0 text-primary" aria-hidden="true" />
-            <span className="flex-1">
-              <span className="block font-semibold">Send Bulk Data to your customers</span>
-              <span className="block text-sm text-pf-muted">Open bulk.planetf.ng</span>
-            </span>
-            <ExternalLink size={18} className="shrink-0 text-pf-muted" aria-hidden="true" />
-          </a>
-          <section className="rounded-2xl bg-white p-4 lg:px-7 lg:py-6">
-            <h2 className="mb-3 text-[17px] font-semibold">Stuck on a payment? Chat with us</h2>
-            <div className="max-w-md">
-              <SupportLinks />
-            </div>
-          </section>
+        <div className={`flex min-w-0 flex-col ${gap}`}>
+          {user.user?.email_valid == 0 && (
+            <Card flush>
+              <Row wrap href="/email-verify" lead={<IconTile icon={MailWarning} />} title="Verify your email" sub="It keeps your account safe" end={<Chevron />} />
+            </Card>
+          )}
+          <RefillCard />
+          <BuyFor />
+          <AppDownloadBanner />
         </div>
       </div>
     </main>
