@@ -132,7 +132,11 @@ const TITLES: Record<string, string> = {
   "/user/cgBundles": "Buy CG data",
   "/user/beneficiary": "Beneficiaries",
   "/user/promocode": "Promo code",
-  "/user/help": "Help",
+  "/user/help": "Help and chat",
+  "/user/refer/history": "Friends who joined",
+  "/user/commission/commission-list": "Commission",
+  "/user/commission/commission-record": "Commission",
+  "/user/upgrade": "Become a reseller",
 };
 
 export const titleOf = (pathname: string) => {
@@ -144,7 +148,7 @@ export const titleOf = (pathname: string) => {
 
 /** Where the Back arrow on a phone goes: one level up. */
 export const backFrom = (pathname: string) =>
-  ["/user/settings", "/user/help", "/user/fundwallet", "/user/transactions"].find((parent) => pathname.startsWith(`${parent}/`)) ?? "/user";
+  ["/user/refer", "/user/settings", "/user/help", "/user/fundwallet", "/user/transactions"].find((parent) => pathname.startsWith(`${parent}/`)) ?? "/user";
 
 export const EVERY_PAGE: MenuItem[] = [
   ...PRODUCTS,

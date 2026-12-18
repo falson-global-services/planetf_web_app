@@ -1,372 +1,199 @@
 "use client";
 
-import { ReadOnlyTextInput } from "@/components/Form/TextInput";
-import { ScreenLoader } from "@/components/ScreenLoader";
-import { Spinner } from "@/components/Spinner";
-import { useModal } from "@/context/useModal";
-import { useUser } from "@/context/user-context";
-import { CGFormTransferValues, transferCGBundleSchema } from "@/models/auth";
-import { useBuyBundles } from "@/mutation/useBuyBundles";
-import { getCGBundles } from "@/query/getCGBundles";
-import { CGWallet } from "@/types/cg";
-import { formatAmount } from "@/utils/formatNumber";
-import { yupResolver } from "@hookform/resolvers/yup";
-import Image from "next/image";
+import { BigCode, Button, buttonClass, Card, Empty, LoadFailed, Logo, money, Note, Page, Pills, Segments, Skeleton } from "@/components/calm/ui";
+import { Checkout, Order } from "@/components/services/Checkout";
+import { PayBar } from "@/components/services/PayBar";
+import { ServiceDialog, Sheet } from "@/components/services/ServiceDialog";
+import { useBulkBundles } from "@/hooks/queries/useBulkData";
+import type { CGWallet } from "@/types/cg";
+import { api, errorText } from "@/utils/refills";
+import { useMutation } from "@tanstack/react-query";
+import { CircleAlert, Check, Paperclip, Wifi } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import React, { useCallback, useEffect, useState } from "react";
-import CopyToClipboard from "react-copy-to-clipboard";
-import { useForm } from "react-hook-form";
-import Modal from "react-modal";
-import { toast } from "react-toastify";
-import Swal from "sweetalert2";
+import { useState } from "react";
 
-const customStyles: Modal.Styles = {
-  overlay: {
-    position: "fixed",
-    top: 0,
-    right: 0,
-    bottom: 0,
-    opacity: "1",
-  },
-  content: {
-    borderRadius: "10px",
-    top: "50%",
-    left: "50%",
-    right: "auto",
-    bottom: "50%",
-    marginRight: "-50%",
-    opacity: "1",
-  },
+const tidy = (text: string) => text.replace(/_/g, " ");
+
+export const CgBundle = () => {
+  const params = useSearchParams();
+  const { data, isError, refetch } = useBulkBundles();
+  const [picked, setPicked] = useState<string | null>(null);
+  const [buying, setBuying] = useState<CGWallet | null>(null);
+
+  const kinds = Array.from(new Set(data?.bundles.map((b) => `${b.network} ${b.type}`)));
+  const asked = `${params.get("network")} ${params.get("type")}`;
+  const kind = picked ?? (kinds.includes(asked) ? asked : "all");
+  const bundles = data?.bundles.filter((b) => kind === "all" || `${b.network} ${b.type}` === kind);
+
+  return (
+    <Page>
+      {kinds.length > 1 && <Pills label="Kind of data" options={[{ value: "all", label: "All" }, ...kinds.map((k) => ({ value: k, label: tidy(k) }))]} value={kind} onChange={setPicked} />}
+      {isError ? (
+        <Card>
+          <LoadFailed what="The bundles" onRetry={() => refetch()} />
+        </Card>
+      ) : !bundles ? (
+        <Skeleton className="h-72 !bg-pf-line" />
+      ) : !bundles.length ? (
+        <Card>
+          <Empty icon={Wifi} title="Nothing on sale right now">
+            Please check again later.
+          </Empty>
+        </Card>
+      ) : (
+        <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+          {bundles.map((b) => (
+            <Card key={b.id} className="flex flex-col gap-3">
+              <div className="flex items-center gap-3">
+                <Logo name={b.network} />
+                <div className="min-w-0 flex-1">
+                  <h2 className="break-words font-semibold">{b.display_name}</h2>
+                  <p className="text-[13px] text-pf-muted">
+                    {b.value} GB, {tidy(`${b.network} ${b.type}`)}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-auto flex items-center justify-between gap-3">
+                <span className="text-lg font-semibold tabular-nums">{money(b.price)}</span>
+                <Button size="sm" onClick={() => setBuying(b)} aria-label={`Buy ${b.display_name}`}>
+                  Buy
+                </Button>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+      {buying && (
+        <ServiceDialog title="Buy CG data" onClose={() => setBuying(null)}>
+          {() => <BuyBundle bundle={buying} bank={data?.bank ?? ""} onDone={() => setBuying(null)} />}
+        </ServiceDialog>
+      )}
+    </Page>
+  );
 };
 
-type Props = {};
-type Tab = "wallet" | "transfer";
-
-export const CgBundle = (props: Props) => {
-  const searchParams = useSearchParams();
-  const network = searchParams.get("network") ?? undefined;
-  const type = searchParams.get("type") ?? undefined;
-
-  const [cGData, setCGData] = useState<CGWallet[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const { openModal, closeModal, isOpen } = useModal();
-  const [selectedBundle, setSelectedBundle] = useState<CGWallet | null>(null);
-  const [transferText, setTransferText] = useState<string>("");
-  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
-  const [activeTab, setActiveTab] = useState<Tab>("wallet");
-
-  const handleTabChange = (tab: Tab) => {
-    setActiveTab(tab);
-  };
-
-  const { user, loading } = useUser();
-  // console.log(user.balances);
-
-  const walletBalance = user?.balances?.wallet;
-
-  const user_name = user?.user?.user_name;
-
-  const handleBuyButtonClick = (bundle: CGWallet) => {
-    setSelectedBundle(bundle);
-    openModal();
-  };
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] || null;
-
-    setUploadedFile(file);
-  };
-
-  const form = useForm<CGFormTransferValues>({
-    defaultValues: {
-      amount: 0,
-      user_name: user_name || "",
-      cgwallet_id: "",
-    },
-    mode: "all",
-    resolver: yupResolver(transferCGBundleSchema),
+const toBase64 = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("We couldn't read that picture. Choose another one."));
+    // The backend wants the picture's data only, without the "data:image/png;base64," in front
+    reader.onload = () => resolve(String(reader.result).split(",")[1] ?? "");
+    reader.readAsDataURL(file);
   });
 
-  useEffect(() => {
-    const fetchCGBundles = async () => {
-      setIsLoading(true);
-      try {
-        const data = await getCGBundles({ network, type });
-        const bank = data?.data?.bank;
+const BuyBundle = ({ bundle, bank, onDone }: { bundle: CGWallet; bank: string; onDone: () => void }) => {
+  const [by, setBy] = useState<"wallet" | "transfer">("wallet");
+  const [file, setFile] = useState<File | null>(null);
+  const [problem, setProblem] = useState("");
+  const [order, setOrder] = useState<Order | null>(null);
+  const price = Number(bundle.price);
+  const submit = useMutation({
+    mutationFn: async () => api("post", "cg-bundles-buy", { bundle_id: String(bundle.id), paywith: "transfer", receipt: await toBase64(file!) }),
+  });
 
-        setTransferText(bank);
+  if (order) return <Checkout order={order} step={2} steps={2} onBack={() => setOrder(null)} onAgain={() => setOrder(null)} />;
 
-        let filteredData;
+  if (submit.isSuccess) {
+    return (
+      <Sheet title="Receipt sent" footer={<Button className="w-full" onClick={onDone}>Done</Button>}>
+        <div role="status" className="flex flex-col items-center gap-3 py-3 text-center">
+          <span aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-[#E6F2EC] text-pf-good">
+            <Check size={30} />
+          </span>
+          <p>We add {bundle.display_name} to your stock once we confirm your payment.</p>
+        </div>
+      </Sheet>
+    );
+  }
 
-        // Check if type is undefined
-        if (type === undefined) {
-          // If type is undefined, display all data
-          filteredData = data?.data?.bundles;
-        } else {
-          // If type is defined, apply the filter
-          filteredData = data?.data?.bundles?.filter(
-            (item: { network: string; type: string }) =>
-              item?.network === network && item?.type === type
-          );
+  const tabs = (
+    <Segments<"wallet" | "transfer">
+      label="Pay with"
+      options={[
+        { value: "wallet", label: "Pay from wallet" },
+        { value: "transfer", label: "Bank transfer" },
+      ]}
+      value={by}
+      onChange={setBy}
+    />
+  );
+  const summary = (
+    <div className="flex items-center gap-3 rounded-[14px] bg-pf-soft p-3.5">
+      <Logo name={bundle.network} />
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold">{bundle.display_name}</span>
+        <span className="block text-[13px] text-pf-muted">
+          {bundle.value} GB, {tidy(`${bundle.network} ${bundle.type}`)}
+        </span>
+      </span>
+    </div>
+  );
 
-          // If filteredData is empty, set it to the original data
-          if (filteredData?.length === 0) {
-            filteredData = data;
-          }
+  if (by === "wallet") {
+    return (
+      <Sheet
+        title="Buy CG data"
+        step={1}
+        steps={2}
+        footer={
+          <PayBar
+            amount={price}
+            button="Pay now"
+            onClick={() =>
+              setOrder({
+                path: "/cg-bundles-buy",
+                body: { bundle_id: String(bundle.id), paywith: "wallet" },
+                refField: null,
+                amount: price,
+                payWith: "Main wallet",
+                rows: [["Buying", bundle.display_name], ["Data", `${bundle.value} GB`]],
+                done: { title: `${bundle.value} GB added to your stock` },
+              })
+            }
+          />
         }
-
-        setCGData(filteredData);
-        setIsLoading(false);
-      } catch (error: any) {
-        toast.error(error);
-        setIsLoading(false);
-      }
-    };
-    fetchCGBundles();
-  }, [network, type]);
-
-  const { mutate: buyBundle, isPending } = useBuyBundles();
-
-  const fileToBase64 = (file: File) =>
-    new Promise<string | ArrayBuffer | null>((resolve) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.readAsDataURL(file);
-    });
-
-  const handleBuyBundle = useCallback(() => {
-    alert("buy bundle");
-    if (selectedBundle) {
-      const payload = {
-        bundle_id: selectedBundle?.id?.toString(),
-        paywith: "wallet",
-        receipt: uploadedFile ? fileToBase64(uploadedFile) : "",
-      };
-
-      buyBundle(payload, {
-        onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error.message,
-            });
-          }
-        },
-        onSuccess: (response: any) => {
-          console.log(response);
-          toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success",
-            text: response?.data?.message,
-          });
-          closeModal();
-        },
-      });
-    }
-  }, [buyBundle, closeModal, selectedBundle, uploadedFile]);
-
-  const {
-    formState: { errors },
-    handleSubmit,
-  } = form;
-
-  useEffect(() => {
-    if (!isOpen) {
-      setUploadedFile(null);
-    }
-  }, [isOpen]);
-
-  if (isLoading) {
-    return <ScreenLoader />;
+      >
+        {tabs}
+        {summary}
+      </Sheet>
+    );
   }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white border border-gray-300">
-        <thead className="bg-[#164e63] text-white">
-          <tr className="text-left">
-            <th className="py-2 px-4 border-b">ID</th>
-            <th className="py-2 px-4 border-b">Display Name</th>
-            <th className="py-2 px-4 border-b">Value</th>
-            <th className="py-2 px-4 border-b">Network</th>
-            <th className="py-2 px-4 border-b">Type</th>
-            <th className="py-2 px-4 border-b">Price</th>
-            <th className="py-2 px-4 border-b">Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {cGData?.map((data) => (
-            <tr
-              key={data?.id}
-              className="hover:bg-gray-100 text-lg text-[#163e63]"
-            >
-              <td className="py-2 px-4 border-b">{data?.id}</td>
-              <td className="py-2 px-4 border-b">{data?.display_name}</td>
-              <td className="py-2 px-4 border-b">{data?.value}GB</td>
-              <td className="py-2 px-4 border-b">{data?.network}</td>
-              <td className="py-2 px-4 border-b">{data?.type}</td>
-              <td className="py-2 px-4 border-b">
-                ₦{Number(data?.price).toLocaleString()}.
-                {parseFloat(data?.price).toFixed(2).split(".")[1]}
-              </td>
-
-              <td className="py-2 px-4 border-b">
-                <button
-                  className="bg-[#164e63] text-white px-4 py-2 rounded-md"
-                  onClick={() => handleBuyButtonClick(data)}
-                >
-                  Buy
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {isOpen && (
-        <Modal
-          isOpen={isOpen}
-          onRequestClose={closeModal}
-          style={customStyles}
-          ariaHideApp={false}
-          shouldCloseOnOverlayClick={true}
-          shouldCloseOnEsc={true}
-          contentLabel="Start Project Modal"
-          overlayClassName={`inset-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500 z-[999]`}
-          className="w-full h-full flex items-center justify-center"
-        >
-          <div className="bg-white px-10 py-10 flex flex-col gap-10 w-11/12 lg:w-[35%]">
-            <div className="flex justify-end">
-              {/* <h1 className="text-2xl font-bold">Airtime Top-Up</h1> */}
-              <button
-                type="button"
-                onClick={closeModal}
-                className=" text-lg text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full"
-              >
-                X
-              </button>
-            </div>
-            <div className="flex flex-col gap-8">
-              <div className="flex mt-4">
-                <button
-                  className={`mr-4 px-4 py-2 border-b-2 text-xl font-bold ${
-                    activeTab === "wallet"
-                      ? "border-[#164e63] text-[#164e63]"
-                      : ""
-                  }`}
-                  onClick={() => handleTabChange("wallet")}
-                >
-                  Buy with Wallet
-                </button>
-                <button
-                  className={`px-4 py-2 border-b-2 text-xl font-bold ${
-                    activeTab === "transfer"
-                      ? "border-[#164e63] text-[#164e63]"
-                      : ""
-                  }`}
-                  onClick={() => handleTabChange("transfer")}
-                >
-                  Buy with Transfer
-                </button>
-              </div>
-              {activeTab === "wallet" && (
-                <form
-                  className="flex flex-col"
-                  onSubmit={handleSubmit(() => handleBuyBundle())}
-                >
-                  <div className="w-full mt-2">
-                    <ReadOnlyTextInput
-                      label={`Pay with Wallet (₦${formatAmount(
-                        walletBalance || 0
-                      )})`}
-                      placeholder="Wallet balance"
-                      value={`₦${formatAmount(selectedBundle?.price || 0)}`}
-                      className="bg-gray-100 rounded-sm border border-zinc-600"
-                    />
-                  </div>
-                  <div className="w-full mx-auto h-9 mt-10">
-                    <button
-                      type="submit"
-                      disabled={isPending}
-                      className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#164e63] hover:opacity-80  text-white w-full px-4 py-3"
-                    >
-                      {isPending ? <Spinner /> : "Buy"}
-                    </button>
-                  </div>
-                </form>
-              )}
-
-              {activeTab === "transfer" && (
-                <form
-                  className="flex flex-col"
-                  onSubmit={handleSubmit(() => handleBuyBundle())}
-                >
-                  <div>
-                    <CopyToClipboard text={transferText}>
-                      <div
-                        className="flex items-center mb-2 cursor-pointer"
-                        onClick={() =>
-                          Swal.fire({
-                            icon: "success",
-                            title: "Copied!",
-                            showConfirmButton: false,
-                            timer: 1500,
-                          })
-                        }
-                      >
-                        <h1 className="max-w-xs text-[#164e63]  mr-2">
-                          {transferText}
-                        </h1>
-                        <span className="text-[#164e63] text-base">
-                          (Click to copy)
-                        </span>
-                      </div>
-                    </CopyToClipboard>
-                  </div>
-
-                  <div className="w-full mt-2">
-                    <label
-                      htmlFor="uploadFile"
-                      className="cursor-pointer block bg-[#164e63] text-white px-4 py-2 rounded-md hover:bg-[#063855]"
-                    >
-                      Upload your payment receipt here
-                    </label>
-                    <input
-                      type="file"
-                      name="uploadFile"
-                      id="uploadFile"
-                      className="hidden"
-                      onChange={handleFileChange}
-                    />
-                    {uploadedFile && (
-                      <Image
-                        src={URL.createObjectURL(uploadedFile)}
-                        alt="Uploaded Image"
-                        className="mt-4 object-cover rounded-md mx-auto"
-                        width={100}
-                        height={100}
-                      />
-                    )}
-                  </div>
-
-                  <div className="w-full mx-auto h-9 my-10">
-                    <button
-                      type="submit"
-                      disabled={isPending}
-                      className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#164e63] hover:opacity-80  text-white w-full px-4 py-3"
-                    >
-                      {isPending ? <Spinner /> : "Submit"}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
-        </Modal>
+    <Sheet
+      title="Buy CG data"
+      footer={
+        <Button className="w-full" disabled={!file} busy={submit.isPending} onClick={() => submit.mutate()}>
+          Send my receipt
+        </Button>
+      }
+    >
+      {tabs}
+      {summary}
+      {bank && <BigCode label={`Send ${money(price)} to`} value={bank} />}
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Then add a picture of your payment receipt</span>
+        <label className={buttonClass("line") + " relative cursor-pointer focus-within:ring-2 focus-within:ring-primary"}>
+          <Paperclip size={18} aria-hidden="true" />
+          <span className="min-w-0 truncate">{file ? file.name : "Choose a picture"}</span>
+          <input
+            type="file"
+            accept="image/*"
+            className="absolute inset-0 cursor-pointer opacity-0"
+            onChange={(e) => {
+              const chosen = e.target.files?.[0] ?? null;
+              const tooBig = !!chosen && chosen.size > 5 * 1024 * 1024;
+              setProblem(tooBig ? "That picture is too big. Choose one under 5 MB." : "");
+              setFile(tooBig ? null : chosen);
+            }}
+          />
+        </label>
+      </div>
+      {(problem || submit.isError) && (
+        <Note icon={CircleAlert} tone="bad">
+          {problem || errorText(submit.error)}
+        </Note>
       )}
-    </div>
+    </Sheet>
   );
 };

@@ -1,19 +1,10 @@
 import { CgBundle } from "@/components/CgBundle";
-import React, { Suspense } from "react";
-type Props = {};
+import { Suspense } from "react";
 
-const SearchBarFallback = () => {
-  return <>placeholder</>;
-};
-
-const CgBundles = (props: Props) => {
+export default function CgBundles() {
   return (
-    <div>
-      <Suspense fallback={<SearchBarFallback />}>
-        <CgBundle />
-      </Suspense>
-    </div>
+    <Suspense>
+      <CgBundle />
+    </Suspense>
   );
-};
-
-export default CgBundles;
+}

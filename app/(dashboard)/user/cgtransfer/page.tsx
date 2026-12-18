@@ -1,247 +1,112 @@
 "use client";
 
-import MovingBanner from "@/components/MovingBanner";
-import { ScreenLoader } from "@/components/ScreenLoader";
-import Transactions from "@/components/Transactions/Transactions";
-import { useModal } from "@/context/useModal";
-import { CGFormTransferValues, transferCGBundleSchema } from "@/models/auth";
-import { useTransferBundles } from "@/mutation/useTransferBundles";
-import { getCGs } from "@/query/getCGs";
-import { CGbundles, CGwallets } from "@/types/cg";
-import React, { useCallback, useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-import { FiRefreshCcw } from "react-icons/fi";
-import { toast } from "react-toastify";
-import Modal from "react-modal";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { TextInput } from "@/components/Form/TextInput";
-import { Spinner } from "@/components/Spinner";
-import { useRouter } from "next/navigation";
-import Swal from "sweetalert2";
+import { Button, Card, Empty, Field, Group, LoadFailed, Logo, Narrow, Note, Pick, Skeleton, Verified } from "@/components/calm/ui";
+import { useBulkWallets } from "@/hooks/queries/useBulkData";
+import { findUser } from "@/utils/findUser";
+import { api, errorText } from "@/utils/refills";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { CircleAlert, Wifi } from "lucide-react";
+import { FormEvent, useId, useState } from "react";
 
-// Styles for modal
-const customStyles: Modal.Styles = {
-  overlay: {
-    position: "fixed",
-    top: 0,
-    right: 0,
-    bottom: 0,
-    opacity: "1",
-  },
-  content: {
-    borderRadius: "10px",
-    top: "50%",
-    left: "50%",
-    right: "auto",
-    bottom: "50%",
-    marginRight: "-50%",
-    opacity: "1",
-  },
-};
+const BulkTransfer = () => {
+  const queryClient = useQueryClient();
+  const radio = useId();
+  const { data: wallets, isError, refetch } = useBulkWallets();
+  const [picked, setPicked] = useState<number>();
+  const [to, setTo] = useState("");
+  const [amount, setAmount] = useState("");
+  const [tried, setTried] = useState(false);
+  const [sent, setSent] = useState("");
+  const find = useMutation({ mutationFn: findUser });
+  const wallet = wallets?.find((w) => w.id === picked) ?? wallets?.find((w) => Number(w.balance) > 0) ?? wallets?.[0];
+  const gigabytes = Number(amount) || 0;
+  const tooMuch = gigabytes > Number(wallet?.balance ?? 0);
+  const found = find.data?.wanted === to.trim() ? find.data : undefined;
 
-type Props = {};
-
-const CGTransfer = (props: Props) => {
-  const router = useRouter();
-
-  const [cGData, setCGData] = useState<CGbundles[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const { openModal, closeModal, isOpen } = useModal();
-  const [selectedBundle, setSelectedBundle] = useState<CGbundles | null>(null);
-
-  const form = useForm<CGFormTransferValues>({
-    defaultValues: {
-      amount: 0,
-      user_name: "",
-      cgwallet_id: "",
+  const send = useMutation({
+    mutationFn: (body: object) => api("post", "cg-bundles-transfer", body),
+    onSuccess: () => {
+      setSent(`${gigabytes} GB sent to ${found?.name ?? to}`);
+      setTo("");
+      setAmount("");
+      setTried(false);
+      find.reset();
+      queryClient.invalidateQueries({ queryKey: ["cg"] });
     },
-    mode: "all",
-    resolver: yupResolver(transferCGBundleSchema),
   });
 
-  const handleBuyButtonClick = (bundle: CGbundles) => {
-    setSelectedBundle(bundle);
-    openModal();
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    setTried(true);
+    setSent("");
+    send.reset();
+    if (!wallet || !to.trim()) return;
+    // The first press shows whose account it is, the second one sends
+    if (!found) return find.mutate(to.trim());
+    if (gigabytes < 1 || tooMuch) return;
+    send.mutate({ cgwallet_id: wallet.id, user_name: found.userName, amount: gigabytes });
   };
 
-  useEffect(() => {
-    const fetchCGData = async () => {
-      setIsLoading(true);
-      try {
-        const data = await getCGs();
-        console.log(data, "data");
-
-        const modifiedData = data?.data.map((item: any, index: number) => ({
-          ...item,
-          id: index + 1,
-        }));
-
-        setCGData(modifiedData);
-        setIsLoading(false);
-      } catch (error: any) {
-        toast.error(error);
-        setIsLoading(false);
-      }
-    };
-    fetchCGData();
-  }, []);
-
-  const { mutate: buyBundleWithTransfer, isPending: pending } =
-    useTransferBundles();
-
-  const handleBuyWithTransfer = useCallback(
-    async (values: CGFormTransferValues) => {
-      if (selectedBundle) {
-        const payloads = {
-          ...values,
-          cgwallet_id: selectedBundle?.id?.toString(),
-        };
-
-        buyBundleWithTransfer(payloads, {
-          onError: (error: unknown) => {
-            if (error instanceof Error) {
-              console.log(error?.message);
-              toast.error(error?.message);
-              Swal.fire({
-                icon: "error",
-                title: "Error",
-                text: error?.message,
-              });
-            }
-          },
-          onSuccess: (response: any) => {
-            console.log(response?.data);
-            toast.success(response?.data);
-            Swal.fire({
-              icon: "success",
-              title: "Success",
-              text: response?.data,
-            });
-            closeModal();
-            setTimeout(() => {
-              router.push("/user/cgwallet");
-            }, 5000);
-          },
-        });
-      } else {
-        console.error("selectedBundle is null");
-      }
-    },
-    [buyBundleWithTransfer, closeModal, router, selectedBundle]
-  );
-
-  const {
-    formState: { errors },
-    handleSubmit,
-    setValue,
-    getValues,
-    clearErrors,
-    setError,
-    register,
-  } = form;
-
-  if (isLoading) {
-    return <ScreenLoader />;
-  }
-
   return (
-    <main>
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-medium text-[#1e293b]">CG Transfer</h2>
-      </div>
-      <table className="w-1/2  border  mt-16 ">
-        <thead className=" ">
-          <tr className="text-left">
-            <th className="py-2 px-4 border-b">ID</th>
-            <th className="py-2 px-4 border-b">Name</th>
-            <th className="py-2 px-4 border-b">Balance</th>
-            <th className="py-2 px-4 border-b">Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {cGData?.map((data) => (
-            <tr
-              key={data?.id}
-              className="hover:bg-gray-100 text-lg text-[#163e63]"
-            >
-              <td className="py-2 px-4 border-b">{data?.id}</td>
-              <td className="py-2 px-4 border-b">{data?.name}</td>
-              <td className="py-2 px-4 border-b">{data?.balance} GG</td>
-              <td className="py-2 px-4 border-b">
-                <button
-                  className="bg-[#164e63] text-white px-4 py-2 rounded-md"
-                  onClick={() => handleBuyButtonClick(data)}
-                >
-                  Transfer
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {isOpen && (
-        <Modal
-          isOpen={isOpen}
-          onRequestClose={closeModal}
-          style={customStyles}
-          ariaHideApp={false}
-          shouldCloseOnOverlayClick={true}
-          shouldCloseOnEsc={true}
-          contentLabel="Start Project Modal"
-          overlayClassName={`left-0 bg-[#00000070] outline-none transition-all ease-in-out duration-500`}
-          className="w-full h-full flex items-center justify-center"
-        >
-          <div className="w-11/12 md:w-1/2 h-[50vh]  flex justify-center items-center bg-white/70 shadow-md rounded-lg relative">
-            <button
-              type="button"
-              onClick={closeModal}
-              className="absolute top-0 right-0 text-lg text-white flex justify-center items-center w-10 h-10 bg-[#164e63] rounded-full"
-            >
-              X
-            </button>
-            <div className="flex flex-col gap-8">
-              <form
-                className="flex flex-col"
-                onSubmit={handleSubmit(handleBuyWithTransfer)}
-              >
-                <div className="w-full mt-2">
-                  <TextInput
-                    label=""
-                    placeholder="username / phone number"
-                    register={register}
-                    fieldName={"user_name"}
-                    error={errors.user_name}
-                    className="bg-gray-100 rounded-sm border border-zinc-600"
-                  />
-                </div>
-                <div className="w-full">
-                  <TextInput
-                    label=""
-                    type="number"
-                    placeholder="amount"
-                    register={register}
-                    fieldName={"amount"}
-                    error={errors.amount}
-                    className="bg-gray-100 rounded-sm border border-zinc-600"
-                  />
-                </div>
-                <div></div>
-                <div className="w-full mx-auto h-9 mt-10">
-                  <button
-                    type="submit"
-                    disabled={pending}
-                    className="transition duration-200 shadow-sm inline-flex items-center justify-center rounded-md font-medium cursor-pointer focus:ring-4 focus:ring-opacity-50 bg-[#164e63] border border-[#164e63] hover:opacity-80  text-white w-full px-4 py-3"
-                  >
-                    {pending ? <Spinner /> : "Submit"}
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </Modal>
-      )}
-    </main>
+    <Narrow>
+      <Card>
+        {isError ? (
+          <LoadFailed what="Your stock" onRetry={() => refetch()} />
+        ) : !wallets ? (
+          <Skeleton className="h-72" />
+        ) : !wallets.length ? (
+          <Empty icon={Wifi} title="No bulk data wallet yet">
+            Become a reseller to buy data in bulk.
+          </Empty>
+        ) : (
+          <form onSubmit={submit} noValidate className="flex flex-col gap-4">
+            <Group label="Send from" className="flex flex-col gap-2">
+              {wallets.map((w) => (
+                <Pick key={w.id} name={radio} checked={wallet?.id === w.id} onPick={() => setPicked(w.id)} lookClassName="min-h-[56px] items-center gap-3 px-3.5 py-2">
+                  <Logo name={w.name} size={32} />
+                  <span className="min-w-0 flex-1 font-medium">{w.name.replace(/_/g, " ")}</span>
+                  <span className="shrink-0 font-semibold tabular-nums">{Number(w.balance).toLocaleString("en-NG")} GB</span>
+                </Pick>
+              ))}
+            </Group>
+            <Field
+              label="Send to"
+              placeholder="Username or phone number"
+              autoCapitalize="none"
+              autoComplete="off"
+              spellCheck={false}
+              value={to}
+              onChange={(e) => {
+                setTo(e.target.value.replace(/\s/g, ""));
+                find.reset();
+              }}
+              error={find.isError ? errorText(find.error) : tried && !to ? "Enter who to send it to" : undefined}
+            />
+            {found && <Verified name={found.name} detail={`PlanetF user, ${found.userName}`} />}
+            <Field
+              label="How much?"
+              inputMode="decimal"
+              autoComplete="off"
+              placeholder="0"
+              after={<span className="font-semibold">GB</span>}
+              value={amount}
+              onChange={(e) => setAmount(e.target.value.replace(/[^\d.]/g, "").slice(0, 8))}
+              error={tooMuch ? `You have ${wallet?.balance} GB in this wallet` : tried && found && gigabytes < 1 ? "Enter 1 GB or more" : undefined}
+            />
+            {send.isError && (
+              <Note icon={CircleAlert} tone="bad">
+                {errorText(send.error)}
+              </Note>
+            )}
+            {sent && <Verified name={sent} />}
+            <Button type="submit" busy={send.isPending || find.isPending}>
+              {found ? `Send ${gigabytes || ""} GB`.replace("  ", " ") : "Check the name"}
+            </Button>
+          </form>
+        )}
+      </Card>
+    </Narrow>
   );
 };
 
-export default CGTransfer;
+export default BulkTransfer;

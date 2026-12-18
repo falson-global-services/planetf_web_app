@@ -1,7 +1,6 @@
 "use client";
 
-import CustomCard from "@/components/CustomCard";
-import { Switch } from "@/components/ui/switch";
+import { SwitchRow } from "@/components/calm/SwitchRow";
 import { answerEmailDeals, EMAIL_DEALS_KEY, getEmailDeals } from "@/utils/emailDeals";
 import { errorText } from "@/utils/refills";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -23,22 +22,20 @@ export const EmailDealsSetting = () => {
   const on = data.status === "confirmed";
 
   return (
-    <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
-      <div className=" flex gap-3 sm:gap-0  sm:items-center justify-between">
-        <label htmlFor="deals-switch" className="text-base sm:text-3xl font-semibold text-left">
-          Deals by Email
-        </label>
-        <Switch id="deals-switch" checked={on} disabled={off.isPending} onCheckedChange={(next) => (next ? setAsking(true) : off.mutate())} />
-      </div>
-      {(on || pending) && (
-        <p className="mt-2 break-words text-sm">{on ? `Sent to ${data.email}` : `Waiting for you to confirm from ${data.email}`}</p>
-      )}
+    <div>
+      <SwitchRow
+        title="Deals by email"
+        sub={on ? `Sent to ${data.email}` : pending ? `Waiting for you to confirm from ${data.email}` : "Data offers in your inbox"}
+        on={on}
+        busy={off.isPending}
+        onChange={(next) => (next ? setAsking(true) : off.mutate())}
+      />
       {off.isError && (
-        <p role="alert" className="mt-2 text-sm text-red-700">
+        <p role="alert" className="pb-3 text-sm text-pf-bad">
           {errorText(off.error)}
         </p>
       )}
       {asking && <EmailDealsDialog email={data.email} onClose={() => setAsking(false)} />}
-    </CustomCard>
+    </div>
   );
 };

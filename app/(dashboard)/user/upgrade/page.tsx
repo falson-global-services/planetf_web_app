@@ -1,199 +1,112 @@
 "use client";
 
-import CustomButton from "@/components/Form/CustomButton";
-import { TextInput } from "@/components/Form/TextInput";
-import { Spinner } from "@/components/Spinner";
+import { Button, Card, CardHead, digits, Field, LoadFailed, money, Narrow, Skeleton, Status } from "@/components/calm/ui";
+import { Checkout, Order } from "@/components/services/Checkout";
+import { ServiceDialog } from "@/components/services/ServiceDialog";
 import { useUser } from "@/hooks/auth/useUser";
-import { useUpgradeToReseller } from "@/hooks/billsPayments/useUpgradeToReseller";
-import {
-  UpgradeToResellerFormValues,
-  upgradeToResellerSchema,
-} from "@/models/auth";
-import { yupResolver } from "@hookform/resolvers/yup";
-import React, { useCallback, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
-import Swal from "sweetalert2";
-import { formatAmount } from "@/utils/formatNumber";
+import { today } from "@/utils/refills";
+import { Check } from "lucide-react";
+import { FormEvent, useState } from "react";
 
-type Props = {};
+const Upgrade = () => {
+  const { data: user, isPending, refetch } = useUser();
+  const [form, setForm] = useState({ full_name: "", company_name: "", website: "", bvn: "", dob: "" });
+  const [tried, setTried] = useState(false);
+  const [order, setOrder] = useState<Order | null>(null);
+  const set = (change: Partial<typeof form>) => setForm({ ...form, ...change });
 
-const Upgrade = (props: Props) => {
-  const form = useForm<UpgradeToResellerFormValues>({
-    defaultValues: {
-      full_name: "",
-      company_name: "",
-      dob: "",
-      bvn: "",
-      website: "",
-    },
-    mode: "all",
-    resolver: yupResolver(upgradeToResellerSchema),
-  });
+  if (!user) {
+    return (
+      <Narrow>
+        {isPending ? (
+          <Skeleton className="h-96 !bg-pf-line" />
+        ) : (
+          <Card>
+            <LoadFailed what="Your account" onRetry={() => refetch()} />
+          </Card>
+        )}
+      </Narrow>
+    );
+  }
 
-  const { data: user, refetch } = useUser();
+  if (user.user?.status === "reseller") {
+    return (
+      <Narrow>
+        <Card>
+          <CardHead title="You are a reseller">
+            <Status>Active</Status>
+          </CardHead>
+          <p className="mt-1 text-pf-muted">You already get reseller prices and commission on everything you sell.</p>
+        </Card>
+      </Narrow>
+    );
+  }
 
-  const { mutate: upgrade, isPending } = useUpgradeToReseller();
+  const fee = Number(user.others?.reseller_fee ?? 0);
+  // The admin writes amounts as #5000
+  const terms = user.others?.reseller_terms?.replace(/#(\d+)/g, (_, n) => `₦${Number(n).toLocaleString("en-NG")}`).trim();
+  const missing = {
+    full_name: !form.full_name.trim() && "Enter your full name",
+    company_name: !form.company_name.trim() && "Enter the name of your business",
+    bvn: form.bvn.length !== 11 && "A BVN has 11 digits",
+    dob: !form.dob && "Enter your date of birth",
+  };
+  const error = (key: keyof typeof missing) => (tried && missing[key]) || undefined;
 
-  const handleUpgrade = useCallback(
-    (values: UpgradeToResellerFormValues) => {
-      const payload = {
-        ...values,
-      };
-
-      upgrade(payload, {
-        onError: (error: unknown) => {
-          if (error instanceof Error) {
-            console.log(error?.message);
-            toast.error(error?.message);
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: error.message,
-            });
-          }
-        },
-        onSuccess: (response: any) => {
-          console.log(response?.data);
-          toast.success(response?.data?.message);
-          Swal.fire({
-            icon: "success",
-            title: "Success",
-            text: response?.data?.message,
-          });
-          refetch();
-        },
-      });
-    },
-    [refetch, upgrade]
-  );
-
-  const {
-    formState: { errors },
-    handleSubmit,
-    setValue,
-    getValues,
-    clearErrors,
-    setError,
-    register,
-    watch,
-  } = form;
-
-  useEffect(() => {
-    Swal.fire({
-      title: "Upgrade?",
-      html: `
-        <div>
-          <p>Upgrade to reseller to enjoy a lot of packages</p>
-        </div>
-      `,
-      imageUrl: "/Animation.gif",
-      imageWidth: 200,
-      imageHeight: 200,
-      confirmButtonText: "Continue",
-      customClass: {
-        confirmButton: "!swal-confirm-button",
-      },
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    setTried(true);
+    if (Object.values(missing).some(Boolean)) return;
+    setOrder({
+      path: "/requestReseller",
+      refField: null,
+      body: { ...form, full_name: form.full_name.trim(), company_name: form.company_name.trim() },
+      amount: fee,
+      payWith: "Main wallet",
+      rows: [["For", "Reseller account"], ["Name", form.full_name], ["Business", form.company_name], ["Paid", "Once only"]],
+      done: { title: "We have your request" },
     });
-  }, []);
-
-  const formatResellerAmount = (amount: number | string) => {
-    return `₦${Number(amount).toLocaleString()}`;
   };
 
-  const resellerTerms = user?.others?.reseller_terms?.replace(
-    /#(\d+)/g,
-    (_, amount) => formatResellerAmount(amount)
-  );
-
-  console.log(user);
-
   return (
-    <main className=" min-h-screen rounded-md  w-full ">
-      <div className="w-full lg:w-11/12 mx-auto flex flex-col gap-8">
-        <div className="flex flex-col gap-3 md:w-1/2">
-          <h2 className="lg:text-center text-2xl font-bold xl:text-left xl:text-3xl">
-            Upgrade to Reseller
-          </h2>
-          <p className="font-bold text-base">{resellerTerms}</p>
-        </div>
-
-        <form
-          onSubmit={handleSubmit(handleUpgrade)}
-          className=" flex flex-col gap-4 md:w-1/2 "
-        >
-          <div className="w-full relative">
-            <TextInput
-              label="Full Name"
-              placeholder="Enter your Full Name"
-              register={register}
-              fieldName={"full_name"}
-              error={errors.full_name}
-              className="bg-gray-100 rounded-sm border border-zinc-600 "
-            />
+    <Narrow>
+      {terms && (
+        <Card>
+          <CardHead title="What you get" />
+          <ul className="mt-2 flex flex-col gap-2">
+            {terms.split(/\r?\n+/).filter((l) => l.trim()).map((line) => (
+              <li key={line} className="flex gap-2.5">
+                <Check size={18} className="mt-0.5 shrink-0 text-pf-good" aria-hidden="true" />
+                <span className="min-w-0 [overflow-wrap:anywhere]">{line.trim()}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+      <Card>
+        <form onSubmit={submit} noValidate className="flex flex-col gap-4">
+          <Field label="Full name" autoComplete="name" value={form.full_name} onChange={(e) => set({ full_name: e.target.value })} error={error("full_name")} />
+          <Field label="Business name" autoComplete="organization" value={form.company_name} onChange={(e) => set({ company_name: e.target.value })} error={error("company_name")} />
+          <Field label="Website (optional)" inputMode="url" placeholder="www.example.com" value={form.website} onChange={(e) => set({ website: e.target.value })} />
+          <Field label="BVN" inputMode="numeric" autoComplete="off" placeholder="11 digits" value={form.bvn} onChange={(e) => set({ bvn: digits(e.target.value, 11) })} error={error("bvn")} />
+          <Field label="Date of birth" type="date" max={today()} value={form.dob} onChange={(e) => set({ dob: e.target.value })} error={error("dob")} />
+          <div className="flex flex-col gap-3 border-t border-pf-line pt-4 sm:flex-row sm:items-center">
+            <div className="flex-1">
+              <span className="block text-[13px] text-pf-muted">One-time fee</span>
+              <span className="block text-lg font-semibold tabular-nums">{money(fee)}</span>
+            </div>
+            <Button type="submit" className="sm:min-w-[220px]">
+              Upgrade now
+            </Button>
           </div>
-          <div className="w-full relative">
-            <TextInput
-              label="Business name"
-              placeholder="Enter your Business name"
-              register={register}
-              fieldName={"company_name"}
-              error={errors.company_name}
-              className="bg-gray-100 rounded-sm border border-zinc-600 "
-            />
-          </div>
-          <div className="w-full relative">
-            <TextInput
-              label="Website (optional)"
-              placeholder="www.planetf.com"
-              register={register}
-              fieldName={"website"}
-              error={errors.website}
-              className="bg-gray-100 rounded-sm border border-zinc-600 "
-            />
-          </div>
-          <div className="w-full relative">
-            <TextInput
-              label="BVN"
-              placeholder="Enter your BVN number"
-              register={register}
-              fieldName={"bvn"}
-              error={errors.bvn}
-              className="bg-gray-100 rounded-sm border border-zinc-600 "
-            />
-          </div>
-          <div className="w-full  ">
-            <label className="block text-sm font-medium leading-6 text-gray-900 mb-2">
-              DOB
-            </label>
-
-            <input
-              type="date"
-              {...register("dob")}
-              className="w-full bg-gray-100 h-14 py-2 pl-6 pr-16 rounded-sm border border-zinc-600 "
-            />
-            {errors.dob && (
-              <div className="text-red-400 text-xs flex items-center gap-1 mt-1">
-                <div className="w-3 h-3 rounded-full text-white bg-red-500 flex items-center justify-center">
-                  !
-                </div>
-                <p>{errors.dob.message}</p>
-              </div>
-            )}
-          </div>
-          <CustomButton
-            type="submit"
-            className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80 my-5"
-          >
-            {isPending ? <Spinner /> : "Submit"}
-          </CustomButton>
-          <p className="text-red-500 font-semibold text sm">
-            Note! A PAYMENT of ₦{formatAmount(user?.others?.reseller_fee ?? 0)}{" "}
-            will be debited from your wallet
-          </p>
         </form>
-      </div>
-    </main>
+      </Card>
+      {order && (
+        <ServiceDialog title="Become a reseller" onClose={() => setOrder(null)}>
+          {() => <Checkout order={order} onBack={() => setOrder(null)} onAgain={() => setOrder(null)} />}
+        </ServiceDialog>
+      )}
+    </Narrow>
   );
 };
 

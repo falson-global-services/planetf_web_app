@@ -74,10 +74,16 @@ const blockFor = (user: UserProfile, need?: Need) => {
   return null;
 };
 
-type Props = { title: string; need?: Need; children: (user: UserProfile) => React.ReactNode };
+type Props = {
+  title: string;
+  need?: Need;
+  /** for a pop-up opened from a normal page; services go back to the home page */
+  onClose?: () => void;
+  children: (user: UserProfile) => React.ReactNode;
+};
 
 /** The pop-up a service opens in, over the home page. From the bottom on a phone, in the middle on a computer. */
-export const ServiceDialog = ({ title, need, children }: Props) => {
+export const ServiceDialog = ({ title, need, onClose, children }: Props) => {
   const router = useRouter();
   const { data: user, isPending, refetch } = useUser();
   const block = user && blockFor(user, need);
@@ -85,7 +91,7 @@ export const ServiceDialog = ({ title, need, children }: Props) => {
   const box = useRef<HTMLDivElement>(null);
 
   return (
-    <Dialog.Root open onOpenChange={(open) => !open && router.push("/user", { scroll: false })}>
+    <Dialog.Root open onOpenChange={(open) => !open && (onClose ? onClose() : router.push("/user", { scroll: false }))}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0A222C]/50 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200" />
         <Dialog.Content

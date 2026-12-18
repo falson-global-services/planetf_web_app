@@ -1,15 +1,5 @@
-import PendingTransactions from "@/components/Transactions/PendingTransactions";
-import React from "react";
+import { History } from "@/components/Transactions/History";
 
-type Props = {};
-
-const PendTransactions = (props: Props) => {
-  return (
-    <div>
-      {" "}
-      <PendingTransactions />
-    </div>
-  );
-};
-
-export default PendTransactions;
+export default function PendingTransactions() {
+  return <History view="pending" />;
+}

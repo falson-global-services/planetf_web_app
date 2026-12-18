@@ -3,9 +3,7 @@
 import { Button, digits, Field, Group, money, Pick, Verified } from "@/components/calm/ui";
 import { UserProfile } from "@/types/auth";
 import { errorText } from "@/utils/refills";
-import axiosInstance from "@/lib/axios";
-import { BASE_URL } from "@/utils/baseUrl";
-import Cookies from "js-cookie";
+import { findUser } from "@/utils/findUser";
 import { useMutation } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import { Checkout, Order } from "./Checkout";
@@ -14,15 +12,11 @@ import { Sheet } from "./ServiceDialog";
 
 type From = "wallet" | "bonus" | "commission";
 
-/** Finds a PlanetF user by username, email or phone number. */
-const findUser = async (wanted: string) => {
-  const { data } = await axiosInstance.post(`${BASE_URL}/username/validate`, { user_name: wanted }, { timeout: 30000, headers: { Authorization: `Bearer ${Cookies.get("token")}` } });
-  if (data?.success !== 1) throw new Error("No PlanetF customer has that username or phone number.");
-  return { wanted, userName: String(data.data), name: String(data.name || data.data) };
-};
-
 export const TransferService = ({ user }: { user: UserProfile }) => {
-  const [from, setFrom] = useState<From>("wallet");
+  const [from, setFrom] = useState<From>(() => {
+    const wanted = new URLSearchParams(window.location.search).get("from");
+    return wanted === "bonus" || wanted === "commission" ? wanted : "wallet";
+  });
   const [to, setTo] = useState("");
   const [amount, setAmount] = useState("");
   const [note, setNote] = useState("");
@@ -131,7 +125,7 @@ export const TransferService = ({ user }: { user: UserProfile }) => {
               find.reset();
             }}
             onBlur={look}
-            error={find.isError ? errorText(find.error).replace(/^(Network Error|timeout.*|Request failed.*)$/, "We couldn't check that name. Check your connection and try again.") : tried && !to ? "Enter who to send it to" : undefined}
+            error={find.isError ? errorText(find.error) : tried && !to ? "Enter who to send it to" : undefined}
             after={
               !!to &&
               !found && (

@@ -1,11 +1,6 @@
-import React from 'react'
+import { redirect } from "next/navigation";
 
-type Props = {}
-
-const AutoBuy = (props: Props) => {
-  return (
-    <div>AutoBuy</div>
-  )
+/** Never run out took over from this empty page. */
+export default function Page() {
+  redirect("/user/never-run-out");
 }
-
-export default AutoBuy
