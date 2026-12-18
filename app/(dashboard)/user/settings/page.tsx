@@ -1,5 +1,6 @@
 "use client";
 import CustomCard from "@/components/CustomCard";
+import { EmailDealsSetting } from "@/components/emailDeals/EmailDealsSetting";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import { useUser } from "@/hooks/auth/useUser";
 import { TbEdit } from "react-icons/tb";
@@ -211,6 +212,7 @@ const Settings = (props: Props) => {
             </h4>
           </div>
         </CustomCard>
+        <EmailDealsSetting />
       </div>
     </main>
   );

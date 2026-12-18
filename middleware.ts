@@ -59,6 +59,7 @@ export const middleware = async (request: NextRequest) => {
       "/2fa-login",
       "/code-verify",
       "/onboarding",
+      "/email-deals", // confirming from an email, maybe on a phone that is not logged in
     ];
 
     // /claim/CODE asks people to log in itself, so it can bring them back to the giveaway
