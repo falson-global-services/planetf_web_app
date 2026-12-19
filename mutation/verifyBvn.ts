@@ -1,4 +1,5 @@
 import { BvnFormValues, NinFormValues } from "@/models/auth";
+import Cookies from "js-cookie";
 import axios, { AxiosError, AxiosResponse } from "axios";
 
 const BASE_URL = process.env.NEXT_PUBLIC_PLANETF_API;
@@ -17,8 +18,9 @@ export const verifyBvn = async ({ email, bvn }: BvnFormValues) => {
 
       {
         email,
-        bvn, 
-      }
+        bvn,
+      },
+      { headers: { Authorization: `Bearer ${Cookies.get("token")}` } }
     );
 
     if (response?.data?.success === 1) {
@@ -43,8 +45,9 @@ export const verifyNin = async ({ email, nin }: NinFormValues) => {
 
       {
         email,
-        nin, 
-      }
+        nin,
+      },
+      { headers: { Authorization: `Bearer ${Cookies.get("token")}` } }
     );
 
     if (response?.data?.success === 1) {
