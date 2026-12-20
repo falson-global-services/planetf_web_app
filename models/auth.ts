@@ -6,7 +6,7 @@ export const signUpSchema = yup.object().shape({
     .string()
     .required("Full Name is required")
     .matches(
-      /^[a-zA-Z]+ [a-zA-Z]+$/,
+      /^\s*[\p{L}'’.-]+(\s+[\p{L}'’.-]+)+\s*$/u, // also Ade-Bello, O'Neil and middle names
       "Full name must include First and Last Name separated by a space"
     ),
   phoneno: yup
@@ -163,7 +163,7 @@ export const VerifyOtpSchema = yup.object().shape({
   code: yup
     .string()
     .required("Otp is required")
-    .test("is-valid-otp", "Not a valid phone number", (code) => {
+    .test("is-valid-otp", "Enter the code from your email, numbers only", (code) => {
       if (Number(code)) {
         return true;
       }

@@ -1,4 +1,5 @@
 import { getGiftVoucherLink } from "@/mutation/getGiftVoucherLink";
+import { track } from "@/utils/pixel";
 import { errorText } from "@/utils/refills";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -16,7 +17,9 @@ export const useGiftPage = () => {
   const open = async (key: string, personId?: number) => {
     setOpening(key);
     try {
-      window.location.assign(await getGiftVoucherLink(personId));
+      const link = await getGiftVoucherLink(personId);
+      if (key !== "sent") track("InitiateCheckout"); // looking at old gifts is not a purchase
+      window.location.assign(link);
     } catch (e) {
       toast.error(errorText(e));
       setOpening(null);
