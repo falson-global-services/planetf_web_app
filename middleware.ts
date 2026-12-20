@@ -59,6 +59,7 @@ export const middleware = async (request: NextRequest) => {
       "/2fa-login",
       "/code-verify",
       "/onboarding",
+      "/send-gift",
       "/email-deals", // confirming from an email, maybe on a phone that is not logged in
     ];
 
@@ -67,6 +68,10 @@ export const middleware = async (request: NextRequest) => {
 
     if (!token && !isPublicPath) {
       // Not logged in and trying to access a protected route
+      if (pathname === "/user/gift-vouchers") {
+        // Likely a new visitor: say what they came for, keeping the ad's tags in the address
+        return NextResponse.redirect(new URL("/send-gift" + request.nextUrl.search, request.url));
+      }
       return NextResponse.redirect(new URL("/login", request.url));
     }
 

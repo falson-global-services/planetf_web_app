@@ -41,7 +41,7 @@ const EmailVerify = (props: Props) => {
           console.log(response, "verify_res");
           if (response?.success === true) {
             toast.success(response?.message);
-            router.push(`/code-verify?email=${getValues("email")}`);
+            router.push(`/code-verify?email=${encodeURIComponent(getValues("email") ?? "")}`);
           } else {
             toast.error(response?.message);
           }

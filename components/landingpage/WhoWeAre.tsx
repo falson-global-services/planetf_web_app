@@ -19,7 +19,7 @@ export const WhoWeAre = (props: Props) => {
 
         <div className=" flex">
           <div className="w-1/2 flex flex-col gap-2 border border-[#F5F5FF1A] p-5">
-            <h1 className="text-xl lg:text-4xl text-[#F9D206]">+ 20k</h1>
+            <h1 className="text-xl lg:text-4xl text-[#F9D206]">3,000+</h1>
             <p className="text-base text-[#F9F9F9] whitespace-nowrap">
               Happy Customers
             </p>
