@@ -165,16 +165,19 @@ const GOOD = ["delivered", "success", "successful", "completed", "paid", "active
 const WAITING = ["pending", "submitted", "processing", "waiting", "paused", "inprogress"];
 const BAD = ["reversed", "failed", "cancelled", "declined", "inactive"];
 
-export const Status = ({ children, className }: { children?: string; className?: string }) => {
-  const word = (children ?? "").toLowerCase();
-  const colour = GOOD.includes(word) ? "text-pf-good" : WAITING.includes(word) ? "text-pf-wait" : BAD.includes(word) ? "text-pf-bad" : "text-pf-muted";
-  return (
-    <span className={clsx("inline-flex items-center gap-1.5 text-[13px] font-medium capitalize leading-[19px]", colour, className)}>
-      <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 rounded-full bg-current" />
-      {children}
-    </span>
-  );
+export type Tone = "good" | "wait" | "bad" | "muted";
+export const statusTone = (status = ""): Tone => {
+  const word = status.toLowerCase();
+  return GOOD.includes(word) ? "good" : WAITING.includes(word) ? "wait" : BAD.includes(word) ? "bad" : "muted";
 };
+const TONES: Record<Tone, string> = { good: "text-pf-good", wait: "text-pf-wait", bad: "text-pf-bad", muted: "text-pf-muted" };
+
+export const Status = ({ children, className }: { children?: string; className?: string }) => (
+  <span className={clsx("inline-flex items-center gap-1.5 text-[13px] font-medium capitalize leading-[19px]", TONES[statusTone(children)], className)}>
+    <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 rounded-full bg-current" />
+    {children}
+  </span>
+);
 
 export const money = (value: string | number | undefined | null) => `₦${formatAmount(value ?? 0)}`;
 
