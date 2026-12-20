@@ -25,13 +25,8 @@ const giftPage = (request: NextRequest, isPicture: boolean) => {
   headers.delete("x-gift-client-ip");
   if (key && !isPicture) {
     headers.set("X-Gift-Proxy-Key", key);
-    headers.set(
-      "X-Gift-Client-IP",
-      request.ip ??
-        request.headers.get("x-real-ip") ??
-        request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
-        ""
-    );
+    // Vercel, which hosts this site, sets x-real-ip itself on every request
+    headers.set("X-Gift-Client-IP", request.headers.get("x-real-ip") ?? "");
   }
   return NextResponse.rewrite(target, { request: { headers } });
 };

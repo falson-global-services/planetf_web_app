@@ -5,6 +5,7 @@ import { Spinner } from "@/components/Spinner";
 import { forgetClaim, getClaimLink, isGiftCode, rememberClaim } from "@/utils/giveawayClaim";
 import Cookies from "js-cookie";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 const primary =
@@ -13,7 +14,8 @@ const secondary =
   "h-[52px] w-full rounded-xl font-semibold text-sm text-[#164e63] border border-[#164e63] hover:bg-slate-50 flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-[#164e63]/20";
 
 /** Claiming a "PlanetF customers only" giveaway: log in or join, then go back to the giveaway as yourself. */
-const ClaimGiveaway = ({ params }: { params: { code: string } }) => {
+const ClaimGiveaway = () => {
+  const params = useParams<{ code: string }>();
   const code = params.code.toUpperCase();
   const valid = isGiftCode(code);
   const [state, setState] = useState<"checking" | "login" | "error">("checking");
