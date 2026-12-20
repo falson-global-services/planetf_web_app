@@ -1,12 +1,13 @@
 "use client";
 
 import { NewBadge } from "@/components/NewBadge";
+import { ButtonLink } from "@/components/calm/ui";
 import { billsFont } from "@/components/bills/font";
 import { NotificationsDialog, useUnread } from "@/components/notifications/Notification";
 import { useUser } from "@/hooks/auth/useUser";
 import logo from "@/images/planetf-.png";
 import clsx from "clsx";
-import { ArrowLeft, Bell, Gift, Home, LucideIcon, Menu, MessageCircle, Receipt, Search } from "lucide-react";
+import { ArrowLeft, Bell, FileText, Gift, Home, LucideIcon, Menu, MessageCircle, Receipt, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -43,6 +44,7 @@ export const AppShell = ({ children }: { children: React.ReactNode }) => {
   const close = () => setOpen(null);
 
   const home = isHome(pathname);
+  const history = pathname.startsWith("/user/transactions");
   const name = user?.user?.full_name || user?.user?.user_name;
   const title = home ? (name ? `Hello, ${firstName(name)}` : "Hello") : titleOf(pathname);
 
@@ -68,6 +70,23 @@ export const AppShell = ({ children }: { children: React.ReactNode }) => {
             </Link>
           )}
           <h1 className={clsx("min-w-0 flex-1 truncate font-semibold lg:text-[26px] lg:leading-[34px]", home ? "text-2xl leading-8" : "text-[19px] leading-[26px]")}>{title}</h1>
+          {history && (
+            <>
+              <Link
+                href="/user/account-statement"
+                aria-label="Download statement"
+                className="-mr-1.5 flex min-h-[44px] min-w-[60px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 text-[11px] font-semibold leading-[14px] text-primary hover:bg-pf-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:hidden"
+              >
+                <FileText size={20} aria-hidden="true" />
+                Statement
+              </Link>
+              <ButtonLink href="/user/account-statement" look="line" size="sm" aria-label="Download statement" className="hidden shrink-0 sm:inline-flex">
+                <FileText size={17} aria-hidden="true" />
+                <span className="xl:hidden">Statement</span>
+                <span className="hidden xl:inline">Download statement</span>
+              </ButtonLink>
+            </>
+          )}
           <button type="button" onClick={() => setOpen("find")} aria-label="Find a page" className={`${round} hidden lg:grid`}>
             <Search size={19} aria-hidden="true" />
           </button>
