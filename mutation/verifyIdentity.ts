@@ -3,7 +3,7 @@ import {
   VerifyEmailFormValues,
   VerifyIdentityFormValues,
 } from "@/models/auth";
-import { BASE_URL } from "@/utils/baseUrl";
+import { API_ROOT } from "@/utils/baseUrl";
 import Cookies from "js-cookie";
 import axios, { AxiosError } from "axios";
 
@@ -17,7 +17,7 @@ export const verifyIdentity = async ({
   const token = Cookies.get("token");
   try {
     const response = await axios.post(
-      `https://softconnet.com.ng/api/kycUpdateInfo`,
+      `${API_ROOT}/kycUpdateInfo`,
       {
         email,
         street,

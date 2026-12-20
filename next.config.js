@@ -24,7 +24,7 @@ const nextConfig = {
         "images.pexels.com",
         "avatars.githubusercontent.com",
         "e7.pngegg.com",
-        "softconnet.com.ng",
+        "planetf.com.ng",
         "i.pravatar.cc"
       ],
     },

@@ -1,8 +1,7 @@
 import { BvnFormValues, NinFormValues } from "@/models/auth";
+import { API_ROOT } from "@/utils/baseUrl";
 import Cookies from "js-cookie";
 import axios, { AxiosError, AxiosResponse } from "axios";
-
-const BASE_URL = process.env.NEXT_PUBLIC_PLANETF_API;
 
 interface ApiResponseType {
   token: string;
@@ -14,7 +13,7 @@ interface ApiResponseType {
 export const verifyBvn = async ({ email, bvn }: BvnFormValues) => {
   try {
     const response: AxiosResponse<ApiResponseType> = await axios.post(
-      `https://softconnet.com.ng/api/kycUpdate`,
+      `${API_ROOT}/kycUpdate`,
 
       {
         email,
@@ -41,7 +40,7 @@ export const verifyBvn = async ({ email, bvn }: BvnFormValues) => {
 export const verifyNin = async ({ email, nin }: NinFormValues) => {
   try {
     const response: AxiosResponse<ApiResponseType> = await axios.post(
-      `https://softconnet.com.ng/api/kycUpdate`,
+      `${API_ROOT}/kycUpdate`,
 
       {
         email,
