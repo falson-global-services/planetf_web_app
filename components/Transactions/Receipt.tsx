@@ -92,13 +92,14 @@ export const Receipt = ({ action: t }: { action: FullTransaction }) => {
       <div ref={paper} id="receipt" className="overflow-hidden rounded-[18px] border border-pf-line bg-white">
         <div className="flex items-center justify-between gap-3 bg-primary px-4 py-3.5 text-white sm:px-5">
           <span className="flex items-center gap-2.5 font-bold">
-            <Image src={logo} alt="" width={34} height={34} className="rounded-full bg-white" />
+            {/* unoptimized: html2canvas crops pictures that have a srcset */}
+            <Image unoptimized src={logo} alt="" width={34} height={34} className="rounded-full bg-white" />
             PLANETF
           </span>
           <span className="text-sm">Payment receipt</span>
         </div>
         <div className="flex flex-col items-center px-4 pb-4 pt-4 text-center sm:px-5">
-          <Logo name={t.name ?? ""} icon={iconForTransaction(t.name)} size={56} />
+          <Logo name={t.name ?? ""} icon={iconForTransaction(t.name)} size={56} forSaving />
           <p className="mt-2 font-semibold">{niceName(t.name)}</p>
           {!(hide.paid && hide.product) && <p className="text-[32px] font-bold leading-[42px] tabular-nums">{money(t.amount)}</p>}
           <Status>{t.status}</Status>
