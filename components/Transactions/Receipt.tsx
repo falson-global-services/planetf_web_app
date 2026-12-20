@@ -1,12 +1,14 @@
 "use client";
 
-import { BigCode, Button, Card, copyText, CopyButton, KeyValue, KeyValues, Logo, money, Status } from "@/components/calm/ui";
+import { BigCode, Button, Card, copyText, CopyButton, KeyValue, KeyValues, Logo, money, Status, statusTone } from "@/components/calm/ui";
 import { Switch } from "@/components/ui/switch";
 import { useUser } from "@/hooks/auth/useUser";
 import { usePeople } from "@/hooks/queries/usePeople";
 import { useGetSupport } from "@/hooks/queries/useGetSupport";
 import logo from "@/images/planetf-.png";
-import { FullTransaction, readReceipt } from "@/utils/receipt";
+import { providerLogo } from "@/utils/providerLogo";
+import { EPin, FullTransaction, readReceipt } from "@/utils/receipt";
+import { saveReceiptPdf } from "@/utils/receiptPdf";
 import { iconForTransaction, niceName, personFor, splitDescription } from "@/utils/transactions";
 import { format } from "date-fns";
 import { FileDown, Flag, ImageDown } from "lucide-react";
@@ -56,29 +58,75 @@ export const Receipt = ({ action: t }: { action: FullTransaction }) => {
   const status = t.status?.toLowerCase();
   const isCommission = view.kind === "commission";
   const reversed = status === "reversed" || status === "failed" || status === "cancelled";
-  const date = new Date(t.created_at);
+  const date = new Date(t.created_at || "");
   const hasCustomer = !!(view.customerName || view.customerAddress);
   const hasBalance = t.i_wallet !== undefined && t.f_wallet !== undefined;
   const name = `planetf-receipt-${t.ref ?? t.id}`;
   const paidWith = t.serverlog?.payment_method;
+  const showAmount = !(hide.paid && hide.product);
+  const when = isNaN(date.getTime()) ? "" : format(date, "d MMM yyyy, HH:mm");
+  const note = reversed
+    ? `This purchase did not go through. ${status === "reversed" ? `${money(t.amount)} is back in your wallet.` : "If money left your wallet, it will be returned."}`
+    : "";
+  const tokenNote = view.kind === "electricity" ? `Type this token into your meter${view.units ? ` to load ${view.units} units` : ""}.` : "";
+  const pinLabel = (i: number) => (view.epins.length > 1 ? `E-Pin ${i + 1}` : "E-Pin");
+  const pinNote = (pin: EPin) => [pin.network, pin.amount && `₦${pin.amount}`, pin.serial && `Serial ${pin.serial}`].filter(Boolean).join(", ");
+
+  // What is on the receipt after the customer's choices, for the screen, the picture and the PDF alike
+  const payment: KeyValue[] = isCommission
+    ? [["Bonus amount", money(t.amount)]]
+    : [
+        ["Product amount", !hide.product && money(t.amount)],
+        ["Amount paid", !hide.paid && money(t.amount)],
+        ["Cashback", Number(t.commission) > 0 && !hide.paid && money(t.commission)],
+        ["VAT", !hide.paid && money(t.vat || 0)],
+        ["Paid with", paidWith && (paidWith.toLowerCase() === "wallet" ? "Main wallet" : paidWith)],
+        ["Balance before", hasBalance && !hide.balance && money(t.i_wallet)],
+        ["Balance after", hasBalance && !hide.balance && money(t.f_wallet)],
+      ];
+  const groups: { title: string; rows: KeyValue[] }[] = [
+    ...view.groups.filter((g) => !(g.about === "customer" && hide.customer)),
+    { title: "Payment", rows: payment },
+    {
+      title: "Reference",
+      rows: [
+        ["PlanetF reference", t.ref],
+        ["Company reference", t.server_ref],
+        ["Bought by", user?.user && [user.user.full_name, user.user.user_name && `@${user.user.user_name}`].filter(Boolean).join(", ")],
+      ],
+    },
+  ];
 
   const save = async (as: "image" | "pdf") => {
     if (!paper.current) return;
     setSaving(as);
     try {
-      const [{ default: html2canvas }, { default: JsPdf }] = await Promise.all([import("html2canvas"), import("jspdf")]);
-      const canvas = await html2canvas(paper.current, { scale: 2, backgroundColor: "#ffffff" });
       if (as === "image") {
+        const { default: html2canvas } = await import("html2canvas");
+        const canvas = await html2canvas(paper.current, { scale: 2, backgroundColor: "#ffffff" });
         const link = document.createElement("a");
         link.href = canvas.toDataURL("image/png");
         link.download = `${name}.png`;
         link.click();
       } else {
-        // One page, however long the receipt is
-        const pdf = new JsPdf("p", "mm", "a4");
-        const scale = Math.min(120 / canvas.width, 277 / canvas.height);
-        pdf.addImage(canvas.toDataURL("image/png"), "PNG", (210 - canvas.width * scale) / 2, 10, canvas.width * scale, canvas.height * scale);
-        pdf.save(`${name}.pdf`);
+        await saveReceiptPdf({
+          fileName: `${name}.pdf`,
+          planetfLogo: logo.src,
+          companyLogo: providerLogo(t.name)?.src,
+          title: niceName(t.name),
+          amount: showAmount ? money(t.amount) : undefined,
+          status: (t.status ?? "").replace(/^\w/, (c) => c.toUpperCase()),
+          tone: statusTone(t.status),
+          date: when,
+          note,
+          codes: [
+            ...(view.token ? [{ label: view.kind === "education" ? "Pin" : "Token", value: view.token, note: tokenNote }] : []),
+            ...view.epins.map((pin, i) => ({ label: pinLabel(i), value: pin.pin, note: pinNote(pin) })),
+          ],
+          groups: groups
+            .map((g) => ({ title: g.title, rows: g.rows.filter(([, value]) => value).map(([label, value]): [string, string] => [label, String(value)]) }))
+            .filter((g) => g.rows.length),
+        });
       }
       toast.success("Receipt saved");
     } catch {
@@ -101,14 +149,10 @@ export const Receipt = ({ action: t }: { action: FullTransaction }) => {
         <div className="flex flex-col items-center px-4 pb-4 pt-4 text-center sm:px-5">
           <Logo name={t.name ?? ""} icon={iconForTransaction(t.name)} size={56} forSaving />
           <p className="mt-2 font-semibold">{niceName(t.name)}</p>
-          {!(hide.paid && hide.product) && <p className="text-[32px] font-bold leading-[42px] tabular-nums">{money(t.amount)}</p>}
+          {showAmount && <p className="text-[32px] font-bold leading-[42px] tabular-nums">{money(t.amount)}</p>}
           <Status>{t.status}</Status>
-          {!isNaN(date.getTime()) && <p className="text-[13px] leading-[19px] text-pf-muted">{format(date, "d MMM yyyy, HH:mm")}</p>}
-          {reversed && (
-            <p className="mt-3 w-full rounded-[14px] bg-pf-soft px-3.5 py-2.5 text-left text-sm">
-              This purchase did not go through. {status === "reversed" ? `${money(t.amount)} is back in your wallet.` : "If money left your wallet, it will be returned."}
-            </p>
-          )}
+          {when && <p className="text-[13px] leading-[19px] text-pf-muted">{when}</p>}
+          {note && <p className="mt-3 w-full rounded-[14px] bg-pf-soft px-3.5 py-2.5 text-left text-sm">{note}</p>}
         </div>
 
         {(view.token || !!view.epins.length) && (
@@ -116,44 +160,21 @@ export const Receipt = ({ action: t }: { action: FullTransaction }) => {
             {view.token && (
               <>
                 <BigCode label={view.kind === "education" ? "Pin" : "Token"} value={view.token} />
-                {view.kind === "electricity" && <p className="text-[13px] leading-[19px] text-pf-muted">Type this token into your meter{view.units ? ` to load ${view.units} units` : ""}.</p>}
+                {tokenNote && <p className="text-[13px] leading-[19px] text-pf-muted">{tokenNote}</p>}
               </>
             )}
             {view.epins.map((pin, i) => (
               <div key={`${pin.serial}${i}`}>
-                <BigCode label={view.epins.length > 1 ? `E-Pin ${i + 1}` : "E-Pin"} value={pin.pin} />
-                <p className="px-1 pt-1 text-[13px] leading-[19px] text-pf-muted">{[pin.network, pin.amount && `₦${pin.amount}`, pin.serial && `Serial ${pin.serial}`].filter(Boolean).join(", ")}</p>
+                <BigCode label={pinLabel(i)} value={pin.pin} />
+                <p className="px-1 pt-1 text-[13px] leading-[19px] text-pf-muted">{pinNote(pin)}</p>
               </div>
             ))}
           </section>
         )}
 
-        {view.groups.map((g) => (!(g.about === "customer" && hide.customer) ? <Group key={g.title} title={g.title} rows={g.rows} /> : null))}
-
-        <Group
-          title="Payment"
-          rows={
-            isCommission
-              ? [["Bonus amount", money(t.amount)]]
-              : [
-                  ["Product amount", !hide.product && money(t.amount)],
-                  ["Amount paid", !hide.paid && money(t.amount)],
-                  ["Cashback", Number(t.commission) > 0 && !hide.paid && money(t.commission)],
-                  ["VAT", !hide.paid && money(t.vat || 0)],
-                  ["Paid with", paidWith && (paidWith.toLowerCase() === "wallet" ? "Main wallet" : paidWith)],
-                  ["Balance before", hasBalance && !hide.balance && money(t.i_wallet)],
-                  ["Balance after", hasBalance && !hide.balance && money(t.f_wallet)],
-                ]
-          }
-        />
-        <Group
-          title="Reference"
-          rows={[
-            ["PlanetF reference", t.ref],
-            ["Company reference", t.server_ref],
-            ["Bought by", user?.user && [user.user.full_name, user.user.user_name && `@${user.user.user_name}`].filter(Boolean).join(", ")],
-          ]}
-        />
+        {groups.map((g) => (
+          <Group key={g.title} title={g.title} rows={g.rows} />
+        ))}
       </div>
 
       {!isCommission && (
