@@ -72,7 +72,7 @@ const YourPins = () => {
         {pins.map((p, i) => (
           <section key={p.serial ?? i} className="rounded-[18px] border border-pf-line bg-white p-4">
             <div className="flex items-center gap-3">
-              <Logo name={p.network} size={40} />
+              <Logo name={p.network} size={40} forSaving />
               <div className="min-w-0 flex-1">
                 <h2 className="font-semibold">{networkName(p.network)} airtime</h2>
                 <p className="text-[13px] text-pf-muted">PlanetF</p>
