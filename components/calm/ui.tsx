@@ -79,8 +79,10 @@ export const IconTile = ({ icon: Icon, className }: { icon: LucideIcon; classNam
 );
 
 /** The company's own logo, in a circle. Falls back to an icon when we have no logo for that name. */
-export const Logo = ({ name, icon, size = 44 }: { name: string; icon?: LucideIcon; size?: number }) => {
+export const Logo = ({ name, icon, size = 44, forSaving }: { name: string; icon?: LucideIcon; size?: number; /** set where html2canvas turns the page into a file: it crops pictures that have a srcset */ forSaving?: boolean }) => {
   const logo = providerLogo(name);
+  // The picture's own shape, not object-contain, which html2canvas ignores
+  const fit = logo ? (size * 0.68) / Math.max(logo.width, logo.height) : 0;
   const Icon = icon;
   if (!logo && Icon) return <IconTile icon={Icon} />;
   return (
@@ -90,7 +92,7 @@ export const Logo = ({ name, icon, size = 44 }: { name: string; icon?: LucideIco
       className="grid shrink-0 place-items-center overflow-hidden rounded-full border border-pf-line bg-white text-xs font-semibold text-primary"
     >
       {logo ? (
-        <Image src={logo} alt="" style={{ width: size * 0.68, height: size * 0.68 }} className="object-contain" />
+        <Image src={logo} alt="" unoptimized={forSaving} style={{ width: logo.width * fit, height: logo.height * fit }} />
       ) : (
         name.replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase()
       )}

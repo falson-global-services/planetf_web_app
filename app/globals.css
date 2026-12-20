@@ -66,6 +66,11 @@
   }
 }
 
+/* html2canvas measures text beside this 1px picture. Tailwind makes pictures blocks, which put saved text too low. */
+body > div > img[src^="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP"] {
+  display: inline;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 150px;
