@@ -224,7 +224,7 @@ export const saveReceiptPdf = async (r: ReceiptPdf) => {
   for (let p = 1; p <= pages; p++) {
     pdf.setPage(p);
     rule(842 - 46);
-    write("Falson Global Services  |  www.planetf.ng", LEFT, 842 - 30, { size: 8.5, color: MUTED });
+    write("PlanetF Nigeria  |  www.planetf.ng", LEFT, 842 - 30, { size: 8.5, color: MUTED });
     write(pages > 1 ? `Page ${p} of ${pages}` : "Thank you for using PlanetF", RIGHT, 842 - 30, { size: 8.5, color: MUTED, right: true });
   }
   pdf.save(r.fileName);
