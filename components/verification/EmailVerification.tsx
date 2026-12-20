@@ -64,7 +64,7 @@ export const EmailVerification = (props: Props) => {
           }).then(() => {
             console.log("Email to navigate:", getValues("email"));
           });
-          router.push(`/code-verify?email=${getValues("email")}`);
+          router.push(`/code-verify?email=${encodeURIComponent(getValues("email") ?? "")}`);
         },
       });
     },

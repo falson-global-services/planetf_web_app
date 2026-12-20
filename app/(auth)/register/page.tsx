@@ -9,6 +9,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { OpenEyeIcon } from "@/icons/CloseEye";
+import { track } from "@/utils/pixel";
 import AuthLayout from "@/components/AuthLayout";
 
 const inputClass =
@@ -54,7 +55,10 @@ const Register = () => {
         onSuccess: (response: any) => {
           if (response?.data?.success === 1) {
             toast.success(response?.data?.message);
-            router.push("/email-verify");
+            track("CompleteRegistration");
+            // Signing up already emailed them a code, so go straight to entering it
+            sessionStorage.setItem("pf_verify_email", values.email);
+            router.push("/code-verify");
           } else {
             toast.error(response?.data?.message);
           }

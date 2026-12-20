@@ -2,6 +2,7 @@
 
 import { Spinner } from "@/components/Spinner";
 import { getGiftVoucherLink } from "@/mutation/getGiftVoucherLink";
+import { track } from "@/utils/pixel";
 import React, { useEffect, useState } from "react";
 import { FiGift } from "react-icons/fi";
 
@@ -20,7 +21,9 @@ const GiftVouchers = () => {
     setError("");
     setIsOpening(true);
     try {
-      window.location.assign(await getGiftVoucherLink());
+      const link = await getGiftVoucherLink();
+      track("InitiateCheckout");
+      window.location.assign(link);
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
       setIsOpening(false);

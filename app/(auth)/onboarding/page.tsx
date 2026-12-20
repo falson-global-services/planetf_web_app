@@ -31,7 +31,7 @@ const Onboarding = (props: Props) => {
   return (
     <AuthLayout
       title="Welcome to Planet-F"
-      desc="Simplify your bills, subscriptions, and betting payments. To get started, please sign in to your account or create a new one."
+      desc="Simplify your bills and subscriptions, and send gifts to the people you love. To get started, please sign in to your account or create a new one."
       center
     >
       <div className="flex flex-col gap-4">
