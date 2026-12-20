@@ -1,37 +1,31 @@
 "use client";
-import { NewBadge } from "@/components/NewBadge";
-import { News } from "@/components/dashboard/News";
+
+import { Card, Chevron, IconTile, NewAndChevron, Page, Row } from "@/components/calm/ui";
 import { PRODUCTS } from "@/components/shell/menu";
-import { useTransferCheck } from "@/components/shell/useTransferCheck";
-import { useUser } from "@/hooks/auth/useUser";
-import { ChevronRight } from "lucide-react";
-import Link from "next/link";
-import React from "react";
 
-const Products = () => {
-  const { data: user } = useUser();
-  const checkTransfer = useTransferCheck();
-
-  return (
-    <main className="flex flex-col gap-3 text-[15px] lg:gap-5">
-      <h1 className="text-2xl font-semibold">All products</h1>
-      <News text={user?.news} />
-      <ul className="grid rounded-2xl bg-white px-4 py-1 max-sm:divide-y max-sm:divide-pf-line sm:grid-cols-2 sm:gap-x-8 sm:py-3 xl:grid-cols-3 xl:px-7">
-        {PRODUCTS.map(({ title, url, icon: Icon, isNew }) => (
-          <li key={url}>
-            <Link href={url} onClick={(e) => checkTransfer(e, url)} className="flex min-h-[56px] items-center gap-3 font-medium hover:text-primary sm:min-h-[64px]">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[11px] bg-pf-tint text-primary">
-                <Icon size={19} aria-hidden="true" />
-              </span>
-              <span className="flex-1">{title}</span>
-              {isNew && <NewBadge />}
-              <ChevronRight size={17} className="text-pf-muted" aria-hidden="true" />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </main>
-  );
+const ABOUT: Record<string, string> = {
+  "/user/buy-airtime": "Top up any network",
+  "/user/buy-data": "Phone data and MTN FibreX",
+  "/user/buy-electricity": "Prepaid and postpaid meters",
+  "/user/buy-tv": "GOtv, DStv, StarTimes, Showmax",
+  "/user/result-checker": "Exam result pins",
+  "/user/buy-airtimepin": "Print airtime to sell",
+  "/user/gift-vouchers": "Send data, airtime, electricity or TV",
+  "/user/airtime-converter": "Turn airtime into money",
+  "/user/wallet-transfer": "Send money to a PlanetF user",
+  "/user/biz-verification": "Check that a business is real",
+  "/user/my-people": "Save numbers and birthdays",
+  "/user/never-run-out": "Refill data and airtime on time",
 };
+
+const Products = () => (
+  <Page>
+    <Card flush className="grid grid-cols-1 md:grid-cols-2 md:gap-x-8 xl:grid-cols-3">
+      {PRODUCTS.map(({ title, url, icon, isNew }) => (
+        <Row key={url} wrap href={url} lead={<IconTile icon={icon} />} title={title} sub={ABOUT[url]} end={isNew ? <NewAndChevron /> : <Chevron />} className="min-h-[76px] !rounded-none border-b border-pf-line max-md:last:border-0" />
+      ))}
+    </Card>
+  </Page>
+);
 
 export default Products;

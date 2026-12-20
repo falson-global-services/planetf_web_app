@@ -2,6 +2,7 @@
 module.exports = {
   darkMode: ["class"],
   content: [
+    "./utils/**/*.{ts,tsx}",
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./app/**/*.{ts,tsx}",
@@ -39,9 +40,14 @@ module.exports = {
         // The customer dashboard
         pf: {
           ink: "#10272F",
-          muted: "#556A72",
-          line: "#DFE7E9",
-          canvas: "#F1F5F6",
+          muted: "#55686F",
+          line: "#E4E9EB",
+          canvas: "#F5F7F7",
+          soft: "#EEF2F3",
+          field: "#C6D1D4",
+          good: "#146B45",
+          wait: "#8A5A00",
+          bad: "#B42318",
           tint: "#E3F0F2",
           deep: "#103E50",
           gold: "#F9D206",

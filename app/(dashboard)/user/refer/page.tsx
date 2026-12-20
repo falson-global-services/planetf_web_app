@@ -1,239 +1,58 @@
 "use client";
 
-import CustomCard from "@/components/CustomCard";
+import { BigCode, Button, ButtonLink, Card, CardHead, LoadFailed, money, Page, Skeleton, TextLink } from "@/components/calm/ui";
+import { Friends } from "@/components/Friends";
+import { TRANSFER_URL } from "@/components/shell/menu";
 import { useUser } from "@/hooks/auth/useUser";
-import Image from "next/image";
-import React from "react";
-import refer from "@/images/newrefer.png";
-import { RWebShare } from "react-web-share";
-import { toast } from "react-toastify";
-import { ScreenLoader } from "@/components/ScreenLoader";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import avatar from "@/images/avatar.png";
-import { CopyIcon, NairaIcon, UploadIcon, UserIcon } from "@/icons/ReferIcons";
-import { CopyToClipboard } from "react-copy-to-clipboard";
-import Swal from "sweetalert2";
-import "swiper/css";
-import "swiper/css/bundle";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
-import { useSliders } from "@/hooks/queries/useSliders";
-import { SliderData } from "@/types/auth";
 import { useReferals } from "@/hooks/queries/useReferals";
-import { useRouter } from "next/navigation";
+import { shareText } from "@/utils/share";
+import { Share2 } from "lucide-react";
 
-type Props = {};
-
-const Refer = (props: Props) => {
-  const { data: user, isPending } = useUser();
-  const { data: slider } = useSliders();
-  const { data: referals } = useReferals();
-  const router = useRouter();
-  console.log(referals, "refr");
-
-  const formatCurrency = (value: any) => {
-    const parsedValue = Number(value);
-    if (isNaN(parsedValue)) return "0.00";
-
-    // Use toLocaleString to format the number with commas for thousands separator
-    const formattedValue = parsedValue.toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
-
-    return formattedValue;
-  };
-
-  const bonus = formatCurrency(user?.balances?.bonus);
-
-  const handleWalletTransferClick = (e: React.MouseEvent) => {
-    if (!user?.user?.bvn && !user?.user?.nin) {
-      e.preventDefault();
-      Swal.fire({
-        title: "Account Restricted",
-        html: "Complete your KYC to use transfer <br /> <br /> Complete your KYC to use bonus <br /> </br /> Complete your KYC to use commission",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Complete KYC",
-        allowOutsideClick: false,
-      }).then((result) => {
-        if (result.isConfirmed) {
-          router.push("/kyc");
-        }
-      });
-    }
-  };
-
-  if (isPending) {
-    return <ScreenLoader />;
-  }
+const Refer = () => {
+  const { data: user, isPending, refetch } = useUser();
+  const { data: friends } = useReferals();
+  const code = user?.user?.user_name;
 
   return (
-    <main className="flex flex-col gap-8 min-h-screen pb-12">
-      <div className="grid grid-cols-2 gap-5">
-        <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC]  md:px-8 ">
-          <div className=" flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center justify-between">
-            <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
-              Earn Money
-            </p>
-            <div>
-              <h4 className="text-base sm:text-2xl font-bold sm:text-right">
-                ₦{formatCurrency(bonus)}
-              </h4>
-              <Link
-                href="/user/wallet-transfer"
-                onClick={handleWalletTransferClick}
-                className="hover:text-emerald-500"
-              >
-                Transfer to Wallet
-              </Link>
+    <Page className="lg:!grid lg:grid-cols-[minmax(0,1.6fr)_minmax(300px,1fr)] lg:items-start">
+      <div className="flex min-w-0 flex-col gap-3.5 lg:gap-5">
+        <Card>
+          <h2 className="text-[22px] font-semibold leading-8">Invite a friend and earn</h2>
+          <p className="mb-4 text-pf-muted">Share your link. They join, add money to their wallet, and you get a bonus.</p>
+          {code ? (
+            <div className="flex flex-col gap-2.5">
+              <BigCode label="Your code" value={code} />
+              <Button look="gold" onClick={() => shareText(`Join me on PlanetF for airtime, data and bills. My code is ${code}.`, `${window.location.origin}/register?referral=${encodeURIComponent(code)}`)}>
+                <Share2 size={18} aria-hidden="true" /> Share my link
+              </Button>
             </div>
-          </div>
-        </CustomCard>
-        <CustomCard hover className="bg-[#FDFDFD] !text-[#000000CC] px-8 !pb-8">
-          <div className=" flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center justify-between">
-            <p className="text-base sm:text-3xl font-semibold capitalize text-left sm:text-right">
-              Invitees
-            </p>
-            <h4 className="text-base sm:text-2xl font-bold sm:text-right">
-              {referals?.length}
-            </h4>
-          </div>
-        </CustomCard>
+          ) : isPending ? (
+            <Skeleton className="h-32" />
+          ) : (
+            <LoadFailed what="Your code" onRetry={() => refetch()} />
+          )}
+        </Card>
+        <Card className="pb-1.5">
+          <CardHead title="Friends who joined">{(friends?.length ?? 0) > 5 && <TextLink href="/user/refer/history">See all</TextLink>}</CardHead>
+          <Friends limit={5} />
+        </Card>
       </div>
-
-      <CustomCard
-        hover
-        className="flex flex-col gap-5 bg-[#FDFDFD] !text-[#000000CC] px-8 "
-      >
-        <div className="flex items-center justify-between">
-          <section className="flex -space-x-4">
-            {referals?.map((refer: any) => (
-              <Avatar key={refer?.id} className="w-[32px] h-[32px]">
-                <AvatarImage src={refer?.photo} />
-                <AvatarFallback>
-                  <Image src={avatar} alt="avatar" />
-                </AvatarFallback>
-              </Avatar>
-            ))}
-          </section>
-          <Link href="/user/refer/history" className="flex items-center gap-2">
-            <p>View History</p>
-            <ArrowRight />
-          </Link>
-        </div>
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <p className="text-sm">Total Referred</p>
-            <p className="text-sm mr-5">{referals?.length} Friend</p>
+      <Card>
+        <dl className="grid grid-cols-2 gap-4">
+          <div className="min-w-0">
+            <dt className="text-sm text-pf-muted">You earned</dt>
+            <dd className="text-xl font-bold tabular-nums [overflow-wrap:anywhere]">{user ? money(user.balances?.bonus) : "₦--"}</dd>
           </div>
-          <div className="bg-[#F9D206] border rounded-[10px] h-1.5 w-full " />
-        </div>
-      </CustomCard>
-
-      <CustomCard
-        hover
-        className="flex flex-col gap-5 bg-[#FDFDFD] !text-[#000000CC] "
-      >
-        <h2 className="text-center text-base sm:text-2xl font-semibold">
-          How to Earn
-        </h2>
-
-        <div className="grid grid-cols-5 items-center">
-          <div className="flex flex-col gap-2 sm:items-center">
-            <UploadIcon />
-            <p className="text-xs sm:text-sm sm:font-medium">Share link</p>
+          <div>
+            <dt className="text-sm text-pf-muted">Friends</dt>
+            <dd className="text-xl font-bold tabular-nums">{friends?.length ?? "--"}</dd>
           </div>
-          <div className="border-2 border-dashed border-[#000] w-8 sm:max-w-[80px] h-1" />
-          <div className="flex flex-col gap-2 sm:items-center">
-            <UserIcon />
-            <p className="text-xs sm:text-sm sm:font-medium">
-              Friend accept invite
-            </p>
-          </div>
-          <div className="border-2 border-dashed border-[#000]  w-8 sm:max-w-[80px] h-1" />
-          <div className="flex flex-col gap-2 pb-8 sm:items-center">
-            <NairaIcon />
-            <p className="text-xs sm:text-sm sm:font-medium">
-              Friend fund wallet
-            </p>
-          </div>
-        </div>
-      </CustomCard>
-      <div className="w-11/12 mx-auto flex justify-center">
-        <Swiper
-          spaceBetween={30}
-          slidesPerView={1}
-          centeredSlides={true}
-          autoplay={{
-            delay: 3500,
-            disableOnInteraction: false,
-          }}
-          modules={[Autoplay]}
-          className=" rounded-lg"
-        >
-          {slider?.map((slide: SliderData) => (
-            <SwiperSlide
-              key={slide?.id}
-              className="flex mx-auto justify-center"
-            >
-              <a href={`${slide?.action}`}>
-                <Image
-                  src={
-                    `https://softconnet.com.ng/sliders/${slide?.image}` || refer
-                  }
-                  alt=""
-                  width={600}
-                  height={400}
-                  className="object-cover w-full  "
-                />
-              </a>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
-
-      <div className="grid grid-cols-2 gap-5 my-10 cursor-pointer">
-        <CopyToClipboard
-          text={`${user?.user?.user_name}`}
-          onCopy={() =>
-            Swal.fire({
-              icon: "success",
-              title: "Copied!",
-              showConfirmButton: false,
-              timer: 1500,
-            })
-          }
-        >
-          <div className="bg-[#2d5f72] rounded-[10px] flex justify-between items-center px-2 sm:px-8 py-2 sm:py-3">
-            <div className="flex flex-col gap-1 text-[#FDFDFD]">
-              <p className="text-xs sm:text-sm">Your referral code</p>
-              <p className="uppercase text-sm sm:text-xl font-semibold">
-                {user?.user?.user_name}
-              </p>
-            </div>
-            <div className="">
-              <CopyIcon />
-            </div>
-          </div>
-        </CopyToClipboard>
-
-        <RWebShare
-          data={{
-            title: `Join Now and Earn Rewards!`,
-            url: `${window.location.origin}/register?referral=${user?.user?.user_name}`,
-            text: `Sign up using my referral code "${user?.user?.user_name}" and start earning rewards!`,
-          }}
-          onClick={() => toast.success("shared successfully!")}
-        >
-          <button className="bg-[#2d5f72] w-full  rounded-[10px] px-2 sm:px-8 py-2 sm:py-3  text-white">
-            Share
-          </button>
-        </RWebShare>
-      </div>
-    </main>
+        </dl>
+        <ButtonLink look="line" href={`${TRANSFER_URL}?from=bonus`} className="mt-4 w-full">
+          Move to wallet
+        </ButtonLink>
+      </Card>
+    </Page>
   );
 };
 

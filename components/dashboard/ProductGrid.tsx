@@ -1,46 +1,42 @@
 "use client";
 
-import { NewBadge } from "@/components/NewBadge";
-import { MenuItem, PRODUCTS } from "@/components/shell/menu";
-import { useTransferCheck } from "@/components/shell/useTransferCheck";
-import clsx from "clsx";
-import { MoreHorizontal } from "lucide-react";
+import { Card, CardHead, IconTile, TextLink } from "@/components/calm/ui";
+import { PRODUCTS } from "@/components/shell/menu";
+import { ChevronRight, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 
-const more: MenuItem = { title: "More", url: "/user/products", icon: MoreHorizontal };
+const CAPTIONS = ["Cashback on every network", "Daily, weekly and monthly", "Prepaid and postpaid", "GOtv, DStv, StarTimes, Showmax"];
+const focus = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
-const Tile = ({ item, className }: { item: MenuItem; className?: string }) => {
-  const checkTransfer = useTransferCheck();
-  const Icon = item.icon;
+/** Three products and More on a phone. Four on a computer, with the rest one click away. */
+export const ProductGrid = () => {
+  const main = PRODUCTS.slice(0, 4);
   return (
-    <Link
-      href={item.url}
-      onClick={(e) => checkTransfer(e, item.url)}
-      className={clsx("group relative flex flex-col items-center gap-2 text-center text-[13px] font-medium leading-5 lg:text-sm", className)}
-    >
-      <span
-        className={clsx(
-          "grid h-[52px] w-[52px] place-items-center rounded-[15px] text-primary transition-colors group-hover:bg-[#CFE5E9] lg:h-16 lg:w-16 lg:rounded-[18px]",
-          item === more ? "bg-[#E9EEF0]" : "bg-pf-tint"
-        )}
-      >
-        <Icon className="h-[23px] w-[23px] lg:h-7 lg:w-7" strokeWidth={1.75} aria-hidden="true" />
-      </span>
-      {item.title}
-      {item.isNew && <NewBadge className="absolute -top-2 left-1/2 ml-2" />}
-    </Link>
+    <Card className="flex flex-col">
+      <CardHead title="Buy">
+        <TextLink href="/user/products" className="max-lg:!hidden">
+          All products <ChevronRight size={16} aria-hidden="true" />
+        </TextLink>
+      </CardHead>
+      <div className="mt-3 grid grid-cols-4 lg:hidden">
+        {[...main.slice(0, 3), { title: "More", url: "/user/products", icon: LayoutGrid }].map(({ title, url, icon }) => (
+          <Link key={url} href={url} className={`flex min-w-0 flex-col items-center gap-2 rounded-xl text-center text-[13px] font-medium leading-5 ${focus}`}>
+            <IconTile icon={icon} className="!h-[54px] !w-[54px] !rounded-2xl" />
+            {title}
+          </Link>
+        ))}
+      </div>
+      <div className="mt-4 hidden flex-1 grid-cols-2 gap-3 lg:grid">
+        {main.map(({ title, url, icon }, i) => (
+          <Link key={url} href={url} className={`flex min-w-0 flex-col items-start gap-2 rounded-2xl border border-pf-line p-4 xl:flex-row xl:items-center xl:gap-3.5 transition-colors hover:border-pf-field hover:bg-pf-canvas ${focus}`}>
+            <IconTile icon={icon} className="xl:!h-[54px] xl:!w-[54px] xl:!rounded-2xl" />
+            <span className="min-w-0">
+              <span className="block text-base font-semibold">{title}</span>
+              <span className="hidden text-[13px] leading-[18px] text-pf-muted xl:block">{CAPTIONS[i]}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </Card>
   );
 };
-
-/** Three products and More on a phone. A computer has room for all of them. */
-export const ProductGrid = () => (
-  <section aria-label="Products" className="rounded-2xl bg-white px-2 py-4 lg:rounded-[20px] lg:px-7 lg:pb-7 lg:pt-5">
-    <h2 className="mb-6 hidden text-[17px] font-semibold lg:block">What do you want to buy?</h2>
-    <div className="grid grid-cols-4 gap-x-1 lg:grid-cols-6 lg:gap-x-2 lg:gap-y-7">
-      {PRODUCTS.map((item, i) => (
-        <Tile key={item.url} item={item} className={i > 2 ? "max-lg:hidden" : undefined} />
-      ))}
-      <Tile item={more} className="lg:hidden" />
-    </div>
-  </section>
-);

@@ -13,7 +13,6 @@ export const getUser = async () => {
         Authorization: `Bearer ${token}`,
       },
     });
-    console.log(response);
 
     if (response?.data?.success === 1) {
       return response?.data?.data;

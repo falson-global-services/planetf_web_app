@@ -1,16 +1,5 @@
-import ReverseTransaction from "@/components/Transactions/SReverseTransactions";
-import Transactions from "@/components/Transactions/Transactions";
-import React from "react";
+import { History } from "@/components/Transactions/History";
 
-type Props = {};
-
-const ReversedTransactions = (props: Props) => {
-  return (
-    <div>
-      {" "}
-      <ReverseTransaction />
-    </div>
-  );
-};
-
-export default ReversedTransactions;
+export default function ReversedTransactions() {
+  return <History view="reversed" />;
+}

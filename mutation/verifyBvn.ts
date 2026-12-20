@@ -1,7 +1,7 @@
 import { BvnFormValues, NinFormValues } from "@/models/auth";
+import { API_ROOT } from "@/utils/baseUrl";
+import Cookies from "js-cookie";
 import axios, { AxiosError, AxiosResponse } from "axios";
-
-const BASE_URL = process.env.NEXT_PUBLIC_PLANETF_API;
 
 interface ApiResponseType {
   token: string;
@@ -13,12 +13,13 @@ interface ApiResponseType {
 export const verifyBvn = async ({ email, bvn }: BvnFormValues) => {
   try {
     const response: AxiosResponse<ApiResponseType> = await axios.post(
-      `https://softconnet.com.ng/api/kycUpdate`,
+      `${API_ROOT}/kycUpdate`,
 
       {
         email,
-        bvn, 
-      }
+        bvn,
+      },
+      { headers: { Authorization: `Bearer ${Cookies.get("token")}` } }
     );
 
     if (response?.data?.success === 1) {
@@ -28,11 +29,9 @@ export const verifyBvn = async ({ email, bvn }: BvnFormValues) => {
     }
   } catch (error: unknown) {
     if (error instanceof AxiosError) {
-      console.log(error);
 
-      throw new Error(error?.response?.data?.error?.message);
+      throw new Error(error.response?.data?.message);
     } else if (error instanceof Error) {
-      console.log(error.message);
       throw new Error(error?.message);
     } else throw new Error("Error occurred while logging in");
   }
@@ -41,12 +40,13 @@ export const verifyBvn = async ({ email, bvn }: BvnFormValues) => {
 export const verifyNin = async ({ email, nin }: NinFormValues) => {
   try {
     const response: AxiosResponse<ApiResponseType> = await axios.post(
-      `https://softconnet.com.ng/api/kycUpdate`,
+      `${API_ROOT}/kycUpdate`,
 
       {
         email,
-        nin, 
-      }
+        nin,
+      },
+      { headers: { Authorization: `Bearer ${Cookies.get("token")}` } }
     );
 
     if (response?.data?.success === 1) {
@@ -56,11 +56,9 @@ export const verifyNin = async ({ email, nin }: NinFormValues) => {
     }
   } catch (error: unknown) {
     if (error instanceof AxiosError) {
-      console.log(error);
 
-      throw new Error(error?.response?.data?.error?.message);
+      throw new Error(error.response?.data?.message);
     } else if (error instanceof Error) {
-      console.log(error.message);
       throw new Error(error?.message);
     } else throw new Error("Error occurred while logging in");
   }

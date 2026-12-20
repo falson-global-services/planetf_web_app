@@ -1,15 +1,5 @@
-import SuccessfulTransactions from "@/components/Transactions/SuccessfulTransactions";
-import React from "react";
+import { History } from "@/components/Transactions/History";
 
-type Props = {};
-
-const SuccessTransactions = (props: Props) => {
-  return (
-    <div>
-      {" "}
-      <SuccessfulTransactions />
-    </div>
-  );
-};
-
-export default SuccessTransactions;
+export default function SuccessTransactions() {
+  return <History view="success" />;
+}

@@ -1,155 +1,65 @@
 "use client";
-import CustomButton from "@/components/Form/CustomButton";
-import { ReadOnlyTextInput } from "@/components/Form/TextInput";
-import { ScreenLoader } from "@/components/ScreenLoader";
-import { Spinner } from "@/components/Spinner";
-import { useToken } from "@/hooks/auth/useToken";
+
+import { Button, Card, Field, Narrow, Note, Segments } from "@/components/calm/ui";
 import { useUser } from "@/hooks/auth/useUser";
-import { BASE_URL } from "@/utils/baseUrl";
-import axios, { AxiosError } from "axios";
-import React, { useEffect, useState } from "react";
-import { toast } from "react-toastify";
-import Swal from "sweetalert2";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { errorText, today } from "@/utils/refills";
+import { pay } from "@/utils/purchase";
+import { useMutation } from "@tanstack/react-query";
+import { CircleAlert, MailCheck } from "lucide-react";
+import { useState } from "react";
 
-type Props = {};
-
-const AccountStatement = (props: Props) => {
-  const { data: user, isPending: userPending } = useUser();
-  const [fromDate, setFromDate] = useState("");
-  const [toDate, setToDate] = useState("");
-  const [format, setFormat] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const { token } = useToken();
-
-  const getFirstDayOfMonth = () => {
-    const currentDate = new Date();
-    const firstDayOfMonth = new Date(
-      currentDate.getFullYear(),
-      currentDate.getMonth(),
-      1
-    );
-    return firstDayOfMonth.toISOString().split("T")[0];
-  };
-
-  useEffect(() => {
-    setFromDate(getFirstDayOfMonth());
-    setToDate(new Date().toISOString().split("T")[0]);
-  }, []);
-
-  const handleSubmit = async (e: any) => {
-    e.preventDefault();
-    setIsLoading(true);
-    try {
-      const response = await axios.post(
-        `${BASE_URL}/account-statement`,
-        {
-          from: fromDate,
-          to: toDate,
-          format,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      if (response?.data?.success === 1) {
-        Swal.fire({
-          icon: "success",
-          title: "Success",
-          text: response?.data?.message,
-        });
-        setIsLoading(false);
-      } else {
-        Swal.fire({
-          icon: "error",
-          title: "Error",
-          text: response?.data?.message,
-        });
-        setIsLoading(false);
-
-        throw new Error(response?.data?.message);
-      }
-    } catch (error: unknown) {
-      if (error instanceof AxiosError) {
-        setIsLoading(false);
-        toast.error(error?.response?.data?.error?.message);
-        throw new Error(error?.response?.data?.error?.message);
-      } else if (error instanceof Error) {
-        throw error;
-      } else throw new Error("Error occurred while creating account");
-    }
-  };
-
-  if (userPending) {
-    return <ScreenLoader />;
-  }
+const AccountStatement = () => {
+  const { data: user } = useUser();
+  const [from, setFrom] = useState(`${today().slice(0, 8)}01`);
+  const [to, setTo] = useState(today());
+  const [format, setFormat] = useState<"pdf" | "excel">("pdf");
+  const send = useMutation({ mutationFn: () => pay("/account-statement", { from, to, format }) });
 
   return (
-    <div>
-      <form
-        onSubmit={handleSubmit}
-        className="flex flex-col gap-10 rounded-md  md:w-8/12 bg-white  py-8 px-5"
-      >
-        <div className="w-full ">
-          <ReadOnlyTextInput
-            label="Emaill address:"
-            placeholder=""
-            value={`${user?.user?.email}`}
-            color
-          />
-        </div>
-        <div className="w-full">
-          <label className="block mb-2 text-[#164e63]">Start Date</label>
-          <input
-            type="date"
-            value={fromDate}
-            onChange={(e) => setFromDate(e.target.value)}
-            className="border rounded p-2 w-full"
-          />
-        </div>
-        <div className="w-full">
-          <label className="block mb-2 text-[#164e63]">End Date</label>
-          <input
-            type="date"
-            value={toDate}
-            onChange={(e) => setToDate(e.target.value)}
-            className="border rounded p-2 w-full"
-          />
-        </div>
-        <div className="w-full">
-          <label className="block mb-2 text-[#164e63]">Format</label>
-          <Select onValueChange={(value) => setFormat(value)}>
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder="Select a Format" />
-            </SelectTrigger>
-            <SelectContent className="">
-              <SelectGroup>
-                {/* <SelectLabel>Fruits</SelectLabel> */}
-                <SelectItem value="pdf">PDF</SelectItem>
-                <SelectItem value="excel">EXCEL</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-        </div>
-        <CustomButton
-          type="submit"
-          className="bg-[#164e63] border border-[#164e63] w-full text-white hover:opacity-80 mt-10"
+    <Narrow>
+      <Card>
+        <form
+          className="flex flex-col gap-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            send.mutate();
+          }}
         >
-          {isLoading ? <Spinner /> : "Submit"}
-        </CustomButton>
-      </form>
-    </div>
+          <p className="text-pf-muted">Choose the dates and we&apos;ll send your statement to your email.</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="From" type="date" required max={to || today()} value={from} onChange={(e) => setFrom(e.target.value)} />
+            <Field label="To" type="date" required min={from} max={today()} value={to} onChange={(e) => setTo(e.target.value)} />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-sm font-medium">File type</span>
+            <Segments<"pdf" | "excel">
+              label="File type"
+              options={[
+                { value: "pdf", label: "PDF" },
+                { value: "excel", label: "Excel" },
+              ]}
+              value={format}
+              onChange={setFormat}
+            />
+          </div>
+          <Field label="Email" readOnly value={user?.user?.email ?? ""} />
+          {send.isError && (
+            <Note icon={CircleAlert} tone="bad">
+              {errorText(send.error).replace(/^We lost the connection.*/, "We couldn't reach PlanetF. Check your connection and try again.")}
+            </Note>
+          )}
+          {send.isSuccess && (
+            <p role="status" className="flex gap-2.5 rounded-[14px] bg-[#F0F6F3] px-3.5 py-3 text-sm">
+              <MailCheck size={18} className="mt-px shrink-0 text-pf-good" aria-hidden="true" />
+              {send.data.message || "Your statement is on its way to your email."}
+            </p>
+          )}
+          <Button type="submit" busy={send.isPending}>
+            Send statement
+          </Button>
+        </form>
+      </Card>
+    </Narrow>
   );
 };
 

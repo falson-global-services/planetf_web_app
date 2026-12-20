@@ -1,208 +1,97 @@
 "use client";
-/* eslint-disable react-hooks/rules-of-hooks */
 
-import { useUser } from "@/hooks/auth/useUser";
-import Image from "next/image";
-import React, { useEffect, useState } from "react";
-import mtnImage from "@/images/mtn.png";
-import gloImage from "@/images/glo.png";
-import airtelImage from "@/images/airtel.png";
-import mobileImage from "@/images/9mobile.png";
-import { useRouter } from "next/navigation";
-import CustomButton from "@/components/Form/CustomButton";
-import jsPDF from "jspdf";
-import html2canvas from "html2canvas";
-import { useRef } from "react";
+import { Button, ButtonLink, CopyButton, Logo, networkName, Page } from "@/components/calm/ui";
 import { useAirtimePinStore } from "@/store/useAirtimeStore";
-import { Copy } from "lucide-react";
+import { Printer } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
-type Props = {};
+interface Pin {
+  id?: string | number;
+  network: string;
+  amount: string | number;
+  pin: string;
+  serial?: string;
+  expiry?: string;
+}
 
-const getNetworkImage = (network: string) => {
-  switch (network.toLowerCase()) {
-    case "mtn":
-      return mtnImage;
-    case "glo":
-      return gloImage;
-    case "airtel":
-      return airtelImage;
-    case "9mobile":
-      return mobileImage;
-    default:
-      return null;
-  }
-};
-
-const Success = (props: Props) => {
+/** The pins just bought, ready to print and sell. They stay on the receipt in Transactions too. */
+const YourPins = () => {
   const router = useRouter();
-  const printRef = useRef<HTMLDivElement>(null);
-  const { data: user } = useUser();
   const { response, clearResponse } = useAirtimePinStore();
-
-  const [loading, setLoading] = useState(false);
-  const [imagesLoaded, setImagesLoaded] = useState(false);
+  const sheet = useRef<HTMLDivElement>(null);
+  const [saving, setSaving] = useState(false);
+  const pins: Pin[] = Array.isArray(response?.data) ? response.data : [];
 
   useEffect(() => {
-    if (!response) {
-      router.replace("/user/buy-airtimepin");
-    }
+    if (!response) router.replace("/user/buy-airtimepin");
   }, [response, router]);
-
   if (!response) return null;
 
-  useEffect(() => {
-    const images = Array.from(document.images);
-    if (images.length === 0) {
-      setImagesLoaded(true);
-      return;
-    }
-
-    let loadedCount = 0;
-    images.forEach((img) => {
-      if (img.complete) {
-        loadedCount++;
-      } else {
-        img.addEventListener("load", () => {
-          loadedCount++;
-          if (loadedCount === images.length) {
-            setImagesLoaded(true);
-          }
-        });
-      }
-    });
-
-    if (loadedCount === images.length) {
-      setImagesLoaded(true);
-    }
-  }, []);
-
-  const onPrint = async () => {
-    if (!printRef.current || !imagesLoaded) return;
-
-    setLoading(true);
+  const print = async () => {
+    if (!sheet.current) return;
+    setSaving(true);
     try {
-      const canvas = await html2canvas(printRef.current, { scale: 3 });
-      const imgData = canvas.toDataURL("image/png");
-
-      const pdf = new jsPDF("p", "mm", "a4");
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-
-      const imgWidth = pageWidth;
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-
-      let position = 0;
-
-      if (imgHeight > pageHeight) {
-        while (position < imgHeight) {
-          pdf.addImage(imgData, "PNG", 0, -position, imgWidth, imgHeight);
-          position += pageHeight;
-          if (position < imgHeight) pdf.addPage();
+      const [{ default: html2canvas }, { default: JsPdf }] = await Promise.all([import("html2canvas"), import("jspdf")]);
+      const pdf = new JsPdf("p", "mm", "a4");
+      // Card by card, two in a row, so the end of a page never cuts a pin in half
+      const cards = Array.from(sheet.current.children) as HTMLElement[];
+      let y = 8;
+      for (let i = 0; i < cards.length; i += 2) {
+        const row = await Promise.all(cards.slice(i, i + 2).map((c) => html2canvas(c, { scale: 2, backgroundColor: "#ffffff" })));
+        const heights = row.map((c) => (c.height * 93) / c.width);
+        if (y + Math.max(...heights) > 290) {
+          pdf.addPage();
+          y = 8;
         }
-      } else {
-        pdf.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
+        row.forEach((c, n) => pdf.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 9 + n * 99, y, 93, heights[n]));
+        y += Math.max(...heights) + 5;
       }
-
-      pdf.save("purchase-summary.pdf");
-    } catch (error) {
-      console.error("PDF generation failed", error);
-    } finally {
-      setLoading(false);
+      pdf.save("planetf-epins.pdf");
+    } catch {
+      toast.error("We couldn't make the PDF. Please try again.");
     }
+    setSaving(false);
   };
 
   return (
-    <main className="w-full h-full">
-      <div className="flex flex-col items-center justify-center  bg-gray-100">
-        <h1 className="mt-2 text-xl font-semibold text-center text-gray-500">
-          Thank you {user?.user?.full_name} for using our service!
-        </h1>
-        <p className="mt-4 text-lg text-gray-700">
-          Your purchase is ready, print or save it.
-        </p>
+    <Page>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-pf-muted">{response?.message || "Your pins are ready. Print them or copy them."}</p>
+        <div className="grid shrink-0 grid-cols-2 gap-2.5">
+          <Button onClick={print} busy={saving} disabled={!pins.length} className="!px-4">
+            <Printer size={18} aria-hidden="true" /> Print
+          </Button>
+          <ButtonLink look="line" href="/user" onClick={clearResponse} className="!px-4">
+            Home
+          </ButtonLink>
+        </div>
       </div>
-      <div>
-        <div
-          ref={printRef}
-          className=" mt-10  grid md:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-6"
-        >
-          {response?.data?.map((item: any, i: number) => (
-            <div
-              key={i}
-              className=" bg-white border rounded-md px-6 py-4 shadow-sm text-sm "
-            >
-              <div className="flex justify-between items-center mb-2">
-                <div>
-                  <p className="font-semibold text-base">PlanetF</p>
-                  <p className="text-gray-500">Lagos, Nigeria</p>
-                </div>
-                {getNetworkImage(item?.network) && (
-                  <Image
-                    src={getNetworkImage(item?.network)!}
-                    alt={`${item?.network} logo`}
-                    width={40}
-                    height={40}
-                  />
-                )}
+      <div ref={sheet} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {pins.map((p, i) => (
+          <section key={p.serial ?? i} className="rounded-[18px] border border-pf-line bg-white p-4">
+            <div className="flex items-center gap-3">
+              <Logo name={p.network} size={40} forSaving />
+              <div className="min-w-0 flex-1">
+                <h2 className="font-semibold">{networkName(p.network)} airtime</h2>
+                <p className="text-[13px] text-pf-muted">PlanetF</p>
               </div>
-              <hr className="my-2" />
-
-              <div className="space-y-1 leading-5">
-                <p className="flex items-center justify-between">
-                  <span className="text-gray-600">Ref No:</span>{" "}
-                  <span className="font-medium">{item?.id}</span>
-                </p>
-                <p className="flex items-center justify-between">
-                  <span className="text-gray-600">Amount:</span>{" "}
-                  <span className="font-medium">₦{item?.amount}</span>
-                </p>
-                <p className="flex items-center justify-between gap-2">
-                  <span className="text-gray-600">PIN:</span>
-                  <span className="font-bold tracking-wider text-lg flex items-center gap-2">
-                    {item.pin}
-                    <Copy
-                      className="w-4 h-4 text-gray-500 cursor-pointer hover:text-black"
-                      onClick={() => {
-                        navigator.clipboard.writeText(item?.pin);
-                        toast.success("PIN copied to clipboard!");
-                      }}
-                    />
-                  </span>
-                </p>
-                <p className="flex items-center justify-between">
-                  <span className="text-gray-600">Serial No:</span>{" "}
-                  {item?.serial}
-                </p>
-                <p className="flex items-center justify-between">
-                  <span className="text-gray-600">Expiry Date:</span>{" "}
-                  {item?.expiry}
-                </p>
-              </div>
+              <span className="text-lg font-bold">₦{p.amount}</span>
             </div>
-          ))}
-        </div>
-        <div className="lg:w-1/3 flex justify-center gap-2 mt-10">
-          <CustomButton
-            onClick={onPrint}
-            className="bg-[#164e63] text-white w-fit"
-            disabled={loading}
-          >
-            {loading ? "Generating PDF..." : "Print"}
-          </CustomButton>
-          <CustomButton
-            onClick={() => {
-              clearResponse();
-              router.push("/user/products");
-            }}
-            className="bg-transparent border border-[#494949] !text-gray-700 px-4 py-2 rounded-md w-fit"
-          >
-            Go Home
-          </CustomButton>
-        </div>
+            <div className="mt-3 flex items-center gap-2 rounded-[14px] bg-pf-soft py-2 pl-3.5 pr-1.5">
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] text-pf-muted">Pin</span>
+                <span className="block text-lg font-semibold tracking-wide [overflow-wrap:anywhere]">{p.pin}</span>
+              </span>
+              <CopyButton text={p.pin} label={`Copy pin ${i + 1}`} />
+            </div>
+            <p className="mt-2 text-[13px] leading-[19px] text-pf-muted">{[p.serial && `Serial ${p.serial}`, p.expiry && `Expires ${p.expiry}`].filter(Boolean).join(". ")}</p>
+          </section>
+        ))}
       </div>
-    </main>
+    </Page>
   );
 };
 
-export default Success;
+export default YourPins;

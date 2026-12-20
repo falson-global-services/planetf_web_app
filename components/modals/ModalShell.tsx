@@ -15,6 +15,8 @@ type Props = {
   footer?: React.ReactNode;
   /** false for dialogs that must not be dismissed by a stray click */
   closeOnOverlayClick?: boolean;
+  /** a card in the middle on phones too, for messages that don't need a reply */
+  centred?: boolean;
   children: React.ReactNode;
 };
 
@@ -31,6 +33,7 @@ export const ModalShell = ({
   onAfterOpen,
   footer,
   closeOnOverlayClick = true,
+  centred,
   children,
 }: Props) => (
   <Modal
@@ -41,31 +44,32 @@ export const ModalShell = ({
     shouldCloseOnOverlayClick={closeOnOverlayClick}
     shouldCloseOnEsc
     contentLabel={contentLabel ?? title}
-    overlayClassName="fixed inset-0 z-[999] bg-slate-900/60 backdrop-blur-[2px] outline-none"
-    className="flex h-full w-full items-end justify-center outline-none sm:items-center sm:px-4"
+    overlayClassName="fixed inset-0 z-[999] bg-[#0A222C]/50 outline-none"
+    className={clsx("flex h-full w-full justify-center outline-none sm:items-center sm:px-4", centred ? "items-center px-5" : "items-end")}
   >
     <div
       className={clsx(
         billsFont.className,
-        "flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-w-md sm:rounded-3xl",
+        "flex max-h-[92dvh] w-full flex-col overflow-hidden bg-white text-[15px] leading-[22px] text-pf-ink sm:max-w-md sm:rounded-[22px]",
+        centred ? "rounded-[22px]" : "rounded-t-3xl",
         "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-200",
       )}
     >
-      <div className="flex items-center justify-between px-6 pb-2 pt-6">
-        <h1 className="text-lg font-semibold text-slate-900">{title}</h1>
+      <div className="flex items-center justify-between gap-3 px-5 pb-2.5 pt-5">
+        <h2 className="min-w-0 text-xl font-semibold leading-7">{title}</h2>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="flex h-11 w-11 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="-mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-pf-soft text-pf-ink transition-colors hover:bg-pf-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <X size={20} aria-hidden="true" />
         </button>
       </div>
 
-      <div className="overflow-y-auto px-6">{children}</div>
+      <div className="overflow-y-auto px-5">{children}</div>
 
-      {footer && <div className="flex gap-3 px-6 pb-6 pt-5">{footer}</div>}
+      {footer && <div className="flex gap-3 px-5 pb-5 pt-5">{footer}</div>}
     </div>
   </Modal>
 );
@@ -82,12 +86,12 @@ export const ModalButton = ({
     type="button"
     {...props}
     className={clsx(
-      "flex min-h-[52px] items-center justify-center rounded-xl text-base transition",
+      "flex min-h-[50px] items-center justify-center rounded-[14px] px-3 text-[15px] transition",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
       "disabled:cursor-not-allowed disabled:opacity-50",
       variant === "primary"
-        ? "flex-[1.4] bg-primary font-semibold text-white hover:opacity-90"
-        : "flex-1 border border-slate-300 font-medium text-slate-700 hover:bg-slate-50",
+        ? "flex-[1.4] bg-primary font-semibold text-white hover:bg-pf-deep"
+        : "flex-1 border border-pf-field font-semibold text-pf-ink hover:bg-pf-canvas",
       className,
     )}
   />

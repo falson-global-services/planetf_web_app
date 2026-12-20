@@ -1,6 +1,6 @@
 import {
-  BadgeCheck, Banknote, Code2, Gift, GraduationCap, Home, LayoutGrid, LifeBuoy, LucideIcon, Percent, Receipt, Repeat,
-  Settings, ShieldCheck, Smartphone, Store, Ticket, Tv, User, UserPlus, Users, Wallet, Wifi, Zap,
+  BadgeCheck, Banknote, Gift, GraduationCap, LayoutDashboard, LayoutGrid, LifeBuoy, LucideIcon, Percent, Receipt, Repeat, Settings,
+  Smartphone, Store, Ticket, Tv, UserPlus, Users, Wallet, Wifi, Zap,
 } from "lucide-react";
 
 export type MenuItem = { title: string; url: string; icon: LucideIcon; isNew?: boolean; sub?: { title: string; url: string }[] };
@@ -27,73 +27,124 @@ export const PRODUCTS: MenuItem[] = [
   neverRunOut,
 ];
 
-const dashboard: MenuItem = { title: "Dashboard", url: "/user", icon: Home };
-const wallets: MenuItem = {
-  title: "Wallets",
-  url: "/user/fundwallet",
-  icon: Wallet,
-  sub: [
-    { title: "Fund Wallet", url: "/user/fundwallet" },
-    { title: "CG Transfer", url: "/user/cgtransfer" },
-    { title: "CG Wallet", url: "/user/cgwallet" },
-  ],
-};
-const commission: MenuItem = {
-  title: "Commission",
-  url: "/user/commission/commission-list",
-  icon: Percent,
-  sub: [
-    { title: "Commission List", url: "/user/commission/commission-list" },
-    { title: "Commission Records", url: "/user/commission/commission-record" },
-  ],
-};
-const transactions: MenuItem = {
-  title: "Transactions",
-  url: "/user/transactions",
-  icon: Receipt,
-  sub: [
-    { title: "All Transactions", url: "/user/transactions" },
-    { title: "Pending", url: "/user/transactions/pending-transaction" },
-    { title: "Success", url: "/user/transactions/success-transaction" },
-    { title: "Reversed", url: "/user/transactions/reversed-transaction" },
-    { title: "Sales Report", url: "/user/salesreport" },
-    { title: "Statement of Account", url: "/user/account-statement" },
-  ],
-};
+const dashboard: MenuItem = { title: "Dashboard", url: "/user", icon: LayoutDashboard };
 
-/** The links across the top on a computer. */
-export const TOP_LINKS = [dashboard, wallets, transactions, commission, myPeople, neverRunOut, giftVouchers];
-
-export const ACCOUNT_LINKS: MenuItem[] = [
-  { title: "Profile", url: "/user/profile", icon: User },
-  { title: "KYC", url: "/kyc-verify", icon: ShieldCheck },
-  { title: "Settings", url: "/user/settings", icon: Settings },
+/** The menu on the left on a computer, and the Menu tab on a phone. */
+export const MENU_GROUPS: { title: string; items: MenuItem[] }[] = [
   {
-    title: "Help",
-    url: "/user/help",
-    icon: LifeBuoy,
-    sub: [
-      { title: "FAQ", url: "/user/help/faq" },
-      { title: "Social media", url: "/user/help/social" },
+    title: "Menu",
+    items: [
+      dashboard,
+      {
+        title: "Wallets",
+        url: "/user/fundwallet",
+        icon: Wallet,
+        sub: [
+          { title: "Fund Wallet", url: "/user/fundwallet" },
+          { title: "CG Transfer", url: "/user/cgtransfer" },
+          { title: "CG Wallet", url: "/user/cgwallet" },
+        ],
+      },
+      { title: "Products", url: "/user/products", icon: LayoutGrid },
+      {
+        title: "Transactions",
+        url: "/user/transactions",
+        icon: Receipt,
+        sub: [
+          { title: "All Transactions", url: "/user/transactions" },
+          { title: "Pending", url: "/user/transactions/pending-transaction" },
+          { title: "Success", url: "/user/transactions/success-transaction" },
+          { title: "Reversed", url: "/user/transactions/reversed-transaction" },
+          { title: "Sales Report", url: "/user/salesreport" },
+          { title: "Statement of Account", url: "/user/account-statement" },
+        ],
+      },
+      {
+        title: "Commission",
+        url: "/user/commission/commission-list",
+        icon: Percent,
+        sub: [
+          { title: "Commission List", url: "/user/commission/commission-list" },
+          { title: "Commission Records", url: "/user/commission/commission-record" },
+        ],
+      },
     ],
   },
-];
-
-/** Every page, for the phone menu and the bottom of the page on a computer. */
-export const MENU_GROUPS: { title: string; items: MenuItem[] }[] = [
-  { title: "Money", items: [wallets, commission] },
-  { title: "Buy and send", items: [{ title: "Products", url: "/user/products", icon: LayoutGrid }, giftVouchers, myPeople, neverRunOut] },
-  { title: "Records", items: [transactions] },
+  { title: "Buy and send", items: [giftVouchers, myPeople, neverRunOut] },
   {
     title: "Earn more",
     items: [
-      { title: "Upgrade to Reseller", url: "/user/upgrade", icon: Store },
       { title: "Refer and Earn", url: "/user/refer", icon: UserPlus },
-      { title: "API Documentation", url: "/user/documentation", icon: Code2 },
+      { title: "Upgrade to Reseller", url: "/user/upgrade", icon: Store },
     ],
   },
-  { title: "Your account", items: ACCOUNT_LINKS },
+  {
+    title: "Your account",
+    items: [
+      {
+        title: "Settings",
+        url: "/user/settings",
+        icon: Settings,
+        sub: [
+          { title: "Security and PIN", url: "/user/settings" },
+          { title: "Profile", url: "/user/profile" },
+          { title: "KYC", url: "/user/kyc" },
+          { title: "API Documentation", url: "/user/documentation" },
+        ],
+      },
+      {
+        title: "Help",
+        url: "/user/help",
+        icon: LifeBuoy,
+        sub: [
+          { title: "Contact us", url: "/user/help" },
+          { title: "FAQ", url: "/user/help/faq" },
+          { title: "Social media", url: "/user/help/social" },
+        ],
+      },
+    ],
+  },
 ];
 
+/** Pages that open as a pop-up over the home page. */
+export const SERVICE_URLS = PRODUCTS.filter((p) => ![giftVouchers, myPeople, neverRunOut].includes(p)).map((p) => p.url);
+
+export const isHome = (pathname: string) => pathname === "/user" || SERVICE_URLS.includes(pathname);
+
 export const isOpen = (item: MenuItem, pathname: string) =>
-  pathname === item.url || !!item.sub?.some((s) => s.url === pathname);
+  item === dashboard ? isHome(pathname) : pathname === item.url || !!item.sub?.some((s) => s.url === pathname);
+
+/** Titles for pages the menu calls something else, or does not list. */
+const TITLES: Record<string, string> = {
+  "/user/fundwallet": "Add money",
+  "/user/transactions": "Transactions",
+  "/user/transactions/pending-transaction": "Pending transactions",
+  "/user/transactions/success-transaction": "Successful transactions",
+  "/user/transactions/reversed-transaction": "Reversed transactions",
+  "/user/products": "All products",
+  "/user/settings/change-password": "Change password",
+  "/user/settings/change-transaction-pin": "Change your PIN",
+  "/user/settings/reset-transaction-pin": "Reset your PIN",
+  "/user/buy-airtimepin/success": "Your E-Pins",
+  "/user/cgBundles": "Buy CG data",
+  "/user/help": "Help and chat",
+  "/user/refer/history": "Friends who joined",
+  "/user/commission/commission-list": "Commission",
+  "/user/commission/commission-record": "Commission",
+  "/user/upgrade": "Become a reseller",
+};
+
+export const titleOf = (pathname: string) => {
+  if (TITLES[pathname]) return TITLES[pathname];
+  const items = MENU_GROUPS.flatMap((g) => g.items);
+  return [...items.flatMap((i) => i.sub ?? []), ...items, ...PRODUCTS].find((i) => i.url === pathname)?.title ?? "PlanetF";
+};
+
+/** Where the Back arrow on a phone goes: one level up. */
+export const backFrom = (pathname: string) =>
+  ["/user/refer", "/user/settings", "/user/help", "/user/fundwallet", "/user/transactions"].find((parent) => pathname.startsWith(`${parent}/`)) ?? "/user";
+
+export const EVERY_PAGE: MenuItem[] = [
+  ...PRODUCTS,
+  ...MENU_GROUPS.flatMap((g) => g.items.flatMap((i) => (i.sub ? i.sub.map((s) => ({ ...s, icon: i.icon })) : [i]))),
+].filter((p, i, all) => all.findIndex((o) => o.url === p.url) === i);
