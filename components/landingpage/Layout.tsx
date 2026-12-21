@@ -8,7 +8,7 @@ type Props = {
 
 const Layout = ({ children }: Props) => {
   return (
-    <div className="bg-hero bg-cover bg-top bg-no-repeat h-screen w-full">
+    <div data-festive-root className="relative isolate bg-hero bg-cover bg-top bg-no-repeat h-screen w-full">
       {/* Background layer */}
       {/* <div className="fixed inset-0 -z-10 bg-hero bg-cover bg-top bg-no-repeat" /> */}
 
