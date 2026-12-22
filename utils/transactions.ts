@@ -60,6 +60,18 @@ export const shortDate = (iso: string) => {
   return format(date, isToday(date) ? "HH:mm" : isSameYear(date, new Date()) ? "d MMM" : "d MMM yyyy");
 };
 
+const HOUR = 60 * 60 * 1000;
+
+/** An order like this one (same number, same amount) from the last two days that is still waiting. */
+export const stillPending = (transactions: Transactions[] = [], number: string, amount: number) =>
+  transactions.find(
+    (t) =>
+      /pending|in ?progress|processing|submitted/i.test(t.status) &&
+      Number(t.amount) === amount &&
+      splitDescription(t.description).number === number &&
+      Date.now() - new Date(t.created_at).getTime() < 48 * HOUR
+  );
+
 export interface PastNumber {
   number: string;
   what: string;
