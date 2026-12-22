@@ -15,7 +15,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 const saveTwoStep = async (on: boolean) => {
-  const { data } = await axiosInstance.post(`${BASE_URL_V3}/securitySettings`, { twofa: on ? 1 : 0, new_device_otp: 0 }, { timeout: 30000, headers: { Authorization: `Bearer ${Cookies.get("token")}` } });
+  const { data } = await axiosInstance.post(`${BASE_URL_V3}/securitySettings`, { twofa: on ? 1 : 0 }, { timeout: 30000, headers: { Authorization: `Bearer ${Cookies.get("token")}` } });
   if (data?.success !== 1) throw new Error(data?.message || "That didn't save. Please try again.");
 };
 
@@ -43,7 +43,7 @@ const Settings = () => {
     mutationFn: () => saveTwoStep(!twoStepOn),
     onSuccess: async () => {
       await refetch();
-      toast.success(twoStepOn ? "Turned off" : "Turned on. We send a code when you log in.");
+      toast.success(twoStepOn ? "Turned off" : "Turned on. We'll email you a code when you log in on a new phone or browser.");
     },
     onError: (e) => toast.error(/network|timeout|status code/i.test(errorText(e)) ? "We couldn't reach PlanetF. Check your connection and try again." : errorText(e)),
   });

@@ -53,8 +53,8 @@ const Login = () => {
             // A full load: pages this browser looked up before the login are remembered as "go to login"
             window.location.href = "/user";
           } else {
-            toast.success(response?.message);
-            router.push(`/2fa-login?username=${getValues("user_name")}`);
+            // The next page sends the code
+            router.push(`/2fa-login?username=${encodeURIComponent(getValues("user_name").trim())}`);
           }
         },
       });
