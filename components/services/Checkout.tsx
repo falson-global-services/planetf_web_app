@@ -6,6 +6,7 @@ import { useUser } from "@/hooks/auth/useUser";
 import { useHistory } from "@/hooks/queries/usePeople";
 import { Transactions } from "@/types/transaction";
 import { cleanToken, pay, PayError, PayReply } from "@/utils/purchase";
+import { shortDate, stillPending } from "@/utils/transactions";
 import { useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import { Check, CircleAlert, Clock } from "lucide-react";
@@ -86,6 +87,7 @@ export const Checkout = ({ order, step, steps, onBack, onAgain }: Props) => {
   const [pin, setPin] = useState("");
   const [problem, setProblem] = useState<PayError | null>(null);
   const [busy, setBusy] = useState(false);
+  const [another, setAnother] = useState(false);
   const [reply, setReply] = useState<(PayReply & { sent: string }) | null>(null);
   // The same number is sent again after a lost connection, so the backend can refuse a second charge
   const reference = useRef(String(Date.now()));
@@ -93,10 +95,15 @@ export const Checkout = ({ order, step, steps, onBack, onAgain }: Props) => {
   const needsPin = user?.user?.pin_enabled == 1;
   const balance = Number(user?.balances?.wallet ?? 0);
   const refField = order.refField === undefined ? "ref" : order.refField;
+  const { data: history } = useHistory();
+  const number = (order.body as { number?: string }).number;
+  // After a lost connection "Try again" is safe (same order number), so there is nothing to warn about
+  const waiting = number && problem?.kind !== "unsure" ? stillPending(history, number, order.amount) : undefined;
+  const blocked = (needsPin && pin.length < 4) || (!!waiting && !another);
 
   const send = async (event: FormEvent) => {
     event.preventDefault();
-    if (busy || (needsPin && pin.length < 4)) return;
+    if (busy || blocked) return;
     setBusy(true);
     setProblem(null);
     const retry = problem?.kind === "unsure" && !!refField;
@@ -108,7 +115,7 @@ export const Checkout = ({ order, step, steps, onBack, onAgain }: Props) => {
         { retry, headers: order.headers }
       );
       queryClient.invalidateQueries();
-      if (order.onPaid?.(answer) === false) return;
+      if (!answer.pending && order.onPaid?.(answer) === false) return;
       setReply({ ...answer, sent });
     } catch (e) {
       const error = e instanceof PayError ? e : new PayError("failed", "Something went wrong. Please try again.");
@@ -119,6 +126,7 @@ export const Checkout = ({ order, step, steps, onBack, onAgain }: Props) => {
     setBusy(false);
   };
 
+  if (reply?.pending) return <Pending order={order} message={reply.message} />;
   if (reply) return <Done order={order} reply={reply} onAgain={onAgain} />;
 
   const button = order.button ?? `Pay ${money(order.amount)}`;
@@ -130,7 +138,7 @@ export const Checkout = ({ order, step, steps, onBack, onAgain }: Props) => {
         steps={steps}
         onBack={busy ? undefined : onBack}
         footer={
-          <Button type="submit" busy={busy} disabled={needsPin && pin.length < 4} className="w-full">
+          <Button type="submit" busy={busy} disabled={blocked} className="w-full">
             {problem?.kind === "unsure" ? "Try again" : button}
           </Button>
         }
@@ -139,6 +147,24 @@ export const Checkout = ({ order, step, steps, onBack, onAgain }: Props) => {
           <span className="block text-sm text-pf-muted">{order.amountLabel ?? "You pay"}</span>
           <span className="block break-words text-[32px] font-bold leading-10 tabular-nums">{money(order.amount)}</span>
         </div>
+        {waiting && (
+          <div className="flex flex-col gap-1 rounded-[14px] bg-[#FFF8E6] px-3.5 pb-1 pt-3">
+            <p className="flex gap-2.5 text-sm text-pf-wait">
+              <Clock size={18} className="mt-px shrink-0" aria-hidden="true" />
+              <span>
+                <b className="block font-semibold">You already have an order like this pending</b>
+                {money(waiting.amount)} for {number}, {shortDate(waiting.created_at)}. We are still checking it with the network. If you pay again, you may be charged twice.
+              </span>
+            </p>
+            <Link href="/user/transactions" className="ml-7 inline-flex min-h-[44px] items-center self-start text-sm font-semibold text-primary underline underline-offset-4">
+              Open my history
+            </Link>
+            <label className="-mx-3.5 flex min-h-[48px] cursor-pointer items-center gap-2.5 border-t border-[#F0E2B8] px-3.5 text-sm">
+              <input type="checkbox" checked={another} onChange={(e) => setAnother(e.target.checked)} className="h-5 w-5 shrink-0 accent-primary" />
+              I want to buy another one
+            </label>
+          </div>
+        )}
         <KeyValues
           className="rounded-[14px] bg-pf-soft px-3.5"
           rows={[
@@ -184,6 +210,32 @@ export const Checkout = ({ order, step, steps, onBack, onAgain }: Props) => {
     </form>
   );
 };
+
+/** Charged, but the network has not confirmed it. No "Buy again" here: that is how people pay twice. */
+const Pending = ({ order, message }: { order: Order; message?: string }) => (
+  <Sheet
+    title="Order pending"
+    footer={
+      <div className="grid grid-cols-2 gap-2.5">
+        <Link href="/user" className={buttonClass("line")}>
+          Back to home
+        </Link>
+        <Link href="/user/transactions" className={buttonClass()}>
+          My history
+        </Link>
+      </div>
+    }
+  >
+    <div role="status" className="flex flex-col items-center gap-2 pt-2 text-center">
+      <span aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-[#FFF4D6] text-pf-wait">
+        <Clock size={30} strokeWidth={2} />
+      </span>
+      <p className="mt-2 text-xl font-semibold leading-7">Your order is pending</p>
+      <p className="max-w-md text-sm text-pf-muted [overflow-wrap:anywhere]">{message?.replace(/^your order is pending and we/i, "We").replace(/^your order is pending\.\s*/i, "")}</p>
+    </div>
+    <KeyValues className="rounded-[14px] bg-pf-soft px-3.5" rows={[...order.rows, ["Amount", money(order.amount)], ["Status", "Pending"]]} />
+  </Sheet>
+);
 
 /** What the backend says while the network is still working on it. */
 const STILL_GOING = /progress|pending|submitted|soon|processing/i;
