@@ -10,6 +10,7 @@ import { AutoLogout } from "@/context/AutoLogout";
 import { Toaster } from "sonner";
 import { MetaPixel } from "@/components/MetaPixel";
 import AOSInitializer from "@/context/AOSInitializer";
+import { FestiveTheme } from "@/components/festive/FestiveTheme";
 
 const font = Poppins({ subsets: ["latin"], weight: "400" });
 
@@ -98,6 +99,7 @@ export default function RootLayout({
                   pauseOnFocusLoss
                   theme="light"
                 />
+                <FestiveTheme />
                 {children}
               </>
             </AutoLogout>

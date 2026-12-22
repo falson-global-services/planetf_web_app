@@ -57,7 +57,7 @@ export const AppShell = ({ children }: { children: React.ReactNode }) => {
   ];
 
   return (
-    <div className={`${billsFont.className} flex min-h-dvh bg-pf-canvas text-[15px] leading-[22px] text-pf-ink`}>
+    <div data-festive-root className={`${billsFont.className} relative isolate flex min-h-dvh bg-pf-canvas text-[15px] leading-[22px] text-pf-ink`}>
       <SideMenu pathname={pathname} folded={folded} onFold={fold} />
 
       <div className="flex min-w-0 flex-1 flex-col">
