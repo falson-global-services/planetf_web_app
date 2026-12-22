@@ -62,14 +62,23 @@ export const Sheet = ({ title, step, steps, onBack, footer, children }: SheetPro
   );
 };
 
-/** Some services need an identity check first. */
-export type Need = "bvn" | "bvn-or-nin";
+/**
+ * Some services need an identity check first. "other" = any service but airtime, data, electricity and TV, which the
+ * server opens only with a verified BVN. The server checks every purchase too; this just says so before the form.
+ */
+export type Need = "bvn" | "bvn-or-nin" | "other";
 
 const blockFor = (user: UserProfile, need?: Need) => {
-  if (user.others?.force_kyc_update === "1") {
+  const me = user.user;
+  // Newer servers say exactly when KYC is required (forced, or a balance above the limit) and when a BVN is needed
+  if (me?.kyc_required !== undefined) {
+    if (me.kyc_required == 1) return { text: me.kyc_reason?.replace(/\s*Go to Settings > KYC\.?\s*$/, "") || "Please verify your identity (KYC) to continue.", url: "/user/kyc", button: "Verify my identity" };
+    if (need && me.bvn_needed == 1) return { text: "This service needs a verified BVN. Airtime, data, electricity and TV don't need it.", url: "/user/kyc", button: "Verify my BVN" };
+  } else if (user.others?.force_kyc_update === "1") {
     return { text: "The Central Bank of Nigeria (CBN) asks us to confirm your details. Update them to carry on using PlanetF.", url: "/user/kyc", button: "Update my details" };
   }
-  const verified = need === "bvn" ? user.user?.bvn === true : user.user?.bvn || user.user?.nin;
+  if (need === "other") return null;
+  const verified = need === "bvn" ? me?.bvn === true : me?.bvn || me?.nin;
   if (need && !verified) return { text: "We need to confirm who you are before you can use this. It takes a few minutes.", url: "/user/kyc", button: "Complete KYC" };
   return null;
 };

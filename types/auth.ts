@@ -19,6 +19,11 @@ export type UserProfile = {
     twofa: number
     pin_enabled: number
     pin: string
+    /** from the server: 1 when the customer must do KYC before buying anything */
+    kyc_required?: number
+    kyc_reason?: string | null
+    /** from the server: 1 when services other than airtime, data, electricity and TV need a BVN first */
+    bvn_needed?: number
   };
   balances: {
     wallet: string;

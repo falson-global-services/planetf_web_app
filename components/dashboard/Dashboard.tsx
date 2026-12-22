@@ -4,14 +4,16 @@ import { Card, Chevron, IconTile, NewAndChevron, Row } from "@/components/calm/u
 import MovingBanner from "@/components/MovingBanner";
 import { UserProfile } from "@/types/auth";
 import { BULK_DATA_URL } from "@/utils/constants";
-import { Database, ExternalLink, Gift, MailWarning, MessageCircle, UserPlus } from "lucide-react";
+import { Database, ExternalLink, Gift, MessageCircle, UserPlus } from "lucide-react";
 import { useState } from "react";
+import { AccountChecks } from "./AccountChecks";
 import AppDownloadBanner from "./AppDownloadBanner";
 import { BuyFor } from "./BuyFor";
 import { HomePopup, HomePopups } from "./HomePopups";
 import { News } from "./News";
 import { ProductGrid } from "./ProductGrid";
 import { RecentTransactions } from "./RecentTransactions";
+import { ReferCard } from "./ReferCard";
 import { RefillCard } from "./RefillCard";
 import { WalletCard } from "./WalletCard";
 
@@ -24,12 +26,15 @@ const Dashboard = ({ user, behindPopup = false }: { user: UserProfile; behindPop
   return (
     <main className={`flex flex-col ${gap}`}>
       <HomePopups user={user} quiet={behindPopup} popup={popup} setPopup={setPopup} />
+      <AccountChecks user={user} />
       <News text={user.news} onRead={() => setPopup("news")} />
 
       <div className={`grid grid-cols-1 lg:grid-cols-[minmax(320px,0.63fr)_minmax(0,1fr)] ${gap}`}>
         <WalletCard balances={user.balances} />
         <ProductGrid />
       </div>
+
+      <ReferCard user={user} />
 
       <div className={`grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start xl:grid-cols-[minmax(0,1fr)_360px] ${gap}`}>
         <div className={`flex min-w-0 flex-col ${gap}`}>
@@ -53,11 +58,6 @@ const Dashboard = ({ user, behindPopup = false }: { user: UserProfile; behindPop
         </div>
 
         <div className={`flex min-w-0 flex-col ${gap}`}>
-          {user.user?.email_valid == 0 && (
-            <Card flush>
-              <Row wrap href="/email-verify" lead={<IconTile icon={MailWarning} />} title="Verify your email" sub="It keeps your account safe" end={<Chevron />} />
-            </Card>
-          )}
           <RefillCard />
           <BuyFor />
           <AppDownloadBanner />
