@@ -2,6 +2,7 @@
 
 import { Card, Chevron, IconTile, NewAndChevron, Page, Row } from "@/components/calm/ui";
 import { PRODUCTS } from "@/components/shell/menu";
+import { useServiceOff } from "@/hooks/queries/useShop";
 
 const ABOUT: Record<string, string> = {
   "/user/buy-airtime": "Top up any network",
@@ -18,14 +19,26 @@ const ABOUT: Record<string, string> = {
   "/user/never-run-out": "Refill data and airtime on time",
 };
 
-const Products = () => (
-  <Page>
-    <Card flush className="grid grid-cols-1 md:grid-cols-2 md:gap-x-8 xl:grid-cols-3">
-      {PRODUCTS.map(({ title, url, icon, isNew }) => (
-        <Row key={url} wrap href={url} lead={<IconTile icon={icon} />} title={title} sub={ABOUT[url]} end={isNew ? <NewAndChevron /> : <Chevron />} className="min-h-[76px] !rounded-none border-b border-pf-line max-md:last:border-0" />
-      ))}
-    </Card>
-  </Page>
-);
+const Products = () => {
+  const isOff = useServiceOff();
+  return (
+    <Page>
+      <Card flush className="grid grid-cols-1 md:grid-cols-2 md:gap-x-8 xl:grid-cols-3">
+        {PRODUCTS.map(({ title, url, icon, isNew, service }) => (
+          <Row
+            key={url}
+            wrap
+            href={url}
+            lead={<IconTile icon={icon} className={isOff(service) ? "opacity-50" : undefined} />}
+            title={title}
+            sub={isOff(service) ? "Not available right now" : ABOUT[url]}
+            end={isNew ? <NewAndChevron /> : <Chevron />}
+            className="min-h-[76px] !rounded-none border-b border-pf-line max-md:last:border-0"
+          />
+        ))}
+      </Card>
+    </Page>
+  );
+};
 
 export default Products;

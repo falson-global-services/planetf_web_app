@@ -1,9 +1,10 @@
+import type { ShopService } from "@/hooks/queries/useShop";
 import {
   BadgeCheck, Banknote, Gift, GraduationCap, LayoutDashboard, LayoutGrid, LifeBuoy, LucideIcon, Percent, Receipt, Repeat, Settings,
   Smartphone, Store, Ticket, Tv, UserPlus, Users, Wallet, Wifi, Zap,
 } from "lucide-react";
 
-export type MenuItem = { title: string; url: string; icon: LucideIcon; isNew?: boolean; sub?: { title: string; url: string }[] };
+export type MenuItem = { title: string; url: string; icon: LucideIcon; isNew?: boolean; service?: ShopService; sub?: { title: string; url: string }[] };
 
 export const TRANSFER_URL = "/user/wallet-transfer";
 
@@ -13,14 +14,14 @@ const neverRunOut: MenuItem = { title: "Never run out", url: "/user/never-run-ou
 
 /** Everything a customer can buy. Phones show the first three on the home page, and the rest under More. */
 export const PRODUCTS: MenuItem[] = [
-  { title: "Airtime", url: "/user/buy-airtime", icon: Smartphone },
-  { title: "Data", url: "/user/buy-data", icon: Wifi },
-  { title: "Electricity", url: "/user/buy-electricity", icon: Zap },
-  { title: "TV", url: "/user/buy-tv", icon: Tv },
-  { title: "Education", url: "/user/result-checker", icon: GraduationCap },
-  { title: "E-Pin", url: "/user/buy-airtimepin", icon: Ticket },
+  { title: "Airtime", url: "/user/buy-airtime", icon: Smartphone, service: "airtime" },
+  { title: "Data", url: "/user/buy-data", icon: Wifi, service: "data" },
+  { title: "Electricity", url: "/user/buy-electricity", icon: Zap, service: "electricity" },
+  { title: "TV", url: "/user/buy-tv", icon: Tv, service: "paytv" },
+  { title: "Education", url: "/user/result-checker", icon: GraduationCap, service: "resultchecker" },
+  { title: "E-Pin", url: "/user/buy-airtimepin", icon: Ticket, service: "rechargecard" },
   giftVouchers,
-  { title: "Airtime to Cash", url: "/user/airtime-converter", icon: Banknote },
+  { title: "Airtime to Cash", url: "/user/airtime-converter", icon: Banknote, service: "airtimeconverter" },
   { title: "Transfer to Wallet", url: TRANSFER_URL, icon: Wallet },
   { title: "Biz Verification", url: "/user/biz-verification", icon: BadgeCheck },
   myPeople,

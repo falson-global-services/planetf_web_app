@@ -11,6 +11,7 @@ import { Toaster } from "sonner";
 import { MetaPixel } from "@/components/MetaPixel";
 import AOSInitializer from "@/context/AOSInitializer";
 import { FestiveTheme } from "@/components/festive/FestiveTheme";
+import { ShopClosed } from "@/components/shop/ShopClosed";
 
 const font = Poppins({ subsets: ["latin"], weight: "400" });
 
@@ -100,7 +101,7 @@ export default function RootLayout({
                   theme="light"
                 />
                 <FestiveTheme />
-                {children}
+                <ShopClosed>{children}</ShopClosed>
               </>
             </AutoLogout>
           </QueryProviders>
