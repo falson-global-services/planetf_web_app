@@ -1,12 +1,20 @@
 import * as yup from "yup";
 
+/** A pasted name can bring spaces and invisible characters along. */
+const tidy = (value?: string) => value?.replace(/[\p{Cc}\p{Cf}]/gu, "").trim();
+
 export const signUpSchema = yup.object().shape({
-  user_name: yup.string().required("Username is required"),
+  user_name: yup
+    .string()
+    .transform(tidy)
+    .required("Username is required")
+    .max(50, "Use a shorter username")
+    .matches(/^[A-Za-z0-9._-]+$/, "Use only letters, numbers, dots, dashes and underscores"),
   full_name: yup
     .string()
     .required("Full Name is required")
     .matches(
-      /^\s*[\p{L}'’.-]+(\s+[\p{L}'’.-]+)+\s*$/u, // also Ade-Bello, O'Neil and middle names
+      /^\s*[\p{L}\p{M}'’.-]+(\s+[\p{L}\p{M}'’.-]+)+\s*$/u, // also Adébáyọ̀, Ade-Bello, O'Neil and middle names
       "Full name must include First and Last Name separated by a space"
     ),
   phoneno: yup
@@ -24,7 +32,7 @@ export const signUpSchema = yup.object().shape({
   confirmPassword: yup
     .string()
     .oneOf([yup.ref("password"), undefined], "Passwords must match"),
-  referral: yup.string(),
+  referral: yup.string().transform(tidy),
   agreeTerms: yup.boolean().oneOf([true], "You must agree to terms and policy"),
 });
 
