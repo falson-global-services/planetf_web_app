@@ -3,10 +3,12 @@
 import { billsFont } from "@/components/bills/font";
 import { ButtonLink, LoadFailed, Skeleton } from "@/components/calm/ui";
 import { useUser } from "@/hooks/auth/useUser";
+import { PRODUCTS } from "@/components/shell/menu";
+import { useServiceOff, useShop } from "@/hooks/queries/useShop";
 import { UserProfile } from "@/types/auth";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowLeft, ShieldCheck, X } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { ArrowLeft, Clock, ShieldCheck, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useRef } from "react";
 
 type SheetProps = {
@@ -94,8 +96,16 @@ type Props = {
 /** The pop-up a service opens in, over the home page. From the bottom on a phone, in the middle on a computer. */
 export const ServiceDialog = ({ title, need, onClose, children }: Props) => {
   const router = useRouter();
+  const pathname = usePathname();
   const { data: user, isPending, refetch } = useUser();
   const block = user && blockFor(user, need);
+  const product = PRODUCTS.find((p) => p.url === pathname);
+  // Decided when the pop-up opens, so a receipt or a pending notice is never replaced. The server refuses new orders anyway.
+  const off = useServiceOff()(product?.service);
+  const shopKnown = useShop().isSuccess;
+  const started = useRef(false);
+  if (user && !block && !off && shopKnown) started.current = true;
+  const closed = off && !started.current;
   // Opening the first box straight away would push a phone's keyboard over the pop-up
   const box = useRef<HTMLDivElement>(null);
 
@@ -115,7 +125,24 @@ export const ServiceDialog = ({ title, need, onClose, children }: Props) => {
           onInteractOutside={(e) => e.preventDefault()}
           className={`${billsFont.className} fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-[22px] bg-white text-[15px] leading-[22px] text-pf-ink outline-none motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-8 motion-safe:duration-200 sm:inset-y-0 sm:my-auto sm:h-fit sm:max-h-[min(90dvh,800px)] sm:max-w-[560px] sm:rounded-[22px]`}
         >
-          {user ? (
+          {closed ? (
+            <Sheet
+              title={title}
+              footer={
+                <ButtonLink href="/user" scroll={false} className="w-full">
+                  Back to home
+                </ButtonLink>
+              }
+            >
+              <div role="status" className="flex gap-3">
+                <Clock size={24} className="mt-0.5 shrink-0 text-pf-wait" aria-hidden="true" />
+                <p>
+                  <b className="block font-semibold">{product?.title} is not available right now</b>
+                  Please try again later. Orders you have already placed are not affected.
+                </p>
+              </div>
+            </Sheet>
+          ) : user ? (
             block ? (
               <Sheet
                 title="Confirm your details first"
