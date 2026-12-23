@@ -1,13 +1,15 @@
 "use client";
 
-import { BigCode, digits, Field, LoadFailed, money, networkName, Note, Segments, Select, Skeleton, Verified } from "@/components/calm/ui";
+import { BigCode, digits, Field, LoadFailed, money, networkName, Note, Segments, Skeleton, Verified } from "@/components/calm/ui";
 import { useAirtimeConverter } from "@/hooks/queries/useAirtimeConverter";
 import { useBankList } from "@/hooks/queries/useBankList";
 import { UserProfile } from "@/types/auth";
+import { BankListData } from "@/types/transaction";
 import { api, normalisePhone } from "@/utils/refills";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Wrong } from "./AirtimeService";
+import { BankField, BankPicker } from "./BankPicker";
 import { Checkout, Order } from "./Checkout";
 import { CompanyTiles, isPhone, PhoneField } from "./parts";
 import { PayBar } from "./PayBar";
@@ -16,13 +18,14 @@ import { Sheet } from "./ServiceDialog";
 /** The customer sends airtime from their own phone and gets money back, in the wallet or in a bank account. */
 export const CashService = ({ user }: { user: UserProfile }) => {
   const { data: networks, isPending, isError, refetch } = useAirtimeConverter();
-  const { data: banks } = useBankList();
+  const { data: banks, isError: banksFailed, refetch: loadBanks } = useBankList();
   const [picked, setPicked] = useState("");
   const [phone, setPhone] = useState(normalisePhone(user.user?.phoneno ?? ""));
   const [amount, setAmount] = useState("");
   const [onPayout, setOnPayout] = useState(false);
   const [to, setTo] = useState<"wallet" | "bank">("wallet");
-  const [code, setCode] = useState("");
+  const [bank, setBank] = useState<BankListData | null>(null);
+  const [choosingBank, setChoosingBank] = useState(false);
   const [account, setAccount] = useState("");
   const [tried, setTried] = useState(false);
   const [order, setOrder] = useState<Order | null>(null);
@@ -30,7 +33,7 @@ export const CashService = ({ user }: { user: UserProfile }) => {
   const network = networks?.find((n) => n.network === picked) ?? networks?.[0];
   const naira = Number(amount) || 0;
   const back = network ? naira * (1 - Number(network.discount) / 100) : 0;
-  const bank = banks?.find((b) => b.code === code);
+  const code = bank?.code ?? "";
 
   const holder = useQuery({
     queryKey: ["bank-account", code, account],
@@ -97,6 +100,22 @@ export const CashService = ({ user }: { user: UserProfile }) => {
     );
   }
 
+  if (choosingBank) {
+    return (
+      <BankPicker
+        banks={banks}
+        failed={banksFailed}
+        onRetry={() => loadBanks()}
+        picked={bank ?? undefined}
+        onPick={(b) => {
+          setBank(b);
+          setChoosingBank(false);
+        }}
+        onBack={() => setChoosingBank(false)}
+      />
+    );
+  }
+
   const payee = to === "bank" ? holder.data : undefined;
   const next = () => {
     setTried(true);
@@ -150,16 +169,7 @@ export const CashService = ({ user }: { user: UserProfile }) => {
       />
       {to === "bank" ? (
         <>
-          <Select label="Bank" value={code} onChange={(e) => setCode(e.target.value)} error={tried && !code ? "Choose your bank" : undefined}>
-            <option value="" disabled>
-              {banks ? "Choose your bank" : "Loading banks"}
-            </option>
-            {banks?.map((b) => (
-              <option key={`${b.id}${b.code}`} value={b.code}>
-                {b.name}
-              </option>
-            ))}
-          </Select>
+          <BankField value={bank?.name} loading={!banks && !banksFailed} onOpen={() => setChoosingBank(true)} error={tried && !bank ? "Choose your bank" : undefined} />
           <Field label="Account number" inputMode="numeric" autoComplete="off" placeholder="0123456789" value={account} onChange={(e) => setAccount(digits(e.target.value, 10))} error={holder.error?.message} />
           {holder.isFetching && <Skeleton className="h-[62px]" />}
           {payee && <Verified name={payee} detail={bank?.name} />}

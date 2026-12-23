@@ -36,16 +36,7 @@ export const MENU_GROUPS: { title: string; items: MenuItem[] }[] = [
     title: "Menu",
     items: [
       dashboard,
-      {
-        title: "Wallets",
-        url: "/user/fundwallet",
-        icon: Wallet,
-        sub: [
-          { title: "Fund Wallet", url: "/user/fundwallet" },
-          { title: "CG Transfer", url: "/user/cgtransfer" },
-          { title: "CG Wallet", url: "/user/cgwallet" },
-        ],
-      },
+      { title: "Fund Wallet", url: "/user/fundwallet", icon: Wallet },
       { title: "Products", url: "/user/products", icon: LayoutGrid },
       {
         title: "Transactions",
