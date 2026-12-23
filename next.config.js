@@ -13,6 +13,10 @@ const nextConfig = {
         { source: "/user/commission", destination: "/user/commission/commission-list", permanent: false },
         { source: "/user/settings/security", destination: "/user/settings", permanent: false },
         { source: "/user/fundwallet/:method", destination: "/user/fundwallet", permanent: false },
+        // The CG wallet is closed for now. To open it again: remove these three, and list the pages in components/shell/menu.ts
+        { source: "/user/cgwallet", destination: "/user/fundwallet", permanent: false },
+        { source: "/user/cgtransfer", destination: "/user/fundwallet", permanent: false },
+        { source: "/user/cgBundles", destination: "/user/fundwallet", permanent: false },
         { source: "/kyc", destination: "/user/kyc", permanent: false },
         { source: "/kyc-verify", destination: "/user/kyc", permanent: false },
         { source: "/identity-verify", destination: "/user/kyc", permanent: false },
