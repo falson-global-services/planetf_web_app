@@ -1,18 +1,8 @@
 import { useToken } from "@/hooks/auth/useToken";
+import { remember } from "@/hooks/queries/owned";
 import { EsimKind, EsimPlan, EsimShopFront, MyEsim } from "@/utils/esims";
 import { api } from "@/utils/refills";
 import { useQuery } from "@tanstack/react-query";
-
-const OWNS = "pf-has-esim";
-
-/** This phone has seen an eSIM of this customer, so the menu keeps My eSIMs even while selling is off. */
-export const hasEsim = () => {
-  try {
-    return localStorage.getItem(OWNS) === "1";
-  } catch {
-    return false;
-  }
-};
 
 export const useEsimShop = () => useQuery({ queryKey: ["esim-shop"], queryFn: () => api<EsimShopFront>("get", "esims/shop"), retry: false, staleTime: 300_000, enabled: !!useToken().token });
 
@@ -36,12 +26,7 @@ export const useMyEsims = () =>
       const waiting = mine.filter((e) => e.status === "preparing").slice(0, 2);
       const fresh = await Promise.all(waiting.map((e) => api<MyEsim>("post", `esims/${e.id}/usage`).catch(() => e)));
       mine = mine.map((e) => fresh.find((f) => f.id === e.id) ?? e);
-      try {
-        if (mine.length) localStorage.setItem(OWNS, "1");
-        else localStorage.removeItem(OWNS);
-      } catch {
-        // private browsing: the menu just follows the shop
-      }
+      remember("esim", mine.length > 0);
       return mine;
     },
     retry: false,
