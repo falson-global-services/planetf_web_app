@@ -1,6 +1,6 @@
 import type { ShopService } from "@/hooks/queries/useShop";
 import {
-  BadgeCheck, Banknote, Gift, GraduationCap, LayoutDashboard, LayoutGrid, LifeBuoy, LucideIcon, Percent, Receipt, Repeat, Settings,
+  BadgeCheck, Banknote, Gift, Globe, GraduationCap, LayoutDashboard, LayoutGrid, LifeBuoy, LucideIcon, Percent, Receipt, Repeat, Settings,
   Smartphone, Store, Ticket, Tv, UserPlus, Users, Wallet, Wifi, Zap,
 } from "lucide-react";
 
@@ -10,6 +10,7 @@ export const TRANSFER_URL = "/user/wallet-transfer";
 
 const giftVouchers: MenuItem = { title: "Gift Vouchers", url: "/user/gift-vouchers", icon: Gift, isNew: true };
 const myPeople: MenuItem = { title: "My People", url: "/user/my-people", icon: Users, isNew: true };
+const myEsims: MenuItem = { title: "My eSIMs", url: "/user/esims", icon: Globe, isNew: true, service: "esim" };
 const neverRunOut: MenuItem = { title: "Never run out", url: "/user/never-run-out", icon: Repeat, isNew: true };
 
 /** Everything a customer can buy. Phones show the first three on the home page, and the rest under More. */
@@ -20,6 +21,7 @@ export const PRODUCTS: MenuItem[] = [
   { title: "TV", url: "/user/buy-tv", icon: Tv, service: "paytv" },
   { title: "Education", url: "/user/result-checker", icon: GraduationCap, service: "resultchecker" },
   { title: "E-Pin", url: "/user/buy-airtimepin", icon: Ticket, service: "rechargecard" },
+  { title: "eSIM for travel", url: "/user/buy-esim", icon: Globe, isNew: true, service: "esim" },
   giftVouchers,
   { title: "Airtime to Cash", url: "/user/airtime-converter", icon: Banknote, service: "airtimeconverter" },
   { title: "Transfer to Wallet", url: TRANSFER_URL, icon: Wallet },
@@ -62,7 +64,7 @@ export const MENU_GROUPS: { title: string; items: MenuItem[] }[] = [
       },
     ],
   },
-  { title: "Buy and send", items: [giftVouchers, myPeople, neverRunOut] },
+  { title: "Buy and send", items: [giftVouchers, myEsims, myPeople, neverRunOut] },
   {
     title: "Earn more",
     items: [
@@ -97,6 +99,9 @@ export const MENU_GROUPS: { title: string; items: MenuItem[] }[] = [
     ],
   },
 ];
+
+/** eSIMs stay out of sight until staff turn them on. Someone who already has one keeps My eSIMs. */
+export const isShown = (item: MenuItem, isOff: (service?: ShopService) => boolean, owns = false) => item.service !== "esim" || !isOff("esim") || (owns && item === myEsims);
 
 /** Pages that open as a pop-up over the home page. */
 export const SERVICE_URLS = PRODUCTS.filter((p) => ![giftVouchers, myPeople, neverRunOut].includes(p)).map((p) => p.url);

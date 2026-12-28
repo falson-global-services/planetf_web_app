@@ -2,7 +2,7 @@ import type { Transactions } from "@/types/transaction";
 import { toPlanView } from "@/utils/data/plans";
 import { normalisePhone, Person } from "@/utils/refills";
 import { format, isSameYear, isToday } from "date-fns";
-import { ArrowDownLeft, BadgeCheck, Gift, GraduationCap, LucideIcon, Percent, Receipt, RotateCcw, Trophy, Wallet, Zap } from "lucide-react";
+import { ArrowDownLeft, BadgeCheck, Gift, Globe, GraduationCap, LucideIcon, Percent, Receipt, RotateCcw, Trophy, Wallet, Zap } from "lucide-react";
 
 /** The backend writes company names in capitals. */
 const WORDS: Record<string, string> = {
@@ -24,6 +24,7 @@ export const niceName = (name = "") => {
 export const iconForTransaction = (name = ""): LucideIcon => {
   const words = name.toLowerCase();
   if (/revers|refund/.test(words)) return RotateCcw;
+  if (/^esim/.test(words)) return Globe;
   if (/fund|deposit/.test(words)) return ArrowDownLeft;
   if (/withdraw|transfer|charge/.test(words)) return Wallet;
   if (/commission|bonus/.test(words)) return Percent;

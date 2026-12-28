@@ -67,10 +67,12 @@ export const Sheet = ({ title, step, steps, onBack, footer, children }: SheetPro
 /**
  * Some services need an identity check first. "other" = any service but airtime, data, electricity and TV, which the
  * server opens only with a verified BVN. The server checks every purchase too; this just says so before the form.
+ * "none" = something the customer already owns, so nothing is asked.
  */
-export type Need = "bvn" | "bvn-or-nin" | "other";
+export type Need = "bvn" | "bvn-or-nin" | "other" | "none";
 
 const blockFor = (user: UserProfile, need?: Need) => {
+  if (need === "none") return null;
   const me = user.user;
   // Newer servers say exactly when KYC is required (forced, or a balance above the limit) and when a BVN is needed
   if (me?.kyc_required !== undefined) {

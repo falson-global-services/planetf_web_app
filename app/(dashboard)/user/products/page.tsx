@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, Chevron, IconTile, NewAndChevron, Page, Row } from "@/components/calm/ui";
-import { PRODUCTS } from "@/components/shell/menu";
+import { isShown, PRODUCTS } from "@/components/shell/menu";
 import { useServiceOff } from "@/hooks/queries/useShop";
 
 const ABOUT: Record<string, string> = {
@@ -11,6 +11,7 @@ const ABOUT: Record<string, string> = {
   "/user/buy-tv": "GOtv, DStv, StarTimes, Showmax",
   "/user/result-checker": "Exam result pins",
   "/user/buy-airtimepin": "Print airtime to sell",
+  "/user/buy-esim": "Mobile data in other countries",
   "/user/gift-vouchers": "Send data, airtime, electricity or TV",
   "/user/airtime-converter": "Turn airtime into money",
   "/user/wallet-transfer": "Send money to a PlanetF user",
@@ -24,7 +25,7 @@ const Products = () => {
   return (
     <Page>
       <Card flush className="grid grid-cols-1 md:grid-cols-2 md:gap-x-8 xl:grid-cols-3">
-        {PRODUCTS.map(({ title, url, icon, isNew, service }) => (
+        {PRODUCTS.filter((p) => isShown(p, isOff)).map(({ title, url, icon, isNew, service }) => (
           <Row
             key={url}
             wrap
