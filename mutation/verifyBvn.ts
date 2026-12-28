@@ -1,7 +1,7 @@
 import { BvnFormValues, NinFormValues } from "@/models/auth";
 import { API_ROOT } from "@/utils/baseUrl";
 import Cookies from "js-cookie";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import axios, { AxiosResponse } from "axios";
 
 interface ApiResponseType {
   token: string;
@@ -10,56 +10,20 @@ interface ApiResponseType {
   data: any;
 }
 
-export const verifyBvn = async ({ email, bvn }: BvnFormValues) => {
+const check = async (body: object) => {
+  let response: AxiosResponse<ApiResponseType>;
   try {
-    const response: AxiosResponse<ApiResponseType> = await axios.post(
-      `${API_ROOT}/kycUpdate`,
-
-      {
-        email,
-        bvn,
-      },
-      { headers: { Authorization: `Bearer ${Cookies.get("token")}` } }
-    );
-
-    if (response?.data?.success === 1) {
-      return { success: true, data: response?.data };
-    } else {
-      throw new Error(response?.data?.message);
-    }
+    response = await axios.post(`${API_ROOT}/kycUpdate`, body, { timeout: 120000, headers: { Authorization: `Bearer ${Cookies.get("token")}` } });
   } catch (error: unknown) {
-    if (error instanceof AxiosError) {
-
-      throw new Error(error.response?.data?.message);
-    } else if (error instanceof Error) {
-      throw new Error(error?.message);
-    } else throw new Error("Error occurred while logging in");
+    const reply = axios.isAxiosError(error) ? error.response : undefined;
+    // The check costs money and may have gone through, so don't send people straight back to the button
+    if (!reply || reply.status >= 500) throw new Error("We lost the connection before we got an answer. Refresh this page to see if you are verified before you try again.");
+    if (reply.status === 429) throw new Error("Too many tries. Please wait 10 minutes and try again.");
+    throw new Error(reply.data?.message);
   }
+  if (response.data?.success !== 1) throw new Error(response.data?.message);
+  return { success: true, data: response.data };
 };
 
-export const verifyNin = async ({ email, nin }: NinFormValues) => {
-  try {
-    const response: AxiosResponse<ApiResponseType> = await axios.post(
-      `${API_ROOT}/kycUpdate`,
-
-      {
-        email,
-        nin,
-      },
-      { headers: { Authorization: `Bearer ${Cookies.get("token")}` } }
-    );
-
-    if (response?.data?.success === 1) {
-      return { success: true, data: response?.data };
-    } else {
-      throw new Error(response?.data?.message);
-    }
-  } catch (error: unknown) {
-    if (error instanceof AxiosError) {
-
-      throw new Error(error.response?.data?.message);
-    } else if (error instanceof Error) {
-      throw new Error(error?.message);
-    } else throw new Error("Error occurred while logging in");
-  }
-};
+export const verifyBvn = ({ email, bvn }: BvnFormValues) => check({ email, bvn });
+export const verifyNin = ({ email, nin }: NinFormValues) => check({ email, nin });
