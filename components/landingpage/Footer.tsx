@@ -206,12 +206,12 @@ export const Footer = (props: Props) => {
       >
         <p className="mb-2">
           © 2025 Falson Global Services (PlanetF). All rights reserved.
-          <Link href="/terms" className="text-yellow-400 ml-2">
+          <Link href="/privacy" className="text-yellow-400 ml-2">
             Privacy Policy
           </Link>{" "}
           ·
           <Link href="/terms" className="text-yellow-400 ml-1">
-            Terms of Conditions
+            Terms and Conditions
           </Link>
         </p>
         <p>
