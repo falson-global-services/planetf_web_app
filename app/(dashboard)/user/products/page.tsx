@@ -12,6 +12,7 @@ const ABOUT: Record<string, string> = {
   "/user/result-checker": "Exam result pins",
   "/user/buy-airtimepin": "Print airtime to sell",
   "/user/buy-esim": "Mobile data in other countries",
+  "/user/buy-number": "Get a code by SMS on a foreign number",
   "/user/gift-vouchers": "Send data, airtime, electricity or TV",
   "/user/airtime-converter": "Turn airtime into money",
   "/user/wallet-transfer": "Send money to a PlanetF user",
