@@ -15,6 +15,8 @@ const ALSO: Record<string, string> = {
   "/user/buy-tv": "cable gotv dstv startimes showmax decoder",
   "/user/buy-esim": "esim travel abroad roaming international global sim data",
   "/user/esims": "travel abroad install qr usage",
+  "/user/buy-number": "foreign number usa uk otp code sms verification whatsapp telegram",
+  "/user/virtual-numbers": "otp code sms verification foreign",
   "/user/result-checker": "waec neco nabteb exam result",
   "/user/buy-airtimepin": "recharge card printing",
   "/user/wallet-transfer": "send money bonus commission",
