@@ -24,6 +24,10 @@ export type UserProfile = {
     kyc_reason?: string | null
     /** from the server: 1 when services other than airtime, data, electricity and TV need a BVN first */
     bvn_needed?: number
+    /** from the server: 1 when the customer has a NIN but no BVN. Missing on servers that take only one of the two */
+    add_bvn?: number
+    /** from the server: what to tell a customer whose last face check didn't go through, or "" */
+    face_check_message?: string
   };
   balances: {
     wallet: string;
@@ -36,6 +40,9 @@ export type UserProfile = {
     banner: string;
     reseller_terms: string;
     reseller_fee: string;
+    /** what a BVN or NIN check costs (₦). Missing on older servers */
+    kyc_fee_bvn?: string;
+    kyc_fee_nin?: string;
     budpay_funding_message: string;
     paylony_funding_message: string;
     monnify_funding_message: string;

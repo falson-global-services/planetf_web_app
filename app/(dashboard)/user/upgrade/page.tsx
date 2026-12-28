@@ -10,7 +10,9 @@ import { FormEvent, useState } from "react";
 
 const Upgrade = () => {
   const { data: user, isPending, refetch } = useUser();
-  const [form, setForm] = useState({ full_name: "", company_name: "", website: "", bvn: "", dob: "" });
+  const [form, setForm] = useState({ full_name: "", company_name: "", website: "", dob: "" });
+  const [kind, setKind] = useState<"BVN" | "NIN">("BVN");
+  const [number, setNumber] = useState("");
   const [tried, setTried] = useState(false);
   const [order, setOrder] = useState<Order | null>(null);
   const set = (change: Partial<typeof form>) => setForm({ ...form, ...change });
@@ -42,14 +44,23 @@ const Upgrade = () => {
     );
   }
 
+  const me = user.user;
+  // Older servers always want a BVN here, even from a verified customer
+  const takesBoth = me?.add_bvn !== undefined;
+  const verifiedWith = !takesBoth ? null : me?.bvn ? "BVN" : me?.nin ? "NIN" : null;
+  // The server compares the BVN or NIN with the account's own name, so show that one instead of asking for another
+  const ownName = takesBoth ? (me?.full_name ?? "").trim() : "";
+  const fullName = ownName || form.full_name.trim();
+  // A date of birth already on the account comes filled in
+  const dob = form.dob || (/^\d{4}-\d{2}-\d{2}$/.test(me?.dob ?? "") ? me.dob : "");
   const fee = Number(user.others?.reseller_fee ?? 0);
   // The admin writes amounts as #5000
   const terms = user.others?.reseller_terms?.replace(/#(\d+)/g, (_, n) => `₦${Number(n).toLocaleString("en-NG")}`).trim();
   const missing = {
-    full_name: !form.full_name.trim() && "Enter your full name",
+    full_name: !fullName && "Enter your full name",
     company_name: !form.company_name.trim() && "Enter the name of your business",
-    bvn: form.bvn.length !== 11 && "A BVN has 11 digits",
-    dob: !form.dob && "Enter your date of birth",
+    number: !verifiedWith && number.length !== 11 && `A ${kind} has 11 digits`,
+    dob: !dob && "Enter your date of birth",
   };
   const error = (key: keyof typeof missing) => (tried && missing[key]) || undefined;
 
@@ -60,11 +71,11 @@ const Upgrade = () => {
     setOrder({
       path: "/requestReseller",
       refField: null,
-      body: { ...form, full_name: form.full_name.trim(), company_name: form.company_name.trim() },
+      body: { ...form, full_name: fullName, dob, company_name: form.company_name.trim(), ...(!verifiedWith && { [kind.toLowerCase()]: number }) },
       amount: fee,
       payWith: "Main wallet",
-      rows: [["For", "Reseller account"], ["Name", form.full_name], ["Business", form.company_name], ["Paid", "Once only"]],
-      done: { title: "We have your request" },
+      rows: [["For", "Reseller account"], ["Name", fullName], ["Business", form.company_name], ["Paid", "Once only"]],
+      done: { title: "We have your request", once: true },
     });
   };
 
@@ -85,11 +96,42 @@ const Upgrade = () => {
       )}
       <Card>
         <form onSubmit={submit} noValidate className="flex flex-col gap-4">
-          <Field label="Full name" autoComplete="name" value={form.full_name} onChange={(e) => set({ full_name: e.target.value })} error={error("full_name")} />
+          <Field label="Full name" autoComplete="name" value={ownName || form.full_name} readOnly={!!ownName} hint={ownName ? "The name on your account" : undefined} onChange={(e) => set({ full_name: e.target.value })} error={error("full_name")} />
           <Field label="Business name" autoComplete="organization" value={form.company_name} onChange={(e) => set({ company_name: e.target.value })} error={error("company_name")} />
           <Field label="Website (optional)" inputMode="url" placeholder="www.example.com" value={form.website} onChange={(e) => set({ website: e.target.value })} />
-          <Field label="BVN" inputMode="numeric" autoComplete="off" placeholder="11 digits" value={form.bvn} onChange={(e) => set({ bvn: digits(e.target.value, 11) })} error={error("bvn")} />
-          <Field label="Date of birth" type="date" max={today()} value={form.dob} onChange={(e) => set({ dob: e.target.value })} error={error("dob")} />
+          {verifiedWith ? (
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-sm font-medium">Your {verifiedWith}</span>
+              <Status>Verified</Status>
+            </div>
+          ) : (
+            <div className="flex flex-col">
+              <Field
+                label={kind}
+                inputMode="numeric"
+                autoComplete="off"
+                placeholder="11 digits"
+                value={number}
+                onChange={(e) => setNumber(digits(e.target.value, 11))}
+                hint={kind === "NIN" ? "We recommend your BVN, but you can add it later to get all your bank accounts" : `${takesBoth ? "Recommended. " : ""}The name on it must match your full name`}
+                error={error("number")}
+              />
+              {takesBoth && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setKind(kind === "BVN" ? "NIN" : "BVN");
+                    setNumber("");
+                    setTried(false);
+                  }}
+                  className="inline-flex min-h-[44px] items-center self-start text-sm font-semibold text-primary hover:underline"
+                >
+                  {kind === "BVN" ? "I don't have my BVN now. Use my NIN" : "Use my BVN instead"}
+                </button>
+              )}
+            </div>
+          )}
+          <Field label="Date of birth" type="date" max={today()} value={dob} onChange={(e) => set({ dob: e.target.value })} error={error("dob")} />
           <div className="flex flex-col gap-3 border-t border-pf-line pt-4 sm:flex-row sm:items-center">
             <div className="flex-1">
               <span className="block text-[13px] text-pf-muted">One-time fee</span>

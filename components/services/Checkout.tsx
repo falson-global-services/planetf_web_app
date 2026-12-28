@@ -29,7 +29,8 @@ export interface Order {
   /** what the backend calls the order number; null when it doesn't take one */
   refField?: "ref" | "reference" | null;
   headers?: Record<string, string>;
-  done: { title: string; note?: React.ReactNode; hideReply?: boolean };
+  /** once: something nobody buys twice, so there is no "Buy again" */
+  done: { title: string; note?: React.ReactNode; hideReply?: boolean; once?: boolean };
   /** runs once the order is accepted; return false when it leaves this page itself */
   onPaid?: (reply: PayReply) => void | false;
 }
@@ -267,7 +268,7 @@ const Done = ({ order, reply, onAgain }: { order: Order; reply: PayReply & { sen
       </div>
       {token && <BigCode label="Token" value={token} />}
       {order.done.note}
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className={clsx("grid gap-2.5", !order.done.once && "grid-cols-2")}>
         {mine || isFetching ? (
           <Button look="line" busy={!mine} onClick={() => setReceipt(mine!)}>
             Receipt
@@ -277,9 +278,11 @@ const Done = ({ order, reply, onAgain }: { order: Order; reply: PayReply & { sen
             My history
           </Link>
         )}
-        <Button look="line" onClick={onAgain}>
-          Buy again
-        </Button>
+        {!order.done.once && (
+          <Button look="line" onClick={onAgain}>
+            Buy again
+          </Button>
+        )}
       </div>
       <ReceiptDialog transaction={receipt} onClose={() => setReceipt(null)} />
     </Sheet>
