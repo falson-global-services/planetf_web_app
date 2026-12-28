@@ -11,11 +11,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { Avatar } from "./Avatar";
 import { MENU_GROUPS } from "./menu";
+import { useShown } from "./useShown";
 import { useLogout } from "./useLogout";
 
 export const PhoneMenu = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
   const logout = useLogout();
   const { data: user } = useUser();
+  const isShown = useShown();
   const [shown, setShown] = useState("");
   const name = user?.user?.full_name || user?.user?.user_name;
 
@@ -52,7 +54,7 @@ export const PhoneMenu = ({ open, onClose }: { open: boolean; onClose: () => voi
                   <Card flush>
                     <Rows>
                       {group.items
-                        .filter((i) => i.url !== "/user")
+                        .filter((i) => i.url !== "/user" && isShown(i))
                         .map(({ title, url, icon, isNew, sub }) =>
                           sub ? (
                             <div key={title}>

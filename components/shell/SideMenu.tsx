@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { isOpen, MENU_GROUPS, MenuItem } from "./menu";
+import { useShown } from "./useShown";
 import { useLogout } from "./useLogout";
 
 const item = "group relative flex h-11 w-full items-center gap-3 rounded-xl text-left text-[14.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
@@ -25,6 +26,7 @@ type Props = { pathname: string; folded: boolean; onFold: (folded: boolean) => v
 /** The menu on the left, on computers. It folds down to its icons. */
 export const SideMenu = ({ pathname, folded, onFold }: Props) => {
   const logout = useLogout();
+  const isShown = useShown();
   const current = MENU_GROUPS.flatMap((g) => g.items).find((i) => i.sub && isOpen(i, pathname))?.title ?? "";
   const [open, setOpen] = useState(current);
   useEffect(() => setOpen(current), [current, pathname]);
@@ -118,7 +120,7 @@ export const SideMenu = ({ pathname, folded, onFold }: Props) => {
         {MENU_GROUPS.map((g) => (
           <nav key={g.title} aria-label={g.title} className="flex flex-col gap-0.5">
             {!folded && <h2 className="mb-1 ml-3 text-[13px] font-medium leading-[18px] text-pf-muted">{g.title}</h2>}
-            {g.items.map((m) => (m.sub ? group(m) : link(m)))}
+            {g.items.filter(isShown).map((m) => (m.sub ? group(m) : link(m)))}
             {g.title === "Your account" && (
               <button type="button" onClick={logout} aria-label={folded ? "Log out" : undefined} className={clsx(item, pad, quiet)}>
                 <LogOut size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />

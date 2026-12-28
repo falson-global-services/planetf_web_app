@@ -4,6 +4,7 @@ import { Chevron, Field, IconTile, Row, Rows } from "@/components/calm/ui";
 import { ModalShell } from "@/components/modals/ModalShell";
 import { useState } from "react";
 import { EVERY_PAGE } from "./menu";
+import { useShown } from "./useShown";
 
 /** Other words people type for a page. */
 const ALSO: Record<string, string> = {
@@ -12,6 +13,8 @@ const ALSO: Record<string, string> = {
   "/user/buy-airtime": "recharge card credit vtu",
   "/user/buy-electricity": "light nepa meter token prepaid postpaid",
   "/user/buy-tv": "cable gotv dstv startimes showmax decoder",
+  "/user/buy-esim": "esim travel abroad roaming international global sim data",
+  "/user/esims": "travel abroad install qr usage",
   "/user/result-checker": "waec neco nabteb exam result",
   "/user/buy-airtimepin": "recharge card printing",
   "/user/wallet-transfer": "send money bonus commission",
@@ -23,7 +26,8 @@ const ALSO: Record<string, string> = {
 export const FindPage = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
   const [text, setText] = useState("");
   const words = text.trim().toLowerCase();
-  const found = EVERY_PAGE.filter((p) => `${p.title} ${ALSO[p.url] ?? ""}`.toLowerCase().includes(words));
+  const isShown = useShown();
+  const found = EVERY_PAGE.filter((p) => isShown(p) && `${p.title} ${ALSO[p.url] ?? ""}`.toLowerCase().includes(words));
   const close = () => {
     setText("");
     onClose();

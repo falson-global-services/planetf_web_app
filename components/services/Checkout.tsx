@@ -32,6 +32,8 @@ export interface Order {
   done: { title: string; note?: React.ReactNode; hideReply?: boolean };
   /** runs once the order is accepted; return false when it leaves this page itself */
   onPaid?: (reply: PayReply) => void | false;
+  /** the same, for an order that was charged but is still pending */
+  onPending?: (reply: PayReply) => void | false;
 }
 
 /** Four boxes on screen, one real input underneath, so paste and phone keyboards work. */
@@ -115,7 +117,7 @@ export const Checkout = ({ order, step, steps, onBack, onAgain }: Props) => {
         { retry, headers: order.headers }
       );
       queryClient.invalidateQueries();
-      if (!answer.pending && order.onPaid?.(answer) === false) return;
+      if ((answer.pending ? order.onPending : order.onPaid)?.(answer) === false) return;
       setReply({ ...answer, sent });
     } catch (e) {
       const error = e instanceof PayError ? e : new PayError("failed", "Something went wrong. Please try again.");
