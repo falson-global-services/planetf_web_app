@@ -158,7 +158,7 @@ export const FAQ = () => {
                 placeholder="Type here"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="flex-1  rounded-l-lg py-2 px-3 focus:outline-none"
+                className="min-w-0 flex-1  rounded-l-lg py-2 px-3 focus:outline-none"
               />
               <button
                 onClick={handleSubmit}
