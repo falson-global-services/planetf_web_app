@@ -11,7 +11,7 @@ import { GuideButton } from "@/components/services/HowItWorks";
 import { ServiceDialog, Sheet } from "@/components/services/ServiceDialog";
 import { useEsimTopups, useMyEsims } from "@/hooks/queries/useEsims";
 import { useServiceOff } from "@/hooks/queries/useShop";
-import { dataSize, EsimPlan, MyEsim, placeOf, planLine } from "@/utils/esims";
+import { dataSize, EsimPlan, MyEsim, placeOf, planLine, whenToInstall } from "@/utils/esims";
 import { api, errorText } from "@/utils/refills";
 import { useQueryClient } from "@tanstack/react-query";
 import { format, formatDistanceToNow } from "date-fns";
@@ -170,6 +170,11 @@ const SimCard = ({ esim, selling, open }: { esim: MyEsim; selling: boolean; open
     <Card className="flex flex-col gap-4">
       <Line esim={esim} />
       {esim.status === "active" && <DataLeft esim={esim} />}
+      {esim.number && (esim.status === "ready" || esim.status === "active") && (
+        <p className={words}>
+          Your number: <b className="whitespace-nowrap font-semibold tabular-nums text-pf-ink">{esim.number}</b>
+        </p>
+      )}
       {esim.status === "preparing" && (
         <>
           <p className={words}>You have paid. We will notify you when it is ready, so please don&apos;t pay again.</p>
@@ -180,7 +185,7 @@ const SimCard = ({ esim, selling, open }: { esim: MyEsim; selling: boolean; open
       )}
       {esim.status === "refund_asked" && <p className={words}>We are reviewing your request for {money(esim.price)}. Please don&apos;t install this eSIM.</p>}
       {esim.status === "refunded" && <p className={words}>{money(esim.price)} went back to your main wallet.</p>}
-      {esim.status === "ready" && <p className={words}>{esim.note ? `Refund not approved: ${esim.note}` : "Install it on Wi-Fi, a day or two before you travel."}</p>}
+      {esim.status === "ready" && <p className={words}>{esim.note ? `Refund not approved: ${esim.note}` : whenToInstall(esim.starts)}</p>}
       {esim.status === "ready" && (
         <div className={esim.can_refund ? "grid grid-cols-2 gap-2.5" : "grid"}>
           {esim.can_refund && (
@@ -205,11 +210,17 @@ const SimCard = ({ esim, selling, open }: { esim: MyEsim; selling: boolean; open
           )}
         </div>
       )}
+      {/* Some types count as in use from the purchase, before anyone has installed them */}
+      {esim.status === "active" && esim.left_mb >= esim.total_mb && (
+        <Button look="plain" size="sm" onClick={() => open("install")}>
+          Not installed yet? Install it
+        </Button>
+      )}
       {esim.status === "ended" && (
         <div className="flex items-center justify-between gap-3">
           <p className={words}>{esim.ends_at && `Ended ${day(esim.ends_at)}`}</p>
           {selling && (
-            <ButtonLink look="line" size="sm" href={`/user/buy-esim${esim.country ? `?country=${esim.country}` : ""}`}>
+            <ButtonLink look="line" size="sm" href={`/user/buy-esim${esim.country && (!esim.kind || esim.kind === "country") ? `?country=${esim.country}` : ""}`}>
               Buy again
             </ButtonLink>
           )}

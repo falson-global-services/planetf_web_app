@@ -58,7 +58,7 @@ const Points = ({ yes, no }: { yes: string[]; no: string[] }) => (
 
 /* ---------- the four types of eSIM ---------- */
 
-const NO_NUMBER = "Don't expect a phone number for calls or SMS.";
+const NO_NUMBER = "It has no phone number, so no normal calls or SMS.";
 const COVERED = "It only works in the countries the plan covers.";
 
 /** One entry for each type MCD sells. Say only what is true for every plan of that type. */
@@ -66,30 +66,30 @@ export const ESIM_TYPES: Record<EsimKind, { name: string; best: string; line: st
   country: {
     name: "One country",
     best: "A trip to one place",
-    line: "Mobile data in the one country you choose.",
-    can: ["Use data in the country you choose.", "Pick how much data you want and for how many days."],
+    line: "Mobile data in the one country you choose. No phone number.",
+    can: ["Use data in the country you choose.", "Pick how much data you want and for how many days.", "Chat and call on WhatsApp over the data."],
     cannot: ["It does not work in any other country.", NO_NUMBER],
   },
   global: {
     name: "Many countries",
     best: "A trip through several countries",
-    line: "Mobile data in several countries with one eSIM.",
-    can: ["Use one eSIM in all the countries the plan covers.", "Cross a border without buying again."],
+    line: "Mobile data in several countries with one eSIM. No phone number.",
+    can: ["Use one eSIM in all the countries the plan covers.", "Cross a border without buying again.", "See the full list of countries before you pay."],
     cannot: [COVERED, NO_NUMBER],
   },
   lifetime_365d: {
     name: "Lasts a year",
     best: "Travelling often, or keeping backup data",
-    line: "Mobile data to use any time within 365 days.",
+    line: "Mobile data to use any time within 365 days. No phone number.",
     can: ["Use the data slowly, over up to 365 days.", "Keep it in your phone for the next trip."],
-    cannot: [COVERED, NO_NUMBER],
+    cannot: ["The 365 days start when you buy it, not when you travel.", "Unused data ends after 365 days, unless you add data before then.", COVERED, NO_NUMBER],
   },
   voice_sms: {
     name: "UK or US number",
     best: "Calls and SMS with a foreign number",
-    line: "A UK (+44) or US (+1) number for calls and SMS.",
-    can: ["Call and send SMS with a UK (+44) or US (+1) number.", "Use data too, if the plan includes it."],
-    cannot: ["Calls, SMS and data stop at the amount in the plan.", "You may lose the number when the plan ends.", "Don't count on it for bank codes. Some banks and apps refuse these numbers."],
+    line: "A real UK (+44) or US (+1) number for calls and SMS, with data.",
+    can: ["Call, and send and receive SMS, with your own +44 or +1 number.", "Use the data in the plan too, also for WhatsApp calls."],
+    cannot: ["The minutes may not cover calls to Nigeria. Use WhatsApp for those.", "The days start when you buy it, not when you travel.", "You lose the number for good when the plan ends, unless you add a plan before then.", "Don't count on it for bank codes. Some banks and apps refuse these numbers."],
   },
 };
 
@@ -213,7 +213,7 @@ const PARTS: Record<Guide, Part[]> = {
       text: "Dial *#06# on the phone you will travel with and look for a line that starts with EID. Then look for Add eSIM in its settings. You need both, and the phone must not be locked to one network.",
     },
     {
-      title: "Install it near your trip",
+      title: "Install it before you leave",
       picture: (
         <Scene>
           <b className="text-center text-sm font-semibold">Your eSIM is ready</b>
@@ -223,7 +223,8 @@ const PARTS: Record<Guide, Part[]> = {
       ),
       text: (
         <>
-          <p>After you pay, we show you a QR code. Scan it on Wi-Fi with the phone that will use the eSIM, a day or two before you leave. Some plans may start counting days once installed.</p>
+          <p>After you pay, we show you a QR code. Scan it on Wi-Fi with the phone that will use the eSIM.</p>
+          <p>On most plans, your days start when you connect abroad. We show the rule for your plan after you pay.</p>
           <Note>Is PlanetF open on that same phone? On a newer iPhone, tap Install. On an older iPhone or Android, copy the code instead.</Note>
         </>
       ),
@@ -253,7 +254,7 @@ const PARTS: Record<Guide, Part[]> = {
         <>
           <Points
             yes={["Your WhatsApp keeps your Nigerian number.", "Need more data later? You can add it to most eSIMs without installing a new one.", "Need normal calls and SMS? Choose the UK or US number type."]}
-            no={["An eSIM cannot be returned after it has been installed.", "Don't delete the eSIM from your phone while you still need it."]}
+            no={["An eSIM cannot be returned after it has been installed. We tell you before you pay if a type cannot be returned at all.", "Don't delete the eSIM from your phone while you still need it."]}
           />
           <Note>Keep your QR code to yourself. Anyone who installs it can use your data.</Note>
         </>

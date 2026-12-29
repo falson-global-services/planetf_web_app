@@ -3,11 +3,12 @@
 import { BigCode, Button, buttonClass, Note, Segments, Skeleton } from "@/components/calm/ui";
 import { Sheet } from "@/components/services/ServiceDialog";
 import { useEsim } from "@/hooks/queries/useEsims";
-import { placeOf, planLine } from "@/utils/esims";
+import { placeOf, planLine, whenToInstall } from "@/utils/esims";
 import { errorText } from "@/utils/refills";
 import { Clock, Copy, Download, ShieldCheck, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Covers } from "./Covers";
 import { Flag } from "./Flag";
 import { SimStatus } from "./SimStatus";
 
@@ -115,6 +116,12 @@ export const EsimReady = ({ id, onClose }: { id: number; onClose?: () => void })
         </span>
         <SimStatus esim={esim} />
       </div>
+      {esim.number && (
+        <div>
+          <BigCode label="Your number" value={esim.number} />
+          <p className="mt-2 text-[13px] leading-[19px] text-pf-muted">It works after you install the eSIM. You lose it when the plan ends, unless you add a plan before then.</p>
+        </div>
+      )}
       {!esim.install ? (
         <Note>This eSIM can no longer be installed.</Note>
       ) : (
@@ -155,8 +162,9 @@ export const EsimReady = ({ id, onClose }: { id: number; onClose?: () => void })
           </div>
           <div>
             <h3 className="mb-2.5 font-semibold">Before you travel</h3>
-            <Steps items={["Install it on Wi-Fi, a day or two before you leave. Some plans may start counting days once installed.", "When you land, choose this eSIM for mobile data.", "Turn on data roaming for this eSIM only. Calls and SMS on your Nigerian SIM can still cost money abroad."]} />
+            <Steps items={[whenToInstall(esim.starts), "When you land, choose this eSIM for mobile data.", "Turn on data roaming for this eSIM only. Calls and SMS on your Nigerian SIM can still cost money abroad."]} />
           </div>
+          <Covers codes={esim.covers} />
           <Note icon={ShieldCheck}>Keep this code to yourself. Anyone who installs it can use your data.</Note>
         </>
       )}
