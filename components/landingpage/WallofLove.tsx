@@ -1,131 +1,52 @@
-"use client";
-import Image from "next/image";
 import React from "react";
-import "aos/dist/aos.css";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/pagination";
-import { Autoplay,Pagination } from "swiper/modules";
+import { after, H2, WRAP } from "./parts";
 
-type Testimonial = {
-  name: string;
-  avatar?: string;
-  initials?: string;
-  rating: number;
-  comment: string;
-};
-
-const testimonials: Testimonial[] = [
-  {
-    name: "Anwuli Happy Onyemari",
-    avatar: "https://i.pravatar.cc/100?u=anwuli",
-    rating: 5,
-    comment:
-      "This is a very good App. Easy to use and you can generate transaction receipt even after so many days. Nice one!!!",
-  },
-  {
-    name: "Amoo John",
-    initials: "A",
-    rating: 5,
-    comment: `As a reseller, this App is really helping my finances. Accurate, swift and trustworthy...`,
-  },
-  {
-    name: "Favour Ajose",
-    initials: "F",
-    rating: 5,
-    comment: `Planet F is an amazing app. You get to pay your bills swiftly and at cheaper prices.`,
-  },
-  {
-    name: "IBIRONKE JOHNSON",
-    initials: "I",
-    rating: 5,
-    comment: `The app is very good, easy to use and trusted for Bill payments.`,
-  },
-  {
-    name: "Stella Damola",
-    initials: "S",
-    rating: 5,
-    comment: `It has been a smooth experience for me, fast and effective`,
-  },
-  {
-    name: "Emma4to Godwin",
-    initials: "E",
-    rating: 5,
-    comment: `Very awesome App 💯% fast and reliable... I can gladly recommend planetF.`,
-  },
+type Review = { name: string; comment: string; tint: string };
+const LEAD: Review = { name: "Amoo John", comment: "As a reseller, this App is really helping my finances. Accurate, swift and trustworthy...", tint: "bg-white text-pf-ink" };
+const LEFT: Review[] = [
+  { name: "Favour Ajose", comment: "Planet F is an amazing app. You get to pay your bills swiftly and at cheaper prices.", tint: "bg-pf-tint text-primary" },
+  { name: "Ibironke Johnson", comment: "The app is very good, easy to use and trusted for Bill payments.", tint: "bg-pf-tint text-primary" },
+];
+const RIGHT: Review[] = [
+  { name: "Stella Damola", comment: "It has been a smooth experience for me, fast and effective", tint: "bg-pf-tint text-primary" },
+  { name: "Anwuli Happy Onyemari", comment: "This is a very good App. Easy to use and you can generate transaction receipt even after so many days. Nice one!!!", tint: "bg-pf-tint text-primary" },
 ];
 
-export const WallofLove = () => {
-  const TestimonialCard = (t: Testimonial, i: number) => (
-    <div
-      key={i}
-      className="border border-[#E5E7EB99] rounded-xl px-5 py-12 text-left space-y-4 transition"
-      data-aos="fade-up"
-      data-aos-delay={`${i * 100 + 100}`}
-    >
-      <div className="flex items-center gap-3">
-        {t.avatar ? (
-          <Image
-            src={t.avatar}
-            alt={t.name}
-            width={40}
-            height={40}
-            className="w-10 h-10 rounded-full object-cover"
-          />
-        ) : (
-          <div className="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold">
-            {t.initials}
-          </div>
-        )}
-        <div>
-          <h4 className="font-semibold text-sm">{t.name}</h4>
-          <div className="flex text-yellow-400 text-sm">
-            {"★".repeat(t.rating)}
-          </div>
-        </div>
+const Who = ({ r, extra }: { r: Review; extra?: string }) => (
+  <figcaption className="mt-6 flex items-center gap-3 font-semibold text-pf-ink">
+    <span aria-hidden="true" className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${r.tint}`}>
+      {r.name[0]}
+    </span>
+    <span className="leading-5">
+      {r.name}
+      {extra && <span className="block text-sm font-normal">{extra}</span>}
+    </span>
+  </figcaption>
+);
+
+const Column = ({ reviews, from }: { reviews: Review[]; from: string }) => (
+  <div className="grid content-stretch gap-4 lg:gap-5">
+    {reviews.map((r, i) => (
+      <figure key={r.name} data-show data-from={from} style={after(i * 150)} className="flex flex-col justify-between rounded-[28px] bg-white p-6 shadow-[0_18px_44px_-26px_rgba(12,52,66,0.4)] sm:p-7">
+        <blockquote className="leading-7 text-pf-ink">{r.comment}</blockquote>
+        <Who r={r} />
+      </figure>
+    ))}
+  </div>
+);
+
+export const WallofLove = () => (
+  <section className="bg-[linear-gradient(180deg,#FFFFFF,#E6F4F5_30%,#E6F4F5_75%,#FFFFFF)] py-20 lg:py-28">
+    <div className={WRAP}>
+      <h2 data-show className={`${H2} text-center`}>What customers say</h2>
+      <div className="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-5">
+        <Column reviews={LEFT} from="left" />
+        <figure data-show data-from="small" className="order-first flex flex-col justify-between rounded-[32px] bg-pf-gold p-7 text-pf-ink shadow-[0_24px_50px_-26px_rgba(107,82,0,0.7)] sm:p-10 lg:order-none">
+          <blockquote className="text-balance text-[1.75rem] font-semibold leading-[1.28] tracking-[-0.02em] sm:text-[2.25rem]">{LEAD.comment}</blockquote>
+          <Who r={LEAD} extra="Reseller" />
+        </figure>
+        <Column reviews={RIGHT} from="right" />
       </div>
-      <p className="text-sm text-gray-700">{t.comment}</p>
     </div>
-  );
-
-  return (
-    <section className="bg-[#F7F7F7] bg-love bg-cover bg-center bg-no-repeat my-10 py-10 lg:py-28">
-      <div className="max-w-6xl mx-auto px-4 text-center">
-        <div
-          className="mb-10 text-center pt-16"
-          data-aos="fade-up"
-          data-aos-delay="100"
-        >
-          <div className="text-sm font-medium text-gray-500">
-            💬 Wall of love
-          </div>
-          <h2 className="text-4xl text-[#1F2937] mt-2 mb-1">
-            Built to impress
-          </h2>
-          <p className="text-[#4B5563] text-base">what our customers say.</p>
-        </div>
-
-        {/* Mobile Carousel */}
-        <div className="block md:hidden mt-14">
-          <Swiper
-            spaceBetween={16}
-            slidesPerView={1}
-            pagination={{ clickable: true }} 
-            autoplay={{ delay: 3000, disableOnInteraction: false }}
-             modules={[Autoplay,Pagination]}
-             loop={true}
-          >
-            {testimonials.map((t, i) => (
-              <SwiperSlide key={i} className="mb-9">{TestimonialCard(t, i)}</SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
-
-        {/* Desktop Grid */}
-        <div className="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
-          {testimonials.map((t, i) => TestimonialCard(t, i))}
-        </div>
-      </div>
-    </section>
-  );
-};
+  </section>
+);

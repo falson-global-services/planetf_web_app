@@ -1,18 +1,16 @@
 "use client";
-import Image from "next/image";
-import Link from "next/link";
-import React, { useEffect, useState } from "react";
-import logo from "@/images/planetf_logo.svg";
+import call from "@/images/call.png";
 import facebook from "@/images/facebook.svg";
+import mail from "@/images/gmail.svg";
+import logo from "@/images/planetf_logo.svg";
 import tiktok from "@/images/tiktok.svg";
 import whatsapp from "@/images/whatsap.svg";
-import call from "@/images/call.png";
-import mail from "@/images/gmail.svg";
 import x from "@/images/x.svg";
-import axios from "axios";
 import { BULK_DATA_URL } from "@/utils/constants";
-
-type Props = {};
+import axios from "axios";
+import Image, { StaticImageData } from "next/image";
+import Link from "next/link";
+import React, { useEffect, useState } from "react";
 
 export interface Support {
   value: string;
@@ -20,204 +18,113 @@ export interface Support {
   id: string;
 }
 
-const services = [
-  "Airtime",
-  "Data",
-  "Electricity",
-  "Education",
-  "Betting",
-  "Auto buy",
-  "Cable TV",
-  "NIN",
-  "E-Internet",
-  "International Airtime",
-  "Airtime 2 cash",
+const BUY = [
+  { label: "Airtime", href: "/user/buy-airtime" },
+  { label: "Data", href: "/user/buy-data" },
+  { label: "Electricity", href: "/user/buy-electricity" },
+  { label: "TV", href: "/user/buy-tv" },
+  { label: "Exam pins", href: "/user/result-checker" },
+  { label: "Airtime to cash", href: "/user/airtime-converter" },
 ];
 
-const companyLinks = ["Our team", "About us"];
+const PLANETF = [
+  { label: "Send a gift", href: "/user/gift-vouchers" },
+  { label: "Never run out", href: "/user/never-run-out" },
+  { label: "Refer and earn", href: "/user/refer" },
+  { label: "Become a reseller", href: "/user/upgrade" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms and Conditions", href: "/terms" },
+];
 
-export const Footer = (props: Props) => {
-  const [support, setSupport] = useState<Support[]>();
-  const [loading, setIsLoading] = useState(false);
+const CONTACTS: Record<string, { label: string; icon: StaticImageData; href: (value: string) => string }> = {
+  support_call: { label: "Call", icon: call, href: (v) => `tel:${v}` },
+  support_email: { label: "Email", icon: mail, href: (v) => `mailto:${v}` },
+  support_whatsapp: { label: "WhatsApp", icon: whatsapp, href: (v) => `https://wa.me/${v}` },
+  support_whatsapp_channel: { label: "WhatsApp channel", icon: whatsapp, href: (v) => v },
+  support_fb: { label: "Facebook", icon: facebook, href: (v) => v },
+  support_tiktok: { label: "TikTok", icon: tiktok, href: (v) => v },
+  support_twitter: { label: "X", icon: x, href: () => "https://x.com/planetf_ng1" },
+};
+
+const ITEM = "inline-flex min-h-[44px] items-center gap-2.5 rounded text-[15px] text-[#C9DADF] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:min-h-[36px]";
+const HEAD = "mb-2 font-semibold text-white";
+
+export const Footer = () => {
+  const [support, setSupport] = useState<Support[]>([]);
 
   useEffect(() => {
-    const fetchSupport = async () => {
-      try {
-        setIsLoading(true);
-        const response = await axios.get(
-          `${process.env.NEXT_PUBLIC_PLANETF_API_V3}/support`
-        );
-
-        if (response?.data?.success === 1) {
-          setSupport(response?.data?.data);
-        } else {
-          throw new Error(response?.data?.message);
-        }
-      } catch (error) {
-        console.error("Error fetching support data:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchSupport();
+    axios
+      .get(`${process.env.NEXT_PUBLIC_PLANETF_API_V3}/support`)
+      .then(({ data }) => {
+        if (data?.success === 1 && Array.isArray(data.data)) setSupport(data.data);
+      })
+      .catch((error) => console.error("Error fetching support data:", error));
   }, []);
 
   return (
-    <footer className="bg-[#083141] text-white py-10 lg:py-20 rounded-t-[32px] lg:rounded-[1px]">
-      <div className="w-11/12 mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
-        {/* Logo */}
-        <div data-aos="fade-up" data-aos-delay="100">
-          <Link href="/">
-            <Image src={logo} alt="logo" />
-          </Link>
-        </div>
+    <footer className="rounded-t-[32px] bg-[#08262F] text-white lg:rounded-t-[40px]">
+      <div className="mx-auto w-full max-w-[1200px] px-5 pb-10 pt-16 sm:px-8 lg:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.6fr_1fr_1.2fr_1fr]">
+          <div className="col-span-2 lg:col-span-1">
+            <Link href="/" className="inline-flex rounded-full bg-white px-4 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pf-gold">
+              <Image src={logo} alt="PlanetF home" className="h-8 w-auto" />
+            </Link>
+            <p className="mt-4 max-w-[30ch] text-[15px] leading-6 text-[#C9DADF]">Airtime, data, light and TV from one wallet.</p>
+          </div>
 
-        {/* Services */}
-        <div data-aos="fade-up" data-aos-delay="200">
-          <h3 className="font-semibold mb-6">Services</h3>
-          <ul className="grid grid-cols-2 text-sm text-gray-300">
-            {services.map((item, idx) => (
-              <li key={idx} className="hover:text-white cursor-pointer mb-5">
-                {item}
+          <div>
+            <h2 className={HEAD}>Buy</h2>
+            <ul>
+              {BUY.map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} prefetch={false} className={ITEM}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a href={BULK_DATA_URL} target="_blank" rel="noopener noreferrer" className={ITEM}>
+                  Bulk data
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
               </li>
-            ))}
-            <li className="mb-5">
-              <a
-                href={BULK_DATA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white cursor-pointer"
-              >
-                Bulk Data
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </li>
-          </ul>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={HEAD}>PlanetF</h2>
+            <ul>
+              {PLANETF.map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} prefetch={false} className={ITEM}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div id="contact" className="col-span-2 lg:col-span-1">
+            <h2 className={HEAD}>Contact</h2>
+            <ul className="grid grid-cols-2 gap-x-6 lg:block">
+              {support
+                .filter((s) => CONTACTS[s.name] && s.value)
+                .map((s) => {
+                  const c = CONTACTS[s.name];
+                  return (
+                    <li key={s.id}>
+                      <a href={c.href(s.value)} target="_blank" rel="noopener noreferrer" className={ITEM}>
+                        <Image src={c.icon} alt="" width={20} height={20} className="h-5 w-5 rounded-full object-cover" />
+                        {c.label}
+                      </a>
+                    </li>
+                  );
+                })}
+            </ul>
+          </div>
         </div>
 
-        {/* Company */}
-        <div data-aos="fade-up" data-aos-delay="300">
-          <h3 className="font-semibold mb-6">Company</h3>
-          <ul className="text-sm text-gray-300">
-            {companyLinks.map((link, idx) => (
-              <li key={idx} className="hover:text-white cursor-pointer mb-5">
-                {link}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Socials */}
-        <section id="contact" data-aos="fade-up" data-aos-delay="400">
-          <h3 className="font-semibold mb-6">Socials</h3>
-          <ul className="text-sm text-gray-300">
-            {support?.map((sup: Support) => (
-              <a
-                key={sup?.id}
-                href={
-                  sup?.name === "support_whatsapp"
-                    ? `https://wa.me/${sup?.value}`
-                    : sup?.name === "support_email"
-                    ? `mailto:${sup?.value}`
-                    : sup?.name === "support_call"
-                    ? `tel:${sup?.value}`
-                    : sup?.name === "support_twitter"
-                    ? `https://x.com/planetf_ng1?s=11&t=3ZNS95UUIBAkS5ZKl-NLGQ`
-                    : `${sup?.value}`
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-white cursor-pointer mb-5"
-              >
-                <Image
-                  src={
-                    sup?.name === "support_fb"
-                      ? facebook
-                      : sup?.name === "support_tiktok"
-                      ? tiktok
-                      : sup?.name === "support_twitter"
-                      ? x
-                      : sup?.name === "support_whatsapp"
-                      ? whatsapp
-                      : sup?.name === "support_whatsapp_channel"
-                      ? whatsapp
-                      : sup?.name === "support_call"
-                      ? call
-                      : sup?.name === "support_email"
-                      ? mail
-                      : ""
-                  }
-                  alt="icon"
-                  width={24}
-                  height={24}
-                  className="w-6 h-6 object-cover rounded-full"
-                />
-                <span className="text-sm text-[#FDFDFD]">
-                  {sup?.name === "support_fb"
-                    ? "Facebook"
-                    : sup?.name === "support_tiktok"
-                    ? "Tiktok"
-                    : sup?.name === "support_whatsapp"
-                    ? "WhatsApp"
-                    : sup?.name === "support_twitter"
-                    ? "Twitter"
-                    : sup?.name === "support_email"
-                    ? "Email"
-                    : sup?.name === "support_whatsapp_channel"
-                    ? "Whatsapp Channel"
-                    : sup?.name === "support_call"
-                    ? "Call"
-                    : sup?.name}
-                </span>
-              </a>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      {/* Newsletter */}
-      <div
-        className="mt-10 text-center"
-        data-aos="fade-up"
-        data-aos-delay="500"
-      >
-        <h4 className="text-2xl font-semibold mb-1">Join our newsletter</h4>
-        <p className="text-sm text-gray-400 mb-4">
-          Keep up to date with everything Reflect
-        </p>
-        <div className="flex justify-center items-center gap-2 max-w-md mx-auto">
-          <input
-            type="email"
-            placeholder="Enter your email"
-            className="w-full px-4 py-2 border border-[#F3EEFF1A] rounded-[8px] bg-transparent text-white focus:outline-none"
-          />
-          <button className="px-4 py-2 border border-[#F3EEFF1A] rounded-[8px] text-white hover:bg-opacity-90">
-            Subscribe
-          </button>
-        </div>
-      </div>
-
-      {/* Footer bottom */}
-      <div
-        className="mt-10 text-center text-xs text-gray-400"
-        data-aos="fade-up"
-        data-aos-delay="600"
-      >
-        <p className="mb-2">
-          © 2025 Falson Global Services (PlanetF). All rights reserved.
-          <Link href="/privacy" className="text-yellow-400 ml-2">
-            Privacy Policy
-          </Link>{" "}
-          ·
-          <Link href="/terms" className="text-yellow-400 ml-1">
-            Terms and Conditions
-          </Link>
-        </p>
-        <p>
-          All content on this website is the copyrighted work of Falson Global
-          Services. Unauthorized use is prohibited.
-        </p>
+        <p className="mt-12 border-t border-white/15 pt-6 text-sm leading-6 text-[#A9C0C7]">© {new Date().getFullYear()} Falson Global Services (PlanetF). All rights reserved.</p>
       </div>
     </footer>
   );

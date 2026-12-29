@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
+import css from "./landing.module.css";
+import { after, ON_DARK, WRAP, YELLOW } from "./parts";
 
 type Card = { art: string; title: string; value: string; message: string; from: string; colours: string };
 
@@ -28,7 +30,7 @@ const GiftCard = ({ card, className = "" }: { card: Card; className?: string }) 
     className={`flex h-[370px] w-[262px] flex-col rounded-[22px] p-5 text-left text-white shadow-2xl ${className}`}
     style={{ background: `linear-gradient(150deg, ${card.colours})` }}
   >
-    <p className="text-lg font-bold leading-tight">{card.title}</p>
+    <p className="text-lg font-semibold leading-tight">{card.title}</p>
     <p className="mt-1 text-sm opacity-90">{card.value}</p>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src={`/gifts/${card.art}.svg`} alt="" width={222} height={189} className="my-auto w-full" />
@@ -53,52 +55,54 @@ export const GiftVouchers = () => {
   return (
     <section
       id="gifts"
-      className="relative z-10 mx-auto mt-10 max-w-[1200px] scroll-mt-24 overflow-hidden rounded-[24px] bg-[#065f46] px-6 pb-12 pt-12 text-white lg:mb-28 lg:mt-20 lg:px-16 lg:py-16 max-lg:mb-28 max-lg:rounded-[34px]"
+      className={`${WRAP} scroll-mt-[-58px] !px-3 sm:!px-8`}
     >
+      <div data-show data-from="small" className="overflow-hidden rounded-[32px] bg-[#065f46] px-5 py-12 text-white sm:p-12 lg:rounded-[40px] lg:p-16">
       <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <h2 className="text-[2.4rem] font-bold leading-[1.1] tracking-tight lg:text-[3.6rem]">
+          <h2 className="text-[2.5rem] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[3.25rem] lg:text-[3.75rem]">
             Can&apos;t be there?
             <br />
             <span className="text-[#F9D206]">Send light.</span>
           </h2>
           <p className="mt-5 max-w-[30rem] text-lg leading-relaxed text-emerald-50">
-            Now you can gift electricity, data, airtime or TV to the people you love, wrapped in a beautiful card they
+            Gift electricity, data, airtime or TV to the people you love, wrapped in a beautiful card they
             open on their phone.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/user/gift-vouchers"
               prefetch={false} // visitors are not logged in, so it would only load the login page
-              className="inline-flex min-h-[54px] items-center justify-center rounded-full bg-[#F9D206] px-8 text-lg font-bold text-[#222222] hover:bg-yellow-300"
+              className={YELLOW}
             >
               Send a gift
             </Link>
             {/* A plain link: /r is the backend's page (see middleware.ts). */}
             <a
               href="/r"
-              className="inline-flex min-h-[54px] items-center justify-center rounded-full border border-white/60 px-8 text-lg font-semibold hover:bg-white/10"
+              className={ON_DARK}
             >
               Redeem a gift
             </a>
           </div>
         </div>
 
-        <div className="relative mx-auto h-[420px] w-full max-w-[400px]" aria-hidden="true">
-          <GiftCard card={CARDS.family} className="absolute left-1/2 top-5 -ml-[175px] -rotate-[11deg] opacity-95" />
-          <GiftCard card={back} className="absolute left-1/2 top-5 -ml-[87px] rotate-[11deg] opacity-95" />
+        <div data-show className="relative mx-auto h-[420px] w-full max-w-[400px]" aria-hidden="true">
+          <GiftCard card={CARDS.family} className={`${css.fanLeft} absolute left-1/2 top-5 -ml-[175px] -rotate-[11deg] opacity-95`} />
+          <GiftCard card={back} className={`${css.fanRight} absolute left-1/2 top-5 -ml-[87px] rotate-[11deg] opacity-95`} />
           <GiftCard card={front} className="absolute left-1/2 top-4 -ml-[131px]" />
         </div>
       </div>
 
       <ul className="mt-10 grid gap-6 border-t border-white/20 pt-8 md:grid-cols-3">
-        {POINTS.map((point) => (
-          <li key={point.title}>
+        {POINTS.map((point, i) => (
+          <li key={point.title} data-show style={after(i * 130)}>
             <p className="text-lg font-semibold">{point.title}</p>
             <p className="mt-1 text-emerald-100">{point.text}</p>
           </li>
         ))}
       </ul>
+      </div>
     </section>
   );
 };
