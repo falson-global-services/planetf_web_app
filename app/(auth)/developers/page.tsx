@@ -252,7 +252,7 @@ export default function Developers() {
                   ]}
                 />
               </div>
-              <a href="/developers/planetf.postman_collection.json" download="planetf.postman_collection.json" className={`${TEAL} mt-7 w-full sm:w-auto`}>
+              <a href="/developers/planetf-api.json" download="planetf.postman_collection.json" className={`${TEAL} mt-7 w-full sm:w-auto`}>
                 <Download size={20} aria-hidden="true" />
                 Download for Postman
               </a>
