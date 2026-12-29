@@ -3,6 +3,7 @@
 import { ButtonLink, Card, Chevron, Empty, LoadFailed, Page, Row, Skeleton } from "@/components/calm/ui";
 import { Flag } from "@/components/esim/Flag";
 import { NumberLive, NumberStatus } from "@/components/numbers/NumberLive";
+import { GuideButton } from "@/components/services/HowItWorks";
 import { ServiceDialog } from "@/components/services/ServiceDialog";
 import { useMyNumbers } from "@/hooks/queries/useNumbers";
 import { useServiceOff } from "@/hooks/queries/useShop";
@@ -65,9 +66,12 @@ const MyNumbers = () => {
         <Skeleton className="h-48" />
       ) : numbers.length ? (
         <>
-          <div className="flex min-h-[44px] items-center justify-between gap-3">
+          <div className="flex min-h-[44px] flex-wrap items-center justify-between gap-3">
             <p className="text-pf-muted">Open one to see its code</p>
-            {selling && buy}
+            <div className="flex flex-wrap gap-2.5">
+              <GuideButton guide="number" />
+              {selling && buy}
+            </div>
           </div>
           <List title="Open now" numbers={numbers.filter(isOpen)} open={setOpen} />
           <List title="Finished" numbers={numbers.filter((n) => !isOpen(n))} open={setOpen} />
@@ -77,7 +81,10 @@ const MyNumbers = () => {
           <Empty icon={MessageSquareText} title="No numbers yet">
             Get a foreign number to receive a code by SMS.
           </Empty>
-          {selling && <div className="flex justify-center pb-4">{buy}</div>}
+          <div className="flex flex-wrap justify-center gap-2.5 pb-4">
+            <GuideButton guide="number" />
+            {selling && buy}
+          </div>
         </Card>
       )}
       {open > 0 && (

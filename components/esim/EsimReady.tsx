@@ -3,11 +3,12 @@
 import { BigCode, Button, buttonClass, Note, Segments, Skeleton } from "@/components/calm/ui";
 import { Sheet } from "@/components/services/ServiceDialog";
 import { useEsim } from "@/hooks/queries/useEsims";
-import { placeOf, planLine } from "@/utils/esims";
+import { placeOf, planLine, whenToInstall } from "@/utils/esims";
 import { errorText } from "@/utils/refills";
 import { Clock, Copy, Download, ShieldCheck, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Covers } from "./Covers";
 import { Flag } from "./Flag";
 import { SimStatus } from "./SimStatus";
 
@@ -115,6 +116,12 @@ export const EsimReady = ({ id, onClose }: { id: number; onClose?: () => void })
         </span>
         <SimStatus esim={esim} />
       </div>
+      {esim.number && (
+        <div>
+          <BigCode label="Your number" value={esim.number} />
+          <p className="mt-2 text-[13px] leading-[19px] text-pf-muted">It works after you install the eSIM. You lose it when the plan ends, unless you add a plan before then.</p>
+        </div>
+      )}
       {!esim.install ? (
         <Note>This eSIM can no longer be installed.</Note>
       ) : (
@@ -134,6 +141,7 @@ export const EsimReady = ({ id, onClose }: { id: number; onClose?: () => void })
               Install on this iPhone
             </a>
           )}
+          {phone === "iphone" && onIphone && <p className="-mt-2 text-center text-[13px] leading-[19px] text-pf-muted">Nothing happens? Your iPhone may be older than iOS 17.4. Use the code below instead.</p>}
           <div className="flex flex-col items-center gap-3 rounded-[14px] border border-pf-line px-4 pb-3 pt-5">
             <span className="max-w-[36ch] text-center text-sm text-pf-muted">
               {phone === "android" ? "On the phone, open Settings, then SIMs, then Add eSIM. Scan this code" : onIphone ? "Installing on another iPhone? Scan this with its camera" : "Scan this with the iPhone's camera"}
@@ -154,8 +162,9 @@ export const EsimReady = ({ id, onClose }: { id: number; onClose?: () => void })
           </div>
           <div>
             <h3 className="mb-2.5 font-semibold">Before you travel</h3>
-            <Steps items={["Install it on Wi-Fi, before you leave.", "When you land, choose this eSIM for mobile data.", "Turn on data roaming for this eSIM only."]} />
+            <Steps items={[whenToInstall(esim.starts), "When you land, choose this eSIM for mobile data.", "Turn on data roaming for this eSIM only. Calls and SMS on your Nigerian SIM can still cost money abroad."]} />
           </div>
+          <Covers codes={esim.covers} />
           <Note icon={ShieldCheck}>Keep this code to yourself. Anyone who installs it can use your data.</Note>
         </>
       )}

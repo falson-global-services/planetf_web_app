@@ -1,14 +1,16 @@
 "use client";
 
 import { EsimReady, EsimWait } from "@/components/esim/EsimReady";
+import { Covers } from "@/components/esim/Covers";
 import { Flag } from "@/components/esim/Flag";
 import { Button, Chevron, Field, Group, Note, Pick, Pills, Rows, Skeleton } from "@/components/calm/ui";
 import { useEsimPlans, useEsimShop } from "@/hooks/queries/useEsims";
-import { countryName, EsimKind, EsimPlan, lasts, placeOf, planLine } from "@/utils/esims";
+import { callsLine, countryName, EsimKind, EsimPlan, lasts, placeOf, planLine } from "@/utils/esims";
 import { errorText } from "@/utils/refills";
 import { ChevronDown, Plus, Search, TriangleAlert } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { Checkout, Order } from "./Checkout";
+import { ESIM_TYPES, GuideLink, HowItWorks, TYPES_PART, useGuide } from "./HowItWorks";
 import { PayBar } from "./PayBar";
 import { Sheet } from "./ServiceDialog";
 
@@ -52,6 +54,7 @@ const Tick = ({ checked, onChange, children }: { checked: boolean; onChange: (on
 
 export const EsimService = () => {
   const shop = useEsimShop();
+  const guide = useGuide("esim");
   const [kind, setKind] = useState<EsimKind>("country");
   const [search, setSearch] = useState("");
   const [country, setCountry] = useState("");
@@ -72,6 +75,7 @@ export const EsimService = () => {
 
   if (bought === "unknown") return <EsimWait />;
   if (bought) return <EsimReady id={bought} />;
+  if (guide.open) return <HowItWorks guide="esim" start={guide.at} last="Choose a country" onDone={guide.close} />;
 
   const back = () => {
     setOrder(null);
@@ -101,7 +105,7 @@ export const EsimService = () => {
                 body: { plan: plan.code, amount: plan.price, phone_checked: true, payment: "wallet" },
                 amount: plan.price,
                 payWith: "Main wallet",
-                rows: [["Buying", plan.country ? `${place} eSIM` : place], ["Includes", plan.label], ["Lasts", plan.days > 0 && lasts(plan.days)], ["Phone check", "EID seen, not locked"]],
+                rows: [["Buying", kind === "country" ? `${place} eSIM` : plan.name], ["Includes", [plan.label, callsLine(plan)].filter(Boolean).join(", ")], ["Lasts", plan.days > 0 && lasts(plan.days)], ["Days start", plan.starts === "purchase" && "As soon as you buy"], ["Works in", !!plan.covers?.length && (plan.covers.length === 1 ? countryName(plan.covers[0]) : `${plan.covers.length} countries`)], ["Phone check", "EID seen, not locked"]],
                 done: { title: "Your eSIM is ready" },
                 onPaid: finish,
                 onPending: finish,
@@ -116,12 +120,12 @@ export const EsimService = () => {
           <span className="text-sm text-pf-muted">Open your phone app and dial</span>
           <span className="text-[34px] font-bold leading-[44px] tracking-wide">*#06#</span>
           <span className="max-w-[34ch] text-sm">
-            If you see a line that starts with <b className="font-semibold">EID</b>, your phone can use an eSIM.
+            If you see a line that starts with <b className="font-semibold">EID</b>, also look for Add eSIM in your phone settings. You need both.
           </span>
         </div>
         <div className="divide-y divide-pf-line rounded-[14px] border border-pf-field px-3.5">
           <Tick checked={eid} onChange={setEid}>
-            I can see an EID number
+            I can see EID and Add eSIM
           </Tick>
           <Tick checked={unlocked} onChange={setUnlocked}>
             My phone is not locked to one network
@@ -129,19 +133,24 @@ export const EsimService = () => {
         </div>
         <details className="group rounded-[14px] border border-pf-line px-3.5">
           <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between rounded-lg font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
-            I don&apos;t see an EID
+            I don&apos;t see them
             <ChevronDown size={18} className="shrink-0 text-pf-muted transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
-          <p className="pb-3.5 text-sm text-pf-muted">Your phone cannot use an eSIM, so please don&apos;t buy one for it. You can still buy for another phone that shows an EID.</p>
+          <p className="pb-3.5 text-sm text-pf-muted">Your phone may not work with an eSIM, so please don&apos;t buy one for it. You can still buy for another phone that has both.</p>
         </details>
         <Note icon={TriangleAlert} tone="wait">
-          Please check first. An eSIM cannot be returned after it has been installed.
+          {plan.refund === false ? "Please check first. This type of eSIM cannot be returned after you pay." : "Please check first. An eSIM cannot be returned after it has been installed."}
         </Note>
       </Sheet>
     );
   }
 
   const next = plan && <PayBar amount={plan.price} note={kind === "country" ? planLine(plan) : plan.name} button="Continue" onClick={() => setChecking(true)} />;
+  const words = plain(search.trim());
+  const matches = (code: string) => plain(countryName(code)).includes(words) || !!ALSO[code]?.split(" ").some((w) => w.startsWith(words)) || code.toLowerCase() === words;
+  // Plans for several countries can be searched by a country they cover
+  const listed = kind !== "country" && !!plans.data?.some((p) => p.covers?.length);
+  const shown = listed && words ? plans.data!.filter((p) => p.covers?.some(matches)) : plans.data;
   const planList = plans.isPending ? (
     <div className="grid grid-cols-2 gap-2">
       {[1, 2, 3, 4].map((n) => (
@@ -150,10 +159,15 @@ export const EsimService = () => {
     </div>
   ) : plans.isError ? (
     <Problem error={plans.error} onRetry={() => plans.refetch()} />
-  ) : plans.data.length ? (
-    <PlanCards plans={plans.data} value={plan?.code} onPick={setPlan} named={kind !== "country"} />
+  ) : shown?.length ? (
+    <>
+      <PlanCards plans={shown} value={plan?.code} onPick={setPlan} named={kind !== "country"} />
+      <Covers key={plan?.code} codes={plan?.covers} />
+    </>
   ) : (
-    <p className="text-pf-muted">There are no plans here right now. Please try another choice.</p>
+    <p role="status" className="text-pf-muted">
+      {listed && words ? <>No plan here covers &quot;{search.trim()}&quot;. Check the spelling, or look under One country.</> : "There are no plans here right now. Please try another choice."}
+    </p>
   );
 
   if (kind === "country" && country) {
@@ -179,10 +193,9 @@ export const EsimService = () => {
     );
   }
 
-  const words = plain(search.trim());
   const places = (shop.data?.places ?? []).map((p) => ({ ...p, name: countryName(p.code) })).sort((a, b) => a.name.localeCompare(b.name));
   const popular = (shop.data?.popular ?? []).flatMap((code) => places.filter((p) => p.code === code));
-  const found = words ? places.filter((p) => plain(p.name).includes(words) || ALSO[p.code]?.split(" ").some((w) => w.startsWith(words)) || p.code.toLowerCase() === words) : null;
+  const found = words ? places.filter((p) => matches(p.code)) : null;
   const others = found ? [] : places.filter((p) => !popular.includes(p));
 
   const list = (title: string, items: typeof places) =>
@@ -214,7 +227,8 @@ export const EsimService = () => {
         <Problem error={shop.error} onRetry={() => shop.refetch()} />
       ) : (
         <>
-          {kind === "country" && <Field label="Country" type="search" autoComplete="off" placeholder="Search a country" value={search} onChange={(e) => setSearch(e.target.value)} before={<Search size={18} className="shrink-0 text-pf-muted" aria-hidden="true" />} />}
+          <GuideLink onClick={() => guide.show()}>How an eSIM works</GuideLink>
+          {(kind === "country" || listed) && <Field label="Country" type="search" autoComplete="off" placeholder="Search a country" value={search} onChange={(e) => { setSearch(e.target.value); if (listed) setPlan(null); }} before={<Search size={18} className="shrink-0 text-pf-muted" aria-hidden="true" />} />}
           {shop.data.kinds.length > 1 && (
             <Pills
               label="Kind of eSIM"
@@ -223,8 +237,17 @@ export const EsimService = () => {
               onChange={(k) => {
                 setKind(k);
                 setPlan(null);
+                setSearch("");
               }}
             />
+          )}
+          {shop.data.kinds.length > 1 && ESIM_TYPES[kind] && (
+            <p className="text-[13px] leading-[19px] text-pf-muted">
+              {ESIM_TYPES[kind].line}{" "}
+              <button type="button" onClick={() => guide.show(TYPES_PART)} className="-my-3 inline-flex min-h-[44px] items-center rounded-lg font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Compare the types
+              </button>
+            </p>
           )}
           {kind !== "country" ? (
             planList
