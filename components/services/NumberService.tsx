@@ -10,6 +10,7 @@ import { Clock, Search, ShieldCheck, TriangleAlert } from "lucide-react";
 import { useId, useState } from "react";
 import { Checkout, Order } from "./Checkout";
 import { ALSO, plain, Problem } from "./EsimService";
+import { GuideLink, HowItWorks, useGuide } from "./HowItWorks";
 import { PayBar } from "./PayBar";
 import { Sheet } from "./ServiceDialog";
 
@@ -19,6 +20,7 @@ const rank = (a: App) => (FIRST.findIndex((f) => plain(a.name).startsWith(f)) + 
 
 export const NumberService = () => {
   const shop = useNumberShop();
+  const guide = useGuide("number");
   const radio = useId();
   const [country, setCountry] = useState("");
   const [kind, setKind] = useState<NumberKind>("real");
@@ -31,6 +33,7 @@ export const NumberService = () => {
   const app = apps.data?.find((a) => a.code === picked);
 
   if (bought) return <NumberLive id={bought} />;
+  if (guide.open) return <HowItWorks guide="number" last="Choose a country" onDone={guide.close} />;
 
   const back = () => {
     setOrder(null);
@@ -161,6 +164,7 @@ export const NumberService = () => {
   return (
     <Sheet title="Which country?" step={1} steps={3}>
       <p className="text-pf-muted">Get a foreign number to receive a code by SMS, for example to open a WhatsApp account.</p>
+      <GuideLink onClick={() => guide.show()}>How virtual numbers work</GuideLink>
       {shop.isPending ? (
         <Skeleton className="h-64" />
       ) : shop.isError ? (

@@ -9,6 +9,7 @@ import { errorText } from "@/utils/refills";
 import { ChevronDown, Plus, Search, TriangleAlert } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { Checkout, Order } from "./Checkout";
+import { ESIM_TYPES, GuideLink, HowItWorks, TYPES_PART, useGuide } from "./HowItWorks";
 import { PayBar } from "./PayBar";
 import { Sheet } from "./ServiceDialog";
 
@@ -52,6 +53,7 @@ const Tick = ({ checked, onChange, children }: { checked: boolean; onChange: (on
 
 export const EsimService = () => {
   const shop = useEsimShop();
+  const guide = useGuide("esim");
   const [kind, setKind] = useState<EsimKind>("country");
   const [search, setSearch] = useState("");
   const [country, setCountry] = useState("");
@@ -72,6 +74,7 @@ export const EsimService = () => {
 
   if (bought === "unknown") return <EsimWait />;
   if (bought) return <EsimReady id={bought} />;
+  if (guide.open) return <HowItWorks guide="esim" start={guide.at} last="Choose a country" onDone={guide.close} />;
 
   const back = () => {
     setOrder(null);
@@ -116,12 +119,12 @@ export const EsimService = () => {
           <span className="text-sm text-pf-muted">Open your phone app and dial</span>
           <span className="text-[34px] font-bold leading-[44px] tracking-wide">*#06#</span>
           <span className="max-w-[34ch] text-sm">
-            If you see a line that starts with <b className="font-semibold">EID</b>, your phone can use an eSIM.
+            If you see a line that starts with <b className="font-semibold">EID</b>, also look for Add eSIM in your phone settings. You need both.
           </span>
         </div>
         <div className="divide-y divide-pf-line rounded-[14px] border border-pf-field px-3.5">
           <Tick checked={eid} onChange={setEid}>
-            I can see an EID number
+            I can see EID and Add eSIM
           </Tick>
           <Tick checked={unlocked} onChange={setUnlocked}>
             My phone is not locked to one network
@@ -129,10 +132,10 @@ export const EsimService = () => {
         </div>
         <details className="group rounded-[14px] border border-pf-line px-3.5">
           <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between rounded-lg font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
-            I don&apos;t see an EID
+            I don&apos;t see them
             <ChevronDown size={18} className="shrink-0 text-pf-muted transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
-          <p className="pb-3.5 text-sm text-pf-muted">Your phone cannot use an eSIM, so please don&apos;t buy one for it. You can still buy for another phone that shows an EID.</p>
+          <p className="pb-3.5 text-sm text-pf-muted">Your phone may not work with an eSIM, so please don&apos;t buy one for it. You can still buy for another phone that has both.</p>
         </details>
         <Note icon={TriangleAlert} tone="wait">
           Please check first. An eSIM cannot be returned after it has been installed.
@@ -214,6 +217,7 @@ export const EsimService = () => {
         <Problem error={shop.error} onRetry={() => shop.refetch()} />
       ) : (
         <>
+          <GuideLink onClick={() => guide.show()}>How an eSIM works</GuideLink>
           {kind === "country" && <Field label="Country" type="search" autoComplete="off" placeholder="Search a country" value={search} onChange={(e) => setSearch(e.target.value)} before={<Search size={18} className="shrink-0 text-pf-muted" aria-hidden="true" />} />}
           {shop.data.kinds.length > 1 && (
             <Pills
@@ -225,6 +229,14 @@ export const EsimService = () => {
                 setPlan(null);
               }}
             />
+          )}
+          {shop.data.kinds.length > 1 && ESIM_TYPES[kind] && (
+            <p className="text-[13px] leading-[19px] text-pf-muted">
+              {ESIM_TYPES[kind].line}{" "}
+              <button type="button" onClick={() => guide.show(TYPES_PART)} className="-my-3 inline-flex min-h-[44px] items-center rounded-lg font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Compare the types
+              </button>
+            </p>
           )}
           {kind !== "country" ? (
             planList
