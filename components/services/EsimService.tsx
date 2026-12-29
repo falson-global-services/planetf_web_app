@@ -15,11 +15,11 @@ import { Sheet } from "./ServiceDialog";
 /** The picked plan with today's price, after the list has been asked for again. */
 export const latest = (picked: EsimPlan | null, plans?: EsimPlan[]) => picked && (plans?.find((p) => p.code === picked.code) ?? picked);
 
-const plain = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+export const plain = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 /** What people type for a country that is not its full name. */
-const ALSO: Record<string, string> = { GB: "uk england britain scotland london", US: "usa america", AE: "uae dubai abu dhabi", SA: "ksa mecca makkah hajj umrah", KR: "korea seoul", TR: "turkey istanbul", ZA: "sa johannesburg", CN: "guangzhou", NL: "holland" };
+export const ALSO: Record<string, string> = { GB: "uk england britain scotland london", US: "usa america", AE: "uae dubai abu dhabi", SA: "ksa mecca makkah hajj umrah", KR: "korea seoul", TR: "turkey istanbul", ZA: "sa johannesburg", CN: "guangzhou", NL: "holland" };
 
-const Problem = ({ error, onRetry }: { error: unknown; onRetry: () => void }) => (
+export const Problem = ({ error, onRetry }: { error: unknown; onRetry: () => void }) => (
   <div role="alert" className="flex flex-col items-start gap-1 text-pf-muted">
     {errorText(error)}
     <button type="button" onClick={onRetry} className="min-h-[44px] font-semibold text-primary underline underline-offset-4">

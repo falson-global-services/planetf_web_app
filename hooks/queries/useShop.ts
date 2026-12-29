@@ -3,7 +3,10 @@ import { BASE_URL } from "@/utils/baseUrl";
 import { useQuery } from "@tanstack/react-query";
 
 /** The services staff can switch off, by the names the server uses. */
-export type ShopService = "airtime" | "data" | "paytv" | "electricity" | "resultchecker" | "rechargecard" | "airtimeconverter" | "esim";
+export type ShopService = "airtime" | "data" | "paytv" | "electricity" | "resultchecker" | "rechargecard" | "airtimeconverter" | "esim" | "virtual_number";
+
+/** New services are the other way round: closed until the server says they are open. */
+export const OFF_UNTIL_ON: ShopService[] = ["esim", "virtual_number"];
 
 interface Shop {
   open: number;
@@ -33,6 +36,5 @@ export const useShop = () =>
 
 export const useServiceOff = () => {
   const { data } = useShop();
-  // eSIM is the other way round: closed until the server says it is open
-  return (service?: ShopService) => (service === "esim" ? data?.services?.esim !== 1 : !!service && data?.services?.[service] === 0);
+  return (service?: ShopService) => !!service && (OFF_UNTIL_ON.includes(service) ? data?.services?.[service] !== 1 : data?.services?.[service] === 0);
 };
