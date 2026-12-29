@@ -49,6 +49,7 @@ export const middleware = async (request: NextRequest) => {
       "/confirm-reset",
       "/terms",
       "/privacy",
+      "/developers",
       "/email-verify",
       "/user/documentation",
       "/identity-verify",

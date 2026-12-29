@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 // Public pages that show nothing personal, so they are sent ready to read. The others wait for the browser, as they
 // need the login.
-const READY_TO_READ = ["/", "/login", "/onboarding", "/send-gift"];
+const READY_TO_READ = ["/", "/login", "/onboarding", "/send-gift", "/developers"];
 
 export const AutoLogout = ({ children }: { children: ReactNode }) => {
   const [isClient, setIsClient] = useState(false);
@@ -34,6 +34,7 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
     "/kyc",
     "/identity-verify",
     "/user/documentation",
+    "/developers",
     "/2fa-login",
     "/send-gift",
   ]?.includes(pathname);

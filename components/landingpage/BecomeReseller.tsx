@@ -22,10 +22,9 @@ export const BecomeReseller = () => (
         <Link href="/user/upgrade" prefetch={false} className={TEAL}>
           Become a reseller
         </Link>
-        <a href="https://documenter.getpostman.com/view/9781740/UzXKWymx" target="_blank" rel="noopener noreferrer" className={ON_LIGHT}>
+        <Link href="/developers" className={ON_LIGHT}>
           Read the API docs
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
+        </Link>
       </div>
     </div>
     <ol className="grid gap-4 sm:grid-cols-2 sm:pb-8 lg:gap-5">
