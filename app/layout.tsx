@@ -17,7 +17,7 @@ const font = Poppins({ subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   title: "PlanetF",
-  description: "Your World Your Covenience",
+  description: "Your World Your Convenience",
 };
 
 export default function RootLayout({

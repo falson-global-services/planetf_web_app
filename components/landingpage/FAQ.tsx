@@ -1,176 +1,85 @@
 "use client";
 
-import React, { useState } from "react";
-import { Plus, Minus } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
-import faq from "@/images/faq.svg";
-import Image from "next/image";
-import { toast } from "sonner";
 import emailjs from "emailjs-com";
+import { Plus } from "lucide-react";
+import React, { useState } from "react";
+import { toast } from "sonner";
+import css from "./landing.module.css";
+import { after, H2, TEAL, WRAP } from "./parts";
 
 const faqs = [
-  {
-    question: "What is PlanetF?",
-    answer:
-      "PlanetF is a digital platform that allows you to make bill payments, manage subscriptions, and perform financial transactions easily and securely.",
-  },
-  {
-    question: "How can I use PlanetF for bill payments?",
-    answer:
-      "You can use PlanetF by signing up, adding your payment details, selecting the biller from the available options, and completing your payment instantly.",
-  },
-  {
-    question: "Is PlanetF secure for online payments?",
-    answer:
-      "Yes, PlanetF uses industry-standard encryption and security protocols to protect your data and ensure secure transactions.",
-  },
-  {
-    question: "What types of utility bills can I pay with PlanetF?",
-    answer:
-      "You can pay for electricity, water, internet, TV subscriptions, and other supported utilities directly through the PlanetF platform.",
-  },
-  {
-    question: "Can I make recurring payments with PlanetF?",
-    answer:
-      "Yes, PlanetF allows you to schedule recurring payments so you never miss a due date for your essential services.",
-  },
-  {
-    question: "Is there a fee for using PlanetF?",
-    answer:
-      "PlanetF charges minimal service fees on certain transactions. Details are shown at checkout before you confirm your payment.",
-  },
-  {
-    question: "How do I get in touch with customer support?",
-    answer:
-      "You can reach our support team via live chat on the website, through email, or by submitting a message using the form provided below.",
-  },
-  {
-    question: "Can I access PlanetF from my mobile device?",
-    answer:
-      "Absolutely! PlanetF is optimized for both desktop and mobile use, and a mobile app is also available for download.",
-  },
+  { question: "What is PlanetF?", answer: "PlanetF is a website and an Android app for paying everyday bills in Nigeria: airtime, data, electricity, TV, exam pins and more. You add money to your wallet once and buy from it." },
+  { question: "How do I pay a bill?", answer: "Create an account and add money to your wallet. Choose what you want to buy, check the name and the amount, then enter your PIN." },
+  { question: "How do I add money?", answer: "Send money from your bank app to your own PlanetF account number, or pay with your card. Any charge is shown on the Fund Wallet page." },
+  { question: "Is PlanetF safe?", answer: "Your connection is encrypted, every order needs your PIN, and the website logs you out when you stop using it. We will never ask for your password, PIN, card details or login code." },
+  { question: "What if my order fails?", answer: "The money goes back to your wallet once the provider confirms that the order failed. If it says pending, please don't pay again. We are waiting for the final answer." },
+  { question: "Is there a fee?", answer: "Some services have a small fee. You see it before you pay." },
+  { question: "Can PlanetF buy for me automatically?", answer: "Yes, for data and airtime. Set up a plan in Never run out, and we remind you or buy it for you every day, week or month." },
+  { question: "How do I reach support?", answer: "Use the chat when you are logged in, the contacts at the bottom of this page, or the message box here." },
 ];
 
 export const FAQ = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
-  const handleSubmit = async () => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     if (!message.trim()) {
-      toast.error("Please enter a message.");
+      toast.error("Please write your message first.");
       return;
     }
-
     setLoading(true);
-
     try {
-      const res = await emailjs.send(
+      await emailjs.send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-        {
-          message,
-          email: "falsonglobe@gmail.com",
-        },
+        { message, email: "falsonglobe@gmail.com" },
         process.env.NEXT_PUBLIC_EMAILJS_USER_ID!
       );
-
-      console.log(res, "res_posp");
-      
-
       setMessage("");
-      toast.success("Message sent successfully!");
-    } catch (error:any) {
+      toast.success("Message sent. Thank you.");
+    } catch (error) {
       console.error("Emailsendingerror:", error);
-      toast.error(error?.text);
+      toast.error("Your message was not sent. Please try again, or use the contacts at the bottom of the page.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <section className="bg-white lg:py-12 px-3 pb-10">
-      <div className="border border-white rounded-br-[30px] lg:w-10/12 mx-auto">
-        <h1 className="text-2xl lg:text-4xl text-[#222222] mb-6 lg:mb-20 text-center">
-          Frequently asked Questions
-        </h1>
-        <div className="flex flex-col lg:flex-row justify-between items-center gap-10">
-          {/* FAQ Accordion */}
-          <div className="flex flex-col gap-4 w-full lg:w-6/12">
-            {faqs.map((faq, index) => (
-              <div
-                key={index}
-                className="relative bg-white  rounded-lg shadow-faqShadow"
-              >
-                <div className="absolute inset-0 bg-[#00923F4D] w-4 h-full rounded-tl-lg rounded-bl-lg" />
-                <button
-                  onClick={() => toggleFAQ(index)}
-                  className="w-full px-5 py-5 flex justify-between items-center"
-                >
-                  <p className="px-5 text-sm md:text-base text-[#222222] font-medium text-left">
-                    {faq.question}
-                  </p>
-                  <span className=" bg-green-700 text-white p-1 rounded-full">
-                    {openIndex === index ? (
-                      <Minus className="w-5 h-5" />
-                    ) : (
-                      <Plus className="w-5 h-5" />
-                    )}
-                  </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {openIndex === index && (
-                    <motion.div
-                      key="content"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="overflow-hidden px-8 pb-4 text-sm text-gray-600"
-                    >
-                      {faq.answer}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            ))}
-          </div>
-
-          {/* Right illustration and input */}
-          <div className="flex flex-col items-center w-full lg:w-1/3">
-            <Image
-              src={faq}
-              alt="FAQ Illustration"
-              className="w-[300px] h-auto mb-4"
-            />
-            <h3 className="text-2xl  text-center mb-2.5">Other Question?</h3>
-            <p className="text-base text-center text-[#7F7F7F] mb-4">
-              Not satisfied with the FAQ, send us a message.
-            </p>
-            <div className="flex items-center w-full bg-[#F7F7F7] border border-[#E8E8E8B2] my-10 lg:my-0">
-              <input
-                type="text"
-                placeholder="Type here"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                className="min-w-0 flex-1  rounded-l-lg py-2 px-3 focus:outline-none"
-              />
-              <button
-                onClick={handleSubmit}
-                disabled={loading}
-                className="bg-[#E4F7FF] text-[#7F7F7F] px-4 py-2 rounded-r-lg"
-              >
-                {loading ? "..." : "→"}
-              </button>
-            </div>
-          </div>
+    <section id="questions" className={`${WRAP} grid scroll-mt-[-78px] items-start gap-10 py-20 lg:grid-cols-[1.35fr_1fr] lg:gap-14 lg:py-28`}>
+      <div>
+        <h2 data-show className={H2}>Common questions</h2>
+        <div className="mt-8 grid gap-3">
+          {faqs.map((faq, i) => (
+            <details key={faq.question} data-show style={after((i % 4) * 80)} name="landing-faq" className="group rounded-[20px] border border-pf-line bg-white transition-colors open:border-transparent open:bg-pf-tint">
+              <summary className={`${css.question} flex min-h-[68px] cursor-pointer list-none items-center justify-between gap-5 rounded-[20px] py-3 pl-5 pr-4 text-[1.0625rem] font-medium leading-6 text-pf-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
+                {faq.question}
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#065F46] text-white transition-transform duration-200 group-open:rotate-45">
+                  <Plus size={18} strokeWidth={2.25} aria-hidden="true" />
+                </span>
+              </summary>
+              <p className={`${css.answer} max-w-[60ch] px-5 pb-5 leading-7 text-[#33505A]`}>{faq.answer}</p>
+            </details>
+          ))}
         </div>
       </div>
+      <form onSubmit={handleSubmit} data-show data-from="right" className="rounded-[32px] bg-pf-tint p-6 sm:p-8 lg:sticky lg:top-28">
+        <h3 className=" text-2xl font-semibold tracking-[-0.015em] text-pf-ink">Another question?</h3>
+        <label htmlFor="landing-message" className="mt-1 block leading-7 text-[#33505A]">
+          Send us a message, with your phone number or email so we can reply.
+        </label>
+        <textarea
+          id="landing-message"
+          rows={3}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          className="mt-4 block w-full resize-y rounded-2xl border border-pf-field bg-white p-4 text-base leading-6 text-pf-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+        />
+        <button type="submit" disabled={loading} className={`${TEAL} mt-3 w-full disabled:opacity-60`}>
+          {loading ? "Sending" : "Send message"}
+        </button>
+      </form>
     </section>
   );
 };
