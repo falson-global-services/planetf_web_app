@@ -4,7 +4,7 @@ import { ButtonLink, Card, CardHead, CopyButton, IconTile, Narrow, Note, Row, Sk
 import { PasswordField } from "@/components/calm/PasswordField";
 import { useUser } from "@/hooks/auth/useUser";
 import { useToken } from "@/hooks/auth/useToken";
-import { ExternalLink, FileText, ShieldAlert } from "lucide-react";
+import { ChevronRight, FileText, ShieldAlert } from "lucide-react";
 
 const Documentation = () => {
   const { token } = useToken();
@@ -15,13 +15,12 @@ const Documentation = () => {
     <Narrow>
       <Card flush>
         <Row
-          href="https://documenter.getpostman.com/view/9781740/UzXKWymx"
-          newTab
+          href="/developers"
           wrap
           lead={<IconTile icon={FileText} />}
           title="Read the documentation"
           sub="How to connect your website or app"
-          end={<ExternalLink size={18} className="shrink-0 text-pf-muted" aria-hidden="true" />}
+          end={<ChevronRight size={18} className="shrink-0 text-pf-muted" aria-hidden="true" />}
         />
       </Card>
       {/* Anyone can read this page, so it must also work without an account */}
