@@ -37,6 +37,7 @@ export const AutoLogout = ({ children }: { children: ReactNode }) => {
     "/developers",
     "/2fa-login",
     "/send-gift",
+    "/wrap",
   ]?.includes(pathname);
 
   const resetTimer = useCallback(() => {

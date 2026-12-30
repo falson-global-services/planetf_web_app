@@ -22,6 +22,7 @@ const ALSO: Record<string, string> = {
   "/user/wallet-transfer": "send money bonus commission",
   "/user/settings": "password pin security 2fa",
   "/user/transactions": "history receipt",
+  "/user/wrap": "year recap wrapped planet crown persona",
   "/user/help": "whatsapp support call email chat",
 };
 
