@@ -2,38 +2,58 @@
 
 import { Button, buttonClass } from "@/components/calm/ui";
 import { ModalShell } from "@/components/modals/ModalShell";
-import { useServiceOff } from "@/hooks/queries/useShop";
+import { useToken } from "@/hooks/auth/useToken";
+import { type ShopService, useServiceOff } from "@/hooks/queries/useShop";
+import { api } from "@/utils/refills";
+import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-/** Short videos without sound, shown once each after login. One is only shown while its service is open. */
-const VIDEOS = [
+export type WelcomeVideoItem = { key: string; title: string; about: string; video: string; poster: string; link: string; button: string };
+
+/** For a server that has no list of its own yet. One is only shown while its service is open. */
+const VIDEOS: (WelcomeVideoItem & { service: ShopService })[] = [
   {
     service: "esim",
+    key: "esim",
+    video: "/videos/esim.mp4",
+    poster: "/videos/esim.jpg",
     title: "Travelling abroad?",
     about: "How a travel eSIM works: check your phone, choose a country, scan the code to install it, then turn it on when you land.",
-    href: "/user/buy-esim",
-    go: "See eSIM plans",
+    link: "/user/buy-esim",
+    button: "See eSIM plans",
   },
   {
     service: "virtual_number",
+    key: "virtual_number",
+    video: "/videos/virtual_number.mp4",
+    poster: "/videos/virtual_number.jpg",
     title: "Need a foreign number?",
     about: "How a virtual number works: pick a country and an app, copy your number, then get your code on PlanetF.",
-    href: "/user/buy-number",
-    go: "Get a number",
+    link: "/user/buy-number",
+    button: "Get a number",
   },
-] as const;
+];
 
-export type WelcomeVideoItem = (typeof VIDEOS)[number];
+/** Staff add these on the admin website. Null from a server that does not have them yet. */
+export const useWelcomeVideos = () =>
+  useQuery<WelcomeVideoItem[] | null>({
+    queryKey: ["welcome-videos"],
+    queryFn: () => api<WelcomeVideoItem[]>("get", "welcome-videos?platform=web").catch(() => null),
+    staleTime: Infinity,
+    retry: false,
+    enabled: !!useToken().token,
+  });
 
-const seenKey = (service: string) => `planetf_video_${service}`;
+const seenKey = (key: string) => `planetf_video_${key}`;
 
 /** The next video this customer has not seen, or nothing. */
 export const useNextVideo = () => {
   const isOff = useServiceOff();
+  const { data } = useWelcomeVideos();
   return (): WelcomeVideoItem | null => {
     try {
-      return VIDEOS.find((v) => !isOff(v.service) && !localStorage.getItem(seenKey(v.service))) ?? null;
+      return (data ?? VIDEOS.filter((v) => !isOff(v.service))).find((v) => !localStorage.getItem(seenKey(v.key))) ?? null;
     } catch {
       return null; // no storage: better never than at every login
     }
@@ -49,14 +69,13 @@ const shouldWait = () => {
 export const WelcomeVideo = ({ video, onClose }: { video: WelcomeVideoItem; onClose: () => void }) => {
   const [wait] = useState(shouldWait);
   const [ended, setEnded] = useState(false);
-  const file = `/videos/${video.service}`;
 
   // Once is enough, however they leave it
   useEffect(() => {
     try {
-      localStorage.setItem(seenKey(video.service), "1");
+      localStorage.setItem(seenKey(video.key), "1");
     } catch {}
-  }, [video.service]);
+  }, [video.key]);
 
   return (
     <ModalShell
@@ -70,8 +89,8 @@ export const WelcomeVideo = ({ video, onClose }: { video: WelcomeVideoItem; onCl
           <Button look="line" className="!px-2" onClick={onClose}>
             {ended ? "Close" : "Skip"}
           </Button>
-          <Link href={video.href} onClick={onClose} className={`${buttonClass()} whitespace-nowrap !px-2`}>
-            {video.go}
+          <Link href={video.link} onClick={onClose} className={`${buttonClass()} whitespace-nowrap !px-2`}>
+            {video.button}
           </Link>
         </div>
       }
@@ -85,7 +104,7 @@ export const WelcomeVideo = ({ video, onClose }: { video: WelcomeVideoItem; onCl
         disablePictureInPicture
         autoPlay={!wait}
         preload={wait ? "none" : "auto"}
-        poster={`${file}.jpg`}
+        poster={video.poster}
         width={720}
         height={1280}
         aria-label={video.about}
@@ -93,7 +112,7 @@ export const WelcomeVideo = ({ video, onClose }: { video: WelcomeVideoItem; onCl
         onPlay={() => setEnded(false)}
         onError={onClose}
         className="mx-auto block h-[min(62dvh,92dvh-168px,560px)] w-auto max-w-full rounded-2xl bg-[#0B3342]"
-        src={`${file}.mp4`}
+        src={video.video}
       />
     </ModalShell>
   );

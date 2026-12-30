@@ -57,6 +57,7 @@ export const middleware = async (request: NextRequest) => {
       "/code-verify",
       "/onboarding",
       "/send-gift",
+      "/wrap", // the yearly Wrap opened from the mobile app, with a key of its own
       "/email-deals", // confirming from an email, maybe on a phone that is not logged in
     ];
 

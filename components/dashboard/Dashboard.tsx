@@ -16,6 +16,7 @@ import { RecentTransactions } from "./RecentTransactions";
 import { ReferCard } from "./ReferCard";
 import { RefillCard } from "./RefillCard";
 import { WalletCard } from "./WalletCard";
+import { WrapCard } from "@/components/wrap/WrapCard";
 
 const gap = "gap-3.5 lg:gap-5";
 
@@ -28,6 +29,8 @@ const Dashboard = ({ user, behindPopup = false }: { user: UserProfile; behindPop
       <HomePopups user={user} quiet={behindPopup} popup={popup} setPopup={setPopup} />
       <AccountChecks user={user} />
       <News text={user.news} onRead={() => setPopup("news")} />
+
+      <WrapCard />
 
       <div className={`grid grid-cols-1 lg:grid-cols-[minmax(320px,0.63fr)_minmax(0,1fr)] ${gap}`}>
         <WalletCard balances={user.balances} />

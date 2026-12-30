@@ -11,7 +11,7 @@ import { today } from "@/utils/refills";
 import { Megaphone, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { useNextVideo, WelcomeVideo, WelcomeVideoItem } from "./WelcomeVideo";
+import { useNextVideo, useWelcomeVideos, WelcomeVideo, WelcomeVideoItem } from "./WelcomeVideo";
 
 const NEWS_KEY = "planetf_news_read";
 const OFFER_KEY = "planetf_offer_seen";
@@ -35,17 +35,18 @@ export const HomePopups = ({ user, quiet, popup, setPopup }: Props) => {
   const [noPicture, setNoPicture] = useState(false);
   const banner = user.others?.banner;
   const { isPending: shopLoading } = useShop(); // it says which services are open
+  const { isPending: videosLoading } = useWelcomeVideos();
   const nextVideo = useNextVideo();
   const [video, setVideo] = useState<WelcomeVideoItem | null>(null);
 
   useEffect(() => {
     // Not over a purchase, and not while they are being taken back to a giveaway
-    if (quiet || shopLoading || shownThisVisit || pendingClaim()) return;
+    if (quiet || shopLoading || videosLoading || shownThisVisit || pendingClaim()) return;
     shownThisVisit = true;
     const waiting = nextVideo();
     setVideo(waiting);
     setPopup(nextPopup(user, waiting));
-  }, [quiet, shopLoading, nextVideo, user, setPopup]);
+  }, [quiet, shopLoading, videosLoading, nextVideo, user, setPopup]);
 
   useEffect(() => {
     if (popup === "news") localStorage.setItem(NEWS_KEY, user.news.trim());

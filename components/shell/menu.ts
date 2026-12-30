@@ -1,10 +1,10 @@
 import { OFF_UNTIL_ON, type ShopService } from "@/hooks/queries/useShop";
 import {
-  BadgeCheck, Banknote, Gift, Globe, GraduationCap, LayoutDashboard, LayoutGrid, LifeBuoy, LucideIcon, MessageSquareText, Percent, Receipt, Repeat, Settings,
+  BadgeCheck, Banknote, Gift, Globe, GraduationCap, LayoutDashboard, LayoutGrid, LifeBuoy, LucideIcon, MessageSquareText, Orbit, Percent, Receipt, Repeat, Settings,
   Smartphone, Store, Ticket, Tv, UserPlus, Users, Wallet, Wifi, Zap,
 } from "lucide-react";
 
-export type MenuItem = { title: string; url: string; icon: LucideIcon; isNew?: boolean; service?: ShopService; sub?: { title: string; url: string }[] };
+export type MenuItem = { title: string; url: string; icon: LucideIcon; isNew?: boolean; service?: ShopService; wrap?: true; sub?: { title: string; url: string }[] };
 
 export const TRANSFER_URL = "/user/wallet-transfer";
 
@@ -12,6 +12,8 @@ const giftVouchers: MenuItem = { title: "Gift Vouchers", url: "/user/gift-vouche
 const myPeople: MenuItem = { title: "My People", url: "/user/my-people", icon: Users, isNew: true };
 const myEsims: MenuItem = { title: "My eSIMs", url: "/user/esims", icon: Globe, isNew: true, service: "esim" };
 const myNumbers: MenuItem = { title: "My numbers", url: "/user/virtual-numbers", icon: MessageSquareText, isNew: true, service: "virtual_number" };
+/** Only in the menu while the customer has a Wrap to see */
+const wrap: MenuItem = { title: "Your PlanetF Wrap", url: "/user/wrap", icon: Orbit, isNew: true, wrap: true };
 const neverRunOut: MenuItem = { title: "Never run out", url: "/user/never-run-out", icon: Repeat, isNew: true };
 
 /** Everything a customer can buy. Phones show the first three on the home page, and the rest under More. */
@@ -40,6 +42,7 @@ export const MENU_GROUPS: { title: string; items: MenuItem[] }[] = [
     title: "Menu",
     items: [
       dashboard,
+      wrap,
       { title: "Fund Wallet", url: "/user/fundwallet", icon: Wallet },
       { title: "Products", url: "/user/products", icon: LayoutGrid },
       {
