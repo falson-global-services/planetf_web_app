@@ -7,6 +7,8 @@ import { niceName, splitDescription } from "@/utils/transactions";
 
 /** A transaction as the backend sends it. Most of these are only there for some services. */
 export type FullTransaction = Transactions & {
+  /** what was bought: "data", "airtime", "tcommission" */
+  code?: string;
   ref?: string | number;
   server_ref?: string;
   token?: string;
