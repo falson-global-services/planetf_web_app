@@ -4,13 +4,13 @@ import { Button, Card, CardHead, copyText, IconTile, LoadFailed, money, Note, Pa
 import { ReceiptDialog } from "@/components/Transactions/ReceiptDialog";
 import { useToken } from "@/hooks/auth/useToken";
 import { useUser } from "@/hooks/auth/useUser";
+import { useBankAccounts } from "@/hooks/queries/useBankAccounts";
 import moniepoint from "@/images/moniepoint.png";
 import netbank from "@/images/netb.png";
 import premium from "@/images/premiumbank.jpg";
 import safehaven from "@/images/safehaven.jpg";
 import sterling from "@/images/sterling.png";
 import wema from "@/images/wemab.jpg";
-import { getVirtualacount } from "@/query/getVirtualaccounts";
 import { getWalletTransaction } from "@/query/getWalletTransactions";
 import { Transactions } from "@/types/transaction";
 import { today } from "@/utils/refills";
@@ -19,17 +19,10 @@ import { shortDate } from "@/utils/transactions";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDownLeft, AtSign, Copy, Landmark, Share2, UserRound } from "lucide-react";
 import { CardFallback } from "@/components/wallet/CardFallback";
+import { GetMoniepoint } from "@/components/wallet/GetMoniepoint";
 import dynamic from "next/dynamic";
 import Image, { StaticImageData } from "next/image";
 import { useState } from "react";
-
-interface Account {
-  id: number | string;
-  bank_name: string;
-  account_number: string;
-  account_name: string;
-  provider: string;
-}
 
 const BANKS: [RegExp, StaticImageData][] = [
   [/sterling/i, sterling],
@@ -50,7 +43,7 @@ const AddMoney = () => {
   const { data: user } = useUser();
   const [all, setAll] = useState(false);
   const [receipt, setReceipt] = useState<Transactions | null>(null);
-  const accounts = useQuery<Account[]>({ queryKey: ["virtual-accounts"], queryFn: async () => (await getVirtualacount())?.data ?? [], enabled: !!token });
+  const accounts = useBankAccounts();
   const added = useQuery<Transactions[]>({ queryKey: ["transactions", "funding"], queryFn: async () => (await getWalletTransaction("2024-01-01", today()))?.data ?? [], enabled: !!token });
 
   const others = user?.others as Record<string, string | undefined> | undefined;
@@ -112,6 +105,7 @@ const AddMoney = () => {
               </div>
             </>
           )}
+          {user && <GetMoniepoint user={user} />}
         </Card>
         {user && (
           <CardFallback>
