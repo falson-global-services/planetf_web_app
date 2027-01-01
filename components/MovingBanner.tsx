@@ -2,12 +2,22 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import { useSliders } from "@/hooks/queries/useSliders";
 import { SliderData } from "@/types/auth";
 import { SLIDER_BASE_URL } from "@/utils/constants";
 import "swiper/css";
+
+const box = "block relative w-full h-[140px] sm:h-[180px] lg:h-[200px] bg-white";
+
+/** Our own pages open here, other websites in a new tab, and a slide without a destination is only a picture. */
+const Slide = ({ slide, children }: { slide: SliderData; children: React.ReactNode }) => {
+  if (slide.path?.startsWith("/user")) return <Link href={slide.path} className={box}>{children}</Link>;
+  if (/^https?:\/\//i.test(slide.action ?? "")) return <a href={slide.action} target="_blank" rel="noreferrer" className={box}>{children}</a>;
+  return <div className={box}>{children}</div>;
+};
 
 const MovingBanner = () => {
   const { data: sliders, isPending } = useSliders();
@@ -28,12 +38,7 @@ const MovingBanner = () => {
         >
           {sliders.map((slide: SliderData) => (
             <SwiperSlide key={slide.id}>
-              <a
-                href={slide.action || "#"}
-                target={slide.action ? "_blank" : undefined}
-                rel="noreferrer"
-                className="block relative w-full h-[140px] sm:h-[180px] lg:h-[200px] bg-white"
-              >
+              <Slide slide={slide}>
                 {!failedIds.has(slide.id) ? (
                   <Image
                     src={`${SLIDER_BASE_URL}${slide.image}`}
@@ -52,7 +57,7 @@ const MovingBanner = () => {
                     </p>
                   </div>
                 )}
-              </a>
+              </Slide>
             </SwiperSlide>
           ))}
         </Swiper>

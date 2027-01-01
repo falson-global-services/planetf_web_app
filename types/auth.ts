@@ -82,6 +82,8 @@ export interface SliderData {
   name: string;
   image: string;
   action: string;
+  /** from the server: the page here that the slide opens. Missing on older servers, null when it opens another website or nothing */
+  path?: string | null;
   created_at: Date;
   updated_at: Date;
 }
