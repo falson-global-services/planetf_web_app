@@ -12,6 +12,7 @@ import { getTransaction } from "@/query/getTransactions";
 import { Transactions } from "@/types/transaction";
 import { csvOf, saveFile } from "@/utils/download";
 import { normalisePhone, today } from "@/utils/refills";
+import { hasTracker, isWaiting } from "@/utils/orders";
 import { niceName, personFor, splitDescription } from "@/utils/transactions";
 import { useQuery } from "@tanstack/react-query";
 import { differenceInCalendarDays, format, isThisYear } from "date-fns";
@@ -67,6 +68,8 @@ export const History = ({ view }: { view: HistoryView }) => {
       return hay.includes(words) || (phone && hay.includes(phone));
     });
   }, [data, wanted, people]);
+
+  const waiting = (data ?? []).filter((t) => isWaiting(t.status) && hasTracker(t)).length;
 
   const groups = useMemo(() => {
     const result: { title: string; items: Transactions[] }[] = [];
@@ -154,6 +157,11 @@ export const History = ({ view }: { view: HistoryView }) => {
             </Button>
           )}
         </Card>
+      )}
+      {waiting > 0 && (
+        <p role="status" className="rounded-[14px] bg-pf-soft px-3.5 py-3 text-sm">
+          <b className="font-semibold">{waiting === 1 ? "We are checking 1 order for you." : `We are checking ${waiting} orders for you.`}</b> Please don&apos;t buy {waiting === 1 ? "it" : "them"} again. Tap an order to see where it is.
+        </p>
       )}
       <Card className="!py-1.5">
         {isError ? (

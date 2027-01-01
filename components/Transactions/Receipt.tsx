@@ -46,7 +46,7 @@ const Hide = ({ label, on, onChange }: { label: string; on: boolean; onChange: (
 );
 
 /** The receipt itself, what to leave off it, and the ways to save it. ReceiptDialog puts it on screen. */
-export const Receipt = ({ action: t }: { action: FullTransaction }) => {
+export const Receipt = ({ action: t, onReport }: { action: FullTransaction; /** opens the report form; without it the button writes an email */ onReport?: () => void }) => {
   const { data: user } = useUser();
   const { data: people } = usePeople();
   const { data: support } = useGetSupport();
@@ -200,6 +200,7 @@ export const Receipt = ({ action: t }: { action: FullTransaction }) => {
           look="line"
           className="col-span-2"
           onClick={() => {
+            if (onReport) return onReport();
             if (!support?.email) return copyText(String(t.ref ?? ""), "Reference copied. Send it to us in a chat.");
             window.location.href = `mailto:${support.email}?subject=${encodeURIComponent(`Problem with ${t.ref}`)}&body=${encodeURIComponent(`Reference: ${t.ref}\n${t.description}\n\nWhat went wrong: `)}`;
           }}
